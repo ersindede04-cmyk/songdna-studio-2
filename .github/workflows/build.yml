@@ -21,6 +21,9 @@ jobs:
       - name: Checkout GitHub repository
         uses: actions/checkout@v4
 
+      # The repository may contain only the uploaded source ZIP plus this workflow.
+      # The ZIP itself contains:
+      # SONGDNA_SMART_STUDIO_7_5_0_STAGE197/...
       - name: Extract Stage197 source ZIP
         id: source
         shell: bash
@@ -66,8 +69,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-          cache-dependency-path: ${{ steps.source.outputs.project_dir }}/requirements-test.txt
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
