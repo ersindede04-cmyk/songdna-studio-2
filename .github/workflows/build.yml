@@ -1,5 +1,5 @@
 
-name: SONGDNA SMART STUDIO 7.6.4 - Stage197 Android Build
+name: SONGDNA SMART STUDIO 7.6.5 - Stage197 Android Build
 
 on:
   workflow_dispatch:
@@ -8,63 +8,55 @@ permissions:
   contents: read
 
 concurrency:
-  group: songdna-stage197-${{ github.ref }}
+  group: songdna-7-6-5-stage197-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   verify-and-build:
-    name: Verify and Build 7.6.4 APK
+    name: Verify and Build 7.6.5 APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
-      - name: Checkout Stage197 source
+      - name: Checkout GitHub repository
         uses: actions/checkout@v4
 
-      - name: Locate Stage197 project
+      - name: Extract Stage197 source ZIP
+        id: source
         shell: bash
         run: |
           set -euo pipefail
-          PROJECT=""
 
-          if [ -f "requirements-test.txt" ] && [ -d "android-wrapper" ]; then
-            PROJECT="$PWD"
-          else
-            REQUIREMENTS=$(find . -type f -name requirements-test.txt \
-              -not -path '*/node_modules/*' -print -quit)
+          ZIP_FILE="SONGDNA_SMART_STUDIO_7_6_5_STAGE197_KAYNAK.zip"
 
-            if [ -n "$REQUIREMENTS" ]; then
-              PROJECT="$(dirname "$(realpath "$REQUIREMENTS")")"
-            else
-              ZIP_FILE=$(find . -maxdepth 4 -type f \
-                -iname '*STAGE197*.zip' -print -quit)
-              if [ -z "$ZIP_FILE" ]; then
-                echo "Stage197 source folder or ZIP not found."
-                exit 1
-              fi
-              mkdir -p "$RUNNER_TEMP/stage197-source"
-              unzip -q "$ZIP_FILE" -d "$RUNNER_TEMP/stage197-source"
-              REQUIREMENTS=$(find "$RUNNER_TEMP/stage197-source" \
-                -type f -name requirements-test.txt -print -quit)
-              if [ -z "$REQUIREMENTS" ]; then
-                echo "requirements-test.txt not found in ZIP."
-                exit 1
-              fi
-              PROJECT="$(dirname "$REQUIREMENTS")"
-            fi
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "::error::Repository root does not contain $ZIP_FILE"
+            echo "Upload the complete Stage197 source ZIP to the repository root."
+            exit 1
           fi
 
-          test -d "$PROJECT/android-wrapper"
-          test -f "$PROJECT/android-wrapper/settings.gradle.kts"
-          test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
-          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
-          echo "Stage197 project: $PROJECT"
+          SOURCE_DIR="$RUNNER_TEMP/songdna-stage197-source"
+          mkdir -p "$SOURCE_DIR"
+          unzip -q "$ZIP_FILE" -d "$SOURCE_DIR"
+
+          PROJECT_DIR="$SOURCE_DIR/SONGDNA_SMART_STUDIO_7_5_0_STAGE197"
+
+          test -d "$PROJECT_DIR"
+          test -f "$PROJECT_DIR/requirements-test.txt"
+          test -f "$PROJECT_DIR/backend/package.json"
+          test -f "$PROJECT_DIR/backend/server.js"
+          test -f "$PROJECT_DIR/android-wrapper/settings.gradle.kts"
+          test -f "$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+          echo "Stage197 source extracted successfully: $PROJECT_DIR"
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -75,6 +67,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
+          cache-dependency-path: ${{ steps.source.outputs.project_dir }}/requirements-test.txt
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
@@ -96,54 +90,68 @@ jobs:
           cache-cleanup: on-success
 
       - name: Install Python test dependencies
-        working-directory: ${{ env.PROJECT_DIR }}
+        working-directory: ${{ steps.source.outputs.project_dir }}
+        shell: bash
         run: |
+          set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install -r requirements-test.txt
           python -m playwright install --with-deps chromium
 
-      - name: Verify Stage197 source and backend
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Install backend dependencies and verify source
+        working-directory: ${{ steps.source.outputs.project_dir }}
+        shell: bash
         run: |
+          set -euo pipefail
+          npm --prefix backend install
           python scripts/verify-source.py
           npm --prefix backend run check
 
       - name: Run JavaScript regression tests
-        working-directory: ${{ env.PROJECT_DIR }}
+        working-directory: ${{ steps.source.outputs.project_dir }}
         shell: bash
         run: |
           set -euo pipefail
           mapfile -d '' TESTS < <(
             find tests scripts -maxdepth 1 -type f -name '*.js' \
-              ! -name 'test-stage70-deployment-config.js' \
-              -print0 | sort -z
+              ! -name 'test-stage70-deployment-config.js' -print0 | sort -z
           )
-          test "${#TESTS[@]}" -gt 0
+          if [ "${#TESTS[@]}" -eq 0 ]; then
+            echo "::error::No JavaScript regression tests were found."
+            exit 1
+          fi
+
           for test_file in "${TESTS[@]}"; do
             echo "Running: $test_file"
             node "$test_file"
           done
 
       - name: Run Python and browser regression tests
-        working-directory: ${{ env.PROJECT_DIR }}
+        working-directory: ${{ steps.source.outputs.project_dir }}
         shell: bash
         run: |
           set -euo pipefail
           python scripts/ci-preflight.py
+
           shopt -s nullglob
           TESTS=(scripts/test-*.py)
-          test "${#TESTS[@]}" -gt 0
+          if [ "${#TESTS[@]}" -eq 0 ]; then
+            echo "::error::No Python regression tests were found."
+            exit 1
+          fi
+
           for test_file in "${TESTS[@]}"; do
             echo "Running: $test_file"
             python "$test_file"
           done
 
-      - name: Build 7.6.4 Android APK
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Build Android debug APK
+        working-directory: ${{ steps.source.outputs.project_dir }}
         shell: bash
         run: |
           set -euo pipefail
           BUILD_SUCCESS=false
+
           for ATTEMPT in 1 2 3 4; do
             echo "Gradle build attempt: $ATTEMPT / 4"
             if gradle -p android-wrapper :app:assembleDebug \
@@ -151,33 +159,48 @@ jobs:
               BUILD_SUCCESS=true
               break
             fi
-            if [ "$ATTEMPT" -lt 4 ]; then WAIT_TIME=$((ATTEMPT * 45)); echo "Waiting ${WAIT_TIME}s before retry"; sleep "$WAIT_TIME"; fi
+
+            if [ "$ATTEMPT" -lt 4 ]; then
+              WAIT_TIME=$((ATTEMPT * 45))
+              echo "Waiting ${WAIT_TIME}s before retry"
+              sleep "$WAIT_TIME"
+            fi
           done
+
           if [ "$BUILD_SUCCESS" != "true" ]; then
-            echo "7.6.4 APK build failed after 4 attempts."
+            echo "::error::7.6.5 Stage197 Android APK build failed after 4 attempts."
             exit 1
           fi
 
-      - name: Verify APK and calculate SHA256
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Verify APK and generate SHA256
+        working-directory: ${{ steps.source.outputs.project_dir }}
         shell: bash
         run: |
           set -euo pipefail
+
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
-          mkdir -p stage197-output
-          cp "$APK" stage197-output/SONGDNA_SMART_STUDIO_7_6_4_STAGE197_DEBUG.apk
-          cd stage197-output
-          sha256sum *.apk > SHA256SUMS.txt
-          ls -lh *.apk
+
+          OUTPUT_DIR="$RUNNER_TEMP/songdna-stage197-output"
+          mkdir -p "$OUTPUT_DIR"
+
+          cp "$APK" \
+            "$OUTPUT_DIR/SONGDNA_SMART_STUDIO_7_6_5_STAGE197_DEBUG.apk"
+
+          cd "$OUTPUT_DIR"
+          sha256sum SONGDNA_SMART_STUDIO_7_6_5_STAGE197_DEBUG.apk > SHA256SUMS.txt
+
+          echo "APK output:"
+          ls -lh SONGDNA_SMART_STUDIO_7_6_5_STAGE197_DEBUG.apk
           cat SHA256SUMS.txt
 
-      - name: Upload Stage197 Android APK
+      - name: Upload Stage197 Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SONGDNA-SMART-STUDIO-7.6.4-STAGE197-ANDROID
-          path: ${{ env.PROJECT_DIR }}/stage197-output/*
+          name: SONGDNA-SMART-STUDIO-7.6.5-STAGE197-ANDROID
+          path: |
+            ${{ runner.temp }}/songdna-stage197-output/SONGDNA_SMART_STUDIO_7_6_5_STAGE197_DEBUG.apk
+            ${{ runner.temp }}/songdna-stage197-output/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
           
-  
