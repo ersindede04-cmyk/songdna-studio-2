@@ -1,12 +1,7 @@
-
 name: SONGDNA SMART STUDIO 7.6.7 - Stage197 Android Build
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'SONGDNA_SMART_STUDIO_7_6_7_STAGE197_KAYNAK.zip'
-      - '.github/workflows/build.yml'
 
 permissions:
   contents: read
@@ -16,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  verify-and-build:
     name: Verify Stage197 and Build APK 7.6.7
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -24,6 +19,70 @@ jobs:
     steps:
       - name: Checkout GitHub repository
         uses: actions/checkout@v4
+
+      - name: Locate and extract the uploaded STABLE source ZIP
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP_NAME="SONGDNA_SMART_STUDIO_7_6_7_STAGE197_KAYNAK-STABLE.zip"
+          ZIP_PATH="$GITHUB_WORKSPACE/$ZIP_NAME"
+
+          if [ ! -s "$ZIP_PATH" ]; then
+            echo "::error::Repository root does not contain $ZIP_NAME"
+            exit 1
+          fi
+
+          unzip -tq "$ZIP_PATH"
+          EXTRACT_DIR="$RUNNER_TEMP/songdna-stage197-source"
+          mkdir -p "$EXTRACT_DIR"
+          unzip -q "$ZIP_PATH" -d "$EXTRACT_DIR"
+
+          PROJECT_DIR="$EXTRACT_DIR/SONGDNA_SMART_STUDIO_7_5_0_STAGE197"
+
+          test -d "$PROJECT_DIR"
+          test -s "$PROJECT_DIR/BUILD_MANIFEST.json"
+          test -s "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE197.json"
+          test -s "$PROJECT_DIR/requirements-test.txt"
+          test -s "$PROJECT_DIR/backend/package.json"
+          test -s "$PROJECT_DIR/backend/server.js"
+          test -s "$PROJECT_DIR/android-wrapper/settings.gradle.kts"
+          test -s "$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          test -s "$PROJECT_DIR/scripts/verify-source.py"
+          test -s "$PROJECT_DIR/scripts/ci-preflight.py"
+
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Verify release identity and Stage197 manifests
+        working-directory: ${{ steps.source.outputs.project_dir }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path(".")
+          build = json.loads((root / "BUILD_MANIFEST.json").read_text())
+          package = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE197.json").read_text())
+          backend = json.loads((root / "backend/package.json").read_text())
+
+          assert str(build.get("version")) == "7.6.7"
+          assert str(package.get("application_version")) == "7.6.7"
+          assert package.get("package_stage") == 197
+          assert backend.get("version") == "7.6.7"
+
+          gradle = (root / "android-wrapper/app/build.gradle.kts").read_text()
+          assert "versionCode = 51" in gradle
+          assert 'versionName = "7.6.7"' in gradle
+
+          catalog = json.loads((root / "data/music_dna_global_v1_1.json").read_text())
+          profiles = catalog.get("music_dna_profiles", [])
+          traditional = [p for p in profiles if p.get("music_domain") == "traditional"]
+          assert len(profiles) == 79
+          assert len(traditional) == 32
+          print("PASS: Stage197 / 7.6.7 / 79 profiles / 32 traditional profiles.")
+          PY
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -45,222 +104,102 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android SDK packages
-        shell: bash
         run: |
           set -euo pipefail
-          sdkmanager --install \
-            "platform-tools" \
-            "platforms;android-35" \
-            "build-tools;35.0.0"
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           yes | sdkmanager --licenses || true
 
       - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+          cache-cleanup: on-success
 
-      - name: Validate Stage197 source ZIP
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          ZIP_NAME="SONGDNA_SMART_STUDIO_7_6_7_STAGE197_KAYNAK.zip"
-          ZIP_FILE="$GITHUB_WORKSPACE/$ZIP_NAME"
-
-          if [ ! -s "$ZIP_FILE" ]; then
-            echo "::error::Stage197 source ZIP not found in repository root."
-            exit 1
-          fi
-
-          python - "$ZIP_FILE" <<'PY'
-          import sys, zipfile, json
-          from pathlib import PurePosixPath
-
-          archive = sys.argv[1]
-          root = "SONGDNA_SMART_STUDIO_7_5_0_STAGE197/"
-
-          with zipfile.ZipFile(archive) as z:
-              bad = z.testzip()
-              if bad:
-                  raise SystemExit(f"ZIP integrity error: {bad}")
-
-              names = set(z.namelist())
-
-              required = [
-                  root + "BUILD_MANIFEST.json",
-                  root + "BUILD_PACKAGE_MANIFEST_STAGE197.json",
-                  root + "requirements-test.txt",
-                  root + "android-wrapper/settings.gradle.kts",
-                  root + "android-wrapper/app/build.gradle.kts",
-                  root + "backend/package.json",
-                  root + "backend/server.js",
-                  root + "scripts/verify-source.py",
-              ]
-
-              for item in required:
-                  if item not in names:
-                      raise SystemExit(f"Missing required file: {item}")
-
-              for name in names:
-                  path = PurePosixPath(name)
-                  if path.is_absolute() or ".." in path.parts:
-                      raise SystemExit(f"Unsafe ZIP path: {name}")
-
-              manifest = json.loads(
-                  z.read(root + "BUILD_MANIFEST.json")
-              )
-              package = json.loads(
-                  z.read(root + "BUILD_PACKAGE_MANIFEST_STAGE197.json")
-              )
-
-              assert manifest["version"] == "7.6.7"
-              assert manifest["android"]["version_name"] == "7.6.7"
-              assert package["package_stage"] == 197
-              assert package["application_version"] == "7.6.7"
-
-          print("Stage197 ZIP integrity: PASS")
-          print("Application version 7.6.7: PASS")
-          print("Package identity Stage197: PASS")
-          PY
-
-      - name: Extract Stage197 source
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          mkdir -p "$RUNNER_TEMP/stage197-source"
-
-          unzip -q \
-            "$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_6_7_STAGE197_KAYNAK.zip" \
-            -d "$RUNNER_TEMP/stage197-source"
-
-          SOURCE_DIR="$RUNNER_TEMP/stage197-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197"
-
-          test -d "$SOURCE_DIR/android-wrapper"
-          test -f "$SOURCE_DIR/backend/server.js"
-          test -f "$SOURCE_DIR/scripts/verify-source.py"
-
-          echo "SOURCE_DIR=$SOURCE_DIR" >> "$GITHUB_ENV"
-
-      - name: Install Python test dependencies
-        shell: bash
+      - name: Install Python and Playwright test dependencies
+        working-directory: ${{ steps.source.outputs.project_dir }}
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
-          python -m pip install -r "$SOURCE_DIR/requirements-test.txt"
+          python -m pip install -r requirements-test.txt
           python -m playwright install --with-deps chromium
 
-      - name: Verify source integrity
-        shell: bash
+      - name: Verify source integrity and backend syntax
+        working-directory: ${{ steps.source.outputs.project_dir }}
         run: |
           set -euo pipefail
-          python "$SOURCE_DIR/scripts/verify-source.py"
-
-      - name: Verify backend syntax
-        shell: bash
-        run: |
-          set -euo pipefail
-          npm --prefix "$SOURCE_DIR/backend" run check
+          python scripts/verify-source.py
+          npm --prefix backend run check
 
       - name: Run JavaScript regression tests
+        working-directory: ${{ steps.source.outputs.project_dir }}
         shell: bash
         run: |
           set -euo pipefail
-          cd "$SOURCE_DIR"
-
           mapfile -d '' TESTS < <(
-            find tests scripts \
-              -maxdepth 1 \
-              -type f \
-              -name '*.js' \
-              ! -name 'test-stage70-deployment-config.js' \
-              -print0 | sort -z
+            find tests scripts -maxdepth 1 -type f -name '*.js'               ! -name 'test-stage70-deployment-config.js' -print0 | sort -z
           )
-
-          if [ "${#TESTS[@]}" -eq 0 ]; then
-            echo "::error::No JavaScript regression tests found."
-            exit 1
-          fi
-
-          echo "JavaScript tests: ${#TESTS[@]}"
-
-          for TEST_FILE in "${TESTS[@]}"; do
-            echo "Running: $TEST_FILE"
-            node "$TEST_FILE"
+          test "${#TESTS[@]}" -gt 0
+          echo "JavaScript regression files: ${#TESTS[@]}"
+          for test_file in "${TESTS[@]}"; do
+            echo "===== Running: $test_file ====="
+            node "$test_file"
           done
 
       - name: Run Python preflight and regression tests
+        working-directory: ${{ steps.source.outputs.project_dir }}
         shell: bash
         run: |
           set -euo pipefail
-          cd "$SOURCE_DIR"
-
           python scripts/ci-preflight.py
-
           shopt -s nullglob
           TESTS=(scripts/test-*.py)
-
-          for TEST_FILE in "${TESTS[@]}"; do
-            echo "Running: $TEST_FILE"
-            python "$TEST_FILE"
+          test "${#TESTS[@]}" -gt 0
+          for test_file in "${TESTS[@]}"; do
+            echo "===== Running: $test_file ====="
+            python "$test_file"
           done
 
-      - name: Build Android debug APK
+      - name: Build 7.6.7 Android debug APK
+        working-directory: ${{ steps.source.outputs.project_dir }}
         shell: bash
         run: |
           set -euo pipefail
-
           BUILD_SUCCESS=false
-
           for ATTEMPT in 1 2 3 4; do
-            echo "Build attempt $ATTEMPT / 4"
-
-            if gradle \
-              -p "$SOURCE_DIR/android-wrapper" \
-              :app:assembleDebug \
-              --no-daemon \
-              --max-workers=2 \
-              --stacktrace; then
+            echo "Gradle build attempt: $ATTEMPT / 4"
+            if gradle -p android-wrapper :app:assembleDebug               --no-daemon --max-workers=2 --stacktrace; then
               BUILD_SUCCESS=true
               break
             fi
-
             if [ "$ATTEMPT" -lt 4 ]; then
-              sleep $((ATTEMPT * 45))
+              WAIT_TIME=$((ATTEMPT * 45))
+              sleep "$WAIT_TIME"
             fi
           done
-
           if [ "$BUILD_SUCCESS" != "true" ]; then
-            echo "::error::Android APK build failed."
+            echo "::error::Android APK build failed after four attempts."
             exit 1
           fi
 
       - name: Verify APK and generate SHA256
-        shell: bash
+        working-directory: ${{ steps.source.outputs.project_dir }}
         run: |
           set -euo pipefail
-
-          APK="$SOURCE_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
-
+          APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
-
-          mkdir -p "$GITHUB_WORKSPACE/stage197-output"
-
-          cp "$APK" \
-            "$GITHUB_WORKSPACE/stage197-output/SONGDNA_SMART_STUDIO_7_6_7_STAGE197_DEBUG.apk"
-
-          cd "$GITHUB_WORKSPACE/stage197-output"
-
-          sha256sum *.apk > SHA256SUMS.txt
-
+          mkdir -p stage197-output
+          cp "$APK" stage197-output/SONGDNA_SMART_STUDIO_7_6_7_STAGE197_DEBUG.apk
+          cd stage197-output
+          sha256sum SONGDNA_SMART_STUDIO_7_6_7_STAGE197_DEBUG.apk > SHA256SUMS.txt
           ls -lh
           cat SHA256SUMS.txt
 
-      - name: Upload Stage197 APK
+      - name: Upload Stage197 Android APK
         uses: actions/upload-artifact@v4
         with:
           name: SONGDNA-SMART-STUDIO-7.6.7-STAGE197-ANDROID
-          path: stage197-output/*
+          path: |
+            ${{ steps.source.outputs.project_dir }}/stage197-output/SONGDNA_SMART_STUDIO_7_6_7_STAGE197_DEBUG.apk
+            ${{ steps.source.outputs.project_dir }}/stage197-output/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
-          
