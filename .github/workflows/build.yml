@@ -85,21 +85,19 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Setup Gradle 8.9
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+          accept-android-sdk-licenses: 'yes'
 
       - name: Install Android SDK 35
         shell: bash
         run: |
-          sdkmanager --licenses
-
           sdkmanager \
-            "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
 
@@ -116,13 +114,17 @@ jobs:
             exit 1
           fi
 
+          if [ ! -f "$ANDROID_DIR/gradlew" ]; then
+            echo "::error::Gradle wrapper not found."
+            exit 1
+          fi
+
           echo "Source structure verified."
 
       - name: Validate Backend JavaScript
         shell: bash
         run: |
           node --check "$SOURCE_DIR/backend/server.js"
-
           echo "Backend JavaScript syntax is valid."
 
       - name: Build Stage 197 Debug APK
@@ -130,7 +132,9 @@ jobs:
         run: |
           cd "$ANDROID_DIR"
 
-          gradle \
+          chmod +x gradlew
+
+          ./gradlew \
             --no-daemon \
             --stacktrace \
             clean \
@@ -172,16 +176,15 @@ jobs:
 
       - name: Build Summary
         if: success()
+        shell: bash
         run: |
           echo "## SONGDNA SMART STUDIO - Stage 197" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "APK build completed successfully." >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "- Version: 7.6.8" >> "$GITHUB_STEP_SUMMARY"
           echo "- Stage: 197" >> "$GITHUB_STEP_SUMMARY"
           echo "- Java: 17" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Gradle: 8.9" >> "$GITHUB_STEP_SUMMARY"
           echo "- Android SDK: 35" >> "$GITHUB_STEP_SUMMARY"
           echo "- Build: Debug APK" >> "$GITHUB_STEP_SUMMARY"
           echo "- SHA-256: Generated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Status: SUCCESS" >> "$GITHUB_STEP_SUMMARY"
           
