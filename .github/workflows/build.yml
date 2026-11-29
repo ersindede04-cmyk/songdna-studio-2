@@ -27,13 +27,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Verify Stage 197 Source ZIP
+      - name: Verify Stage 197 ZIP
         shell: bash
         run: |
           ZIP_FILE="SONGDNA_SMART_STUDIO_7_6_8_STAGE197_RENDER_UYUMLU_YENI_LINK.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
-            echo "::error::Stage 197 ZIP file not found!"
+            echo "::error::Stage 197 ZIP not found!"
             exit 1
           fi
 
@@ -49,25 +49,19 @@ jobs:
             "SONGDNA_SMART_STUDIO_7_6_8_STAGE197_RENDER_UYUMLU_YENI_LINK.zip" \
             -d "$RUNNER_TEMP/songdna-stage197"
 
-          SETTINGS_FILE=$(find "$RUNNER_TEMP/songdna-stage197" \
-            -type f \( \
-              -path '*/android-wrapper/settings.gradle' -o \
-              -path '*/android-wrapper/settings.gradle.kts' \
-            \) -print -quit)
+          SOURCE_DIR="$RUNNER_TEMP/songdna-stage197/SONGDNA_SMART_STUDIO_7_5_0_STAGE197"
+          ANDROID_DIR="$SOURCE_DIR/android-wrapper"
 
-          if [ -z "$SETTINGS_FILE" ]; then
-            echo "::error::Android wrapper Gradle settings not found."
+          if [ ! -d "$ANDROID_DIR" ]; then
+            echo "::error::Android project directory not found!"
             exit 1
           fi
-
-          ANDROID_DIR=$(dirname "$SETTINGS_FILE")
-          SOURCE_DIR=$(dirname "$ANDROID_DIR")
 
           echo "SOURCE_DIR=$SOURCE_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_DIR=$ANDROID_DIR" >> "$GITHUB_ENV"
 
-          echo "Source directory: $SOURCE_DIR"
-          echo "Android directory: $ANDROID_DIR"
+          echo "Source: $SOURCE_DIR"
+          echo "Android: $ANDROID_DIR"
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -79,14 +73,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-
-      - name: Setup Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
@@ -101,25 +87,48 @@ jobs:
             "platforms;android-35" \
             "build-tools;35.0.0"
 
-      - name: Verify Source Structure
+      - name: Install Gradle 8.9 Directly
         shell: bash
         run: |
-          if [ ! -d "$ANDROID_DIR/app" ]; then
-            echo "::error::Android app directory not found."
+          GRADLE_VERSION="8.9"
+          GRADLE_DIR="$RUNNER_TEMP/gradle-$GRADLE_VERSION"
+
+          wget -q \
+            "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" \
+            -O "$RUNNER_TEMP/gradle.zip"
+
+          unzip -q "$RUNNER_TEMP/gradle.zip" \
+            -d "$RUNNER_TEMP"
+
+          echo "$GRADLE_DIR/bin" >> "$GITHUB_PATH"
+
+          "$GRADLE_DIR/bin/gradle" --version
+
+      - name: Verify Stage 197 Project Structure
+        shell: bash
+        run: |
+          if [ ! -f "$ANDROID_DIR/settings.gradle.kts" ]; then
+            echo "::error::settings.gradle.kts not found!"
+            exit 1
+          fi
+
+          if [ ! -f "$ANDROID_DIR/build.gradle.kts" ]; then
+            echo "::error::Root build.gradle.kts not found!"
+            exit 1
+          fi
+
+          if [ ! -f "$ANDROID_DIR/app/build.gradle.kts" ]; then
+            echo "::error::App build.gradle.kts not found!"
             exit 1
           fi
 
           if [ ! -f "$SOURCE_DIR/backend/server.js" ]; then
-            echo "::error::Backend server.js not found."
+            echo "::error::Backend server.js not found!"
             exit 1
           fi
 
-          if [ ! -f "$ANDROID_DIR/gradlew" ]; then
-            echo "::error::Gradle wrapper not found."
-            exit 1
-          fi
-
-          echo "Source structure verified."
+          echo "Stage 197 project structure verified."
+          echo "Gradle Wrapper is not required."
 
       - name: Validate Backend JavaScript
         shell: bash
@@ -132,9 +141,7 @@ jobs:
         run: |
           cd "$ANDROID_DIR"
 
-          chmod +x gradlew
-
-          ./gradlew \
+          gradle \
             --no-daemon \
             --stacktrace \
             clean \
@@ -146,7 +153,7 @@ jobs:
           APK_PATH="$ANDROID_DIR/app/build/outputs/apk/debug/app-debug.apk"
 
           if [ ! -f "$APK_PATH" ]; then
-            echo "::error::APK build failed. Output file not found."
+            echo "::error::APK output not found!"
             exit 1
           fi
 
@@ -183,6 +190,7 @@ jobs:
           echo "- Version: 7.6.8" >> "$GITHUB_STEP_SUMMARY"
           echo "- Stage: 197" >> "$GITHUB_STEP_SUMMARY"
           echo "- Java: 17" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Gradle: 8.9" >> "$GITHUB_STEP_SUMMARY"
           echo "- Android SDK: 35" >> "$GITHUB_STEP_SUMMARY"
           echo "- Build: Debug APK" >> "$GITHUB_STEP_SUMMARY"
           echo "- SHA-256: Generated" >> "$GITHUB_STEP_SUMMARY"
