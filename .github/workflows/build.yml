@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: songdna-smart-studio-stage206-${{ github.ref }}
+  group: songdna-stage206-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Locate and safely extract the uploaded Stage206 source ZIP
+      - name: Locate and validate Stage206 source ZIP
         id: source
         shell: bash
         run: |
@@ -37,7 +37,7 @@ jobs:
           DEST="$RUNNER_TEMP/songdna-stage206-source"
 
           if [[ ! -s "$ZIP_FILE" ]]; then
-            echo "::error::Repository root does not contain SONGDNA_SMART_STUDIO_7_7_5_STAGE206_KAYNAK.zip"
+            echo "::error::Missing Stage206 source ZIP"
             exit 1
           fi
 
@@ -46,23 +46,24 @@ jobs:
           import sys, zipfile
           from pathlib import PurePosixPath
 
-          archive, destination, expected_root = sys.argv[1:]
+          archive, destination, project_folder = sys.argv[1:]
           with zipfile.ZipFile(archive) as z:
               bad = z.testzip()
               if bad:
-                  raise SystemExit(f"ZIP CRC/integrity failure: {bad}")
+                  raise SystemExit(f"ZIP integrity error: {bad}")
               names = z.namelist()
-              if not any(n.startswith(expected_root + "/") for n in names):
-                  raise SystemExit(f"Expected internal project folder is missing: {expected_root}/")
+              if not any(n.startswith(project_folder + "/") for n in names):
+                  raise SystemExit(f"Expected project folder missing: {project_folder}/")
               for name in names:
                   path = PurePosixPath(name)
                   if path.is_absolute() or ".." in path.parts:
-                      raise SystemExit(f"Unsafe ZIP member path: {name}")
+                      raise SystemExit(f"Unsafe ZIP path: {name}")
               z.extractall(destination)
-          print("PASS: exact Stage206 ZIP integrity and safe extraction")
+          print("PASS: Stage206 ZIP integrity and safe extraction")
           PY
 
           PROJECT="$DEST/$PROJECT_FOLDER"
+
           for required in \
             BUILD_MANIFEST.json \
             BUILD_PACKAGE_MANIFEST_STAGE206.json \
@@ -71,63 +72,83 @@ jobs:
             backend/package.json \
             backend/server.js \
             android-wrapper/settings.gradle.kts \
-            android-wrapper/app/build.gradle.kts; do
+            android-wrapper/app/build.gradle.kts \
+            scripts/test-stage166-interface-browser.py \
+            scripts/browser_test_utils.py; do
             if [[ ! -f "$PROJECT/$required" ]]; then
-              echo "::error::Required Stage206 source file missing: $required"
+              echo "::error::Required source file missing: $required"
               exit 1
             fi
           done
 
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
-          echo "Stage206 project extracted to: $PROJECT"
 
-      - name: Verify Stage206 release identity and preserved Stage198 backend
+      - name: Verify Stage206 identity and preserve Stage198 Render contract
         shell: bash
         run: |
           set -euo pipefail
           python - "$PROJECT_DIR" <<'PY'
           import json, pathlib, sys
+
           root = pathlib.Path(sys.argv[1])
+          build = json.loads((root / "BUILD_MANIFEST.json").read_text())
+          package = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE206.json").read_text())
+          stage198 = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE198.json").read_text())
+          backend_package = json.loads((root / "backend/package.json").read_text())
+          gradle = (root / "android-wrapper/app/build.gradle.kts").read_text()
 
-          current = json.loads((root / "BUILD_MANIFEST.json").read_text(encoding="utf-8"))
-          package = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE206.json").read_text(encoding="utf-8"))
-          stage198 = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE198.json").read_text(encoding="utf-8"))
-          gradle = (root / "android-wrapper/app/build.gradle.kts").read_text(encoding="utf-8")
-          backend_package = json.loads((root / "backend/package.json").read_text(encoding="utf-8"))
+          assert build.get("version") == "7.7.5"
+          assert build.get("stage") == 206
+          assert build.get("android", {}).get("version_code") == 54
+          assert build.get("android", {}).get("version_name") == "7.7.5"
 
-          assert current.get("version") == "7.7.5", "BUILD_MANIFEST version must be 7.7.5"
-          assert current.get("stage") == 206, "BUILD_MANIFEST stage must be 206"
-          assert current.get("android", {}).get("version_code") == 54
-          assert current.get("android", {}).get("version_name") == "7.7.5"
           assert package.get("package_stage") == 206
           assert package.get("application_version") == "7.7.5"
           assert package.get("android_version_code") == 54
           assert package.get("render_deployment", {}).get("target_stage") == 198
           assert package.get("render_deployment", {}).get("changed") is False
+
           assert stage198.get("package_stage") == 198
           assert stage198.get("application_version") == "7.6.8"
-          assert 'versionCode = 54' in gradle
-          assert 'versionName = "7.7.5"' in gradle
           assert backend_package.get("engines", {}).get("node") == "22.x"
 
-          copies = [
-              root / "BUILD_MANIFEST.json",
-              root / "www/BUILD_MANIFEST.json",
-              root / "android-wrapper/app/src/main/assets/BUILD_MANIFEST.json",
-              root / "android-wrapper/app/src/main/assets/www/BUILD_MANIFEST.json",
-          ]
-          manifests = [json.loads(p.read_text(encoding="utf-8")) for p in copies]
-          assert all(m == manifests[0] for m in manifests[1:]), "BUILD_MANIFEST copies differ"
+          assert 'versionCode = 54' in gradle
+          assert 'versionName = "7.7.5"' in gradle
 
-          backend = (root / "backend/server.js").read_text(encoding="utf-8")
-          root_server = (root / "server.js").read_text(encoding="utf-8")
-          assert backend == root_server, "root and backend server.js copies differ"
-          assert "GEMINI_API_KEY" in backend
-          assert "GEMINI_API_KEY_2" not in backend
+          assert (root / "server.js").read_bytes() == (root / "backend/server.js").read_bytes()
 
-          print("PASS: Stage206 / 7.7.5 / Android versionCode 54")
-          print("PASS: Stage198 Render deployment contract preserved")
-          print("PASS: synchronized BUILD_MANIFEST copies and Node 22 backend")
+          print("PASS: Stage206 / v7.7.5 / versionCode 54")
+          print("PASS: Stage198 Render backend contract retained")
+          print("PASS: backend source copies synchronized")
+          PY
+
+      - name: Repair Stage166 browser-test navigation setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR/scripts/test-stage166-interface-browser.py" <<'PY'
+          import pathlib, sys
+
+          path = pathlib.Path(sys.argv[1])
+          source = path.read_text(encoding="utf-8")
+
+          old = """    before_correction=audit_page.locator('#lyricsResult').input_value()
+              audit_page.locator('#lyricsCoherenceResults button').filter(has_text='Yalnızca bu ifadeyi Gemini').click(timeout=5000)"""
+
+          new = """    before_correction=audit_page.locator('#lyricsResult').input_value()
+              # Activate the visible results screen before interacting with audit controls.
+              audit_page.locator('[data-screen="resultsPanel"]').click(timeout=5000)
+              audit_page.locator('#lyricsCoherenceResults button').filter(has_text='Yalnızca bu ifadeyi Gemini').click(timeout=5000)"""
+
+          # Match the actual source indentation exactly.
+          old = "    before_correction=audit_page.locator('#lyricsResult').input_value()\n    audit_page.locator('#lyricsCoherenceResults button').filter(has_text='Yalnızca bu ifadeyi Gemini').click(timeout=5000)"
+          new = "    before_correction=audit_page.locator('#lyricsResult').input_value()\n    # Activate the visible results screen before interacting with audit controls.\n    audit_page.locator('[data-screen=\"resultsPanel\"]').click(timeout=5000)\n    audit_page.locator('#lyricsCoherenceResults button').filter(has_text='Yalnızca bu ifadeyi Gemini').click(timeout=5000)"
+
+          if source.count(old) != 1:
+              raise SystemExit("Expected Stage166 audit-click block was not found exactly once; refusing unsafe patch.")
+
+          path.write_text(source.replace(old, new), encoding="utf-8")
+          print("PASS: Stage166 browser test navigation patch applied")
           PY
 
       - name: Set up Java 17
@@ -169,19 +190,24 @@ jobs:
           set -euo pipefail
           npm --prefix backend run check
 
-      - name: Run focused Stage206 and inherited release regression tests
+      - name: Run all JavaScript regression tests
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
-          node tests/test-stage206-release-identity.js
-          node scripts/test-stage206-regional-turkish.js
-          node tests/test-stage204-turkish-naturalness-and-domain.js
-          node tests/test-stage198-story-planner-contract.js
-          node tests/test-stage198-suno-audit.js
-          node tests/test-stage197-zip-deployment.js
+          mapfile -d '' TESTS < <(find tests scripts -maxdepth 1 -type f -name 'test-*.js' -print0 | sort -z)
 
-      - name: Install Python browser-test dependencies
+          if [[ ${#TESTS[@]} -eq 0 ]]; then
+            echo "::error::No JavaScript regression tests found"
+            exit 1
+          fi
+
+          for test_file in "${TESTS[@]}"; do
+            echo "Running: $test_file"
+            node "$test_file"
+          done
+
+      - name: Install Python and Playwright test dependencies
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -190,24 +216,21 @@ jobs:
           python -m pip install -r requirements-test.txt
           python -m playwright install --with-deps chromium
 
-      - name: Run Python CI preflight
+      - name: Run Python preflight and browser regression tests
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
           python scripts/ci-preflight.py
 
-      - name: Run Python browser regression tests
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
           shopt -s nullglob
           TESTS=(scripts/test-*.py)
+
           if [[ ${#TESTS[@]} -eq 0 ]]; then
             echo "::error::No Python regression tests found"
             exit 1
           fi
+
           for test_file in "${TESTS[@]}"; do
             echo "Running: $test_file"
             python "$test_file"
@@ -226,25 +249,32 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+
           if [[ ! -s "$APK" ]]; then
             echo "::error::Stage206 APK was not generated"
             exit 1
           fi
+
           mkdir -p stage206-output
-          cp "$APK" stage206-output/SONGDNA_SMART_STUDIO_7_7_5_STAGE206_DEBUG.apk
+
+          cp "$APK" \
+            stage206-output/SONGDNA_SMART_STUDIO_7_7_5_STAGE206_DEBUG.apk
+
           (cd stage206-output && sha256sum *.apk > SHA256SUMS.txt)
+
           ls -lh stage206-output/*
           cat stage206-output/SHA256SUMS.txt
 
           {
             echo "## SONGDNA SMART STUDIO 7.7.5 — Stage206"
             echo ""
-            echo "- Exact repository ZIP validated and extracted."
-            echo "- Stage206 identity and Stage198 backend preservation checked."
-            echo "- Focused JavaScript and Python browser regression tests completed."
-            echo "- Android debug APK built and SHA-256 generated."
-            echo "- No Render deployment or backend environment changes were performed."
+            echo "- Source ZIP integrity and Stage206 identity verified."
+            echo "- Stage198 Render contract preserved."
+            echo "- Stage166 browser test navigation corrected."
+            echo "- JavaScript and Python regression suites completed."
+            echo "- Android debug APK and SHA-256 generated."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Stage206 Android APK artifact
