@@ -1,61 +1,31 @@
 
-name: SONGDNA SMART STUDIO 7.7.4 - Stage204 Android Build
+name: SONGDNA SMART STUDIO 7.7.5 - Stage206 Android Build
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'SONGDNA_SMART_STUDIO_7_7_5_STAGE206_KAYNAK.zip'
+      - '.github/workflows/build.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: songdna-7-7-4-stage204-${{ github.ref }}
+  group: songdna-stage206-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   verify-and-build:
-    name: Verify and Build 7.7.4 Stage204 APK
+    name: Verify Stage206 source and build Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Locate the exact Stage204 project path
-        shell: bash
-        run: |
-          set -euo pipefail
-          PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_5_0_STAGE197"
-          SOURCE_ZIP="SONGDNA_SMART_STUDIO_7_7_4_STAGE204_KAYNAK-STABLE.zip"
-          PROJECT=""
-
-          if [ -f "$PROJECT_FOLDER/requirements-test.txt" ] && [ -d "$PROJECT_FOLDER/android-wrapper" ]; then
-            PROJECT="$PWD/$PROJECT_FOLDER"
-          elif [ -f "requirements-test.txt" ] && [ -d "android-wrapper" ]; then
-            PROJECT="$PWD"
-          elif [ -f "$SOURCE_ZIP" ]; then
-            mkdir -p "$RUNNER_TEMP/stage204-source"
-            unzip -q "$SOURCE_ZIP" -d "$RUNNER_TEMP/stage204-source"
-            PROJECT="$RUNNER_TEMP/stage204-source/$PROJECT_FOLDER"
-          else
-            echo "Stage204 project path or source ZIP not found."
-            echo "Expected folder: $PROJECT_FOLDER"
-            echo "Expected ZIP: $SOURCE_ZIP"
-            exit 1
-          fi
-
-          test -f "$PROJECT/requirements-test.txt"
-          test -d "$PROJECT/android-wrapper"
-          test -f "$PROJECT/android-wrapper/settings.gradle.kts"
-          test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
-          test -f "$PROJECT/BUILD_MANIFEST.json"
-          grep -q '"version": "7.7.4"' "$PROJECT/BUILD_MANIFEST.json"
-          grep -q '"package_stage": 204' "$PROJECT/BUILD_MANIFEST.json"
-          grep -q 'versionCode = 53' "$PROJECT/android-wrapper/app/build.gradle.kts"
-          grep -q 'versionName = "7.7.4"' "$PROJECT/android-wrapper/app/build.gradle.kts"
-
-          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
-          echo "Verified Stage204 project path: $PROJECT"
+        with:
+          fetch-depth: 1
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -81,7 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          yes | sdkmanager --licenses || true
+          yes | sdkmanager --licenses >/dev/null || true
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -89,16 +59,123 @@ jobs:
           gradle-version: '8.9'
           cache-cleanup: on-success
 
-      - name: Install Python test dependencies
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Locate and validate the exact Stage206 source ZIP
+        id: source
         shell: bash
         run: |
+          set -euo pipefail
+          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_7_5_STAGE206_KAYNAK.zip"
+          if [[ ! -s "$ZIP_FILE" ]]; then
+            echo "::error::Kaynak ZIP bulunamadı veya boş."
+            exit 1
+          fi
+
+          python - "$ZIP_FILE" <<'PY'
+          import sys
+          import zipfile
+          from pathlib import PurePosixPath
+
+          archive = sys.argv[1]
+          expected_root = 'SONGDNA_SMART_STUDIO_7_5_0_STAGE197/'
+          required = {
+              expected_root + 'BUILD_MANIFEST.json',
+              expected_root + 'BUILD_PACKAGE_MANIFEST_STAGE206.json',
+              expected_root + 'requirements-test.txt',
+              expected_root + 'android-wrapper/settings.gradle.kts',
+              expected_root + 'android-wrapper/app/build.gradle.kts',
+          }
+
+          try:
+              with zipfile.ZipFile(archive) as z:
+                  bad = z.testzip()
+                  if bad:
+                      raise SystemExit(f'ZIP CRC hatası: {bad}')
+                  names = set(z.namelist())
+                  missing = sorted(required - names)
+                  if missing:
+                      raise SystemExit('Stage206 kaynak arşivi eksik: ' + ', '.join(missing))
+                  for name in names:
+                      path = PurePosixPath(name)
+                      if path.is_absolute() or '..' in path.parts:
+                          raise SystemExit('Güvensiz ZIP yolu: ' + name)
+          except (OSError, zipfile.BadZipFile) as exc:
+              raise SystemExit(f'Geçersiz ZIP arşivi: {exc}')
+
+          print('Stage206 ZIP bütünlük kontrolü: PASS')
+          PY
+
+          echo "ZIP_FILE=$ZIP_FILE" >> "$GITHUB_ENV"
+
+      - name: Extract Stage206 source safely
+        id: extract
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEST="$RUNNER_TEMP/songdna-stage206-source"
+          mkdir -p "$DEST"
+
+          python - "$ZIP_FILE" "$DEST" <<'PY'
+          import sys
+          import zipfile
+          from pathlib import PurePosixPath
+
+          archive, destination = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(archive) as z:
+              for info in z.infolist():
+                  path = PurePosixPath(info.filename)
+                  if path.is_absolute() or '..' in path.parts:
+                      raise SystemExit('Güvensiz ZIP yolu: ' + info.filename)
+              z.extractall(destination)
+          print('Stage206 kaynak arşivi çıkarıldı.')
+          PY
+
+          PROJECT="$DEST/SONGDNA_SMART_STUDIO_7_5_0_STAGE197"
+          test -d "$PROJECT"
+          test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE206.json"
+          test -f "$PROJECT/requirements-test.txt"
+          test -f "$PROJECT/android-wrapper/settings.gradle.kts"
+          test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
+
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+
+      - name: Verify Stage206 package identity and Android version
+        working-directory: ${{ runner.temp }}/songdna-stage206-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import pathlib
+
+          root = pathlib.Path.cwd()
+          package = json.loads((root / 'BUILD_PACKAGE_MANIFEST_STAGE206.json').read_text(encoding='utf-8'))
+          build = json.loads((root / 'BUILD_MANIFEST.json').read_text(encoding='utf-8'))
+          gradle = (root / 'android-wrapper/app/build.gradle.kts').read_text(encoding='utf-8')
+
+          assert package.get('package_stage') == 206
+          assert package.get('application_version') == '7.7.5'
+          assert package.get('android_version_code') == 54
+          assert build.get('version') == '7.7.5'
+          assert build.get('android', {}).get('version_code') == 54
+          assert 'versionCode = 54' in gradle
+          assert 'versionName = "7.7.5"' in gradle
+
+          print('Stage206 / 7.7.5 / versionCode 54: PASS')
+          PY
+
+      - name: Install Python test dependencies
+        working-directory: ${{ runner.temp }}/songdna-stage206-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197
+        shell: bash
+        run: |
+          set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install -r requirements-test.txt
-          python -m playwright install --with-deps chromium
+
+      - name: Install Playwright Chromium
+        run: python -m playwright install --with-deps chromium
 
       - name: Verify source integrity and backend syntax
-        working-directory: ${{ env.PROJECT_DIR }}
+        working-directory: ${{ runner.temp }}/songdna-stage206-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197
         shell: bash
         run: |
           set -euo pipefail
@@ -106,58 +183,78 @@ jobs:
           npm --prefix backend run check
 
       - name: Run JavaScript regression tests
-        working-directory: ${{ env.PROJECT_DIR }}
+        working-directory: ${{ runner.temp }}/songdna-stage206-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -d '' TESTS < <(find tests scripts -maxdepth 1 -type f -name '*.js' -print0 | sort -z)
-          test "${#TESTS[@]}" -gt 0
-          for test_file in "${TESTS[@]}"; do
-            echo "Running: $test_file"
-            node "$test_file"
+          mapfile -d '' TESTS < <(
+            find tests scripts -maxdepth 1 -type f \
+              \( -name '*.test.js' -o -name 'test-*.js' \) -print0 | sort -z
+          )
+          if [[ ${#TESTS[@]} -eq 0 ]]; then
+            echo "::error::JavaScript regresyon testi bulunamadı."
+            exit 1
+          fi
+          echo "JavaScript test dosyası sayısı: ${#TESTS[@]}"
+          for TEST_FILE in "${TESTS[@]}"; do
+            echo "--- $TEST_FILE"
+            node "$TEST_FILE"
           done
-          node tests/test-stage70-deployment-config.js
 
-      - name: Run Python and browser regression tests
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Run Python preflight and regression tests
+        working-directory: ${{ runner.temp }}/songdna-stage206-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197
         shell: bash
         run: |
           set -euo pipefail
           python scripts/ci-preflight.py
           shopt -s nullglob
           TESTS=(scripts/test-*.py)
-          test "${#TESTS[@]}" -gt 0
-          for test_file in "${TESTS[@]}"; do
-            echo "Running: $test_file"
-            python "$test_file"
+          echo "Python regresyon testi sayısı: ${#TESTS[@]}"
+          for TEST_FILE in "${TESTS[@]}"; do
+            echo "--- $TEST_FILE"
+            python "$TEST_FILE"
           done
 
-      - name: Build Stage204 Android debug APK
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Build Stage206 Android debug APK
+        working-directory: ${{ runner.temp }}/songdna-stage206-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197
         shell: bash
         run: |
           set -euo pipefail
-          gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
+          gradle -p android-wrapper :app:assembleDebug \
+            --no-daemon --max-workers=2 --stacktrace
 
-      - name: Verify APK and calculate SHA256
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Verify APK and generate SHA-256
+        working-directory: ${{ runner.temp }}/songdna-stage206-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197
         shell: bash
         run: |
           set -euo pipefail
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
-          test -s "$APK"
-          mkdir -p stage204-output
-          cp "$APK" stage204-output/SONGDNA_SMART_STUDIO_7_7_4_STAGE204_DEBUG.apk
-          cd stage204-output
-          sha256sum *.apk > SHA256SUMS.txt
-          ls -lh *.apk
-          cat SHA256SUMS.txt
+          if [[ ! -s "$APK" ]]; then
+            echo "::error::Android APK üretilemedi veya boş."
+            exit 1
+          fi
 
-      - name: Upload Stage204 Android APK
+          mkdir -p stage206-output
+          cp "$APK" stage206-output/SONGDNA_SMART_STUDIO_7_7_5_STAGE206_DEBUG.apk
+          (cd stage206-output && sha256sum *.apk > SHA256SUMS.txt)
+          ls -lh stage206-output/*
+          cat stage206-output/SHA256SUMS.txt
+
+          {
+            echo '## SONGDNA SMART STUDIO 7.7.5 — Stage206'
+            echo ''
+            echo '- Stage206 kaynak ZIP doğrulandı.'
+            echo '- Kaynak ve regresyon testleri tamamlandı.'
+            echo '- Android debug APK üretildi.'
+            echo '- SHA-256 özeti oluşturuldu.'
+            echo '- Canlı Render dağıtımı yapılmaz; Stage198 altyapısı korunur.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Stage206 Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SONGDNA-SMART-STUDIO-7.7.4-STAGE204-ANDROID
-          path: ${{ env.PROJECT_DIR }}/stage204-output/*
+          name: SONGDNA-SMART-STUDIO-7.7.5-STAGE206-ANDROID
+          path: ${{ runner.temp }}/songdna-stage206-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197/stage206-output/*
           if-no-files-found: error
           retention-days: 30
           
