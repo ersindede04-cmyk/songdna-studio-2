@@ -1,174 +1,79 @@
 
-name: SONGDNA SMART STUDIO 7.7.3 - Stage203 Android Build
+name: SONGDNA SMART STUDIO 7.7.4 - Stage204 Android Build
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'SONGDNA_7_7_3_STAGE203.zip'
-      - '.github/workflows/build.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: songdna-7-7-3-stage203-${{ github.ref }}
+  group: songdna-7-7-4-stage204-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   verify-and-build:
-    name: Verify and Build 7.7.3 Stage203 APK
+    name: Verify and Build 7.7.4 Stage204 APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
-      - name: Checkout repository
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Validate exact Stage203 ZIP
+      - name: Locate the exact Stage204 project path
         shell: bash
         run: |
           set -euo pipefail
+          PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_5_0_STAGE197"
+          SOURCE_ZIP="SONGDNA_SMART_STUDIO_7_7_4_STAGE204_KAYNAK-STABLE.zip"
+          PROJECT=""
 
-          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_7_7_3_STAGE203.zip"
-
-          if [ ! -f "$ZIP_FILE" ]; then
-            echo "::error::SONGDNA_7_7_3_STAGE203.zip not found in repository root."
-            echo "Root ZIP files:"
-            find "$GITHUB_WORKSPACE" -maxdepth 1 -type f -iname '*.zip' -printf '%f (%s bytes)\n' || true
+          if [ -f "$PROJECT_FOLDER/requirements-test.txt" ] && [ -d "$PROJECT_FOLDER/android-wrapper" ]; then
+            PROJECT="$PWD/$PROJECT_FOLDER"
+          elif [ -f "requirements-test.txt" ] && [ -d "android-wrapper" ]; then
+            PROJECT="$PWD"
+          elif [ -f "$SOURCE_ZIP" ]; then
+            mkdir -p "$RUNNER_TEMP/stage204-source"
+            unzip -q "$SOURCE_ZIP" -d "$RUNNER_TEMP/stage204-source"
+            PROJECT="$RUNNER_TEMP/stage204-source/$PROJECT_FOLDER"
+          else
+            echo "Stage204 project path or source ZIP not found."
+            echo "Expected folder: $PROJECT_FOLDER"
+            echo "Expected ZIP: $SOURCE_ZIP"
             exit 1
           fi
 
-          if [ ! -s "$ZIP_FILE" ]; then
-            echo "::error::Source ZIP is empty."
-            exit 1
-          fi
-
-          python - "$ZIP_FILE" <<'PY'
-          import sys
-          import json
-          import zipfile
-          from pathlib import PurePosixPath
-
-          archive = sys.argv[1]
-
-          try:
-              with zipfile.ZipFile(archive) as z:
-                  bad = z.testzip()
-                  if bad:
-                      raise SystemExit(f"ZIP CRC error: {bad}")
-
-                  names = set(z.namelist())
-
-                  manifests = [
-                      n for n in names
-                      if n.endswith("/BUILD_MANIFEST.json")
-                  ]
-
-                  if not manifests:
-                      raise SystemExit("BUILD_MANIFEST.json not found.")
-
-                  valid_manifest = False
-
-                  for name in manifests:
-                      data = json.loads(z.read(name).decode("utf-8"))
-                      if data.get("version") == "7.7.3" and data.get("stage") == 203:
-                          valid_manifest = True
-                          print(f"Verified manifest: {name}")
-                          break
-
-                  if not valid_manifest:
-                      raise SystemExit(
-                          "Archive identity mismatch: expected version 7.7.3 and Stage 203."
-                      )
-
-                  for name in names:
-                      path = PurePosixPath(name)
-                      if path.is_absolute() or ".." in path.parts:
-                          raise SystemExit(f"Unsafe ZIP path: {name}")
-
-          except (zipfile.BadZipFile, OSError, json.JSONDecodeError) as exc:
-              raise SystemExit(f"Invalid source ZIP: {exc}")
-
-          print("Stage203 ZIP integrity and identity: PASS")
-          PY
-
-          echo "ZIP_FILE=$ZIP_FILE" >> "$GITHUB_ENV"
-
-      - name: Extract Stage203 source
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          SOURCE_ROOT="$RUNNER_TEMP/stage203-source"
-          mkdir -p "$SOURCE_ROOT"
-
-          python - "$ZIP_FILE" "$SOURCE_ROOT" <<'PY'
-          import sys
-          import zipfile
-
-          with zipfile.ZipFile(sys.argv[1]) as z:
-              z.extractall(sys.argv[2])
-          PY
-
-          REQUIREMENTS=$(find "$SOURCE_ROOT" -type f -name requirements-test.txt -not -path '*/node_modules/*' -print -quit)
-
-          if [ -z "$REQUIREMENTS" ]; then
-            echo "::error::requirements-test.txt not found in source archive."
-            exit 1
-          fi
-
-          PROJECT="$(dirname "$(realpath "$REQUIREMENTS")")"
-
+          test -f "$PROJECT/requirements-test.txt"
           test -d "$PROJECT/android-wrapper"
           test -f "$PROJECT/android-wrapper/settings.gradle.kts"
           test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
           test -f "$PROJECT/BUILD_MANIFEST.json"
+          grep -q '"version": "7.7.4"' "$PROJECT/BUILD_MANIFEST.json"
+          grep -q '"package_stage": 204' "$PROJECT/BUILD_MANIFEST.json"
+          grep -q 'versionCode = 53' "$PROJECT/android-wrapper/app/build.gradle.kts"
+          grep -q 'versionName = "7.7.4"' "$PROJECT/android-wrapper/app/build.gradle.kts"
 
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
-          echo "Stage203 project directory: $PROJECT"
+          echo "Verified Stage204 project path: $PROJECT"
 
-      - name: Verify version and Stage203 identity
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          python - <<'PY'
-          import json
-
-          with open("BUILD_MANIFEST.json", encoding="utf-8") as f:
-              manifest = json.load(f)
-
-          assert manifest.get("version") == "7.7.3", "Version mismatch"
-          assert manifest.get("stage") == 203, "Stage mismatch"
-
-          android = manifest.get("android", {})
-          assert android.get("version_name") == "7.7.3", "Android version mismatch"
-
-          print("Version: 7.7.3")
-          print("Stage: 203")
-          print("Android versionCode:", android.get("version_code"))
-          print("Package identity: PASS")
-          PY
-
-      - name: Setup Java 17
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Node.js 22
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Setup Python 3.11
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Setup Android SDK
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
       - name: Install Android SDK packages
@@ -178,7 +83,7 @@ jobs:
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           yes | sdkmanager --licenses || true
 
-      - name: Setup Gradle 8.9
+      - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -188,12 +93,11 @@ jobs:
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
-          set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install -r requirements-test.txt
           python -m playwright install --with-deps chromium
 
-      - name: Verify source and backend
+      - name: Verify source integrity and backend syntax
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -206,18 +110,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
-          mapfile -d '' TESTS < <(
-            find tests scripts -maxdepth 1 -type f -name '*.js' -print0 | sort -z
-          )
-
+          mapfile -d '' TESTS < <(find tests scripts -maxdepth 1 -type f -name '*.js' -print0 | sort -z)
           test "${#TESTS[@]}" -gt 0
-
           for test_file in "${TESTS[@]}"; do
             echo "Running: $test_file"
             node "$test_file"
           done
-
           node tests/test-stage70-deployment-config.js
 
       - name: Run Python and browser regression tests
@@ -225,81 +123,41 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
           python scripts/ci-preflight.py
-
           shopt -s nullglob
           TESTS=(scripts/test-*.py)
-
           test "${#TESTS[@]}" -gt 0
-
           for test_file in "${TESTS[@]}"; do
             echo "Running: $test_file"
             python "$test_file"
           done
 
-      - name: Build 7.7.3 Stage203 Android debug APK
+      - name: Build Stage204 Android debug APK
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
-
-          BUILD_SUCCESS=false
-
-          for ATTEMPT in 1 2 3 4; do
-            echo "Gradle build attempt: $ATTEMPT / 4"
-
-            if gradle -p android-wrapper :app:assembleDebug \
-              --no-daemon \
-              --max-workers=2 \
-              --stacktrace; then
-              BUILD_SUCCESS=true
-              break
-            fi
-
-            if [ "$ATTEMPT" -lt 4 ]; then
-              WAIT_TIME=$((ATTEMPT * 45))
-              echo "Waiting ${WAIT_TIME}s before retry"
-              sleep "$WAIT_TIME"
-            fi
-          done
-
-          if [ "$BUILD_SUCCESS" != "true" ]; then
-            echo "::error::Stage203 APK build failed after 4 attempts."
-            exit 1
-          fi
+          gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
 
       - name: Verify APK and calculate SHA256
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
-
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
-
-          if [ ! -s "$APK" ]; then
-            echo "::error::APK output not found or empty."
-            exit 1
-          fi
-
-          mkdir -p stage203-output
-
-          cp "$APK" \
-            stage203-output/SONGDNA_SMART_STUDIO_7_7_3_STAGE203_DEBUG.apk
-
-          cd stage203-output
-
+          test -s "$APK"
+          mkdir -p stage204-output
+          cp "$APK" stage204-output/SONGDNA_SMART_STUDIO_7_7_4_STAGE204_DEBUG.apk
+          cd stage204-output
           sha256sum *.apk > SHA256SUMS.txt
-
-          echo "APK build successful:"
           ls -lh *.apk
           cat SHA256SUMS.txt
 
-      - name: Upload Stage203 Android APK
+      - name: Upload Stage204 Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: SONGDNA-SMART-STUDIO-7.7.3-STAGE203-ANDROID
-          path: ${{ env.PROJECT_DIR }}/stage203-output/*
+          name: SONGDNA-SMART-STUDIO-7.7.4-STAGE204-ANDROID
+          path: ${{ env.PROJECT_DIR }}/stage204-output/*
           if-no-files-found: error
           retention-days: 30
           
