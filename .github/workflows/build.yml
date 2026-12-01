@@ -1,11 +1,10 @@
-
 name: SONGDNA SMART STUDIO 7.8.0 - Stage212 Android Build
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'SONGDNA_SMART_STUDIO_7_8_0_STAGE212_KAYNAK.zip'
+      - 'SONGDNA_SMART_STUDIO_7_8_0_STAGE212_KAYNAK_CI_FIX1.zip'
       - '.github/workflows/build.yml'
 
 permissions:
@@ -62,7 +61,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_8_0_STAGE212_KAYNAK.zip"
+          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_8_0_STAGE212_KAYNAK_CI_FIX1.zip"
           DEST="$RUNNER_TEMP/songdna-stage212-source"
           PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_8_0_STAGE212"
           test -s "$ZIP_FILE"
@@ -159,5 +158,3 @@ jobs:
           path: ${{ env.PROJECT_DIR }}/stage212-output/*
           if-no-files-found: error
           retention-days: 30
-          
-  
