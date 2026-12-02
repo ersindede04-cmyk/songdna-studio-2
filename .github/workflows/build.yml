@@ -1,25 +1,26 @@
 
-name: SONGDNA SMART STUDIO 7.8.0 - Stage215 Android Build
+name: SONGDNA SMART STUDIO 7.8.0 - Stage216 Android Build
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'SONGDNA_SMART_STUDIO_7_8_0_STAGE215_KAYNAK.zip'
+      - 'SONGDNA_SMART_STUDIO_7_8_0_STAGE216_KAYNAK.zip'
       - '.github/workflows/build.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: songdna-stage215-android-${{ github.ref }}
+  group: songdna-stage216-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   verify-and-build:
-    name: Verify Stage215 source and build Android APK
+    name: Verify Stage216 source and build Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -58,54 +59,83 @@ jobs:
           gradle-version: '8.9'
           cache-cleanup: on-success
 
-      - name: Locate and safely extract Stage215 source ZIP
+      - name: Locate and safely extract Stage216 source ZIP
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_8_0_STAGE215_KAYNAK.zip"
-          DEST="$RUNNER_TEMP/songdna-stage215-source"
-          PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_8_0_STAGE215"
+
+          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_8_0_STAGE216_KAYNAK.zip"
+          DEST="$RUNNER_TEMP/songdna-stage216-source"
+          PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_8_0_STAGE216"
+
           test -s "$ZIP_FILE"
           mkdir -p "$DEST"
+
           python - "$ZIP_FILE" "$DEST" "$PROJECT_FOLDER" <<'PY'
-          import sys, zipfile
+          import sys
+          import zipfile
           from pathlib import PurePosixPath
+
           archive, destination, project_folder = sys.argv[1:]
+
           with zipfile.ZipFile(archive) as z:
               bad = z.testzip()
               if bad:
                   raise SystemExit(f"ZIP integrity failure: {bad}")
+
               names = z.namelist()
+
               if not any(n.startswith(project_folder + "/") for n in names):
-                  raise SystemExit("Expected Stage215 project root missing")
+                  raise SystemExit("Expected Stage216 project root missing")
+
               for name in names:
                   path = PurePosixPath(name)
                   if path.is_absolute() or ".." in path.parts:
                       raise SystemExit(f"Unsafe ZIP member: {name}")
+
               z.extractall(destination)
-          print("PASS: Stage215 ZIP integrity and safe extraction")
+
+          print("PASS: Stage216 ZIP integrity and safe extraction")
           PY
+
           PROJECT="$DEST/$PROJECT_FOLDER"
-          test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE215.json"
+
+          test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE216.json"
           test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
+
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
 
-      - name: Verify Stage215 identity and Stage198 Render preservation
+      - name: Verify Stage216 identity and Stage198 Render preservation
         shell: bash
         run: |
           set -euo pipefail
+
           python - "$PROJECT_DIR" <<'PY'
-          import json, pathlib, sys
+          import json
+          import pathlib
+          import sys
+
           root = pathlib.Path(sys.argv[1])
+
           m = json.loads((root / "BUILD_MANIFEST.json").read_text())
-          p = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE215.json").read_text())
+          p = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE216.json").read_text())
           g = (root / "android-wrapper/app/build.gradle.kts").read_text()
-          assert m["version"] == "7.8.0" and m["stage"] == 215
-          assert m["android"]["version_code"] == 62 and m["android"]["version_name"] == "7.8.0"
-          assert p["package_stage"] == 215 and p["android_version_code"] == 62
-          assert p["render_deployment"]["target_stage"] == 198 and p["render_deployment"]["changed"] is False
-          assert 'versionCode = 62' in g and 'versionName = "7.8.0"' in g
-          print("PASS: Stage215 identity and Stage198 Render contract")
+
+          assert m["version"] == "7.8.0"
+          assert m["android"]["version_code"] == 62
+          assert m["android"]["version_name"] == "7.8.0"
+
+          assert p["package_stage"] == 216
+          assert p["application_version"] == "7.8.0"
+          assert p["android_version_code"] == 62
+
+          assert p["render_deployment"]["target_stage"] == 198
+          assert p["render_deployment"]["changed"] is False
+
+          assert 'versionCode = 62' in g
+          assert 'versionName = "7.8.0"' in g
+
+          print("PASS: Stage216 identity and Stage198 Render contract")
           PY
 
       - name: Check JavaScript syntax and backend contract
@@ -113,6 +143,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           npm --prefix backend run check
           node --check app.js
           node --check production-preset-engine.js
@@ -123,12 +154,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           node --test tests/*.js
-          while IFS= read -r test_file; do node "$test_file"; done < <(find scripts -maxdepth 1 -type f -name 'test-*.js' | sort)
+
+          while IFS= read -r test_file; do
+            node "$test_file"
+          done < <(find scripts -maxdepth 1 -type f -name 'test-*.js' | sort)
 
       - name: Install Python and Playwright test dependencies
         working-directory: ${{ env.PROJECT_DIR }}
+        shell: bash
         run: |
+          set -euo pipefail
+
           python -m pip install --upgrade pip
           python -m pip install -r requirements-test.txt
           python -m playwright install --with-deps chromium
@@ -138,31 +176,52 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           python scripts/ci-preflight.py
           python scripts/verify-source.py
-          while IFS= read -r test_file; do python "$test_file"; done < <(find scripts -maxdepth 1 -type f -name 'test-*.py' | sort)
 
-      - name: Build Stage215 Android debug APK
+          while IFS= read -r test_file; do
+            python "$test_file"
+          done < <(find scripts -maxdepth 1 -type f -name 'test-*.py' | sort)
+
+      - name: Build Stage216 Android debug APK
         working-directory: ${{ env.PROJECT_DIR }}
-        run: gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          gradle -p android-wrapper :app:assembleDebug \
+            --no-daemon \
+            --max-workers=2 \
+            --stacktrace
 
       - name: Verify APK and generate SHA-256
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
-          APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
-          test -s "$APK"
-          mkdir -p stage215-output
-          cp "$APK" stage215-output/SONGDNA_SMART_STUDIO_7_8_0_STAGE215_DEBUG.apk
-          (cd stage215-output && sha256sum *.apk > SHA256SUMS.txt)
-          cat stage215-output/SHA256SUMS.txt
 
-      - name: Upload Stage215 Android APK artifact
+          APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+
+          test -s "$APK"
+
+          mkdir -p stage216-output
+
+          cp "$APK" \
+            stage216-output/SONGDNA_SMART_STUDIO_7_8_0_STAGE216_DEBUG.apk
+
+          (
+            cd stage216-output
+            sha256sum *.apk > SHA256SUMS.txt
+          )
+
+          cat stage216-output/SHA256SUMS.txt
+
+      - name: Upload Stage216 Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SONGDNA-SMART-STUDIO-7.8.0-STAGE215-ANDROID
-          path: ${{ env.PROJECT_DIR }}/stage215-output/*
+          name: SONGDNA-SMART-STUDIO-7.8.0-STAGE216-ANDROID
+          path: ${{ env.PROJECT_DIR }}/stage216-output/*
           if-no-files-found: error
           retention-days: 30
           
