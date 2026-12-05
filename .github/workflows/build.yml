@@ -1,23 +1,23 @@
 
-name: SONGDNA SMART STUDIO 7.80.0 - Stage221 Android Build
+name: SONGDNA SMART STUDIO 7.81.0 - Stage222 Android Build and Stage198 Render Verification
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'SONGDNA_SMART_STUDIO_7_80_0_STAGE221_KAYNAK.zip'
+      - 'SONGDNA_SMART_STUDIO_7_81_0_STAGE222_KAYNAK.zip'
       - '.github/workflows/build.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: songdna-stage221-android-${{ github.ref }}
+  group: songdna-stage222-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   verify-and-build:
-    name: Verify Stage221 source and build Android APK
+    name: Verify Stage222, pin Stage198 Render backend and build Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
 
@@ -59,13 +59,13 @@ jobs:
           gradle-version: '8.9'
           cache-cleanup: on-success
 
-      - name: Locate and safely extract Stage221 source ZIP
+      - name: Locate and safely extract Stage222 source ZIP
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_80_0_STAGE221_KAYNAK.zip"
-          DEST="$RUNNER_TEMP/songdna-stage221-source"
-          PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_80_0_STAGE221"
+          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_81_0_STAGE222_KAYNAK.zip"
+          DEST="$RUNNER_TEMP/songdna-stage222-source"
+          PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_81_0_STAGE222"
 
           test -s "$ZIP_FILE"
           mkdir -p "$DEST"
@@ -84,7 +84,7 @@ jobs:
               names = z.namelist()
 
               if not any(n.startswith(project_folder + "/") for n in names):
-                  raise SystemExit("Expected Stage221 project root missing")
+                  raise SystemExit(f"Expected project root missing: {project_folder}")
 
               for name in names:
                   path = PurePosixPath(name)
@@ -93,51 +93,125 @@ jobs:
 
               z.extractall(destination)
 
-          print("PASS: Stage221 ZIP integrity and safe extraction")
+          print("PASS: Stage222 ZIP integrity and safe extraction")
           PY
 
           PROJECT="$DEST/$PROJECT_FOLDER"
-          test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE221.json"
+          test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE222.json"
           test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
 
-      - name: Verify Stage221 identity and Stage198 Render preservation
+      - name: Verify exact Stage198 Render source and eliminate backend mismatch
         shell: bash
         run: |
           set -euo pipefail
 
           python - "$PROJECT_DIR" <<'PY'
-          import json, pathlib, sys
+          import hashlib, json, pathlib, sys, zipfile
 
           root = pathlib.Path(sys.argv[1])
 
-          m = json.loads((root / "BUILD_MANIFEST.json").read_text())
-          p = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE221.json").read_text())
-          g = (root / "android-wrapper/app/build.gradle.kts").read_text()
+          pkg = json.loads(
+              (root / "BUILD_PACKAGE_MANIFEST_STAGE222.json").read_text()
+          )
+          build = json.loads((root / "BUILD_MANIFEST.json").read_text())
 
-          assert m["version"] == "7.80.0" and m["stage"] == 221
-          assert m["android"]["version_code"] == 66
-          assert m["android"]["version_name"] == "7.80.0"
+          assert build["version"] == "7.81.0" and build["stage"] == 222
+          assert build["android"]["version_code"] == 67
+          assert pkg["package_stage"] == 222
+          assert pkg["application_version"] == "7.81.0"
+          assert pkg["android_version_code"] == 67
 
-          assert p["package_stage"] == 221
-          assert p["application_version"] == "7.80.0"
-          assert p["android_version_code"] == 66
+          r = pkg["render_deployment"]
 
-          assert p["render_deployment"]["target_stage"] == 198
-          assert p["render_deployment"]["changed"] is False
+          assert r["target_stage"] == 198
+          assert r["changed"] is False
+          assert r["source_archive"] == "SONGDNA_SMART_STUDIO_7_6_8_STAGE198_KAYNAK-STABLE.zip"
 
-          assert 'versionCode = 66' in g
-          assert 'versionName = "7.80.0"' in g
+          assert hashlib.sha256(
+              (root / "render.yaml").read_bytes()
+          ).hexdigest() == r["render_yaml_sha256"]
 
-          print("PASS: Stage221 identity and Stage198 Render contract")
+          archive = root / r["source_archive"]
+          assert archive.is_file()
+
+          assert hashlib.sha256(
+              archive.read_bytes()
+          ).hexdigest() == r["archive_sha256"]
+
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+
+              prefix = "SONGDNA_SMART_STUDIO_7_5_0_STAGE197/"
+
+              assert prefix + "backend/server.js" in z.namelist()
+
+              assert (
+                  z.read(prefix + "backend/server.js")
+                  == (root / "backend/server.js").read_bytes()
+              )
+
+              assert (
+                  z.read(prefix + "backend/package.json")
+                  == (root / "backend/package.json").read_bytes()
+              )
+
+          assert (
+              (root / "server.js").read_bytes()
+              == (root / "backend/server.js").read_bytes()
+          )
+
+          assert hashlib.sha256(
+              (root / "backend/server.js").read_bytes()
+          ).hexdigest() == r["backend_server_sha256"]
+
+          assert hashlib.sha256(
+              (root / "backend/package.json").read_bytes()
+          ).hexdigest() == r["backend_package_sha256"]
+
+          render = (root / "render.yaml").read_text()
+
+          assert "SONGDNA_SMART_STUDIO_7_6_8_STAGE198_KAYNAK-STABLE.zip" in render
+
+          assert (
+              "render-stage198-source/SONGDNA_SMART_STUDIO_7_5_0_STAGE197/backend"
+              in render
+          )
+
+          assert "render-stage204-source" not in render
+          assert "STAGE204" not in render
+
+          server = (root / "backend/server.js").read_text()
+
+          for endpoint in [
+              "/api/lyrics",
+              "/api/style",
+              "/api/command",
+              "/api/lyrics-audit",
+              "/api/story-plan"
+          ]:
+              assert endpoint in server
+
+          assert "GEMINI_API_KEY_2" not in server
+
+          print("PASS: exact Stage198 ZIP hash and CRC")
+          print("PASS: archive backend == project backend == root server")
+          print("PASS: render.yaml uses the canonical Stage198 archive and folder")
+          print("PASS: Stage198 API endpoints and single Gemini key preserved")
           PY
 
-      - name: Check JavaScript syntax and backend contract
+      - name: Check Stage198 backend syntax
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
           npm --prefix backend run check
+
+      - name: Check app JavaScript syntax
+        working-directory: ${{ env.PROJECT_DIR }}
+        shell: bash
+        run: |
+          set -euo pipefail
           node --check app.js
           node --check production-preset-engine.js
           node --check lyrics-coherence-engine.js
@@ -162,7 +236,7 @@ jobs:
           python -m pip install -r requirements-test.txt
           python -m playwright install --with-deps chromium
 
-      - name: Run source verification and deterministic browser regression tests
+      - name: Run source verification and browser regression tests
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -174,7 +248,7 @@ jobs:
             python "$test_file"
           done < <(find scripts -maxdepth 1 -type f -name 'test-*.py' | sort)
 
-      - name: Build Stage221 Android debug APK
+      - name: Build Stage222 Android debug APK
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -190,19 +264,22 @@ jobs:
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
 
-          mkdir -p stage221-output
+          mkdir -p stage222-output
 
-          cp "$APK" stage221-output/SONGDNA_SMART_STUDIO_7_80_0_STAGE221_DEBUG.apk
+          cp "$APK" \
+            "stage222-output/SONGDNA_SMART_STUDIO_7_81_0_STAGE222_DEBUG.apk"
 
-          (cd stage221-output && sha256sum *.apk > SHA256SUMS.txt)
+          (
+            cd stage222-output
+            sha256sum *.apk > SHA256SUMS.txt
+          )
 
-          cat stage221-output/SHA256SUMS.txt
+          cat stage222-output/SHA256SUMS.txt
 
-      - name: Upload Stage221 Android APK artifact
+      - name: Upload Stage222 Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SONGDNA-SMART-STUDIO-7.80.0-STAGE221-ANDROID
-          path: ${{ env.PROJECT_DIR }}/stage221-output/*
+          name: SONGDNA-SMART-STUDIO-7.81.0-STAGE222-ANDROID
+          path: ${{ env.PROJECT_DIR }}/stage222-output/*
           if-no-files-found: error
           retention-days: 30
-          
