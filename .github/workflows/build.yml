@@ -1,22 +1,22 @@
-name: SONGDNA SMART STUDIO 7.82.0 - Stage223 Android Build and Stage198 Render Verification
+name: SONGDNA SMART STUDIO 7.83.0 - Stage224 Android Build and Stage198 Render Verification
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'SONGDNA_SMART_STUDIO_7_82_0_STAGE223_KAYNAK.zip'
+      - 'SONGDNA_SMART_STUDIO_7_83_0_STAGE224_KAYNAK.zip'
       - '.github/workflows/build.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: songdna-stage223-android-${{ github.ref }}
+  group: songdna-stage224-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   verify-and-build:
-    name: Verify Stage223, pin Stage198 Render backend and build Android APK
+    name: Verify Stage224, pin Stage198 Render backend and build Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -57,13 +57,13 @@ jobs:
           gradle-version: '8.9'
           cache-cleanup: on-success
 
-      - name: Locate and safely extract Stage223 source ZIP
+      - name: Locate and safely extract Stage224 source ZIP
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_82_0_STAGE223_KAYNAK.zip"
-          DEST="$RUNNER_TEMP/songdna-stage223-source"
-          PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_82_0_STAGE223"
+          ZIP_FILE="$GITHUB_WORKSPACE/SONGDNA_SMART_STUDIO_7_83_0_STAGE224_KAYNAK.zip"
+          DEST="$RUNNER_TEMP/songdna-stage224-source"
+          PROJECT_FOLDER="SONGDNA_SMART_STUDIO_7_83_0_STAGE224"
           test -s "$ZIP_FILE"
           mkdir -p "$DEST"
           python - "$ZIP_FILE" "$DEST" "$PROJECT_FOLDER" <<'PY'
@@ -82,10 +82,10 @@ jobs:
                   if path.is_absolute() or ".." in path.parts:
                       raise SystemExit(f"Unsafe ZIP member: {name}")
               z.extractall(destination)
-          print("PASS: Stage223 ZIP integrity and safe extraction")
+          print("PASS: Stage224 ZIP integrity and safe extraction")
           PY
           PROJECT="$DEST/$PROJECT_FOLDER"
-          test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE223.json"
+          test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE224.json"
           test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
 
@@ -96,12 +96,12 @@ jobs:
           python - "$PROJECT_DIR" <<'PY'
           import hashlib, json, pathlib, sys, zipfile
           root = pathlib.Path(sys.argv[1])
-          pkg = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE223.json").read_text())
+          pkg = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE224.json").read_text())
           build = json.loads((root / "BUILD_MANIFEST.json").read_text())
-          assert build["version"] == "7.82.0" and build["stage"] == 223
-          assert build["android"]["version_code"] == 68
-          assert pkg["package_stage"] == 223 and pkg["application_version"] == "7.82.0"
-          assert pkg["android_version_code"] == 68
+          assert build["version"] == "7.83.0" and build["stage"] == 224
+          assert build["android"]["version_code"] == 69
+          assert pkg["package_stage"] == 224 and pkg["application_version"] == "7.83.0"
+          assert pkg["android_version_code"] == 69
           r = pkg["render_deployment"]
           assert r["target_stage"] == 198 and r["changed"] is False
           assert r["source_archive"] == "SONGDNA_SMART_STUDIO_7_6_8_STAGE198_KAYNAK-STABLE.zip"
@@ -174,7 +174,7 @@ jobs:
           python scripts/verify-source.py
           while IFS= read -r test_file; do python "$test_file"; done < <(find scripts -maxdepth 1 -type f -name 'test-*.py' | sort)
 
-      - name: Build Stage223 Android debug APK
+      - name: Build Stage224 Android debug APK
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -188,15 +188,15 @@ jobs:
           set -euo pipefail
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
-          mkdir -p stage223-output
-          cp "$APK" "stage223-output/SONGDNA_SMART_STUDIO_7_82_0_STAGE223_DEBUG.apk"
-          (cd stage223-output && sha256sum *.apk > SHA256SUMS.txt)
-          cat stage223-output/SHA256SUMS.txt
+          mkdir -p stage224-output
+          cp "$APK" "stage224-output/SONGDNA_SMART_STUDIO_7_83_0_STAGE224_DEBUG.apk"
+          (cd stage224-output && sha256sum *.apk > SHA256SUMS.txt)
+          cat stage224-output/SHA256SUMS.txt
 
-      - name: Upload Stage223 Android APK artifact
+      - name: Upload Stage224 Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SONGDNA-SMART-STUDIO-7.82.0-STAGE223-ANDROID
-          path: ${{ env.PROJECT_DIR }}/stage223-output/*
+          name: SONGDNA-SMART-STUDIO-7.83.0-STAGE224-ANDROID
+          path: ${{ env.PROJECT_DIR }}/stage224-output/*
           if-no-files-found: error
           retention-days: 30
