@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'MELODYDNA_7_90_0_STAGE231_KAYNAK*.zip'
+      - 'MELODYDNA_7_90_0_STAGE231_KAYNAK_FIXED.zip'
       - '.github/workflows/build.yml'
 
 permissions:
@@ -63,10 +63,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t ZIP_CANDIDATES < <(find "$GITHUB_WORKSPACE" -maxdepth 1 -type f -name 'MELODYDNA_7_90_0_STAGE231_KAYNAK*.zip' -print | sort)
+          mapfile -t ZIP_CANDIDATES < <(find "$GITHUB_WORKSPACE" -maxdepth 1 -type f -name 'MELODYDNA_7_90_0_STAGE231_KAYNAK_FIXED.zip' -print | sort)
 
           if [ "${#ZIP_CANDIDATES[@]}" -eq 0 ]; then
-            echo "ERROR: Stage231 source ZIP not found in repository root." >&2
+            echo "ERROR: Repository root does not contain MELODYDNA_7_90_0_STAGE231_KAYNAK_FIXED.zip" >&2
             exit 1
           fi
 
@@ -86,12 +86,14 @@ jobs:
           from pathlib import PurePosixPath
 
           archive, destination, project_folder = sys.argv[1:]
+
           with zipfile.ZipFile(archive) as z:
               bad = z.testzip()
               if bad:
                   raise SystemExit(f"ZIP integrity failure: {bad}")
 
               names = z.namelist()
+
               if not any(n.startswith(project_folder + "/") for n in names):
                   raise SystemExit(f"Expected project folder missing: {project_folder}")
 
@@ -106,6 +108,7 @@ jobs:
           PY
 
           PROJECT="$DEST/$PROJECT_FOLDER"
+
           test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE231.json"
           test -f "$PROJECT/android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE231.json"
           test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
@@ -113,17 +116,26 @@ jobs:
           test -f "$PROJECT/render.yaml"
 
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+          echo "source_zip=$(basename "$ZIP_FILE")" >> "$GITHUB_OUTPUT"
 
       - name: Verify MELODYDNA 7.90.0 Stage231 identity and Android configuration
         shell: bash
         run: |
           set -euo pipefail
+
           python - "$PROJECT_DIR" <<'PY'
           import json, pathlib, sys
 
           root = pathlib.Path(sys.argv[1])
-          manifest = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE231.json").read_text())
-          android_manifest = json.loads((root / "android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE231.json").read_text())
+
+          manifest = json.loads(
+              (root / "BUILD_PACKAGE_MANIFEST_STAGE231.json").read_text()
+          )
+
+          android_manifest = json.loads(
+              (root / "android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE231.json").read_text()
+          )
+
           gradle = (root / "android-wrapper/app/build.gradle.kts").read_text()
 
           for item in (manifest, android_manifest):
@@ -132,14 +144,16 @@ jobs:
               assert item["application_version"] == "7.90.0"
               assert item["android_version_code"] == 76
               assert item["application_id"] == "com.songdna.studio"
-              assert item["render_deployment"]["target_stage"] == 198
-              assert item["render_deployment"]["changed"] is False
+
+              render = item["render_deployment"]
+              assert render["target_stage"] == 198
+              assert render["changed"] is False
 
           assert 'applicationId = "com.songdna.studio"' in gradle
           assert "versionCode = 76" in gradle
           assert 'versionName = "7.90.0"' in gradle
-          assert "minSdk = 23" in gradle
-          assert "targetSdk = 35" in gradle
+          assert 'minSdk = 23' in gradle
+          assert 'targetSdk = 35' in gradle
 
           print("PASS: MELODYDNA 7.90.0 / Stage231")
           print("PASS: Android applicationId preserved")
@@ -151,11 +165,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           python - "$PROJECT_DIR" <<'PY'
           import hashlib, json, pathlib, sys, zipfile
 
           root = pathlib.Path(sys.argv[1])
-          manifest = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE231.json").read_text())
+
+          manifest = json.loads(
+              (root / "BUILD_PACKAGE_MANIFEST_STAGE231.json").read_text()
+          )
+
           r = manifest["render_deployment"]
 
           assert r["target_stage"] == 198
@@ -163,25 +182,52 @@ jobs:
 
           archive = root / r["source_archive"]
           assert archive.is_file()
+
           assert hashlib.sha256(archive.read_bytes()).hexdigest() == r["archive_sha256"]
-          assert hashlib.sha256((root / "render.yaml").read_bytes()).hexdigest() == r["render_yaml_sha256"]
-          assert hashlib.sha256((root / "backend/server.js").read_bytes()).hexdigest() == r["backend_server_sha256"]
-          assert hashlib.sha256((root / "backend/package.json").read_bytes()).hexdigest() == r["backend_package_sha256"]
+
+          assert hashlib.sha256(
+              (root / "render.yaml").read_bytes()
+          ).hexdigest() == r["render_yaml_sha256"]
+
+          assert hashlib.sha256(
+              (root / "backend/server.js").read_bytes()
+          ).hexdigest() == r["backend_server_sha256"]
+
+          assert hashlib.sha256(
+              (root / "backend/package.json").read_bytes()
+          ).hexdigest() == r["backend_package_sha256"]
 
           prefix = r["archive_project_directory"].rstrip("/") + "/"
 
           with zipfile.ZipFile(archive) as z:
               assert z.testzip() is None
+
               names = set(z.namelist())
+
               assert prefix + "backend/server.js" in names
               assert prefix + "backend/package.json" in names
-              assert z.read(prefix + "backend/server.js") == (root / "backend/server.js").read_bytes()
-              assert z.read(prefix + "backend/package.json") == (root / "backend/package.json").read_bytes()
 
-          assert (root / "server.js").read_bytes() == (root / "backend/server.js").read_bytes()
+              assert z.read(prefix + "backend/server.js") == (
+                  root / "backend/server.js"
+              ).read_bytes()
+
+              assert z.read(prefix + "backend/package.json") == (
+                  root / "backend/package.json"
+              ).read_bytes()
+
+          assert (root / "server.js").read_bytes() == (
+              root / "backend/server.js"
+          ).read_bytes()
 
           server = (root / "backend/server.js").read_text()
-          for endpoint in ["/api/lyrics", "/api/style", "/api/command", "/api/lyrics-audit", "/api/story-plan"]:
+
+          for endpoint in [
+              "/api/lyrics",
+              "/api/style",
+              "/api/command",
+              "/api/lyrics-audit",
+              "/api/story-plan"
+          ]:
               assert endpoint in server
 
           assert "GEMINI_API_KEY_2" not in server
@@ -204,6 +250,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           node --check app.js
           node --check interface-localization.js
           node --check production-preset-engine.js
@@ -214,6 +261,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           node --test tests/*.js
 
           while IFS= read -r test_file; do
@@ -225,6 +273,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           python -m pip install --upgrade pip
           python -m pip install -r requirements-test.txt
           python -m playwright install --with-deps chromium
@@ -234,6 +283,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           python scripts/ci-preflight.py
           python scripts/verify-source.py
 
@@ -246,20 +296,32 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
+
+          gradle -p android-wrapper :app:assembleDebug \
+            --no-daemon \
+            --max-workers=2 \
+            --stacktrace
 
       - name: Verify APK and generate SHA-256
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
+
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+
           test -s "$APK"
 
           mkdir -p stage231-output
-          cp "$APK" "stage231-output/MELODYDNA_7_90_0_STAGE231_DEBUG.apk"
 
-          (cd stage231-output && sha256sum *.apk > SHA256SUMS.txt)
+          cp "$APK" \
+            "stage231-output/MELODYDNA_7_90_0_STAGE231_DEBUG.apk"
+
+          (
+            cd stage231-output
+            sha256sum *.apk > SHA256SUMS.txt
+          )
+
           cat stage231-output/SHA256SUMS.txt
 
       - name: Upload MELODYDNA Stage231 Android APK artifact
