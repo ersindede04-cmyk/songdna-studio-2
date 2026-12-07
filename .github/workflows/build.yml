@@ -1,27 +1,29 @@
-name: MELODYDNA 7.94.0 - Stage235 Android APK
+name: MELODYDNA 7.95.0 - Stage236 Android APK
 
 on:
   workflow_dispatch:
   push:
     paths:
       - 'MELODYDNA_STAGE235_OVERLAY.tar.gz'
+      - 'scripts/apply-stage236-brand-cleanup.py'
       - '.github/workflows/build.yml'
   pull_request:
     branches: [main]
     paths:
       - 'MELODYDNA_STAGE235_OVERLAY.tar.gz'
+      - 'scripts/apply-stage236-brand-cleanup.py'
       - '.github/workflows/build.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: melodydna-stage235-android-${{ github.ref }}
+  group: melodydna-stage236-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Reconstruct exact Stage235, verify and build APK
+    name: Reconstruct Stage235 base, apply Stage236 cleanup and build APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -128,7 +130,17 @@ jobs:
           test -s "$PROJECT/android-wrapper/app/build.gradle.kts"
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
 
-      - name: Verify Stage235 release identity and Android upgrade compatibility
+      - name: Apply Stage236 clean-brand transformation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$GITHUB_WORKSPACE/scripts/apply-stage236-brand-cleanup.py" "$PROJECT_DIR"
+          test -s "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE236.json"
+          test ! -e "$PROJECT_DIR/android-wrapper/app/src/main/res/drawable-nodpi/songdna_smart_studio.png"
+          test ! -e "$PROJECT_DIR/android-wrapper/app/src/main/res/drawable/ic_launcher.xml"
+          echo "PASS: unused legacy launcher resources removed; Stage236 brand applied"
+
+      - name: Verify Stage236 release identity, localized launcher and upgrade compatibility
         shell: bash
         run: |
           set -euo pipefail
@@ -136,24 +148,30 @@ jobs:
           import json, pathlib, sys
           root = pathlib.Path(sys.argv[1])
           build = json.loads((root/"BUILD_MANIFEST.json").read_text())
-          pkg = json.loads((root/"BUILD_PACKAGE_MANIFEST_STAGE235.json").read_text())
-          apkg = json.loads((root/"android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE235.json").read_text())
+          pkg = json.loads((root/"BUILD_PACKAGE_MANIFEST_STAGE236.json").read_text())
+          apkg = json.loads((root/"android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE236.json").read_text())
           gradle = (root/"android-wrapper/app/build.gradle.kts").read_text()
-          assert build["version"] == "7.94.0" and build["stage"] == 235
-          assert build["android"]["version_code"] == 80
+          manifest = (root/"android-wrapper/app/src/main/AndroidManifest.xml").read_text()
+          tr = (root/"android-wrapper/app/src/main/res/values/strings.xml").read_text()
+          en = (root/"android-wrapper/app/src/main/res/values-en/strings.xml").read_text()
+          assert build["version"] == "7.95.0" and build["stage"] == 236
+          assert build["android"]["version_code"] == 81
           assert build["android"]["application_id"] == "com.songdna.studio"
           for x in (pkg, apkg):
-              assert x["package_stage"] == 235
-              assert x["application_version"] == "7.94.0"
-              assert x["android_version_code"] == 80
+              assert x["package_stage"] == 236
+              assert x["application_version"] == "7.95.0"
+              assert x["android_version_code"] == 81
               assert x["application_id"] == "com.songdna.studio"
               assert x["render_deployment"]["target_stage"] == 198
               assert x["render_deployment"]["changed"] is False
           assert 'applicationId = "com.songdna.studio"' in gradle
-          assert 'versionName = "7.94.0"' in gradle
-          assert "versionCode = 80" in gradle
+          assert 'versionName = "7.95.0"' in gradle and "versionCode = 81" in gradle
+          assert 'android:label="@string/app_name"' in manifest
+          assert 'android:icon="@drawable/melodydna_icon"' in manifest
+          assert '<string name="app_name">MelodiDNA</string>' in tr
+          assert '<string name="app_name">MelodyDNA</string>' in en
           assert "minSdk = 23" in gradle and "targetSdk = 35" in gradle
-          print("PASS: Stage235 7.94.0 / code 80 / existing applicationId")
+          print("PASS: Stage236 7.95.0 / code 81 / localized MelodiDNA launcher / stable applicationId")
           PY
 
       - name: Verify exact Stage198 Render backend and configuration
@@ -163,7 +181,7 @@ jobs:
           python - "$PROJECT_DIR" <<'PY'
           import hashlib, json, pathlib, sys
           root = pathlib.Path(sys.argv[1])
-          info = json.loads((root/"BUILD_PACKAGE_MANIFEST_STAGE235.json").read_text())["render_deployment"]
+          info = json.loads((root/"BUILD_PACKAGE_MANIFEST_STAGE236.json").read_text())["render_deployment"]
           assert info["target_stage"] == 198 and info["changed"] is False
           assert info["source_archive"] == "SONGDNA_SMART_STUDIO_7_6_8_STAGE198_KAYNAK-STABLE.zip"
           for key, rel in {
@@ -254,14 +272,14 @@ jobs:
 
           while IFS= read -r f; do python "$f"; done < <(find scripts -maxdepth 1 -type f -name 'test-*.py' | sort)
 
-      - name: Build Stage235 Android debug APK
+      - name: Build Stage236 Android debug APK
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
-          LOG="$RUNNER_TEMP/stage235-gradle-build.log"
+          LOG="$RUNNER_TEMP/stage236-gradle-build.log"
           for attempt in 1 2 3 4 5; do
-            echo "Stage235 Gradle build attempt $attempt/5"
+            echo "Stage236 Gradle build attempt $attempt/5"
             set +e
             gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=1 --no-parallel --stacktrace 2>&1 | tee "$LOG"
             status=${PIPESTATUS[0]}
@@ -282,22 +300,26 @@ jobs:
             sleep "$delay"
           done
 
-      - name: Verify APK and generate SHA-256
+      - name: Verify APK identity and generate SHA-256
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
-          mkdir -p stage235-output
-          cp "$APK" stage235-output/MELODYDNA_7_94_0_STAGE235_DEBUG.apk
-          (cd stage235-output && sha256sum *.apk > SHA256SUMS.txt)
-          cat stage235-output/SHA256SUMS.txt
+          BADGING="$(aapt dump badging "$APK")"
+          grep -q "name='com.songdna.studio' versionCode='81' versionName='7.95.0'" <<< "$BADGING"
+          grep -q "application-label:'MelodiDNA'" <<< "$BADGING"
+          grep -q "application-label-en:'MelodyDNA'" <<< "$BADGING"
+          mkdir -p stage236-output
+          cp "$APK" stage236-output/MELODYDNA_7_95_0_STAGE236_DEBUG.apk
+          (cd stage236-output && sha256sum *.apk > SHA256SUMS.txt)
+          cat stage236-output/SHA256SUMS.txt
 
-      - name: Upload Stage235 Android APK
+      - name: Upload Stage236 Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-7.94.0-STAGE235-ANDROID-DEBUG
-          path: ${{ env.PROJECT_DIR }}/stage235-output/*
+          name: MELODYDNA-7.95.0-STAGE236-ANDROID-DEBUG
+          path: ${{ env.PROJECT_DIR }}/stage236-output/*
           if-no-files-found: error
           retention-days: 30
