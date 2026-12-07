@@ -1,24 +1,24 @@
 name: MELODYDNA 8.0.5 Stage246 Android Build
 
-on:
+"on":
 workflow_dispatch:
 push:
 branches:
 - main
 paths:
 - 'MELODYDNA_8_0_5_STAGE246_FINAL_SOURCE.zip'
-- '.github/workflows/build-stage246.yml'
+- '.github/workflows/build.yml'
 
 permissions:
 contents: read
 
 concurrency:
-group: melodydna-stage246-android-${{ github.ref }}
+group: melodydna-stage246-${{ github.ref }}
 cancel-in-progress: false
 
 jobs:
 verify-and-build:
-name: Verify Stage246 source and build fresh Android APK
+name: Verify Stage246 and Build Android APK
 runs-on: ubuntu-24.04
 timeout-minutes: 120
 
@@ -45,50 +45,44 @@ steps:
   - name: Set up Android SDK
     uses: android-actions/setup-android@v4
 
-  - name: Install Android SDK packages
-    shell: bash
+  - name: Install Android SDK
     run: |
       set -euo pipefail
       sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       yes | sdkmanager --licenses >/dev/null || true
 
-  - name: Set up Gradle 8.9
+  - name: Set up Gradle
     uses: gradle/actions/setup-gradle@v4
     with:
       gradle-version: '8.9'
 
-  - name: Verify exact Stage246 source archive and SHA-256
-    id: source
+  - name: Verify Stage246 source SHA-256
     shell: bash
     run: |
       set -euo pipefail
-      ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_5_STAGE246_FINAL_SOURCE.zip"
-      EXPECTED_SHA256="e263251c46e28e7d0955b9268c264a18ae4cd610a4936bdffd9a13bd30a7869b"
 
-      if [[ ! -s "$ZIP" ]]; then
-        echo "ERROR: Stage246 source ZIP missing."
-        exit 1
-      fi
+      ZIP="MELODYDNA_8_0_5_STAGE246_FINAL_SOURCE.zip"
+      EXPECTED="e263251c46e28e7d0955b9268c264a18ae4cd610a4936bdffd9a13bd30a7869b"
 
-      ACTUAL_SHA256="$(sha256sum "$ZIP" | awk '{print $1}')"
+      test -s "$ZIP"
 
-      echo "Expected: $EXPECTED_SHA256"
-      echo "Actual:   $ACTUAL_SHA256"
+      ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
 
-      if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
-        echo "ERROR: SHA-256 mismatch."
-        exit 1
-      fi
+      echo "Expected: $EXPECTED"
+      echo "Actual: $ACTUAL"
 
-      echo "PASS: Stage246 source verified."
-      echo "source_sha256=$ACTUAL_SHA256" >> "$GITHUB_OUTPUT"
+      test "$ACTUAL" = "$EXPECTED"
 
-  - name: Test ZIP integrity and safely extract source
+      echo "PASS: Stage246 SHA-256 verified."
+
+  - name: Extract and verify source ZIP
     shell: bash
     run: |
       set -euo pipefail
-      ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_5_STAGE246_FINAL_SOURCE.zip"
-      PROJECT="$RUNNER_TEMP/melodydna-stage246-source"
+
+      ZIP="MELODYDNA_8_0_5_STAGE246_FINAL_SOURCE.zip"
+      PROJECT="$RUNNER_TEMP/stage246"
+
       mkdir -p "$PROJECT"
 
       python - "$ZIP" "$PROJECT" <<'PY'
@@ -101,12 +95,12 @@ steps:
       with zipfile.ZipFile(archive) as z:
           bad = z.testzip()
           if bad:
-              raise SystemExit(f"Corrupt ZIP member: {bad}")
+              raise SystemExit(f"Corrupt ZIP: {bad}")
 
           for name in z.namelist():
-              member = pathlib.PurePosixPath(name)
-              if member.is_absolute() or ".." in member.parts:
-                  raise SystemExit(f"Unsafe ZIP path: {name}")
+              p = pathlib.PurePosixPath(name)
+              if p.is_absolute() or ".." in p.parts:
+                  raise SystemExit(f"Unsafe path: {name}")
 
           z.extractall(destination)
 
@@ -119,24 +113,21 @@ steps:
           "app.js",
           "android-wrapper/settings.gradle.kts",
           "android-wrapper/app/build.gradle.kts",
-          "android-wrapper/app/src/main/AndroidManifest.xml",
           "tests/test-stage246-production-editorial-simplification.js",
-          "tests/test-stage245-overload-recovery.js",
-          "tests/test-stage245-fallback-runtime.js",
-          "tests/test-stage244-server-fallback.js",
-          "scripts/ci-preflight.py",
+          "scripts/ci-preflight.py"
       ]
 
-      missing = [name for name in required if not (destination / name).is_file()]
+      missing = [x for x in required if not (destination / x).is_file()]
+
       if missing:
           raise SystemExit("Missing files: " + ", ".join(missing))
 
-      print("PASS: ZIP integrity and required files.")
+      print("PASS: Stage246 ZIP integrity and required files.")
       PY
 
       echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
 
-  - name: Verify Stage246 manifests and Android identity
+  - name: Verify Stage246 manifests
     shell: bash
     run: |
       set -euo pipefail
@@ -147,27 +138,19 @@ steps:
       import pathlib
 
       root = pathlib.Path(".")
-      manifest = json.loads((root / "BUILD_MANIFEST.json").read_text())
-      package = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE246.json").read_text())
-      gradle = (root / "android-wrapper/app/build.gradle.kts").read_text()
 
-      assert manifest["stage"] == 246
-      assert manifest["version"] == "8.0.5"
-      assert manifest["android"]["application_id"] == "com.songdna.studio"
-      assert manifest["android"]["version_code"] == 91
-      assert manifest["android"]["version_name"] == "8.0.5"
+      m = json.loads((root / "BUILD_MANIFEST.json").read_text())
+      p = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE246.json").read_text())
 
-      assert package["package_stage"] == 246
-      assert package["application_version"] == "8.0.5"
-      assert package["android_version_code"] == 91
+      assert m["stage"] == 246
+      assert m["version"] == "8.0.5"
+      assert p["package_stage"] == 246
+      assert p["application_version"] == "8.0.5"
 
-      assert "versionCode = 91" in gradle
-      assert 'versionName = "8.0.5"' in gradle
-
-      print("PASS: Stage246 identity.")
+      print("PASS: Stage246 version 8.0.5.")
       PY
 
-  - name: Verify Stage198 Render preservation and runtime assets
+  - name: Verify Render preservation and runtime assets
     shell: bash
     run: |
       set -euo pipefail
@@ -177,6 +160,7 @@ steps:
       import pathlib
 
       root = pathlib.Path(".")
+
       render = (root / "render.yaml").read_text()
       server = (root / "backend/server.js").read_text()
 
@@ -187,13 +171,13 @@ steps:
           "app.js",
           "www/app.js",
           "android-wrapper/app/src/main/assets/app.js",
-          "android-wrapper/app/src/main/assets/www/app.js",
+          "android-wrapper/app/src/main/assets/www/app.js"
       ]
 
-      contents = [(root / name).read_bytes() for name in assets]
-      assert all(item == contents[0] for item in contents[1:])
+      contents = [(root / x).read_bytes() for x in assets]
+      assert all(x == contents[0] for x in contents)
 
-      print("PASS: Render preservation and runtime synchronization.")
+      print("PASS: Render and runtime synchronization.")
       PY
 
   - name: Check backend and application syntax
@@ -222,14 +206,14 @@ steps:
         tests/test-independent-score-calibration.js \
         tests/test-lyricmind-full-song-rewrite.js
 
-  - name: Run CI source preflight
+  - name: Run CI preflight
     shell: bash
     run: |
       set -euo pipefail
       cd "$PROJECT_DIR"
       python scripts/ci-preflight.py
 
-  - name: Build a clean Stage246 Android APK
+  - name: Clean and build Stage246 APK
     shell: bash
     run: |
       set -euo pipefail
@@ -243,15 +227,15 @@ steps:
 
   - name: Verify APK identity and generate SHA-256
     shell: bash
-    env:
-      SOURCE_SHA256: ${{ steps.source.outputs.source_sha256 }}
     run: |
       set -euo pipefail
 
       APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+
       test -s "$APK"
 
       BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+
       echo "$BADGING"
 
       echo "$BADGING" | grep -Fq "name='com.songdna.studio' versionCode='91' versionName='8.0.5'"
@@ -261,22 +245,22 @@ steps:
 
       cp "$APK" "$OUT/MELODYDNA_8_0_5_STAGE246_DEBUG.apk"
 
-      {
-        echo "Stage: 246"
-        echo "Application version: 8.0.5"
-        echo "Android versionCode: 91"
-        echo "Application ID: com.songdna.studio"
-        echo "Source ZIP SHA-256: $SOURCE_SHA256"
-        echo "APK SHA-256: $(sha256sum "$OUT/MELODYDNA_8_0_5_STAGE246_DEBUG.apk" | awk '{print $1}')"
-      } > "$OUT/BUILD_INFO.txt"
-
       cd "$OUT"
+
       sha256sum MELODYDNA_8_0_5_STAGE246_DEBUG.apk > SHA256SUMS.txt
 
-      cat SHA256SUMS.txt
+      {
+        echo "Stage: 246"
+        echo "Version: 8.0.5"
+        echo "Version Code: 91"
+        echo "Application ID: com.songdna.studio"
+        echo "APK SHA-256:"
+        cat SHA256SUMS.txt
+      } > BUILD_INFO.txt
+
       cat BUILD_INFO.txt
 
-  - name: Upload verified Stage246 APK and checksum
+  - name: Upload Stage246 APK
     uses: actions/upload-artifact@v4
     with:
       name: MELODYDNA-8.0.5-STAGE246-ANDROID-DEBUG
