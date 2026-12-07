@@ -75,7 +75,7 @@ jobs:
           DEST="$RUNNER_TEMP/melodydna-stage235"
           mkdir -p "$DEST"
           python - "$BASE_ZIP" "$OVERLAY" "$DEST" <<'PY'
-          import pathlib, shutil, sys, tarfile, zipfile
+          import json, pathlib, shutil, sys, tarfile, zipfile
           base, overlay, dest = sys.argv[1:]
           with zipfile.ZipFile(base) as z:
               if z.testzip():
@@ -86,6 +86,18 @@ jobs:
                       raise SystemExit(f"Unsafe base ZIP path: {n}")
               z.extractall(dest)
           old = pathlib.Path(dest) / "MELODYDNA_7_93_0_STAGE234"
+          base_manifest = json.loads((old / "BUILD_MANIFEST.json").read_text())
+          base_package = json.loads((old / "BUILD_PACKAGE_MANIFEST_STAGE234.json").read_text())
+          base_gradle = (old / "android-wrapper/app/build.gradle.kts").read_text()
+          assert base_manifest["version"] == "7.93.0" and base_manifest["stage"] == 234
+          assert base_manifest["android"]["version_code"] == 79
+          assert base_package["package_stage"] == 234
+          assert base_package["application_version"] == "7.93.0"
+          assert base_package["android_version_code"] == 79
+          assert base_package["application_id"] == "com.songdna.studio"
+          assert 'applicationId = "com.songdna.studio"' in base_gradle
+          assert 'versionName = "7.93.0"' in base_gradle and "versionCode = 79" in base_gradle
+          print("PASS: Stage234 base source identity 7.93.0 / stage 234 / code 79")
           root = pathlib.Path(dest) / "MELODYDNA_7_94_0_STAGE235"
           old.rename(root)
           with tarfile.open(overlay, "r:gz") as t:
@@ -247,7 +259,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
+          LOG="$RUNNER_TEMP/stage235-gradle-build.log"
+          for attempt in 1 2 3 4 5; do
+            echo "Stage235 Gradle build attempt $attempt/5"
+            set +e
+            gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=1 --no-parallel --stacktrace 2>&1 | tee "$LOG"
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -eq 0 ]; then
+              exit 0
+            fi
+            if ! grep -Eqi 'status code 429|Too Many Requests' "$LOG"; then
+              echo "Gradle failed for a reason other than Maven Central rate limiting."
+              exit "$status"
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "Maven Central continued returning HTTP 429 after five attempts."
+              exit "$status"
+            fi
+            delay=$((attempt * 25))
+            echo "Maven Central rate limit detected; retrying after ${delay}s."
+            sleep "$delay"
+          done
 
       - name: Verify APK and generate SHA-256
         working-directory: ${{ env.PROJECT_DIR }}
