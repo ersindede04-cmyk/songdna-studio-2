@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'MELODYDNA_7_93_0_STAGE234_KAYNAK_TEKRAR.zip'
+      - 'MELODYDNA_7_93_0_STAGE234_KAYNAK-FIX.zip'
       - '.github/workflows/build.yml'
 
 permissions:
@@ -65,12 +65,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          ZIP_FILE="$GITHUB_WORKSPACE/MELODYDNA_7_93_0_STAGE234_KAYNAK_TEKRAR.zip"
+          ZIP_FILE="$GITHUB_WORKSPACE/MELODYDNA_7_93_0_STAGE234_KAYNAK-FIX.zip"
           DEST="$RUNNER_TEMP/melodydna-stage234-source"
           PROJECT_FOLDER="MELODYDNA_7_93_0_STAGE234"
 
           if [ ! -s "$ZIP_FILE" ]; then
             echo "ERROR: Stage234 source ZIP not found in repository root." >&2
+            echo "Expected: MELODYDNA_7_93_0_STAGE234_KAYNAK-FIX.zip" >&2
+            echo "Upload the ZIP to the repository root and commit it." >&2
             exit 1
           fi
 
@@ -131,7 +133,9 @@ jobs:
           root = pathlib.Path(sys.argv[1])
 
           build = json.loads((root / "BUILD_MANIFEST.json").read_text())
-          package = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE234.json").read_text())
+          package = json.loads(
+              (root / "BUILD_PACKAGE_MANIFEST_STAGE234.json").read_text()
+          )
           android_package = json.loads(
               (root / "android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE234.json").read_text()
           )
@@ -205,6 +209,7 @@ jobs:
 
           with zipfile.ZipFile(archive) as z:
               assert z.testzip() is None
+
               assert z.read(prefix + "backend/server.js") == (
                   root / "backend/server.js"
               ).read_bytes()
