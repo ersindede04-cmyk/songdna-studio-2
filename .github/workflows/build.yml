@@ -5,10 +5,12 @@ on:
   push:
     paths:
       - 'MELODYDNA_STAGE235_OVERLAY.tar.gz'
+      - '.github/workflows/build.yml'
   pull_request:
     branches: [main]
     paths:
       - 'MELODYDNA_STAGE235_OVERLAY.tar.gz'
+      - '.github/workflows/build.yml'
 
 permissions:
   contents: read
