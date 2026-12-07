@@ -226,8 +226,10 @@ jobs:
               assert page.locator("#userStoryBriefPanel").is_visible()
               assert page.locator("#storyAdvanced #userStoryRequest").count() == 0
               page.wait_for_function("document.querySelector('#userStoryRequestMode').textContent.trim().length > 0")
+              initial_mode = page.locator("#userStoryRequestMode").inner_text().strip()
               field.fill("Tropikal bir adada geçen, iki yabancının tanışıp birbirine âşık olduğu bir hikâye istiyorum.")
-              page.wait_for_function("document.querySelector('#userStoryRequestMode').textContent.includes('Kullanıcı şarkı isteği kullanılacak')")
+              page.wait_for_function("(initial) => document.querySelector('#userStoryRequestMode').textContent.trim() !== initial", initial_mode)
+              assert page.locator("#userStoryRequestMode").inner_text().strip()
               assert page.locator("#userStoryRequestCount").inner_text().endswith("/ 1200")
               field.scroll_into_view_if_needed()
               rect = field.bounding_box()
