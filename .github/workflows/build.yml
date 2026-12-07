@@ -313,6 +313,41 @@ jobs:
           grep -q "name='com.songdna.studio' versionCode='81' versionName='7.95.0'" <<< "$BADGING"
           grep -q "application-label:'MelodiDNA'" <<< "$BADGING"
           grep -q "application-label-en:'MelodyDNA'" <<< "$BADGING"
+          ASSET_FILES="$(unzip -Z1 "$APK" | grep '^assets/' | grep -v '/
+          cp "$APK" stage236-output/MELODYDNA_7_95_0_STAGE236_DEBUG.apk
+          (cd stage236-output && sha256sum *.apk > SHA256SUMS.txt)
+          cat stage236-output/SHA256SUMS.txt
+
+      - name: Upload Stage236 Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-7.95.0-STAGE236-ANDROID-DEBUG
+          path: ${{ env.PROJECT_DIR }}/stage236-output/*
+          if-no-files-found: error
+          retention-days: 30
+ || true)"
+          grep -qx "assets/www/index.html" <<< "$ASSET_FILES"
+          grep -qx "assets/www/melodydna-mark.svg" <<< "$ASSET_FILES"
+          if grep -Ev '^assets/www/(index\\.html|melodydna-mark\\.svg|[A-Za-z0-9_.-]+\\.js)
+          cp "$APK" stage236-output/MELODYDNA_7_95_0_STAGE236_DEBUG.apk
+          (cd stage236-output && sha256sum *.apk > SHA256SUMS.txt)
+          cat stage236-output/SHA256SUMS.txt
+
+      - name: Upload Stage236 Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-7.95.0-STAGE236-ANDROID-DEBUG
+          path: ${{ env.PROJECT_DIR }}/stage236-output/*
+          if-no-files-found: error
+          retention-days: 30
+ <<< "$ASSET_FILES"; then
+            echo "Unexpected non-runtime assets found in APK."
+            exit 1
+          fi
+          if grep -q '^assets/www/test-' <<< "$ASSET_FILES"; then
+            echo "Development test scripts must not be packaged in the APK."
+            exit 1
+          fi
           mkdir -p stage236-output
           cp "$APK" stage236-output/MELODYDNA_7_95_0_STAGE236_DEBUG.apk
           (cd stage236-output && sha256sum *.apk > SHA256SUMS.txt)
