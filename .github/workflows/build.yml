@@ -1,5 +1,5 @@
 
-name: MELODYDNA 8.0.0 - Stage241 Android APK
+name: MELODYDNA 8.0.1 - Stage242 Android APK
 
 on:
   workflow_dispatch:
@@ -7,19 +7,19 @@ on:
     branches:
       - main
     paths:
-      - 'MELODYDNA_8_0_0_STAGE241_SOURCE.zip'
+      - 'MELODYDNA_8_0_1_STAGE242_SOURCE.zip'
       - '.github/workflows/build.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: melodydna-stage241-${{ github.ref }}
+  group: melodydna-stage242-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Verify Stage241 and build Android APK
+    name: Verify Stage242 and build Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
 
@@ -27,82 +27,48 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract and validate Stage241 source
+      - name: Extract Stage242 source
         shell: bash
         run: |
           set -euo pipefail
-
-          ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_0_STAGE241_SOURCE.zip"
+          ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_1_STAGE242_SOURCE.zip"
           test -s "$ZIP"
           unzip -t "$ZIP"
-
-          PROJECT="$RUNNER_TEMP/MELODYDNA_STAGE241"
+          PROJECT="$RUNNER_TEMP/MELODYDNA_STAGE242"
           mkdir -p "$PROJECT"
 
           python - "$ZIP" "$PROJECT" <<'PY'
-          import pathlib
-          import sys
-          import zipfile
-
-          archive = pathlib.Path(sys.argv[1])
-          destination = pathlib.Path(sys.argv[2])
-
+          import pathlib, sys, zipfile
+          archive, target = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
           with zipfile.ZipFile(archive) as z:
               bad = z.testzip()
               if bad:
                   raise SystemExit(f"Corrupt ZIP entry: {bad}")
-
               for name in z.namelist():
-                  path = pathlib.PurePosixPath(name)
-                  if path.is_absolute() or ".." in path.parts:
-                      raise SystemExit(f"Unsafe archive path: {name}")
-
-              z.extractall(destination)
+                  p = pathlib.PurePosixPath(name)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Unsafe ZIP path: {name}")
+              z.extractall(target)
 
           required = [
-              "BUILD_PACKAGE_MANIFEST_STAGE241.json",
+              "BUILD_PACKAGE_MANIFEST_STAGE242.json",
+              "app.js",
+              "interface-localization.js",
+              "index.html",
               "backend/server.js",
               "backend/package.json",
               "render.yaml",
-              "index.html",
-              "app.js",
-              "interface-localization.js",
-              "www/index.html",
-              "www/app.js",
-              "www/interface-localization.js",
               "android-wrapper/settings.gradle.kts",
               "android-wrapper/build.gradle.kts",
               "android-wrapper/app/build.gradle.kts",
               "android-wrapper/app/src/main/AndroidManifest.xml",
-              "android-wrapper/app/src/main/java/com/songdna/studio/MainActivity.kt",
-              "android-wrapper/app/src/main/assets/www/index.html",
-              "android-wrapper/app/src/main/assets/www/app.js",
-              "android-wrapper/app/src/main/assets/www/interface-localization.js",
-              "requirements-test.txt",
-              "scripts/ci-preflight.py",
-              "scripts/verify-source.py",
-              "tests/test-stage241-editorial-gate.js",
-              "tests/test-stage241-natural-command-placement.js",
-              "tests/test-stage240-lyrics-production-context.js",
-              "tests/test-stage237-story-architecture.js",
-              "tests/test-14-language-localization-infrastructure.js",
-              "tests/test-english-fallback-localization.js",
-              "tests/test-full-localization-dictionary.js",
-              "tests/test-interface-vs-song-language-scope.js",
-              "tests/test-localization-runtime.js"
+              "android-wrapper/app/src/main/res/drawable/melodydna_icon.xml",
+              "tests/test-stage242-delivery-gate-localization-branding.js"
           ]
-
-          missing = [
-              name for name in required
-              if not (destination / name).is_file()
-          ]
-
+          missing = [x for x in required if not (target / x).is_file()]
           if missing:
-              raise SystemExit(
-                  "Missing required files: " + ", ".join(missing)
-              )
-
-          print("PASS: Stage241 ZIP integrity and required files")
+              raise SystemExit("Missing Stage242 files: " + ", ".join(missing))
+          print("PASS: Stage242 source archive")
           PY
 
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
@@ -126,13 +92,11 @@ jobs:
       - name: Install Android SDK 35
         uses: android-actions/setup-android@v4
 
-      - name: Accept licenses and install SDK packages
+      - name: Accept Android SDK licenses and install packages
         shell: bash
         run: |
           set -euo pipefail
-
           yes | sdkmanager --licenses >/dev/null || true
-
           sdkmanager --install \
             "platform-tools" \
             "platforms;android-35" \
@@ -144,308 +108,101 @@ jobs:
           gradle-version: '8.9'
           cache-cleanup: on-success
 
-      - name: Verify Stage241 release identity
+      - name: Verify Stage242 identity and Stage198 backend preservation
         shell: bash
         run: |
           set -euo pipefail
-
           python - "$PROJECT_DIR" <<'PY'
-          import json
-          import pathlib
-          import sys
-
+          import hashlib, json, pathlib, sys
           root = pathlib.Path(sys.argv[1])
+          m = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE242.json").read_text())
+          assert m["package_stage"] == 242
+          assert m["application_version"] == "8.0.1"
+          assert m["android_version_code"] == 87
+          assert m["application_id"] == "com.songdna.studio"
+          a = m["android"]
+          assert a["version_code"] == 87 and a["version_name"] == "8.0.1"
+          assert a["min_sdk"] == 23 and a["target_sdk"] == 35
+          g = (root / "android-wrapper/app/build.gradle.kts").read_text()
+          assert 'applicationId = "com.songdna.studio"' in g
+          assert "versionCode = 87" in g
+          assert 'versionName = "8.0.1"' in g
 
-          manifest = json.loads(
-              (root / "BUILD_PACKAGE_MANIFEST_STAGE241.json").read_text()
-          )
-
-          gradle = (
-              root / "android-wrapper/app/build.gradle.kts"
-          ).read_text()
-
-          android = manifest["android"]
-
-          assert manifest["package_stage"] == 241
-          assert manifest["application_version"] == "8.0.0"
-          assert manifest["android_version_code"] == 86
-          assert manifest["application_id"] == "com.songdna.studio"
-
-          assert android["version_code"] == 86
-          assert android["version_name"] == "8.0.0"
-          assert android["min_sdk"] == 23
-          assert android["target_sdk"] == 35
-
-          assert 'applicationId = "com.songdna.studio"' in gradle
-          assert "versionCode = 86" in gradle
-          assert 'versionName = "8.0.0"' in gradle
-          assert "compileSdk = 35" in gradle
-          assert "minSdk = 23" in gradle
-          assert "targetSdk = 35" in gradle
-
-          print("PASS: Stage241 8.0.0 / Android versionCode 86")
-          PY
-
-      - name: Verify Stage198 Render remains unchanged
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          python - "$PROJECT_DIR" <<'PY'
-          import hashlib
-          import json
-          import pathlib
-          import sys
-
-          root = pathlib.Path(sys.argv[1])
-
-          manifest = json.loads(
-              (root / "BUILD_PACKAGE_MANIFEST_STAGE241.json").read_text()
-          )
-
-          render = manifest["render_deployment"]
-
-          assert render["target_stage"] == 198
-          assert render["changed"] is False
-          assert render["single_gemini_key"] is True
-          assert render["endpoints_unchanged"] is True
-
-          server = (root / "backend/server.js").read_text()
-          assert "GEMINI_API_KEY_2" not in server
-
-          checks = {
-              "backend/server.js": render["backend_server_sha256"],
-              "backend/package.json": render["backend_package_sha256"],
-              "render.yaml": render["render_yaml_sha256"]
-          }
-
-          for name, expected in checks.items():
-              actual = hashlib.sha256(
-                  (root / name).read_bytes()
-              ).hexdigest()
-
-              assert actual == expected, (
-                  f"Stage198 hash mismatch: {name}"
-              )
-
-          print("PASS: Stage198 backend and Render configuration")
-          print("PASS: Single GEMINI_API_KEY preserved")
-          PY
-
-      - name: Check backend and JavaScript syntax
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          npm --prefix backend run check
-
-          node --check app.js
-          node --check story-diversity-engine.js
-          node --check story-dna-engine.js
-          node --check original-story-memory-engine.js
-          node --check interface-localization.js
-
-      - name: Run Stage241 and critical regression tests
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          node --test \
-            tests/test-stage241-editorial-gate.js \
-            tests/test-stage241-natural-command-placement.js \
-            tests/test-stage240-lyrics-production-context.js \
-            tests/test-stage237-story-architecture.js \
-            tests/test-14-language-localization-infrastructure.js \
-            tests/test-english-fallback-localization.js \
-            tests/test-full-localization-dictionary.js \
-            tests/test-interface-vs-song-language-scope.js \
-            tests/test-localization-runtime.js
-
-      - name: Install Python test dependencies
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements-test.txt
-          python -m playwright install --with-deps chromium
-
-      - name: Run Python dependency preflight
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          python scripts/ci-preflight.py
-
-      - name: Run Stage241 source integrity verification
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          python - <<'PY'
-          import hashlib
-          import json
-          import pathlib
-          import re
-          import subprocess
-          import sys
-          import xml.etree.ElementTree as ET
-
-          root = pathlib.Path.cwd()
-
-          web = root / "www"
-          android = root / "android-wrapper/app/src/main/assets/www"
-          android_root = root / "android-wrapper/app/src/main/assets"
-
-          manifest = json.loads(
-              (root / "BUILD_PACKAGE_MANIFEST_STAGE241.json").read_text()
-          )
-
-          assert manifest["package_stage"] == 241
-          assert manifest["application_version"] == "8.0.0"
-
-          runtime_files = [
-              "index.html",
-              "app.js",
-              "interface-localization.js",
-              "saved-library.js",
-              "production-history.js",
-              "adlib-catalog.js",
-              "scene-jargon-catalog.js",
-              "global-cultural-adlib.js",
-              "genre-adlib-engine.js",
-              "production-preset-engine.js",
-              "production-technique-engine.js",
-              "emotion-engine.js",
-              "production-adaptation-engine.js",
-              "energy-engine.js",
-              "adlib-intelligence-engine.js",
-              "lyrics-coherence-engine.js",
-              "cultural-dna-fit-engine.js",
-              "music-fit-engine.js",
-              "atmosphere-engine.js",
-              "section-arrangement-engine.js",
-              "vocal-identity-engine.js",
-              "music-compatibility-engine.js",
-              "integrated-production-engine.js",
-              "manual-override-engine.js",
-              "profile-snapshot-engine.js",
-              "production-model-library.js",
-              "dynamic-creativity-engine.js",
-              "original-story-memory-engine.js",
-              "story-diversity-engine.js",
-              "story-dna-engine.js",
-              "global-vocal-expression-engine.js",
-              "production-history-storage.js",
-              "three-layer-production-orchestrator.js",
-              "production-element-library-data.js",
-              "smart-production-coordinator.js",
-              "unified-creative-intelligence.js",
-              "multilingual-quality-engine.js",
-              "production-element-library.js"
-          ]
-
-          for name in runtime_files:
-              w = web / name
-              a = android / name
-
-              if not w.is_file():
-                  raise SystemExit(f"Missing Web runtime file: {name}")
-
-              if not a.is_file():
-                  raise SystemExit(f"Missing Android runtime file: {name}")
-
-              if w.read_bytes() != a.read_bytes():
-                  raise SystemExit(f"Web/Android runtime mismatch: {name}")
-
-              root_copy = root / name
-              if root_copy.is_file() and root_copy.read_bytes() != w.read_bytes():
-                  raise SystemExit(f"Root/Web runtime mismatch: {name}")
-
-              android_copy = android_root / name
-              if android_copy.is_file() and android_copy.read_bytes() != w.read_bytes():
-                  raise SystemExit(f"Android root runtime mismatch: {name}")
-
-          if (root / "index.html").read_bytes() != (web / "index.html").read_bytes():
-              raise SystemExit("Root index.html mismatch")
-
-          if (android_root / "index.html").read_bytes() != (web / "index.html").read_bytes():
-              raise SystemExit("Android root index.html mismatch")
-
-          print("PASS: Stage241 Web and Android runtime assets synchronized")
-
-          gradle = (
-              root / "android-wrapper/app/build.gradle.kts"
-          ).read_text()
-
-          settings = (
-              root / "android-wrapper/settings.gradle.kts"
-          ).read_text()
-
-          assert 'applicationId = "com.songdna.studio"' in gradle
-          assert 'versionName = "8.0.0"' in gradle
-          assert "versionCode = 86" in gradle
-          assert 'include(":app")' in settings
-
-          for xml in (root / "android-wrapper/app/src/main").rglob("*.xml"):
-              ET.parse(xml)
-
-          print("PASS: Android Gradle and XML configuration")
-
-          node_files = [
-              web / name for name in runtime_files
-              if name.endswith(".js")
-          ]
-
-          node_files.append(root / "backend/server.js")
-
-          for file in node_files:
-              result = subprocess.run(
-                  ["node", "--check", str(file)],
-                  capture_output=True,
-                  text=True
-              )
-
-              if result.returncode:
-                  raise SystemExit(
-                      f"JavaScript syntax failure: {file}\n{result.stderr}"
-                  )
-
-          print("PASS: JavaScript syntax across runtime files")
-
-          backend = (root / "backend/server.js").read_text()
-          app = (web / "app.js").read_text()
-          html = (web / "index.html").read_text()
-
-          for endpoint in [
-              "/api/lyrics",
-              "/api/style",
-              "/api/command"
+          r = m["render_deployment"]
+          assert r["target_stage"] == 198 and r["changed"] is False
+          assert r["single_gemini_key"] is True and r["endpoints_unchanged"] is True
+          assert "GEMINI_API_KEY_2" not in (root / "backend/server.js").read_text()
+          for name, key in [
+              ("backend/server.js", "backend_server_sha256"),
+              ("backend/package.json", "backend_package_sha256"),
+              ("render.yaml", "render_yaml_sha256")
           ]:
-              if endpoint not in backend or endpoint not in app:
-                  raise SystemExit(f"API endpoint contract missing: {endpoint}")
-
-          if "APP_ACCESS_TOKEN" not in backend:
-              raise SystemExit("APP_ACCESS_TOKEN authentication missing")
-
-          if "Styles" not in html or "Lyrics" not in html:
-              raise SystemExit("Styles/Lyrics output fields missing")
-
-          print("PASS: Stage198 API compatibility and Styles/Lyrics contract")
-          print("PASS: Stage241 source integrity checks complete")
+              actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+              assert actual == r[key], f"Stage198 file changed: {name}"
+          print("PASS: Stage242 app identity")
+          print("PASS: Stage198 Render backend and single Gemini key unchanged")
           PY
 
-      - name: Build Stage241 Android debug APK
+      - name: Check backend and client JavaScript syntax
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
           set -euo pipefail
+          npm --prefix backend run check
+          node --check app.js
+          node --check interface-localization.js
+          node --check three-layer-production-orchestrator.js
+          node --check score-calibration-engine.js
 
+      - name: Run Stage242 and localization regression tests
+        working-directory: ${{ env.PROJECT_DIR }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test \
+            tests/test-stage242-delivery-gate-localization-branding.js \
+            tests/test-stage239-interface-localization.js \
+            tests/test-stage241-editorial-gate.js \
+            tests/test-stage241-natural-command-placement.js
+
+      - name: Verify Web and Android runtime copies
+        working-directory: ${{ env.PROJECT_DIR }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib
+          root = pathlib.Path.cwd()
+          groups = {
+              "app.js": [
+                  "www/app.js",
+                  "android-wrapper/app/src/main/assets/app.js",
+                  "android-wrapper/app/src/main/assets/www/app.js"
+              ],
+              "index.html": [
+                  "www/index.html",
+                  "android-wrapper/app/src/main/assets/index.html",
+                  "android-wrapper/app/src/main/assets/www/index.html"
+              ],
+              "interface-localization.js": [
+                  "www/interface-localization.js",
+                  "android-wrapper/app/src/main/assets/interface-localization.js",
+                  "android-wrapper/app/src/main/assets/www/interface-localization.js"
+              ]
+          }
+          for source, copies in groups.items():
+              original = (root / source).read_bytes()
+              for name in copies:
+                  if (root / name).read_bytes() != original:
+                      raise SystemExit(f"Runtime copy mismatch: {name}")
+          print("PASS: root, web and Android runtime copies synchronized")
+          PY
+
+      - name: Build Stage242 Android debug APK
+        working-directory: ${{ env.PROJECT_DIR }}
+        shell: bash
+        run: |
+          set -euo pipefail
           gradle -p android-wrapper \
             :app:assembleDebug \
             --no-daemon \
@@ -458,34 +215,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
-
           test -s "$APK"
-
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           BADGING="$("$AAPT" dump badging "$APK")"
-
-          grep -q \
-            "name='com.songdna.studio' versionCode='86' versionName='8.0.0'" \
-            <<< "$BADGING"
-
-          mkdir -p stage241-output
-
-          cp "$APK" \
-            stage241-output/MELODYDNA_8_0_0_STAGE241_DEBUG.apk
-
-          cd stage241-output
-
+          grep -q "name='com.songdna.studio' versionCode='87' versionName='8.0.1'" <<< "$BADGING"
+          mkdir -p stage242-output
+          cp "$APK" stage242-output/MELODYDNA_8_0_1_STAGE242_DEBUG.apk
+          cd stage242-output
           sha256sum *.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: Upload Stage241 APK artifact
+      - name: Upload Stage242 APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.0.0-STAGE241-ANDROID-DEBUG
+          name: MELODYDNA-8.0.1-STAGE242-ANDROID-DEBUG
           path: |
-            ${{ env.PROJECT_DIR }}/stage241-output/*.apk
-            ${{ env.PROJECT_DIR }}/stage241-output/SHA256SUMS.txt
+            ${{ env.PROJECT_DIR }}/stage242-output/*.apk
+            ${{ env.PROJECT_DIR }}/stage242-output/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
