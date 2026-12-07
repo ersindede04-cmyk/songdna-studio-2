@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'MELODYDNA_7_94_0_STAGE235_KAYNAK.zip'
+      - 'MELODYDNA_STAGE235_OVERLAY.tar.gz'
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Verify Stage235 and build Android APK
+    name: Reconstruct exact Stage235, verify and build APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -40,10 +40,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Set up Android SDK
+      - name: Set up Android SDK 35
         uses: android-actions/setup-android@v4
 
-      - name: Install Android SDK 35
+      - name: Install Android SDK packages
         shell: bash
         run: |
           set -euo pipefail
@@ -56,43 +56,61 @@ jobs:
           gradle-version: '8.9'
           cache-cleanup: on-success
 
-      - name: Verify and safely extract exact Stage235 source
+      - name: Reconstruct Stage235 from the verified Stage234 base and overlay
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="$GITHUB_WORKSPACE/MELODYDNA_7_94_0_STAGE235_KAYNAK.zip"
-          test -s "$ZIP_FILE"
-          ACTUAL_SHA256="$(sha256sum "$ZIP_FILE" | awk '{print $1}')"
-          EXPECTED_SHA256="9f74e0484deaa20a31fc0efa374ccd6963825b5e7fcac8770e3e2f5d49724a2f"
-          test "$ACTUAL_SHA256" = "$EXPECTED_SHA256"
+          BASE_ZIP="$GITHUB_WORKSPACE/MELODYDNA_7_93_0_STAGE234_KAYNAK-FIX.zip"
+          OVERLAY="$GITHUB_WORKSPACE/MELODYDNA_STAGE235_OVERLAY.tar.gz"
+          test -s "$BASE_ZIP"
+          test -s "$OVERLAY"
+          echo "93ba515420b458f455cba3aa2b07cd77f7bbe356553faef37c9ef0b8e791f7f6  $BASE_ZIP" | sha256sum --check -
+          echo "2e87f8388c64a5da8b144e6b7df948f7e92c1ce3071010416fcd943988f0b29e  $OVERLAY" | sha256sum --check -
           DEST="$RUNNER_TEMP/melodydna-stage235"
           mkdir -p "$DEST"
-          python - "$ZIP_FILE" "$DEST" <<'PY'
-          import sys, zipfile
-          from pathlib import PurePosixPath
-          archive, dest = sys.argv[1:]
-          with zipfile.ZipFile(archive) as z:
-              bad = z.testzip()
-              if bad:
-                  raise SystemExit(f"ZIP integrity error: {bad}")
-              names = z.namelist()
-              root = "MELODYDNA_7_94_0_STAGE235/"
-              if not any(n.startswith(root) for n in names):
-                  raise SystemExit("Stage235 project root missing")
-              for n in names:
-                  p = PurePosixPath(n)
+          python - "$BASE_ZIP" "$OVERLAY" "$DEST" <<'PY'
+          import pathlib, shutil, sys, tarfile, zipfile
+          base, overlay, dest = sys.argv[1:]
+          with zipfile.ZipFile(base) as z:
+              if z.testzip():
+                  raise SystemExit("Stage234 base ZIP integrity failure")
+              for n in z.namelist():
+                  p = pathlib.PurePosixPath(n)
                   if p.is_absolute() or ".." in p.parts:
-                      raise SystemExit(f"Unsafe archive path: {n}")
+                      raise SystemExit(f"Unsafe base ZIP path: {n}")
               z.extractall(dest)
+          old = pathlib.Path(dest) / "MELODYDNA_7_93_0_STAGE234"
+          root = pathlib.Path(dest) / "MELODYDNA_7_94_0_STAGE235"
+          old.rename(root)
+          with tarfile.open(overlay, "r:gz") as t:
+              for m in t.getmembers():
+                  p = pathlib.PurePosixPath(m.name)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Unsafe overlay path: {m.name}")
+              t.extractall(root, filter="data")
+          copy_map = root / "COPY_PATHS.tsv"
+          for line in copy_map.read_text().splitlines():
+              if not line.strip(): continue
+              src, dst = line.split("\t", 1)
+              s, d = root/src, root/dst
+              d.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(s, d)
+          for line in (root / "DELETE_PATHS.txt").read_text().splitlines():
+              if not line.strip(): continue
+              p = root/line
+              if p.exists(): p.unlink()
+          copy_map.unlink()
+          (root / "DELETE_PATHS.txt").unlink()
+          print("PASS: exact Stage235 overlay reconstructed")
           PY
           PROJECT="$DEST/MELODYDNA_7_94_0_STAGE235"
           test -s "$PROJECT/BUILD_MANIFEST.json"
           test -s "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE235.json"
+          test -s "$PROJECT/android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE235.json"
           test -s "$PROJECT/android-wrapper/app/build.gradle.kts"
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
-          echo "Stage235 source ZIP SHA-256 verified: $ACTUAL_SHA256"
 
-      - name: Verify Stage235 identity and Android update compatibility
+      - name: Verify Stage235 release identity and Android upgrade compatibility
         shell: bash
         run: |
           set -euo pipefail
@@ -117,34 +135,33 @@ jobs:
           assert 'versionName = "7.94.0"' in gradle
           assert "versionCode = 80" in gradle
           assert "minSdk = 23" in gradle and "targetSdk = 35" in gradle
-          print("PASS: Stage235 release identity and in-place upgrade compatibility")
+          print("PASS: Stage235 7.94.0 / code 80 / existing applicationId")
           PY
 
-      - name: Verify Stage198 Render backend remains unchanged
+      - name: Verify exact Stage198 Render backend and configuration
         shell: bash
         run: |
           set -euo pipefail
           python - "$PROJECT_DIR" <<'PY'
-          import hashlib, json, pathlib, sys, zipfile
+          import hashlib, json, pathlib, sys
           root = pathlib.Path(sys.argv[1])
           info = json.loads((root/"BUILD_PACKAGE_MANIFEST_STAGE235.json").read_text())["render_deployment"]
           assert info["target_stage"] == 198 and info["changed"] is False
           assert info["source_archive"] == "SONGDNA_SMART_STUDIO_7_6_8_STAGE198_KAYNAK-STABLE.zip"
-          files = {
-            "archive_sha256": root/info["source_archive"],
-            "backend_server_sha256": root/"backend/server.js",
-            "backend_package_sha256": root/"backend/package.json",
-            "render_yaml_sha256": root/"render.yaml",
-          }
-          for key, path in files.items():
-              assert hashlib.sha256(path.read_bytes()).hexdigest() == info[key], key
-          assert "GEMINI_API_KEY_2" not in (root/"backend/server.js").read_text()
-          assert info["single_gemini_key"] is True
-          assert info["endpoints_unchanged"] is True
-          print("PASS: exact Stage198 Render archive/backend/configuration retained")
+          for key, rel in {
+              "archive_sha256": info["source_archive"],
+              "backend_server_sha256": "backend/server.js",
+              "backend_package_sha256": "backend/package.json",
+              "render_yaml_sha256": "render.yaml",
+          }.items():
+              assert hashlib.sha256((root/rel).read_bytes()).hexdigest() == info[key], key
+          server = (root/"backend/server.js").read_text()
+          assert "GEMINI_API_KEY_2" not in server
+          assert info["single_gemini_key"] is True and info["endpoints_unchanged"] is True
+          print("PASS: Stage198 Render backend remains unchanged")
           PY
 
-      - name: Check backend and application JavaScript
+      - name: Check backend and application JavaScript syntax
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -155,7 +172,7 @@ jobs:
           node --check production-preset-engine.js
           node --check lyrics-coherence-engine.js
 
-      - name: Run all Node.js regression tests
+      - name: Run Node.js regression suite
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -163,7 +180,7 @@ jobs:
           node --test tests/*.js
           while IFS= read -r f; do node "$f"; done < <(find scripts -maxdepth 1 -type f -name 'test-*.js' | sort)
 
-      - name: Install Playwright browser dependencies
+      - name: Install Python and Playwright test dependencies
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -172,7 +189,7 @@ jobs:
           python -m pip install -r requirements-test.txt
           python -m playwright install --with-deps chromium
 
-      - name: Run source and Python browser regressions
+      - name: Run source verification and Python browser regressions
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -188,7 +205,7 @@ jobs:
           set -euo pipefail
           gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
 
-      - name: Verify APK and create checksum
+      - name: Verify APK and generate SHA-256
         working-directory: ${{ env.PROJECT_DIR }}
         shell: bash
         run: |
@@ -200,7 +217,7 @@ jobs:
           (cd stage235-output && sha256sum *.apk > SHA256SUMS.txt)
           cat stage235-output/SHA256SUMS.txt
 
-      - name: Publish Stage235 APK artifact
+      - name: Upload Stage235 Android APK
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-7.94.0-STAGE235-ANDROID-DEBUG
