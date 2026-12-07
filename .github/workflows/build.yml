@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
 
           ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_6_STAGE247_FINAL_SOURCE.zip"
-          EXPECTED="140f66c8a2c61ed89db8d54ac30116e3604054aa57de3e1040a1b6f7ac19378f"
+          EXPECTED="94d65432b759e98168af0dd9787e587f05726cef9071f3c2be26780cc6d0da2a"
 
           if [[ ! -s "$ZIP" ]]; then
             echo "::error::Stage247 source ZIP missing."
