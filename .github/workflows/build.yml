@@ -8,7 +8,6 @@ on:
       - main
     paths:
       - "MELODYDNA_8_0_6_STAGE247_FINAL_SOURCE.zip"
-      - "MELODYDNA_8_0_6_STAGE247_FINAL_SOURCE.sha256"
       - ".github/workflows/build.yml"
 
 permissions:
@@ -33,18 +32,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_6_STAGE247_FINAL_SOURCE.zip"
-          SUM="$GITHUB_WORKSPACE/MELODYDNA_8_0_6_STAGE247_FINAL_SOURCE.sha256"
+          EXPECTED="140f66c8a2c61ed89db8d54ac30116e3604054aa57de3e1040a1b6f7ac19378f"
 
-          test -s "$ZIP"
-          test -s "$SUM"
+          if [[ ! -s "$ZIP" ]]; then
+            echo "::error::Stage247 source ZIP missing."
+            exit 1
+          fi
 
-          EXPECTED="$(awk 'NR==1 {print $1}' "$SUM")"
           ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
 
           echo "Expected SHA-256: $EXPECTED"
           echo "Actual SHA-256: $ACTUAL"
-          test "$ACTUAL" = "$EXPECTED"
+
+          if [[ "$ACTUAL" != "$EXPECTED" ]]; then
+            echo "::error::SHA-256 mismatch."
+            exit 1
+          fi
+
           unzip -t "$ZIP"
           echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
 
@@ -64,16 +70,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Python test dependencies
-        run: |
-          set -euo pipefail
-          python -m pip install --upgrade pip
-          python -m pip install -r "$GITHUB_WORKSPACE/requirements-test.txt"
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
       - name: Install Android SDK packages
+        shell: bash
         run: |
           set -euo pipefail
           yes | sdkmanager --licenses >/dev/null || true
@@ -87,9 +88,11 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Extract Stage247 source
+      - name: Extract Stage247 source safely
+        shell: bash
         run: |
           set -euo pipefail
+
           PROJECT="$RUNNER_TEMP/stage247"
           mkdir -p "$PROJECT"
 
@@ -99,10 +102,11 @@ jobs:
           import zipfile
 
           archive, destination = map(pathlib.Path, sys.argv[1:])
+
           with zipfile.ZipFile(archive) as z:
               bad_member = z.testzip()
               if bad_member:
-                  raise SystemExit(f"ZIP CRC validation failed: {bad_member}")
+                  raise SystemExit(f"ZIP CRC error: {bad_member}")
 
               for name in z.namelist():
                   path = pathlib.PurePosixPath(name)
@@ -110,28 +114,35 @@ jobs:
                       raise SystemExit(f"Unsafe archive path: {name}")
 
               z.extractall(destination)
+
+          print("PASS: ZIP integrity verified.")
           PY
 
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
 
-      - name: Verify Stage247 manifests and Stage198 Render pin
+      - name: Verify Stage247 release identity and Stage198 Render pin
+        shell: bash
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
           python scripts/verify-stage247-release.py
 
-      - name: Check JavaScript and backend
+      - name: Check JavaScript and backend syntax
+        shell: bash
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
+
           node --check app.js
           node --check backend/server.js
           npm --prefix backend run check
 
       - name: Run Stage247 regression tests
+        shell: bash
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
+
           node --test \
             tests/test-stage247-release-integrity.js \
             tests/test-stage246-production-editorial-simplification.js \
@@ -151,38 +162,53 @@ jobs:
             tests/test-lyricmind-full-song-rewrite.js
 
       - name: Run Python CI preflight
+        shell: bash
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
           python scripts/ci-preflight.py
 
-      - name: Build Stage247 Android Debug APK
+      - name: Build clean Stage247 Android Debug APK
+        shell: bash
         run: |
           set -euo pipefail
+
           cd "$PROJECT_DIR/android-wrapper"
+
           gradle clean :app:assembleDebug \
             --no-daemon \
             --no-build-cache \
             --max-workers=2 \
             --stacktrace
 
-      - name: Verify APK identity and generate checksums
+      - name: Verify APK identity and generate SHA-256
+        id: apk
         env:
           SOURCE_SHA256: ${{ steps.source.outputs.source_sha256 }}
+        shell: bash
         run: |
           set -euo pipefail
+
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
-          test -s "$APK"
+
+          if [[ ! -s "$APK" ]]; then
+            echo "::error::APK was not generated."
+            exit 1
+          fi
 
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+
           echo "$BADGING"
+
           echo "$BADGING" | grep -Fq "name='com.songdna.studio' versionCode='92' versionName='8.0.6'"
 
           OUT="$RUNNER_TEMP/stage247-output"
           mkdir -p "$OUT"
+
           cp "$APK" "$OUT/MELODYDNA_8_0_6_STAGE247_DEBUG.apk"
 
           cd "$OUT"
+
           sha256sum MELODYDNA_8_0_6_STAGE247_DEBUG.apk > SHA256SUMS.txt
 
           {
@@ -195,7 +221,9 @@ jobs:
             cat SHA256SUMS.txt
           } > BUILD_INFO.txt
 
-      - name: Upload Stage247 APK
+          cat BUILD_INFO.txt
+
+      - name: Upload Stage247 APK and verification files
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.0.6-STAGE247-ANDROID-DEBUG
