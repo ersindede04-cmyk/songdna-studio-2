@@ -5,6 +5,10 @@ on:
   push:
     paths:
       - 'MELODYDNA_STAGE235_OVERLAY.tar.gz'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'MELODYDNA_STAGE235_OVERLAY.tar.gz'
 
 permissions:
   contents: read
