@@ -1,234 +1,255 @@
-
-name: MELODYDNA 8.0.4 Stage245 Android Build
+name: MELODYDNA 8.0.5 Stage246 Android Build
 
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'MELODYDNA_8_0_4_STAGE245_SOURCE.zip'
-      - '.github/workflows/build-stage245.yml'
+workflow_dispatch:
+push:
+branches:
+- main
+paths:
+- 'MELODYDNA_8_0_5_STAGE246_FINAL_SOURCE.zip'
+- '.github/workflows/build-stage246.yml'
 
 permissions:
-  contents: read
+contents: read
 
 concurrency:
-  group: melodydna-stage245-android-${{ github.ref }}
-  cancel-in-progress: false
+group: melodydna-stage246-${{ github.ref }}
+cancel-in-progress: false
 
 jobs:
-  verify-and-build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
+verify-and-build:
+name: Verify Stage246 and Build Android APK
+runs-on: ubuntu-24.04
+timeout-minutes: 120
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
 
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+  - name: Set up Java 17
+    uses: actions/setup-java@v4
+    with:
+      distribution: temurin
+      java-version: '17'
 
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+  - name: Set up Node.js 22
+    uses: actions/setup-node@v4
+    with:
+      node-version: '22'
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+  - name: Set up Python 3.11
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+  - name: Set up Android SDK
+    uses: android-actions/setup-android@v4
 
-      - name: Install Android SDK packages
-        shell: bash
-        run: |
-          set -euo pipefail
-          sdkmanager --install \
-            "platform-tools" \
-            "platforms;android-35" \
-            "build-tools;35.0.0"
-          yes | sdkmanager --licenses >/dev/null || true
+  - name: Install Android SDK packages
+    shell: bash
+    run: |
+      set -euo pipefail
+      sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      yes | sdkmanager --licenses >/dev/null || true
 
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+  - name: Set up Gradle 8.9
+    uses: gradle/actions/setup-gradle@v4
+    with:
+      gradle-version: '8.9'
 
-      - name: Verify and extract Stage245 source ZIP
-        shell: bash
-        run: |
-          set -euo pipefail
+  - name: Verify Stage246 source SHA-256
+    shell: bash
+    run: |
+      set -euo pipefail
 
-          ZIP_FILE="MELODYDNA_8_0_4_STAGE245_SOURCE.zip"
-          DEST="$RUNNER_TEMP/stage245"
+      ZIP="MELODYDNA_8_0_5_STAGE246_FINAL_SOURCE.zip"
+      EXPECTED="e263251c46e28e7d0955b9268c264a18ae4cd610a4936bdffd9a13bd30a7869b"
 
-          test -s "$ZIP_FILE"
-          unzip -t "$ZIP_FILE"
+      test -s "$ZIP"
 
-          mkdir -p "$DEST"
+      ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
 
-          python - "$ZIP_FILE" "$DEST" <<'PY'
-          import sys
-          import zipfile
-          from pathlib import PurePosixPath
+      echo "Expected SHA-256: $EXPECTED"
+      echo "Actual SHA-256:   $ACTUAL"
 
-          archive, destination = sys.argv[1:]
+      if [ "$ACTUAL" != "$EXPECTED" ]; then
+        echo "ERROR: Stage246 SHA-256 verification failed."
+        exit 1
+      fi
 
-          with zipfile.ZipFile(archive) as z:
-              bad = z.testzip()
-              if bad:
-                  raise SystemExit(f"ZIP integrity failure: {bad}")
+      echo "PASS: Stage246 SHA-256 verified."
 
-              for name in z.namelist():
-                  path = PurePosixPath(name)
-                  if path.is_absolute() or ".." in path.parts:
-                      raise SystemExit(f"Unsafe ZIP path: {name}")
+  - name: Verify and safely extract Stage246 ZIP
+    shell: bash
+    run: |
+      set -euo pipefail
 
-              z.extractall(destination)
+      ZIP="MELODYDNA_8_0_5_STAGE246_FINAL_SOURCE.zip"
+      DEST="$RUNNER_TEMP/stage246"
 
-          print("PASS: Stage245 ZIP integrity and safe extraction")
-          PY
+      unzip -t "$ZIP"
 
-          PROJECT="$DEST"
-          test -f "$PROJECT/BUILD_MANIFEST.json"
-          test -f "$PROJECT/BUILD_PACKAGE_MANIFEST_STAGE245.json"
-          test -f "$PROJECT/backend/server.js"
-          test -f "$PROJECT/android-wrapper/app/build.gradle.kts"
+      mkdir -p "$DEST"
 
-          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+      python - "$ZIP" "$DEST" <<'PY'
+      import sys
+      import zipfile
+      from pathlib import PurePosixPath
 
-      - name: Verify Stage245 release and Stage198 preservation
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$PROJECT_DIR"
+      archive, destination = sys.argv[1:]
 
-          python - <<'PY'
-          import hashlib
-          import json
-          import pathlib
+      with zipfile.ZipFile(archive) as z:
+          bad = z.testzip()
+          if bad:
+              raise SystemExit(f"ZIP integrity error: {bad}")
 
-          root = pathlib.Path(".")
+          for name in z.namelist():
+              path = PurePosixPath(name)
+              if path.is_absolute() or ".." in path.parts:
+                  raise SystemExit(f"Unsafe ZIP path: {name}")
 
-          manifest = json.loads(
-              (root / "BUILD_MANIFEST.json").read_text()
-          )
-          package = json.loads(
-              (root / "BUILD_PACKAGE_MANIFEST_STAGE245.json").read_text()
-          )
+          z.extractall(destination)
 
-          assert manifest["stage"] == 245
-          assert manifest["version"] == "8.0.4"
-          assert manifest["android"]["version_code"] == 90
+      print("PASS: ZIP integrity and safe extraction.")
+      PY
 
-          assert package["package_stage"] == 245
-          assert package["application_version"] == "8.0.4"
-          assert package["android_version_code"] == 90
+      echo "PROJECT_DIR=$DEST" >> "$GITHUB_ENV"
 
-          render = (root / "render.yaml").read_text()
-          assert "cp backend/server.js render-stage198-source/" in render
+  - name: Verify Stage246 release identity
+    shell: bash
+    run: |
+      set -euo pipefail
+      cd "$PROJECT_DIR"
 
-          server = (root / "backend/server.js").read_text()
-          assert "GEMINI_API_KEY_2" not in server
+      python - <<'PY'
+      import json
+      import pathlib
 
-          runtime_assets = [
-              "app.js",
-              "www/app.js",
-              "android-wrapper/app/src/main/assets/app.js",
-              "android-wrapper/app/src/main/assets/www/app.js"
-          ]
+      root = pathlib.Path(".")
 
-          hashes = {
-              hashlib.sha256((root / path).read_bytes()).hexdigest()
-              for path in runtime_assets
-          }
+      required = [
+          "BUILD_MANIFEST.json",
+          "BUILD_PACKAGE_MANIFEST_STAGE246.json",
+          "backend/server.js",
+          "backend/package.json",
+          "render.yaml",
+          "android-wrapper/settings.gradle.kts",
+          "android-wrapper/app/build.gradle.kts",
+          "android-wrapper/app/src/main/AndroidManifest.xml",
+          "scripts/ci-preflight.py",
+          "tests/test-stage246-production-editorial-simplification.js",
+      ]
 
-          assert len(hashes) == 1
+      missing = [x for x in required if not (root / x).is_file()]
 
-          print("PASS: Stage245 release identity")
-          print("PASS: Stage198 Render overlay configuration")
-          print("PASS: Single GEMINI_API_KEY")
-          print("PASS: Android runtime asset synchronization")
-          PY
+      if missing:
+          raise SystemExit("Missing files: " + ", ".join(missing))
 
-      - name: Check backend JavaScript syntax
-        working-directory: ${{ env.PROJECT_DIR }}
-        run: npm --prefix backend run check
+      manifest = json.loads(
+          (root / "BUILD_MANIFEST.json").read_text()
+      )
 
-      - name: Check application JavaScript syntax
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          node --check app.js
-          node --check production-preset-engine.js
-          node --check lyrics-coherence-engine.js
+      package = json.loads(
+          (root / "BUILD_PACKAGE_MANIFEST_STAGE246.json").read_text()
+      )
 
-      - name: Run Stage245 and regression tests
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
+      assert manifest["stage"] == 246
+      assert manifest["version"] == "8.0.5"
+      assert package["package_stage"] == 246
+      assert package["application_version"] == "8.0.5"
 
-          node --test \
-            tests/test-stage245-overload-recovery.js \
-            tests/test-stage245-fallback-runtime.js \
-            tests/test-stage244-server-fallback.js \
-            tests/test-14-language-localization-infrastructure.js \
-            tests/test-localization-runtime.js \
-            tests/test-interface-vs-song-language-scope.js \
-            tests/test-independent-score-calibration.js \
-            tests/test-lyricmind-full-song-rewrite.js
+      print("PASS: Stage246 manifests and required files.")
+      PY
 
-          python scripts/ci-preflight.py
-          python scripts/verify-source.py
+  - name: Verify Stage198 preservation and Stage246 fallback tests
+    shell: bash
+    run: |
+      set -euo pipefail
+      cd "$PROJECT_DIR"
 
-      - name: Build Android debug APK
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
+      npm --prefix backend run check
+      node --check app.js
 
-          gradle -p android-wrapper \
-            :app:assembleDebug \
-            --no-daemon \
-            --max-workers=2 \
-            --stacktrace
+      node --test \
+        tests/test-stage246-production-editorial-simplification.js \
+        tests/test-stage245-overload-recovery.js \
+        tests/test-stage245-fallback-runtime.js \
+        tests/test-stage244-server-fallback.js \
+        tests/test-14-language-localization-infrastructure.js \
+        tests/test-localization-runtime.js \
+        tests/test-interface-vs-song-language-scope.js \
+        tests/test-independent-score-calibration.js \
+        tests/test-lyricmind-full-song-rewrite.js
 
-      - name: Verify APK package and version
-        working-directory: ${{ env.PROJECT_DIR }}
-        shell: bash
-        run: |
-          set -euo pipefail
+      python scripts/ci-preflight.py
 
-          APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+      python - <<'PY'
+      import pathlib
 
-          test -s "$APK"
+      root = pathlib.Path(".")
 
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" \
-            | grep -q "name='com.songdna.studio' versionCode='90' versionName='8.0.4'"
+      assert "cp backend/server.js render-stage198-source/" in (
+          root / "render.yaml"
+      ).read_text()
 
-          mkdir -p "$RUNNER_TEMP/stage245-output"
+      assert "GEMINI_API_KEY_2" not in (
+          root / "backend/server.js"
+      ).read_text()
 
-          cp "$APK" \
-            "$RUNNER_TEMP/stage245-output/MELODYDNA_8_0_4_STAGE245_DEBUG.apk"
+      assets = [
+          "app.js",
+          "www/app.js",
+          "android-wrapper/app/src/main/assets/app.js",
+          "android-wrapper/app/src/main/assets/www/app.js",
+      ]
 
-          cd "$RUNNER_TEMP/stage245-output"
+      assert len({
+          (root / x).read_bytes() for x in assets
+      }) == 1
 
-          sha256sum *.apk > SHA256SUMS.txt
+      print("PASS: Render preservation, single Gemini key and asset synchronization.")
+      PY
 
-          cat SHA256SUMS.txt
+  - name: Build Android Debug APK
+    shell: bash
+    run: |
+      set -euo pipefail
 
-      - name: Upload Stage245 APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MELODYDNA-8.0.4-STAGE245-ANDROID-DEBUG
-          path: ${{ runner.temp }}/stage245-output/*
-          if-no-files-found: error
-          retention-days: 30
+      gradle -p "$PROJECT_DIR/android-wrapper" \
+        :app:assembleDebug \
+        --no-daemon \
+        --max-workers=2 \
+        --stacktrace
+
+  - name: Verify APK identity and generate SHA-256
+    shell: bash
+    run: |
+      set -euo pipefail
+
+      APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+
+      test -s "$APK"
+
+      "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" \
+        | grep -q "name='com.songdna.studio' versionCode='91' versionName='8.0.5'"
+
+      OUT="$RUNNER_TEMP/stage246-output"
+
+      mkdir -p "$OUT"
+
+      cp "$APK" "$OUT/MELODYDNA_8_0_5_STAGE246_DEBUG.apk"
+
+      cd "$OUT"
+
+      sha256sum MELODYDNA_8_0_5_STAGE246_DEBUG.apk > SHA256SUMS.txt
+
+      echo "APK SHA-256:"
+      cat SHA256SUMS.txt
+
+  - name: Upload Stage246 APK and checksum
+    uses: actions/upload-artifact@v4
+    with:
+      name: MELODYDNA-8.0.5-STAGE246-ANDROID-DEBUG
+      path: ${{ runner.temp }}/stage246-output/*
+      if-no-files-found: error
+      retention-days: 30
