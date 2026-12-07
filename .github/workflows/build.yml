@@ -51,7 +51,17 @@ jobs:
             exit 1
           fi
 
-          unzip -t "$ZIP"
+          # Rebuild the archive index because the uploaded ZIP has bad local-header offsets.
+          REPAIRED="$RUNNER_TEMP/MELODYDNA_8_0_6_STAGE247_REPAIRED.zip"
+          zip -FF "$ZIP" --out "$REPAIRED"
+
+          if [[ ! -s "$REPAIRED" ]]; then
+            echo "::error::ZIP repair did not produce an archive."
+            exit 1
+          fi
+
+          unzip -t "$REPAIRED"
+          echo "STAGE247_ZIP=$REPAIRED" >> "$GITHUB_ENV"
           echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
 
       - name: Set up Java 17
@@ -96,7 +106,7 @@ jobs:
           PROJECT="$RUNNER_TEMP/stage247"
           mkdir -p "$PROJECT"
 
-          python - "$GITHUB_WORKSPACE/MELODYDNA_8_0_6_STAGE247_FINAL_SOURCE.zip" "$PROJECT" <<'PY'
+          python - "$STAGE247_ZIP" "$PROJECT" <<'PY'
           import pathlib
           import sys
           import zipfile
