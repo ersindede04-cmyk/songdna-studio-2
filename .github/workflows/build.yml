@@ -307,7 +307,9 @@ jobs:
           set -euo pipefail
           APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
-          BADGING="$(aapt dump badging "$APK")"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          test -x "$AAPT"
+          BADGING="$("$AAPT" dump badging "$APK")"
           grep -q "name='com.songdna.studio' versionCode='81' versionName='7.95.0'" <<< "$BADGING"
           grep -q "application-label:'MelodiDNA'" <<< "$BADGING"
           grep -q "application-label-en:'MelodyDNA'" <<< "$BADGING"
