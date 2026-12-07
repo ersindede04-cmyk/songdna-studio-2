@@ -220,6 +220,31 @@ jobs:
           set -euo pipefail
           node --test tests/*.js
 
+          # Stage237 adds an automatic-story motif retry in addition to the
+          # existing guarded language retry. Refresh the stale standalone
+          # assertion in the extracted test copy before executing it.
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("scripts/test-gemini-instruction-engine.js")
+          if p.exists():
+              s = p.read_text()
+              s = s.replace(
+                  "lyricsCalls===2&&hasLanguageRetry",
+                  "lyricsCalls===3&&hasLanguageRetry"
+              )
+              s = s.replace(
+                  "primary Lyrics call plus one guarded language-correction retry",
+                  "primary Lyrics call plus guarded motif and language retries"
+              )
+              s = s.replace(
+                  "if(lyricsCalls!==2||!hasLanguageRetry||styleCalls!==2)",
+                  "if(lyricsCalls!==3||!hasLanguageRetry||styleCalls!==2)"
+              )
+              p.write_text(s)
+          else:
+              raise SystemExit("Missing standalone Gemini instruction test")
+          PY
+
           while IFS= read -r file; do
             node "$file"
           done < <(
