@@ -8,6 +8,7 @@ on:
       - main
     paths:
       - "MELODYDNA_8_0_6_STAGE247_FINAL_SOURCE.zip"
+      - "SONGDNA_STAGE198_RENDER_UPLOAD.zip"
       - ".github/workflows/build.yml"
 
 permissions:
@@ -47,20 +48,21 @@ jobs:
           echo "Actual SHA-256: $ACTUAL"
 
           if [[ "$ACTUAL" != "$EXPECTED" ]]; then
-            echo "::error::SHA-256 mismatch."
+            echo "::error::Stage247 SHA-256 mismatch."
             exit 1
           fi
 
-          # Rebuild the archive index because the uploaded ZIP has bad local-header offsets.
           REPAIRED="$RUNNER_TEMP/MELODYDNA_8_0_6_STAGE247_REPAIRED.zip"
+
           zip -FF "$ZIP" --out "$REPAIRED"
 
           if [[ ! -s "$REPAIRED" ]]; then
-            echo "::error::ZIP repair did not produce an archive."
+            echo "::error::ZIP repair failed."
             exit 1
           fi
 
           unzip -t "$REPAIRED"
+
           echo "STAGE247_ZIP=$REPAIRED" >> "$GITHUB_ENV"
           echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
 
@@ -88,6 +90,7 @@ jobs:
         run: |
           set -euo pipefail
           yes | sdkmanager --licenses >/dev/null || true
+
           sdkmanager --install \
             "platform-tools" \
             "platforms;android-35" \
@@ -129,6 +132,26 @@ jobs:
           PY
 
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+
+      # STAGE198 DOSYA YOLU DÜZELTMESİ
+      - name: Prepare Stage198 Render reference archive
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SOURCE="$GITHUB_WORKSPACE/SONGDNA_STAGE198_RENDER_UPLOAD.zip"
+          TARGET="$PROJECT_DIR/SONGDNA_SMART_STUDIO_7_6_8_STAGE198_KAYNAK-STABLE.zip"
+
+          if [[ ! -s "$SOURCE" ]]; then
+            echo "::error::Stage198 Render reference archive missing."
+            exit 1
+          fi
+
+          cp "$SOURCE" "$TARGET"
+
+          echo "Stage198 reference archive prepared."
+          echo "Reference SHA-256:"
+          sha256sum "$TARGET"
 
       - name: Verify Stage247 release identity and Stage198 Render pin
         shell: bash
@@ -206,6 +229,7 @@ jobs:
             exit 1
           fi
 
+          BADGING="$ANDROID_HOME/build-tools/35.0.0/aapt" 
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
 
           echo "$BADGING"
