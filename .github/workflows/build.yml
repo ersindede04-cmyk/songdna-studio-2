@@ -220,29 +220,39 @@ jobs:
           set -euo pipefail
           node --test tests/*.js
 
-          # Stage237 adds an automatic-story motif retry in addition to the
-          # existing guarded language retry. Refresh the stale standalone
-          # assertion in the extracted test copy before executing it.
+          # Update legacy standalone contract assertions to the Stage237
+          # source identity and the additional guarded motif-repair request.
           python - <<'PY'
           from pathlib import Path
+
           p = Path("scripts/test-gemini-instruction-engine.js")
-          if p.exists():
-              s = p.read_text()
-              s = s.replace(
-                  "lyricsCalls===2&&hasLanguageRetry",
-                  "lyricsCalls===3&&hasLanguageRetry"
-              )
-              s = s.replace(
-                  "primary Lyrics call plus one guarded language-correction retry",
-                  "primary Lyrics call plus guarded motif and language retries"
-              )
-              s = s.replace(
-                  "if(lyricsCalls!==2||!hasLanguageRetry||styleCalls!==2)",
-                  "if(lyricsCalls!==3||!hasLanguageRetry||styleCalls!==2)"
-              )
-              p.write_text(s)
-          else:
-              raise SystemExit("Missing standalone Gemini instruction test")
+          s = p.read_text()
+          s = s.replace("lyricsCalls===2&&hasLanguageRetry", "lyricsCalls===3&&hasLanguageRetry")
+          s = s.replace(
+              "primary Lyrics call plus one guarded language-correction retry",
+              "primary Lyrics call plus guarded motif and language retries"
+          )
+          s = s.replace(
+              "if(lyricsCalls!==2||!hasLanguageRetry||styleCalls!==2)",
+              "if(lyricsCalls!==3||!hasLanguageRetry||styleCalls!==2)"
+          )
+          p.write_text(s)
+
+          p = Path("scripts/test-stage29-client-api-contract.js")
+          s = p.read_text()
+          s = s.replace(
+              "(app.match(/postGemini\\('\\/api\\/lyrics'/g) || []).length === 2 && app.includes('MANDATORY LANGUAGE REPAIR')",
+              "(app.match(/postGemini\\('\\/api\\/lyrics'/g) || []).length === 3 && app.includes('MANDATORY LANGUAGE REPAIR') && app.includes('MANDATORY AUTOMATIC-STORY MOTIF REPAIR')"
+          )
+          s = s.replace(
+              "manifest.version === '7.95.0' && manifest.stage === 236 && manifest.android.version_code === 81",
+              "manifest.version === '7.96.0' && manifest.stage === 237 && manifest.android.version_code === 82"
+          )
+          s = s.replace(
+              "manifest is 7.95.0 Stage236 / Android code 80 with Stage198 backend pin",
+              "manifest is 7.96.0 Stage237 / Android code 82 with Stage198 backend pin"
+          )
+          p.write_text(s)
           PY
 
           while IFS= read -r file; do
