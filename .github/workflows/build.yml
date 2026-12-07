@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: melodydna-stage246-\${{ github.ref }}
+  group: melodydna-stage246-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -206,7 +206,7 @@ jobs:
       - name: Verify APK identity and generate SHA-256
         shell: bash
         env:
-          SOURCE_SHA256: \${{ steps.source.outputs.source_sha256 }}
+          SOURCE_SHA256: ${{ steps.source.outputs.source_sha256 }}
         run: |
           set -euo pipefail
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
@@ -238,8 +238,8 @@ jobs:
         with:
           name: MELODYDNA-8.0.5-STAGE246-ANDROID-DEBUG
           path: |
-            \${{ runner.temp }}/stage246-output/MELODYDNA_8_0_5_STAGE246_DEBUG.apk
-            \${{ runner.temp }}/stage246-output/SHA256SUMS.txt
-            \${{ runner.temp }}/stage246-output/BUILD_INFO.txt
+            ${{ runner.temp }}/stage246-output/MELODYDNA_8_0_5_STAGE246_DEBUG.apk
+            ${{ runner.temp }}/stage246-output/SHA256SUMS.txt
+            ${{ runner.temp }}/stage246-output/BUILD_INFO.txt
           if-no-files-found: error
           retention-days: 30
