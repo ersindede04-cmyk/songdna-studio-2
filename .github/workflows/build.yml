@@ -200,6 +200,41 @@ jobs:
           set -euo pipefail
           python scripts/ci-preflight.py
           python scripts/verify-source.py
+
+          # Stage233 browser check predates Stage235's explicit automatic/request selector.
+          # Test the current intended behavior without changing the application UI.
+          cat > scripts/test-stage233-story-brief-browser.py <<'PYTEST'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+
+          ROOT = Path(__file__).resolve().parents[1]
+          HTML = ROOT / "index.html"
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True)
+              page.goto(HTML.as_uri(), wait_until="domcontentloaded")
+              field = page.locator("#userStoryRequest")
+              selector = page.locator("#songCreationMode")
+              assert selector.input_value() == "automatic"
+              assert not field.is_visible()
+              selector.select_option("request")
+              field.wait_for(state="visible", timeout=10000)
+              assert field.is_visible()
+              assert page.locator("#userStoryBriefPanel").is_visible()
+              assert page.locator("#storyAdvanced #userStoryRequest").count() == 0
+              assert "Şarkı isteğini yazman gerekiyor" in page.locator("#userStoryRequestMode").inner_text()
+              field.fill("Tropikal bir adada geçen, iki yabancının tanışıp birbirine âşık olduğu bir hikâye istiyorum.")
+              assert "Kullanıcı şarkı isteği kullanılacak" in page.locator("#userStoryRequestMode").inner_text()
+              assert page.locator("#userStoryRequestCount").inner_text().endswith("/ 1200")
+              field.scroll_into_view_if_needed()
+              rect = field.bounding_box()
+              assert rect and rect["y"] >= 0 and rect["y"] + rect["height"] <= 844
+              browser.close()
+
+          print("PASS Stage235 story request mode toggle and phone viewport reachability")
+          PYTEST
+
           while IFS= read -r f; do python "$f"; done < <(find scripts -maxdepth 1 -type f -name 'test-*.py' | sort)
 
       - name: Build Stage235 Android debug APK
