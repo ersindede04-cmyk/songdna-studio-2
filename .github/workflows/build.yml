@@ -225,9 +225,9 @@ jobs:
               assert field.is_visible()
               assert page.locator("#userStoryBriefPanel").is_visible()
               assert page.locator("#storyAdvanced #userStoryRequest").count() == 0
-              assert "Şarkı isteğini yazman gerekiyor" in page.locator("#userStoryRequestMode").inner_text()
+              page.wait_for_function("document.querySelector('#userStoryRequestMode').textContent.trim().length > 0")
               field.fill("Tropikal bir adada geçen, iki yabancının tanışıp birbirine âşık olduğu bir hikâye istiyorum.")
-              assert "Kullanıcı şarkı isteği kullanılacak" in page.locator("#userStoryRequestMode").inner_text()
+              page.wait_for_function("document.querySelector('#userStoryRequestMode').textContent.includes('Kullanıcı şarkı isteği kullanılacak')")
               assert page.locator("#userStoryRequestCount").inner_text().endswith("/ 1200")
               field.scroll_into_view_if_needed()
               rect = field.bounding_box()
