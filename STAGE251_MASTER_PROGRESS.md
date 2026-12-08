@@ -47,8 +47,8 @@ Bu CI sonucu Stage250 debug APK'sının üretildiğini kanıtlar; fiziksel cihaz
 ## Açık görevler — öncelik sırası
 
 1. Hakkında ekranındaki sürüm/aşama satırını Stage251 için düzeltmek: İngilizce arayüzde `Stage 251`, Türkçe arayüzde `Aşama 251` gösterilmeli. Aşama etiketi seçili arayüz diline bağlı olmalı; aşama numarası eski sabit `243` değerinden veya başka eski sürüm metninden alınmamalı. Sürüm adı (`8.0.x`) ile aşama numarası ayrı alanlar olarak yönetilmeli. Mevcut ekran görüntüsünde `8.0.2 · Aşama 243` görünüyor; bu görüntü mevcut Stage251 build kanıtı değil, kullanıcı tarafından bildirilen düzeltme gereksiniminin kanıtıdır.
-2. Stage250 kaynak ZIP'ini güvenli biçimde çalışma alanına çıkarıp gerçek kaynak dosyalarını denetlemek. ZIP'in kendisi main dalında bulunuyor; Stage250 geliştirme dalında kaynak dosyalar ayrı ayrı bulunmuyor.
-2. Ad-lib `function`, `placement`, `caution` ve katalog açıklamalarının 13 hedef dilde anlamsal yerelleştirmesini tamamlamak. Kültürel ifadeler, özel isimler, geleneksel terimler ve kaynak örnekleri korunmalı; otomatik sözlük eşlemesiyle anlam kaydırılmamalı.
+2. Stage250 kaynak ZIP'ini güvenli biçimde çalışma alanına çıkarıp gerçek kaynak dosyalarını denetlemek. ZIP'in kendisi main dalında bulunuyor; Stage251 geliştirme dalında kaynak dosyalar ayrı ayrı bulunmuyor.
+3. Ad-lib `function`, `placement`, `caution` ve katalog açıklamalarının 13 hedef dilde anlamsal yerelleştirmesini tamamlamak. Kültürel ifadeler, özel isimler, geleneksel terimler ve kaynak örnekleri korunmalı; otomatik sözlük eşlemesiyle anlam kaydırılmamalı.
 4. Ad-lib katalog kimlikleri, 40 sahne / 222 kayıt ve 155/147/152 benzersiz alan envanterini değişmez regresyon testleriyle korumak.
 5. Üretim tekniği etiketleri, 411 ifade sözlüğü, 14 dil runtime, dinamik katalog yenileme, sekmeler, erişilebilirlik, telefon/tablet düzeni ve mevcut üretim akışları için regresyonları yeniden çalıştırmak.
 6. Root, www ve Android WebView runtime kopyalarının eşitliğini doğrulamak.
@@ -73,4 +73,6 @@ Bu CI sonucu Stage250 debug APK'sının üretildiğini kanıtlar; fiziksel cihaz
 - 2026-12-09: `stage251-localization-audit` dalı oluşturuldu.
 - 2026-12-09: Kullanıcı ekran görüntüsüne göre Hakkında ekranında İngilizce `Stage 251`, Türkçe `Aşama 251` gösterimi gereksinimi açık görevlerin ilk sırasına eklendi.
 - 2026-12-09: Bu ana proje kaydı eklendi.
-- Hakkında ekranı için henüz runtime kaynak kodunda değişiklik yapılmadı; kaynak ZIP çalışma ortamına alınamadığından gerçek UI metin kaynağı ve sürüm sabiti doğrulanmalı. Kaynak ZIP bu dalda ayrı dosyalar halinde mevcut olmadığından, kaynak ağacına erişim ve doğrudan kod incelemesi sonraki zorunlu adımdır.
+- 2026-12-09: Stage251 dalının Git ağacı recursive olarak incelendi. Dalda Stage250 kaynak ZIP'i veya açılmış uygulama kaynak ağacı bulunmadığı; Stage250 manifesti, CI workflow dosyaları, backend dosyaları ve eski kaynak arşivlerinin bulunduğu doğrulandı.
+- 2026-12-09: Son Stage251 commit'i (`391a7eba7ba53e7f319aed7c16dd07e4a9b712be`) önceki commit ile karşılaştırıldı. Tek değişiklik `STAGE251_MASTER_PROGRESS.md` dosyasıdır (9 ekleme, 7 silme); Hakkında ekranı runtime kodunda değişiklik yoktur. Commit mesajı tek başına kod değişikliği kanıtı değildir.
+- Hakkında ekranı için henüz runtime kaynak kodunda değişiklik yapılmadı; Stage250 kaynak ZIP'i main dalında kayıtlı olsa da çalışma alanına çıkarılıp incelenemedi. Gerçek UI metin kaynağı ve sürüm sabiti doğrulanmadan kod değişikliği yapılmayacak.
