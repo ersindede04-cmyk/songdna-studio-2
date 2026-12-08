@@ -46,13 +46,14 @@ Bu CI sonucu Stage250 debug APK'sının üretildiğini kanıtlar; fiziksel cihaz
 
 ## Açık görevler — öncelik sırası
 
-1. Stage250 kaynak ZIP'ini güvenli biçimde çalışma alanına çıkarıp gerçek kaynak dosyalarını denetlemek. ZIP'in kendisi main dalında bulunuyor; Stage250 geliştirme dalında kaynak dosyalar ayrı ayrı bulunmuyor.
+1. Hakkında ekranındaki sürüm/aşama satırını Stage251 için düzeltmek: İngilizce arayüzde `Stage 251`, Türkçe arayüzde `Aşama 251` gösterilmeli. Aşama etiketi seçili arayüz diline bağlı olmalı; aşama numarası eski sabit `243` değerinden veya başka eski sürüm metninden alınmamalı. Sürüm adı (`8.0.x`) ile aşama numarası ayrı alanlar olarak yönetilmeli. Mevcut ekran görüntüsünde `8.0.2 · Aşama 243` görünüyor; bu görüntü mevcut Stage251 build kanıtı değil, kullanıcı tarafından bildirilen düzeltme gereksiniminin kanıtıdır.
+2. Stage250 kaynak ZIP'ini güvenli biçimde çalışma alanına çıkarıp gerçek kaynak dosyalarını denetlemek. ZIP'in kendisi main dalında bulunuyor; Stage250 geliştirme dalında kaynak dosyalar ayrı ayrı bulunmuyor.
 2. Ad-lib `function`, `placement`, `caution` ve katalog açıklamalarının 13 hedef dilde anlamsal yerelleştirmesini tamamlamak. Kültürel ifadeler, özel isimler, geleneksel terimler ve kaynak örnekleri korunmalı; otomatik sözlük eşlemesiyle anlam kaydırılmamalı.
-3. Ad-lib katalog kimlikleri, 40 sahne / 222 kayıt ve 155/147/152 benzersiz alan envanterini değişmez regresyon testleriyle korumak.
-4. Üretim tekniği etiketleri, 411 ifade sözlüğü, 14 dil runtime, dinamik katalog yenileme, sekmeler, erişilebilirlik, telefon/tablet düzeni ve mevcut üretim akışları için regresyonları yeniden çalıştırmak.
-5. Root, www ve Android WebView runtime kopyalarının eşitliğini doğrulamak.
-6. Stage198 backend, arşiv, `render.yaml`, API endpoint'leri, environment değişkenleri ve Gemini anahtar düzeninin hash/pin kontrollerini yeniden doğrulamak.
-7. Her değişiklikten sonra ilgili testleri çalıştırıp bu kaydı güncellemek. Sonrasında tam regresyon, Android debug derleme ve APK kimlik/hash doğrulaması yapmak.
+4. Ad-lib katalog kimlikleri, 40 sahne / 222 kayıt ve 155/147/152 benzersiz alan envanterini değişmez regresyon testleriyle korumak.
+5. Üretim tekniği etiketleri, 411 ifade sözlüğü, 14 dil runtime, dinamik katalog yenileme, sekmeler, erişilebilirlik, telefon/tablet düzeni ve mevcut üretim akışları için regresyonları yeniden çalıştırmak.
+6. Root, www ve Android WebView runtime kopyalarının eşitliğini doğrulamak.
+7. Stage198 backend, arşiv, `render.yaml`, API endpoint'leri, environment değişkenleri ve Gemini anahtar düzeninin hash/pin kontrollerini yeniden doğrulamak.
+8. Her değişiklikten sonra ilgili testleri çalıştırıp bu kaydı güncellemek. Sonrasında tam regresyon, Android debug derleme ve APK kimlik/hash doğrulaması yapmak.
 
 ## Korunacaklar
 
@@ -70,5 +71,6 @@ Bu CI sonucu Stage250 debug APK'sının üretildiğini kanıtlar; fiziksel cihaz
 - 2026-12-09: GitHub deposu, Stage250 manifesti ve workflow incelendi.
 - 2026-12-09: Stage250 workflow run ve artifact metadata doğrulandı; CI SUCCESS.
 - 2026-12-09: `stage251-localization-audit` dalı oluşturuldu.
+- 2026-12-09: Kullanıcı ekran görüntüsüne göre Hakkında ekranında İngilizce `Stage 251`, Türkçe `Aşama 251` gösterimi gereksinimi açık görevlerin ilk sırasına eklendi.
 - 2026-12-09: Bu ana proje kaydı eklendi.
-- Henüz Stage251 runtime kaynak kodunda değişiklik yapılmadı. Kaynak ZIP bu dalda ayrı dosyalar halinde mevcut olmadığından, kaynak ağacına erişim ve doğrudan kod incelemesi sonraki zorunlu adımdır.
+- Hakkında ekranı için henüz runtime kaynak kodunda değişiklik yapılmadı; kaynak ZIP çalışma ortamına alınamadığından gerçek UI metin kaynağı ve sürüm sabiti doğrulanmalı. Kaynak ZIP bu dalda ayrı dosyalar halinde mevcut olmadığından, kaynak ağacına erişim ve doğrudan kod incelemesi sonraki zorunlu adımdır.
