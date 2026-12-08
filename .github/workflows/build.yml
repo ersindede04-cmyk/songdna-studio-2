@@ -133,6 +133,11 @@ jobs:
             tests/test-stage91-backup-integrity.js \
             tests/test-stage92-backup-version-compatibility.js
 
+      - name: Install pinned Python test dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check -r "$PROJECT_DIR/requirements-test.txt"
+
       - name: Run Python CI preflight
         run: |
           set -euo pipefail
