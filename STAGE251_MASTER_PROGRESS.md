@@ -1,0 +1,74 @@
+# MelodiDNA Stage251 — Ana Proje İlerleme Kaydı
+
+Güncelleme: 2026-12-09
+Çalışma dalı: `stage251-localization-audit`
+Başlangıç dalı: `stage250-yaml-manifest`
+Depo: `ersindede04-cmyk/songdna-studio-2`
+
+## Sürüm kimliği ve kaynak tabanı
+
+- Stage251 geliştirme dalı, Stage250 CI/manifest dalından oluşturuldu.
+- Doğrulanmış kaynak arşivi: `MELODYDNA_8_0_9_STAGE250_SOURCE.zip` (main dalı).
+- Kaynak arşivi boyutu: 9,623,234 bayt.
+- Kaynak arşivi SHA-256: `34436649ac38118281b13d0139b22db62fde8c576e47be205896a7838120a4f1`.
+- Stage250 manifestinde 113 paket dosyası kayıtlı.
+- Stage250 kimliği: 8.0.9 / Android versionCode 95 / applicationId `com.songdna.studio`.
+- Stage251 sürüm adı ve versionCode, gerçek kaynak değişiklikleri ve CI doğrulaması tamamlanana kadar kesinleştirilmeyecek.
+
+## Doğrulanmış mevcut durum
+
+- 14 arayüz dili ve birbirinden bağımsız 28 şarkı dili profili.
+- Arayüz ana sözlüğü: Türkçe dışındaki 13 dilin her birinde 411 ifade.
+- 31 üretim tekniği etiketi için 13 dilde karşılıklar raporlanmış.
+- Geleneksel Üretim, Vokal DNA ve Intro DNA sekmeli çalışma alanları; klavye/ARIA erişilebilirlik sözleşmesi ve telefon/tablet duyarlı düzen raporlanmış.
+- Ad-lib kataloğu: 40 sahne, 222 kayıt; 155 benzersiz işlev, 147 yerleşim ve 152 uyarı metni.
+- Ad-lib dinamik metinleri mevcut çeviri fonksiyonuna bağlanmış; dil değişiminde listeler yenileniyor ve seçili kayıtlar ID ile korunuyor.
+- Ancak 155/147/152 benzersiz Ad-lib açıklamasının 13 dile anlamsal yerelleştirilmesi tamamlanmış olarak doğrulanmamış.
+- Stage198 Render backend, API sözleşmesi, Render yapılandırması ve tek `GEMINI_API_KEY` düzeni korunacak. Canlı Render dağıtımı yapılmayacak.
+
+## Stage250 CI / derleme kanıtı
+
+GitHub Actions run: `48164524005`
+Commit: `f3648b07f023d26020687caeba214fdaca0b4be2`
+Sonuç: SUCCESS (2026-12-08).
+
+Başarılı adımlar:
+- Kaynak ZIP SHA-256 ve ZIP bütünlüğü.
+- Stage250 release verifier ve Stage198 Render pin doğrulaması.
+- JavaScript sözdizimi ve backend paket kontrolü.
+- Stage250 sekmeli arayüz, üretim tekniği yerelleştirme, Ad-lib işlev yerelleştirme ve katalog envanteri regresyonları.
+- Temiz Android Debug APK derlemesi.
+- APK kimliği: `com.songdna.studio`, versionCode 95, versionName 8.0.9.
+- APK SHA-256: `313ba149a2eb026d70875394c08e1bacbc3bc1ab1d938d8e8129503852ac475f`.
+- Artifact: `MELODYDNA-8.0.9-STAGE250-ANDROID-DEBUG`, artifact ID `16219326937`.
+
+Bu CI sonucu Stage250 debug APK'sının üretildiğini kanıtlar; fiziksel cihaz, gerçek WebView/tablet görünümü, ekran okuyucu veya canlı Render/Gemini uçtan uca testi yapıldığını kanıtlamaz.
+
+## Açık görevler — öncelik sırası
+
+1. Stage250 kaynak ZIP'ini güvenli biçimde çalışma alanına çıkarıp gerçek kaynak dosyalarını denetlemek. ZIP'in kendisi main dalında bulunuyor; Stage250 geliştirme dalında kaynak dosyalar ayrı ayrı bulunmuyor.
+2. Ad-lib `function`, `placement`, `caution` ve katalog açıklamalarının 13 hedef dilde anlamsal yerelleştirmesini tamamlamak. Kültürel ifadeler, özel isimler, geleneksel terimler ve kaynak örnekleri korunmalı; otomatik sözlük eşlemesiyle anlam kaydırılmamalı.
+3. Ad-lib katalog kimlikleri, 40 sahne / 222 kayıt ve 155/147/152 benzersiz alan envanterini değişmez regresyon testleriyle korumak.
+4. Üretim tekniği etiketleri, 411 ifade sözlüğü, 14 dil runtime, dinamik katalog yenileme, sekmeler, erişilebilirlik, telefon/tablet düzeni ve mevcut üretim akışları için regresyonları yeniden çalıştırmak.
+5. Root, www ve Android WebView runtime kopyalarının eşitliğini doğrulamak.
+6. Stage198 backend, arşiv, `render.yaml`, API endpoint'leri, environment değişkenleri ve Gemini anahtar düzeninin hash/pin kontrollerini yeniden doğrulamak.
+7. Her değişiklikten sonra ilgili testleri çalıştırıp bu kaydı güncellemek. Sonrasında tam regresyon, Android debug derleme ve APK kimlik/hash doğrulaması yapmak.
+
+## Korunacaklar
+
+- Stage198 Render backend ve mevcut API/authentication sözleşmesi.
+- Tek `GEMINI_API_KEY` düzeni.
+- Android `applicationId: com.songdna.studio`.
+- Mevcut üretim motorları, Music DNA katalog ID'leri ve 28 şarkı dili profili.
+- Styles/Lyrics çıktı sözleşmesi.
+- Mevcut form kontrol ID'leri, seçim değerleri ve olay dinleyicileri.
+- Çalışan sekmeli arayüz, erişilebilirlik ve tablet düzeni.
+- Kültürel Ad-lib kaynak ifadeleri ve örneklerin özgün biçimi.
+
+## Son işlem kaydı
+
+- 2026-12-09: GitHub deposu, Stage250 manifesti ve workflow incelendi.
+- 2026-12-09: Stage250 workflow run ve artifact metadata doğrulandı; CI SUCCESS.
+- 2026-12-09: `stage251-localization-audit` dalı oluşturuldu.
+- 2026-12-09: Bu ana proje kaydı eklendi.
+- Henüz Stage251 runtime kaynak kodunda değişiklik yapılmadı. Kaynak ZIP bu dalda ayrı dosyalar halinde mevcut olmadığından, kaynak ağacına erişim ve doğrudan kod incelemesi sonraki zorunlu adımdır.
