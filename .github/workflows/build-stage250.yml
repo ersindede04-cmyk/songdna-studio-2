@@ -6,7 +6,6 @@ on:
     branches:
       - stage250-yaml-manifest
     paths:
-      - "MELODYDNA_8_0_9_STAGE250_SOURCE.zip"
       - ".github/workflows/build-stage250.yml"
       - "BUILD_PACKAGE_MANIFEST_STAGE250.yaml"
 
@@ -24,15 +23,24 @@ jobs:
     timeout-minutes: 120
 
     steps:
-      - name: Checkout Stage250 branch
+      - name: Checkout Stage250 build workflow and manifest
         uses: actions/checkout@v4
+
+      - name: Checkout Stage250 source archive from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source-archive
+          sparse-checkout: |
+            MELODYDNA_8_0_9_STAGE250_SOURCE.zip
+          sparse-checkout-cone-mode: false
 
       - name: Verify Stage250 source archive SHA-256 and ZIP integrity
         id: source
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_9_STAGE250_SOURCE.zip"
+          ZIP="$GITHUB_WORKSPACE/source-archive/MELODYDNA_8_0_9_STAGE250_SOURCE.zip"
           test -s "$ZIP"
           EXPECTED="34436649ac38118281b13d0139b22db62fde8c576e47be205896a7838120a4f1"
           ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
@@ -79,7 +87,7 @@ jobs:
           set -euo pipefail
           PROJECT="$RUNNER_TEMP/stage250"
           mkdir -p "$PROJECT"
-          python - "$GITHUB_WORKSPACE/MELODYDNA_8_0_9_STAGE250_SOURCE.zip" "$PROJECT" <<'PY'
+          python - "$GITHUB_WORKSPACE/source-archive/MELODYDNA_8_0_9_STAGE250_SOURCE.zip" "$PROJECT" <<'PY'
           import pathlib, sys, zipfile
           archive, destination = map(pathlib.Path, sys.argv[1:])
           with zipfile.ZipFile(archive) as z:
