@@ -1,0 +1,171 @@
+name: MELODYDNA 8.0.9 Stage250 Android Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - stage250-yaml-manifest
+    paths:
+      - "MELODYDNA_8_0_9_STAGE250_SOURCE.zip"
+      - ".github/workflows/build-stage250.yml"
+      - "BUILD_PACKAGE_MANIFEST_STAGE250.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melodydna-stage250-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    name: Verify Stage250 source and build Android APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout Stage250 branch
+        uses: actions/checkout@v4
+
+      - name: Verify Stage250 source archive SHA-256 and ZIP integrity
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_9_STAGE250_SOURCE.zip"
+          test -s "$ZIP"
+          EXPECTED="34436649ac38118281b13d0139b22db62fde8c576e47be205896a7838120a4f1"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          echo "Expected SHA-256: $EXPECTED"
+          echo "Actual SHA-256:   $ACTUAL"
+          test "$ACTUAL" = "$EXPECTED"
+          unzip -t "$ZIP"
+          echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Extract Stage250 source safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="$RUNNER_TEMP/stage250"
+          mkdir -p "$PROJECT"
+          python - "$GITHUB_WORKSPACE/MELODYDNA_8_0_9_STAGE250_SOURCE.zip" "$PROJECT" <<'PY'
+          import pathlib, sys, zipfile
+          archive, destination = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              for name in z.namelist():
+                  p = pathlib.PurePosixPath(name)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Unsafe archive path: {name}")
+              z.extractall(destination)
+          PY
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+
+      - name: Verify Stage250 release manifests and Stage198 Render pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          python scripts/verify-stage250-release.py
+
+      - name: Check JavaScript syntax and backend package
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check backend/server.js
+          npm --prefix backend run check
+
+      - name: Run Stage250 targeted regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --test \
+            tests/test-stage250-tabbed-workspaces.js \
+            tests/test-stage250-production-technique-localization.js \
+            tests/test-stage250-adlib-function-localization.js \
+            tests/test-stage250-catalog-inventory.js
+
+      - name: Build clean Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          gradle -p android-wrapper :app:assembleDebug \
+            --no-daemon \
+            --no-build-cache \
+            --max-workers=2
+
+      - name: Verify APK identity and generate checksums
+        env:
+          SOURCE_SHA256: ${{ steps.source.outputs.source_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          echo "$BADGING" | grep -Fq "name='com.songdna.studio' versionCode='95' versionName='8.0.9'"
+          OUT="$RUNNER_TEMP/stage250-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_0_9_STAGE250_DEBUG.apk"
+          cd "$OUT"
+          sha256sum MELODYDNA_8_0_9_STAGE250_DEBUG.apk > SHA256SUMS.txt
+          {
+            echo "Stage: 250"
+            echo "Version: 8.0.9"
+            echo "Version Code: 95"
+            echo "Application ID: com.songdna.studio"
+            echo "Source ZIP SHA-256: $SOURCE_SHA256"
+            echo "APK SHA-256:"
+            cat SHA256SUMS.txt
+            echo "Build type: Debug"
+            echo "Signing: Android debug signing"
+          } > BUILD_INFO.txt
+
+      - name: Upload Stage250 APK and build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.0.9-STAGE250-ANDROID-DEBUG
+          path: |
+            ${{ runner.temp }}/stage250-output/MELODYDNA_8_0_9_STAGE250_DEBUG.apk
+            ${{ runner.temp }}/stage250-output/SHA256SUMS.txt
+            ${{ runner.temp }}/stage250-output/BUILD_INFO.txt
+          if-no-files-found: error
+          retention-days: 30
