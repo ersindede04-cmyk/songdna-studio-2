@@ -1,0 +1,152 @@
+# MelodiDNA Stage250 full release manifest. Source: delivered Stage250 package metadata.
+manifest_version: '1.0'
+product: MelodiDNA
+release:
+  stage: 250
+  version: 8.0.9
+  base_stage: 249
+  base_version: 8.0.8
+  release_type: client-side localization and tabbed-workspace refinement
+android:
+  application_id: com.songdna.studio
+  version_code: 95
+  version_name: 8.0.9
+  min_sdk: 23
+  target_sdk: 35
+interface_localization:
+  interface_locale_count: 14
+  reference_locale: tr
+  locales:
+  - tr
+  - en
+  - de
+  - fr
+  - es
+  - pt-br
+  - ru
+  - ar
+  - zh
+  - ja
+  - ko
+  - hi
+  - it
+  - nl
+  core_dictionary_phrases_per_non_turkish_locale: 411
+  core_localization_runtime_tests: passed
+  song_language_catalogue_count: 28
+  song_language_catalogue_is_separate: true
+tabbed_workspaces:
+  groups:
+  - id: traditional
+    name: Geleneksel Üretim
+    tabs:
+    - Bölge & Gelenek
+    - Enstrümanlar
+    - Vokal & Yerel İfade
+  - id: vocal
+    name: Vokal DNA
+    tabs:
+    - Ana Vokal
+    - Ad-lib Kataloğu
+    - Kişisel İmza
+  - id: intro
+    name: Intro DNA
+    tabs:
+    - Intro Kimliği
+    - Bölge & Vokal
+    - Süre & Koruma
+  responsive_phone_tablet: true
+  aria_tab_semantics: true
+  keyboard_navigation:
+  - ArrowLeft
+  - ArrowRight
+  - Home
+  - End
+  existing_control_ids_and_values_preserved: true
+  styles_lyrics_generation_contract_preserved: true
+catalogues:
+  production_technique_module_ids_retained: 31
+  production_technique_turkish_labels_corrected: true
+  production_technique_non_turkish_category_labels_localized: true
+  adlib_function_labels_with_english_fallback_outside_turkish: 155
+  adlib_catalog_entries_preserved: 222
+  adlib_catalog_metadata_full_native_localization: incomplete
+  standardized_technical_terms: English fallback where native translation is not supplied
+changes:
+- Accessible tabs for Traditional Production, Vocal DNA and Intro DNA.
+- Responsive phone/tablet layouts, visible focus states, ARIA semantics and Arrow/Home/End keyboard navigation.
+- Correct Turkish terminology for 31 production-technique modules.
+- Localize workspace tab labels across all 14 interface locales.
+- English fallback for 155 Ad-lib function labels outside Turkish.
+- Targeted regression tests for tab workspaces, locale labels, production techniques and catalog inventory.
+- GitHub Actions workflow for Stage250 verification and Android debug APK assembly; not yet executed.
+preserved:
+- Stage249 source base and existing working application architecture.
+- Existing generation engines and Music DNA catalogue IDs.
+- Styles and Lyrics output contract.
+- Existing form controls, control IDs and selected values.
+- Stage198 Render archive, backend source, package, render.yaml, API endpoints and authentication contract.
+- Single GEMINI_API_KEY contract; no second Gemini key.
+- Android applicationId com.songdna.studio for in-place update compatibility.
+- 28 song-language profiles remain independent from 14 interface locales.
+render_deployment:
+  target_stage: 198
+  changed: false
+  live_deployment_performed: false
+  backend_hashes_and_archive_pinned: true
+  api_endpoints_unchanged: true
+  environment_variables_unchanged: true
+  single_gemini_key: true
+validation:
+  javascript_syntax: passed
+  node_regression: 163/163 passed locally (package manifest record)
+  targeted_stage250_regressions: passed for localization, tabs, catalog inventory, technique labels, Ad-lib fallback/routing
+    and backend syntax
+  core_localization_phrases: 411 across each of 13 non-Turkish locales
+  source_verification: passed locally after localization patch
+  stage198_archive_integrity: passed
+  stage198_backend_hashes: passed; unchanged
+  android_debug_apk: not built locally; GitHub Actions required
+  github_actions_workflow: added; not yet executed
+  physical_device_test: false
+  browser_execution_of_tab_ui: not available locally; responsive/ARIA/keyboard contracts covered by regression tests
+  live_render_gemini_test: false
+  full_native_localization_of_dynamic_catalog_metadata: incomplete
+build:
+  workflow: .github/workflows/build-stage250.yml
+  command: gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=2
+  android_project: android-wrapper/
+  gradle_version: '8.9'
+  java_version: '17'
+  node_version: '22'
+  apk_artifact_name: MELODYDNA-8.0.9-STAGE250-ANDROID-DEBUG
+  signing: debug APK only; release signing credentials are not included
+source_archive:
+  filename: MELODYDNA_8_0_9_STAGE250_SOURCE.zip
+  size_bytes: 9623234
+  sha256: 34436649ac38118281b13d0139b22db62fde8c576e47be205896a7838120a4f1
+  package_file_count: 113
+key_files:
+- .github/workflows/build-stage250.yml
+- BUILD_PACKAGE_MANIFEST_STAGE250.json
+- CHANGELOG_8_0_9_STAGE250_TR.md
+- QA_REPORT_STAGE250_TR.md
+- STAGE250_RELEASE_STATUS_TR.md
+- app.js
+- index.html
+- interface-localization.js
+- production-technique-engine.js
+- adlib-catalog.js
+- scripts/verify-stage250-release.py
+- tests/test-stage250-tabbed-workspaces.js
+- tests/test-stage250-production-technique-localization.js
+- tests/test-stage250-adlib-function-localization.js
+- tests/test-stage250-catalog-inventory.js
+- android-wrapper/app/build.gradle.kts
+- backend/server.js
+- render.yaml
+github:
+  repository: ersindede04-cmyk/songdna-studio-2
+  base_branch: main
+  working_branch: stage250-yaml-manifest
+  path: BUILD_PACKAGE_MANIFEST_STAGE250.yaml
