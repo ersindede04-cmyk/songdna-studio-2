@@ -1,0 +1,55 @@
+{
+  "version": "8.1.1",
+  "base_version": "8.1.0",
+  "package_stage": 252,
+  "application_version": "8.1.1",
+  "application_id": "com.songdna.studio",
+  "base_stage": 251,
+  "source_base": {
+    "archive": "MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip",
+    "sha256": "83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975",
+    "size_bytes": 10141767,
+    "zip_entries": 1513,
+    "crc": "PASS"
+  },
+  "android": {
+    "application_id": "com.songdna.studio",
+    "configured_version_code": 96,
+    "configured_version_name": "8.1.0",
+    "target_version_name": "8.1.1",
+    "version_code_status": "BLOCKED_PENDING_VERIFICATION",
+    "build_ready": false
+  },
+  "changes": [
+    "Stage252: add permanent Stage159/160 songwriting quality rules to the real Lyrics generation prompt.",
+    "Stage252: prevent default childish simplification, advertising jingle, slogan, nursery-rhyme, mechanical repetition and forced-rhyme effects unless explicitly requested for that song.",
+    "Stage252: preserve nuanced native-language writing, story-specific hook, section progression, singability and Music DNA identity.",
+    "Stage252: repair the stale Stage233 test against the canonical naturalCommand field and current successful-delivery gate.",
+    "Stage252: synchronize active root/www/Android assets/Android assets-runtime copies; historical checkpoints remain unchanged."
+  ],
+  "preserved": [
+    "Stage198 Render backend, API/auth, Render configuration, APP_ACCESS_TOKEN and single GEMINI_API_KEY unchanged.",
+    "Android applicationId com.songdna.studio unchanged.",
+    "32-slot paired story cycle, 8-success component cooldown, user-story priority, Music DNA catalogs and Styles/Lyrics contract preserved."
+  ],
+  "validation": {
+    "story_production_ui_regressions": "15/15 PASS",
+    "javascript_syntax": "8/8 PASS",
+    "active_runtime_mirrors": "8/8 PASS",
+    "source_zip_crc": "PASS",
+    "apk": "NOT_TESTED",
+    "physical_device": "NOT_TESTED",
+    "webview": "NOT_TESTED",
+    "live_render_gemini": "NOT_TESTED"
+  },
+  "release_status": {
+    "package": "SOURCE_ONLY",
+    "android_build": "BLOCKED_PENDING_VERSION_CODE_VERIFICATION",
+    "live_deployment": false
+  },
+  "source_package": {
+    "filename": "MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip",
+    "size_bytes": 10415065,
+    "sha256": "4787d8cb5ed4e09ae55b882c0957076fb38177e48c104793369ac6374268924f"
+  }
+}
