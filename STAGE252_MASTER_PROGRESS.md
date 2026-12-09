@@ -214,3 +214,19 @@ Kullanıcının açık kararıyla Stage252 geliştirme önceliği güncellendi:
 
 ### Sıradaki ilk teknik görev
 Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul ve Node.js ile güvenli şekilde doğrula. İç kaynak ağacında Story DNA, Story Diversity, Original Story Memory, prompt assembly ve üretim çağrısı arasındaki gerçek veri akışını haritala. Önce mevcut testleri çalıştır; ardından en yüksek etkili hikâye/üretim darboğazını küçük ve geri alınabilir bir değişiklikle düzelt.
+
+
+## 2026-12-09 — Hikâye sistemi kaynak tabanı doğrulandı
+
+- Stage251 birleşik fikir/tablet ZIP'i Library'den alındı; 10,104,080 bayt, SHA-256 bd470958a6e1d74a52ad3b6e47e464c5e4118a425023a3b6915f1c2918eb85a9, 1.513 giriş, ZIP CRC PASS.
+- Daha sonraki Ad-lib Faz 6 ZIP'i de alındı; 10,141,767 bayt, SHA-256 83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975, 1.513 giriş, ZIP CRC PASS. Phase6, birleşik fikir/tablet kaynak tabanından sonraki aday olarak esas alınacak.
+- İki arşivde app.js, index.html, story-dna-engine.js, story-diversity-engine.js ve original-story-memory-engine.js SHA-256 düzeyinde byte-identical. Phase6 kaynak kopyaları ile root/www/Android aktif kopyaları da eşleşiyor.
+- Hikâye/üretim testleri 15/15 PASS; dört temel runtime JavaScript dosyası node --check 4/4 PASS. Toplam hedefli doğrulama 19/19 PASS.
+- İlk çalıştırmada eski Stage233 testinin bir tanesi, Stage251'de kaldırılmış ayrı userStoryRequest/songCreationMode alanlarını ve 7.97.0/versionCode 83 kimliğini beklediği için FAIL oldu. Test sözleşmesi güncel tek naturalCommand alanına ve Stage252 hikâye akışına göre yalnızca izole çalışma kopyasında düzeltildi; düzeltilmiş kopyada testler 19/19 PASS. Bu test düzeltmesi henüz kaynak ZIP'e veya GitHub'a alınmadı.
+- QA ayrıntısı: STAGE252_STORY_SYSTEM_BASELINE_QA_TR.md.
+- Mevcut akış incelemesinde otomatik seed'in karakter, mekân, olay, çatışma, dönüm noktası ve final bileşenlerini ayrı havuzlardan seçtiği görüldü. Sıradaki gerçek ürün geliştirmesi bu bileşenlerin nedensel/anlamsal uyumunu artırmak ve Gemini Lyrics çıktısının onaylı hikâye planına bağlılığını doğrulamak olacak.
+- Stage198 backend'in /api/story-plan endpoint'i mevcut; ancak backend sistem talimatında eski beşli döngü bulunduğundan 32-slot istemci döngüsüyle çelişiyor. Bu baseline'da endpoint çağrısı değiştirilmedi; backend ve Render pinleri aynen korundu.
+- Bu baseline turunda runtime davranışı değiştirilmedi, APK üretilmedi, fiziksel cihaz/WebView veya canlı Render/Gemini testi yapılmadı.
+
+### Sonraki ilk geliştirme
+Önce güncel tek fikir alanı sözleşmesine uyarlanmış Stage233 test düzeltmesini Stage252 kaynak paketine dahil et. Ardından story-diversity-engine.js içinde seed bileşenleri arasında nedensel uyum sağlayan, mevcut 32-slot kategori/aşk döngüsünü ve 8 başarılı üretimlik bileşen cooldown'unu bozmayan küçük bir coherence seçici geliştir; sentetik ve mevcut story testleriyle doğrula.
