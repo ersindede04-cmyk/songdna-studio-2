@@ -1,0 +1,151 @@
+# MelodiDNA Stage252 — Ana Geliştirme Kaydı
+
+Güncelleme: 2026-12-09  
+Durum: **Başlangıç kaydı oluşturuldu; Stage252 runtime geliştirmesi henüz başlamadı.**  
+Depo: `ersindede04-cmyk/songdna-studio-2`  
+Dal: `stage252-development`  
+Başlangıç commit'i: `64ccc81ef8cf6be9cfb06368b970051fbecfcaa1` (Stage251 dalı)  
+Önceki ana kayıt: `STAGE251_MASTER_PROGRESS.md`  
+Önceki kayıt blob SHA: `7cbe76f2d6f4ddffc84ddcfa3f072ebee58f01f3`  
+Önceki devir belgesi: `NEXT_SESSION_HANDOFF.md`  
+Önceki devir blob SHA: `9aa207ffd5002835f5bfdf243a979990e10cc8fb`
+
+## 1. Stage252 geçmiş araştırması
+
+- Library içinde Stage252 adıyla doğrulanabilir bir ana ilerleme dosyası, kaynak paketi veya QA raporu bulunamadı.
+- GitHub deposunda `Stage252` kod araması, commit araması ve `stage252` dal araması sonuç vermedi.
+- Bu nedenle daha önce Stage252 altında tamamlanmış bir faz veya runtime değişikliği olduğu doğrulanamıyor.
+- Stage252 bu dosyayla resmen başlatılan yeni geliştirme kaydıdır. Stage251'deki doğrulanmış kaynak ve iş kayıtları devralınır; Stage251 işleri Stage252'de yeniden yapılmış gibi gösterilmez.
+
+## 2. Devralınan Stage251 kaynak ve kimlik bilgileri
+
+### 2.1 Güncel kullanıcı kaynak paketleri
+
+1. `MELODYDNA_8_1_0_STAGE251_UNIFIED_IDEA_TABLET_SOURCE.zip`
+   - Önceki kayıtta boyut: 10,104,080 bayt.
+   - Önceki kayıtta SHA-256: `bd470958a6e1d74a52ad3b6e47e464c5e4118a425023a3b6915f1c2918eb85a9`.
+   - Önceki kayıtta ZIP girdisi: 1,513; CRC: PASS.
+   - İçerdiği raporlanmış işler: tek Şarkı fikrini anlat alanı, Müzik Kimliği/Hikâye sekmeleri, tablet CSS düzeni, 14 dilde yeni alan metinleri ve regresyonlar.
+2. `MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip`
+   - Önceki kayıtlı boyut: 10,141,767 bayt.
+   - Faz 6 son Ad-lib metadata çalışma noktası olarak raporlanmış.
+   - Bu oturumda ZIP içeriği ve SHA-256 yeniden doğrulanmadı; Faz 6'nın iç manifesti, QA ve ana kaydı açılarak teyit edilmelidir.
+
+**Kaynak kuralı:** İki arşiv körlemesine birleştirilmeyecek. Önce checksum/CRC ve dosya envanteri doğrulanacak; çakışan dosyalar için en güncel, kanıtlanmış kaynak seçilecek. Orijinal Library arşivleri korunacak. Deneme/birleşik paket ayrı dosya olacak.
+
+### 2.2 Sürüm kimliği
+
+- Stage251 kaynak paketinde raporlanan kimlik: 8.1.0 / Android versionCode 96 / applicationId `com.songdna.studio`.
+- Stage252 sürüm adı ve Android versionCode **henüz belirlenmedi**. Kaynak ve derleme zinciri doğrulanmadan 8.2.0 veya versionCode 97 varsayılmayacak.
+- Android applicationId değiştirilmeyecek; güncelleme uyumluluğu korunacak.
+
+## 3. Stage251'den devralınan tamamlanmış işler
+
+Aşağıdaki işler Stage251 kayıtlarında uygulanmış ve hedefli otomatik testlerle doğrulanmış olarak raporlanmıştır. Stage252 bunları yeniden uygulamayacak; yalnızca birleşik kaynakta korunduklarını doğrulayacaktır.
+
+- Müzik Kimliği / stylePanel üç sekmesi: Temel Kimlik, Teknik & Füzyon, Dil, Tempo & Profil.
+- Hikâye/storyPanel üç sekmesi: Tema & Konu, Duygu & Anlatım, Ek Ayrıntılar.
+- Doğal komut alanı ile hikâye brief'inin tek görünür **Şarkı fikrini anlat** alanında birleştirilmesi; iç prompt sözleşmesindeki `c.userStoryRequest` alanının korunması.
+- Hazır komut şablonları ve komutu müzik seçimlerine uygulama eyleminin kanonik fikir alanına bağlanması.
+- Tablet CSS son-kural düzenlemesi: 760–1179 px aralığında sol gezinme rayı/tek aktif panel; dar portre tablette tek sütun; 980–1179 px yatay tablette iki sütun; fikir alanı tam genişlik.
+- 14 arayüz dili altyapısı ve 13 hedef dil için yeni sekme/fikir alanı metinleri.
+- Mevcut DOM kontrollerini klonlamadan taşıma; kontrol ID/name/değerleri ve olay bağlantılarını koruma.
+- Stage251 birleşik fikir, tablet ve sekme regresyonları; önceki rapora göre hedefli testler PASS.
+- Headless viewport kontrolleri: 800×1100, 900×1200, 1024×1366 ve 1024×768; yatay taşma bulunmadığı raporlanmış.
+
+Bu sonuçlar fiziksel tablet/telefon testi veya APK kanıtı değildir.
+
+## 4. Stage252 başlangıçta açık olan işler
+
+Öncelik sırasıyla:
+
+### P0 — Kaynak tabanını doğrula ve tek deneme kaynağı hazırla
+- Veri analizi/Python erişimi kullanılabilir olduğunda iki Stage251 arşivinin SHA-256, ZIP CRC, güvenli dosya yolu ve dosya envanterini doğrula.
+- Faz 6 arşivinin içindeki master progress, QA, manifest, changelog ve faz kayıtlarını incele.
+- UI birleşik kaynak arşivini Faz 6 ile dosya bazında karşılaştır.
+- Runtime dosyalarında çakışma varsa tarih veya dosya adına bakarak kör seçim yapma; kaynak değişikliklerini/diff'i incele.
+- Ayrı bir `STAGE252_TRIAL_SOURCE` ZIP üret; orijinal arşivleri değiştirme.
+- Pakette manifest, kaynak hashleri, test kapsamı, PASS/FAIL/NOT_TESTED durumu ve build talimatı bulunsun.
+- APK oluşturulmadıysa paket açıkça `SOURCE_ONLY` olarak etiketlensin.
+
+### P1 — Ad-lib metadata yerelleştirmesi
+- Faz 6'da tamamlanan çeviriler tekrar yapılmayacak.
+- Açık alanlar: placement, delivery ve caution açıklamalarının 13 hedef dilde anlamsal yerelleştirilmesi.
+- Önceki raporlarda alan sayıları tutarsız: eski envanter 155 function / 147 placement / 152 caution; sonraki Stage251 notunda 147 placement / 171 delivery / 152 caution ve 434 kalan ifade yazıyor. Bu sayılar doğrudan toplanıp varsayım yapılmayacak; güncel kaynak katalogdan benzersiz değerler ve Faz 6'da kalanlar yeniden sayılarak tek bir referans envanteri belirlenecek.
+- Kültürel ifadeler, özel isimler, yerel telaffuz, geleneksel terimler ve kaynak örnekleri korunacak. Teknik anlamı değiştiren otomatik sözlük eşlemesi kullanılmayacak.
+- Katalog kimlikleri, 40 sahne ve 222 kayıt (kaynakta doğrulanırsa) değişmez regresyonlarla korunacak.
+
+### P2 — 14 dilde ekran seviyesi yerelleştirme ve Türkçe terminoloji
+- 14 arayüz dilinin tamamında görünür ekran/bileşen metinleri, yardımcı açıklamalar, placeholder, erişilebilir adlar, uyarılar, boş durumlar ve hata mesajları taranacak.
+- Türkçe müzik türü, ritim, dans ve prodüksiyon terimlerinin İngilizceye geri dönmesi engellenecek.
+- 31 üretim tekniği etiketinin 13 hedef dilde doğal/teknik açıdan doğru karşılıkları kaynak üzerinden tekrar denetlenecek; Stage251'de tamamlandığı raporlananlar yeniden çevrilmeyecek.
+- Şarkı dili profilleri ile arayüz dilleri ayrı kavramlar olarak kalacak.
+
+### P3 — Mobil/tablet/WebView gerçek cihaz doğrulaması
+- 7–8 inç ve 10–11 inç tablet; portre ve yatay yönler.
+- Telefon ve masaüstü regresyonu.
+- Sekme klavye erişilebilirliği, dokunma hedefleri, odak görünürlüğü, ekran döndürmede form durumu, uzun yerelleştirilmiş metinler ve yatay taşma.
+- Fiziksel cihaz/WebView testi yapılmadan cihaz testi PASS olarak işaretlenmeyecek.
+
+### P4 — Doğru 8.1.0 kaynak hattı ve Android derleme
+- Stage251 dalındaki eski `.github/workflows/build-stage251.yml` 8.0.9 / versionCode 95 hattıdır; 8.1.0 / 96 veya Stage252 derleme kanıtı değildir.
+- Deneme kaynağının gerçek dosyaları ve Gradle yapılandırması doğrulandıktan sonra Stage252'ye ait doğru build/CI zinciri kurulacak.
+- Debug APK üretilirse package, versionName, versionCode, imza türü, boyut ve SHA-256 kaydedilecek.
+- Sürüm adı/versionCode, gerçek build kimliği belirlenmeden sabitlenmeyecek.
+
+### P5 — Backend ve canlı servis sınırı
+- Stage198 Render backend, API/auth sözleşmesi, Render yapılandırması ve tek `GEMINI_API_KEY` düzeni korunacak.
+- Backend/API/secret değişikliği ve canlı Render dağıtımı bu başlangıç kapsamının dışındadır.
+- Canlı Render/Gemini uçtan uca çağrısı ancak ayrıca açık kullanıcı kararıyla yapılır.
+
+## 5. Değişmez koruma koşulları
+
+- Stage198 Render backend ve mevcut API/authentication sözleşmesi.
+- Tek `GEMINI_API_KEY`; ikinci Gemini anahtarı oluşturulmayacak.
+- `APP_ACCESS_TOKEN` güvenlik kontrolü ve sırların kaynak paketine/loglara yazılmaması.
+- Android `applicationId: com.songdna.studio`.
+- Üretim motorları, Music DNA/Vocal DNA/Intro DNA katalog kimlikleri ve mevcut işlevler.
+- 28 şarkı dili profili ile 14 arayüz dili ayrımı.
+- Styles/Lyrics çıktı sözleşmesi.
+- Form kontrol ID/name/değerleri, seçili değerler ve olay dinleyicileri.
+- Kültürel Ad-lib kaynak metinleri, örnekler ve geleneksel terimler.
+- Kullanıcı tarafından onaylanmış sekmeli bilgi mimarisi ve tek fikir alanı.
+- ERSİN Kalite ve Çalışma Standardı.
+
+## 6. Test ve kanıt standardı
+
+Her fazda yalnızca ilgili testler çalıştırılır; geçmiş PASS kayıtları yeni çalıştırılmış gibi sunulmaz.
+
+- Kaynak bütünlüğü: SHA-256, ZIP CRC, güvenli arşiv yolu ve manifest kimliği.
+- Runtime: JavaScript syntax, 14 dil sözlüğü/runtime, katalog envanteri, Ad-lib, üretim motoru, fikir alanı/prompt sözleşmesi.
+- UI: sekme/DOM/form sürekliliği, tablet breakpoint ve taşma kontrolleri.
+- Build: doğru Stage252 kaynak ağacı, Gradle build, APK kimlik/hash.
+- Cihaz: fiziksel Android/WebView/tablet doğrulaması.
+- Servis: canlı Render/Gemini testi yalnızca ayrı onayla.
+
+Her test sonucu `PASS`, `FAIL`, `BLOCKED` veya `NOT TESTED` olarak yazılacak. Statik doküman kontrolü runtime testi sayılmayacak; sentetik ZIP testi gerçek kaynak arşivi testi sayılmayacak.
+
+## 7. Oturum ve GitHub kayıt kuralı
+
+- Her tamamlanan faz ayrı, açıklayıcı GitHub commit'i olarak kaydedilecek.
+- Her faz commit'inde ilgili kaynaklar, QA, manifest/changelog ve bu ana kayıt güncellenecek.
+- Her oturum sonunda bu dosyaya son durum ve sonraki ilk görev yazılacak.
+- Commit/push sonrası dal HEAD yeniden okunup doğrulanacak.
+- Yeni oturumda önce bu dosya, son commit, kaynak ağacı ve CI kanıtı okunacak; tamamlanan işler tekrarlanmayacak.
+- Kullanım sınırı olan veri analizi/Python işlemleri başka yürütme aracıyla dolanılmayacak. Erişim kapalıysa kaynak arşivine dokunulmayacak ve engel açıkça kaydedilecek.
+- Küçük/geri alınabilir teknik kararlarda gereksiz onay istenmeyecek; mimari, güvenlik, veri kaybı veya canlı servis etkisi olan değişiklikler öncesinde onay alınacak.
+
+## 8. Stage252 işlem günlüğü
+
+### 2026-12-09 — Stage252 başlangıç araştırması
+- Library aramasında Stage252 adlı mevcut ilerleme kaydı/kaynak paketi/QA raporu bulunamadı.
+- GitHub Stage252 kod araması, commit araması ve dal araması sonuçsuz kaldı.
+- Stage251 ana ilerleme kaydı ve oturum devir dosyası okundu.
+- Stage251'in son doğrulanmış dal başı: `64ccc81ef8cf6be9cfb06368b970051fbecfcaa1`.
+- Stage251 ana kayıt blob SHA: `7cbe76f2d6f4ddffc84ddcfa3f072ebee58f01f3`.
+- Stage251 son kayıtlarında Faz 6 Ad-lib arşivi ve birleşik fikir/tablet arşivi kaynak adayları olarak bulunuyor. Bu oturumda arşivler açılmadı veya yeniden hash edilmedi.
+- Yeni `stage252-development` dalı Stage251 HEAD üzerinden oluşturuldu.
+- Bu dosya başlangıç/planlama kaydıdır. Runtime kodu değiştirilmedi, kaynak ZIP birleştirilmedi, test/derleme/APK/cihaz testi yapılmadı.
+
+### Sonraki ilk görev
+Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ve birleşik fikir/tablet arşivlerini salt okunur doğrula; iç master/QA/manifest/changelog kayıtlarını karşılaştır; ardından P0 deneme kaynak paketini ayrı üret. Kaynak erişimi sağlanana kadar runtime koduna tahmini değişiklik yapma.
