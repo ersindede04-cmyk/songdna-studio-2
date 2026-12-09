@@ -10,9 +10,6 @@ on:
       - 'scripts/apply-stage251-release.py'
       - 'scripts/verify-stage251-release.py'
       - 'tests/test-stage251-about-release-identity.js'
-      - 'CHANGELOG_8_0_9_STAGE251_TR.md'
-      - 'QA_REPORT_8_0_9_STAGE251_TR.md'
-      - '.github/workflows/build-stage251.yml'
 permissions:
   contents: read
 concurrency:
