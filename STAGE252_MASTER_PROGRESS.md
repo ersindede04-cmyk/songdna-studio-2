@@ -192,3 +192,25 @@ Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ve birleşik fiki
 - 15 senaryolu `STAGE252_USER_TEST_GUIDE_TR.md` ve `STAGE252_USER_TEST_SOURCE_MANIFEST.json` eklendi.
 - Öncelik: gerçek kullanıcı tarafında çalışan/çalışmayan akışları doğrulamak ve bulguları kaydetmek.
 - Kullanıcı testleri ve ekran seviyesi arayüz çalışması sonrasında çeviriler aynı noktadan sürdürülecek.
+
+
+## 2026-12-09 — Ürün önceliği düzeltmesi: önce hikâye sistemi ve çalışan ürün
+
+Kullanıcının açık kararıyla Stage252 geliştirme önceliği güncellendi:
+
+1. **Birinci öncelik: uygulamanın çalışan iskeletini gerçek anlamda kullanılabilir hale getirmek.** Hikâye sistemi ve şarkı fikrinden üretime giden uçtan uca istem/üretim akışı geliştirilecek.
+2. Hikâye sistemi kapsamı: kullanıcı hikâyesine öncelik, olay örgüsü tutarlılığı, karakter ve anlatıcı devamlılığı, özgünlük/çeşitlilik, tekrarların azaltılması ve hikâyenin şarkı sözlerine doğru aktarılması. Mevcut Story DNA, Story Diversity ve Original Story Memory motorlarının davranışı kaynak kodundan incelenmeden yeniden yazılmayacak.
+3. Hikâye motoru değişiklikleri mevcut Music DNA, Styles/Lyrics çıktı sözleşmesi, form kontrol kimlikleri/değerleri ve çalışan üretim özellikleriyle uyumlu olacak.
+4. **Dil/yerelleştirme işleri ertelendi.** Ad-lib metadata çevirisi 69/470 noktasında bekleyecek; 401 ifade açık kalacak. 14 dil ekran denetimi ve diğer çeviri işleri, çalışan ürün ve hikâye/üretim akışı doğrulandıktan sonra yeniden ele alınacak.
+5. Stage198 Render backend, API/auth sözleşmesi, Render yapılandırması ve tek GEMINI_API_KEY düzeni değişmez koruma koşuludur. Canlı dağıtım yapılmayacak.
+6. Stage252 sürüm kimliği kullanıcı kararı doğrultusunda **8.1.1** olarak kullanılacak; Stage251 8.1.0 olarak kalacak. Android versionCode ancak gerçek kaynak/build yapılandırması incelendikten sonra doğrulanacak.
+7. Her kod değişikliğinden sonra ilgili Node.js testleri ve hikâye/üretim regresyonları çalıştırılacak; ana kayıt, QA, manifest ve handoff güncellenecek. Test edilmemiş kapsam PASS gösterilmeyecek.
+
+### Mevcut teknik engel ve kaynak tabanı
+- stage252-development dalının HEAD'i bu incelemede 28ec00faf20b11d8fc5150e6e2f0c9f3e68562ef olarak doğrulandı.
+- Dal ağacında Stage252 dokümanları ve test/denetim betikleri var; ancak 8.1.0 uygulama kaynak ağacı (app.js, index.html, Story DNA/Diversity/Memory motorları) dal kökünde bulunmuyor. Bu nedenle henüz hikâye runtime koduna güvenli değişiklik yapılamaz.
+- Stage251 kaynak ZIP'leri Library'de mevcut görünüyor; önce gerçek arşiv dosyaları salt-okunur olarak bulunup Node.js ile hash/CRC/yol güvenliği denetiminden geçirilecek, sonra doğru birleşik kaynak ağacı çıkarılacak. Kaynak dosyaları açılmadan tahmini yama yapılmayacak.
+- Bu kayıt güncellemesi dokümantasyon değişikliğidir; runtime kodu, APK, test sonucu veya Render servisi değişikliği değildir.
+
+### Sıradaki ilk teknik görev
+Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul ve Node.js ile güvenli şekilde doğrula. İç kaynak ağacında Story DNA, Story Diversity, Original Story Memory, prompt assembly ve üretim çağrısı arasındaki gerçek veri akışını haritala. Önce mevcut testleri çalıştır; ardından en yüksek etkili hikâye/üretim darboğazını küçük ve geri alınabilir bir değişiklikle düzelt.
