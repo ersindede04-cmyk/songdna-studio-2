@@ -51,3 +51,10 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - Sekiz workflow/doküman statik kontrolü PASS. Runtime JS syntax/regresyon testi çalıştırılmadı; runtime dosyaları GitHub dalında yok.
 - ZIP bütünlük doğrulaması, APK, fiziksel cihaz/WebView ve canlı Render testi yapılmadı.
 - Ayrıntılı rapor: `STAGE251_FOUR_CHANNEL_AUDIT_2026-12-09.md`.
+
+
+## 2026-12-09 — Terminal doğrulayıcı ve Actions kanıtı
+
+- Yeni salt-okunur arşiv doğrulayıcı: `scripts/verify-stage251-source-archive.py`; sentetik testler 6/6 PASS ve py_compile PASS.
+- GitHub Actions run #11 başarıyla 8.0.9 / versionCode 95 APK üretti; artifact `MELODYDNA-8.0.9-STAGE251-ANDROID-DEBUG` (4,695,110 bayt). 8.1.0 / 96 için kanıt değildir.
+- Faz 6 ZIP'i Library'de 10,141,767 bayt olarak listeleniyor; ayrı SHA sidecar yok. Bu oturumda arşiv açılmadı veya hash hesaplanmadı.

@@ -71,3 +71,14 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Stage198 Render ve tek Gemini anahtarı düzenine müdahale edilmedi.
 - Ayrıntı: `STAGE251_FOUR_CHANNEL_AUDIT_2026-12-09.md`.
 - Sonraki ilk görev: Faz 6 arşivini izin verilen veri analizi erişimiyle doğrula, iç QA/master/handoff kaydına göre Faz 7 kapsamını belirle.
+
+
+## 2026-12-09 — Devam oturumu: terminal aracı ve CI doğrulaması
+
+- Dal başlangıcı: `40c9942379cacf73c73904c0c97d6535f3b2717b`.
+- Terminal: Node 22.16.0, Python 3.13.5, Git 2.47.3, unzip 6.00.
+- Arşiv açmadan kullanılacak salt-okunur doğrulayıcı eklendi: `scripts/verify-stage251-source-archive.py`; sentetik test: `tests/test_stage251_source_archive_verifier.py`.
+- Sentetik ZIP testleri 6/6 PASS; py_compile PASS. Gerçek proje ZIP'i test edilmedi/açılmadı.
+- GitHub Actions run #11 başarılı; yalnızca 8.0.9 / versionCode 95 APK. Artifact `MELODYDNA-8.0.9-STAGE251-ANDROID-DEBUG` (4,695,110 bayt).
+- Library'de Faz 4/5/6 ve Audit Menu Fix / Runtime Localization Fix kaynak adayları var. Faz 6 ZIP'i 10,141,767 bayt; sidecar SHA dosyası listede yok.
+- Sonraki ilk iş: erişim yeniden kullanılabilir olduğunda Faz 6 ZIP'i doğrulayıcıyla salt-okunur kontrol et, sonra iç manifest/QA/master kayıtlarını incele. Önceki fazları yeniden yapma.

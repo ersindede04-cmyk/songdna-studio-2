@@ -43,3 +43,12 @@ Başlangıç HEAD: `d67433bef578c64a1480062f67223813f570ac82`
 2. Faz 6 iç kaydına göre sıradaki eksik metadata dilimini seç; 155/147/152 envanteri ile 222 kayıt/40 sahne kimliğini koru.
 3. Doğrulanmış 8.1.0 kaynak ağacını GitHub'a bağla; dört runtime aynası ve Stage198 pinlerini karşılaştır.
 4. 8.1.0 / versionCode 96 için ayrı CI/APK hattını yalnızca gerçek kaynak ve manifest doğrulandıktan sonra oluştur.
+
+
+## 2026-12-09 — Ek kaynak ve terminal denetimi
+
+- Library zaman damgaları: Faz 4 16:46:22Z, Faz 5 16:50:11Z, Faz 6 16:52:29Z. Faz 6 boyutu 10,141,767 bayt; ayrı SHA sidecar bulunamadı.
+- Diğer kaynak adayları: Audit Menu Fix (09:40:21Z, 9,783,208 bayt), Runtime Localization Fix (10:03:12Z, 9,636,950 bayt), ikinci Runtime Localization Fix paketi (14:05:07Z, 9,636,950 bayt). Bunların içeriği bu oturumda açılmadı.
+- Runtime Localization Fix sidecar: `02875aeeb4234da8ad380b827f03b26cebedd76e72eee7e45e9518de4fadbfb0`. Audit Menu Fix sidecar: `5aafa7a09139826545faf91bd88dcb835b5d435868b06a7d7da1436dabfd0d59`.
+- Terminal doğrulayıcı hazırlandı; sentetik test 6/6 PASS, Python compile PASS. Gerçek proje arşivi açılmadı.
+- GitHub Actions run #11 başarılı: 8.0.9 / versionCode 95; artifact 4,695,110 bayt. 8.1.0 build kanıtı değildir.

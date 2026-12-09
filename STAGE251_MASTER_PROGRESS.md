@@ -460,3 +460,13 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - Veri analizi erişim sınırı nedeniyle ZIP başka yürütme ortamında açılmadı. Runtime değişikliği, APK ve cihaz testi yapılmadı.
 - Ayrıntılı kanal raporu: `STAGE251_FOUR_CHANNEL_AUDIT_2026-12-09.md`.
 - Sonraki iş: Faz 6 arşivini veri analizi erişimi kullanılabilir olduğunda doğrula ve iç ana kayıt/QA üzerinden gerçek sonraki fazı belirle.
+
+
+## 2026-12-09 — Terminal hazırlığı ve CI kanıtı denetimi
+
+- Terminal ortamı bağımsız olarak hazır: Node.js 22.16.0, Python 3.13.5, Git 2.47.3 ve unzip 6.00 erişilebilir.
+- Kaynak ZIP'lerine dokunmadan, ileride salt-okunur doğrulama için `scripts/verify-stage251-source-archive.py` hazırlandı. SHA-256, CRC, mutlak/yukarı taşan yol, Windows sürücü yolu, sembolik bağlantı, şifreli giriş, yinelenen üye, üye/toplam boyut ve sıkıştırma oranı kontrolleri yapar; arşiv çıkartmaz.
+- `tests/test_stage251_source_archive_verifier.py` sentetik arşivlerle 6/6 PASS; Python bytecode derleme kontrolü PASS. Bunlar gerçek Stage251 kaynak ZIP'lerinin doğrulandığı anlamına gelmez.
+- GitHub Actions run #11 (`48233709944`) başarılı; 8.0.9 / versionCode 95 APK derlemesi ve kimlik kontrolü tamamlanmış. Artifact: `MELODYDNA-8.0.9-STAGE251-ANDROID-DEBUG`, 4,695,110 bayt, henüz süresi dolmamış. Bu 8.1.0 / versionCode 96 değildir.
+- Sonraki kaynak adayları Library'de tarih sırasıyla: Faz 4 (16:46), Faz 5 (16:50), Faz 6 (16:52); ayrıca Audit Menu Fix (09:40), Runtime Localization Fix (10:03) ve ikinci Runtime Localization Fix paketi (14:05). Faz 6 için ayrı SHA-256 sidecar listelenmiyor; gerçek SHA-256 daha sonra hesaplanmalı.
+- Runtime kaynakları GitHub dalına henüz bağlanmadı; kaynak ZIP'leri bu oturumda açılmadı.
