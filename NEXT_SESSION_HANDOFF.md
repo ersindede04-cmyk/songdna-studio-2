@@ -145,3 +145,19 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Önceki çeviri kaynağı eşleşme taraması 2/155, 2/147, 1/152 olarak raporlanmıştı. Bu sonuçlar Phase6 ZIP'i yeniden açılarak doğrulanmış değildir.
 - Python aracı tanımlı olsa da veri analizi kotasının/erişim engelinin kalktığını doğrulayan bir durum sinyali yok. Reddedilmiş veri analizi işlemi yeniden denenmedi ve başka yürütücüyle aşılmadı. Gerçek ZIP içeriği, SHA/CRC ve yeni katalog sayımı hâlâ beklemede.
 - Önceki cfe2e157... ve 5b030a8... SHA'ları tarihsel commit referanslarıdır; bu handoff güncellemesinden sonra dal başı yeniden doğrulanmalıdır.
+
+
+## 2026-12-09 — Yeni oturumun zorunlu çalışma önceliği
+
+**Python son seçenek.** Kullanıcı, Python kotasının yalnızca gerçekten zorunlu işlemlerde kullanılmasını; ücretsiz ve sürdürülebilir alternatiflerin önceliklendirilmesini istedi. Bu kural kalıcıdır.
+
+İlk sonraki oturumda:
+1. Bu dosya ve `STAGE251_MASTER_PROGRESS.md` içindeki son yöntemi esas al.
+2. GitHub'daki gerçek kaynak ağacını, branch'leri ve mevcut Actions workflow'larını incele.
+3. Kaynak kodu erişilebilen dosyalar için Node.js tabanlı gerçek testleri kur/çalıştır: katalog şeması ve ID bütünlüğü, 14 dil locale anahtarları, Ad-lib metadata, runtime kopyalarının eşitliği ve Stage198 Render regresyon pinleri.
+4. Android için JDK/Gradle derleme ve mevcut testleri kullan; build kimliğinin hedef Stage251 sürümüyle uyumunu doğrula. Eski 8.0.9/versionCode 95 hattını 8.1.0/versionCode 96 kanıtı sayma.
+5. GitHub Actions'ı sentetik örneklerin ötesine taşıyarak gerçek Stage251 kaynaklarını test eden workflow'a dönüştür.
+6. ZIP kaynaklarına erişim gerekiyorsa önce ücretsiz Node.js/Java tabanlı uygun iş akışını değerlendir. Python yalnızca başka yol güvenilir değilse ve kota gerçekten uygunsa kullanılacak.
+7. Gerçek kaynak dosyaları erişilebilir değilse bunu açıkça belirt; dokümantasyon düzenlemelerini runtime ilerlemesi gibi sunma.
+
+Her değişiklik sonrası test komutu/sonucu ve commit SHA kaydedilecek. Stage198 Render, API/auth sözleşmesi, tek `GEMINI_API_KEY`, mobil/tablet arayüzü ve çalışan özellikler korunacak.
