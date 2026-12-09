@@ -49,7 +49,8 @@
   },
   "source_package": {
     "filename": "MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip",
-    "size_bytes": 10415065,
-    "sha256": "4787d8cb5ed4e09ae55b882c0957076fb38177e48c104793369ac6374268924f"
-  }
+    "size_bytes": 10415127,
+    "sha256": "a25a631f6bf0e03daf5e71845afac47ea969ea07588035a3fb94ca3e5718e202"
+  },
+  "phase_label": "story_production_phase_1"
 }
