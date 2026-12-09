@@ -29,6 +29,9 @@ for p in locs:
   if old in s: s=s.replace(old,new); break
  else:
   if new not in s: raise SystemExit("Localization title anchor missing: "+p)
+ base_filter='textarea,input,pre,code,.out,.result-editor,[contenteditable="true"],#saved,script,style'
+ safe_filter=(base_filter+', [data-release-stage],[data-release-version],[data-release-brand]').replace(', ', ',')
+ s=s.replace(base_filter,safe_filter)
  write(p,s)
 g=read("android-wrapper/app/build.gradle.kts")
 if "versionCode = 94" in g and 'versionName = "8.0.8"' in g: g=g.replace("versionCode = 94","versionCode = 95").replace('versionName = "8.0.8"','versionName = "8.0.9"')
