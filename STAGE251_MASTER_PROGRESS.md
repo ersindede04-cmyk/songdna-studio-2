@@ -506,3 +506,27 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 4. 14 dil ekran seviyesi, Türkçe terminoloji gerilemesi ve Ad-lib placement/delivery/caution anlamsal çevirilerini kaynak katalog üzerinden sürdür.
 5. Her runtime değişikliğinden sonra hedefli test, kaynak aynası kontrolü, manifest/QA/changelog ve bu ana kayıt güncellemesi yap. En son tam regresyon, doğru 8.1.0 / versionCode 96 Android build ve APK kimlik/hash doğrulaması gerçekleştir.
 6. Fiziksel telefon/tablet/WebView testi yapılmadan cihaz uyumluluğu PASS olarak raporlanmayacak.
+
+
+## 2026-12-09 — Library kaynak envanteri (metadata düzeyinde)
+
+Yeni Library taramasında aşağıdaki Stage251 ZIP'leri bulundu. Bu liste dosya adı/boyut/tarih metadata'sıdır; ZIP içerikleri bu oturumda açılmadığından dosya bazında birleştirme veya bütünlük sonucu değildir.
+
+- Ad-lib metadata Phase 2: 9,510,173 bayt; 2026-12-09 09:04 UTC.
+- Ad-lib metadata Phase 3: 9,774,796 bayt; 2026-12-09 09:07 UTC.
+- Ad-lib metadata Phase 4: 10,128,063 bayt; 2026-12-09 16:46 UTC.
+- Ad-lib metadata Phase 5: 10,122,090 bayt; 2026-12-09 16:50 UTC.
+- Ad-lib metadata Phase 6: 10,141,767 bayt; 2026-12-09 16:52 UTC.
+- Unified idea/tablet source: 10,104,080 bayt; 2026-12-09 15:59 UTC.
+- UI simplification/tabs source: 9,584,332 bayt; 2026-12-09 15:06 UTC (aynı boyutta birden fazla kopya var).
+- Runtime localization fix source: 9,636,950 bayt; 2026-12-09 14:05 UTC.
+- Audit/menu fix source: 9,783,208 bayt; 2026-12-09 09:40 UTC.
+- Ad-lib locale fix source: 9,733,385 bayt; 2026-12-09 08:55 UTC.
+- Ad-lib localization source: 9,459,240 bayt; 2026-12-09 08:41 UTC.
+- Ana Stage251 source ZIP: 9,447,262 bayt; 2026-12-08 23:04 UTC (Library version 2).
+
+### Birleştirme kararı
+- Sadece dosya adına veya ZIP boyutuna bakarak “en güncel tam kaynak” kararı verilmeyecek.
+- Phase 2→6 ve UI/localization overlay'leri içerik, manifest, dosya hash'i ve zaman damgası bazında karşılaştırılacak.
+- Aynı dosyanın farklı paketlerdeki sürümleri için en yeni olduğu kanıtlanan sürüm seçilecek; farklı işlevleri olan dosyalar körlemesine ezilmeyecek.
+- Bütün orijinal Library arşivleri salt-okunur korunacak. Deneme paketi ayrı üretilecek.
