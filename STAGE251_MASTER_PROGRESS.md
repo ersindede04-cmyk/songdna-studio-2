@@ -418,3 +418,22 @@ Kullanıcının açık talimatı: Stage251 geliştirmesinde bundan sonraki **her
 - Her fazın commit'i ayrı ve açıklayıcı mesajla tutulacak; sonraki faz, doğrulanmış son commit üzerinden başlayacak.
 - Stage198 Render entegrasyonu, çalışan özellikler ve kullanıcı tarafından belirlenen ERSİN kalite/çalışma standardı korunacak. Canlı servis veya köklü mimari değişiklikler için gerekli onay alınacak.
 - Bu kayıt yalnızca çalışma kuralını kalıcılaştırır; yeni runtime kodu değiştirilmedi ve faz tamamlanmış sayılmaz.
+
+
+## 2026-12-09 — Oturum kesintisi ve GitHub devir standardı
+
+Kullanıcının açık talimatıyla her faz ve her oturum kesintisi için yeniden başlatılabilir kayıt zorunludur.
+
+- Her tamamlanan faz; kaynak değişiklikleri, hedefli test sonuçları, QA raporu, manifest, changelog ve ana ilerleme kaydıyla birlikte ayrı bir GitHub commit'i olarak kaydedilecek.
+- Her oturumun sonunda `NEXT_SESSION_HANDOFF.md` güncellenecek. Dosya son doğrulanmış fazı, kaynak arşivini ve bütünlük bilgisini, son commit'i, test kanıtlarını, yarım kalan işleri, tekrar edilmemesi gereken işleri, koruma koşullarını ve sonraki oturumun ilk görevini içerecek.
+- Yeni oturumda dal başı ve son commit, devir dosyası, bu ana kayıt, kaynak ağacı ve CI sonuçları karşılaştırılmadan runtime değişikliğine başlanmayacak.
+- Commit/push sonrası dal başı yeniden okunup yeni commit SHA'sı doğrulanacak. Başarısız veya çalıştırılmamış testler PASS olarak yazılmayacak.
+- Mevcut Library envanterinde en yeni Ad-lib metadata kaynak arşivi `MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip` (10,141,767 bayt) olarak listeleniyor. Bu oturumda arşiv içeriği yeniden açılamadı; önceki çalışma kaydına göre Faz 6 son doğrulanmış kaynak noktasıdır. Faz 7/8 kaynak arşivleri bu envanter görünümünde bulunamadı.
+- Bu dokümantasyon kaydı runtime kaynak kodunu değiştirmez ve yeni bir fazı tamamlanmış saymaz.
+
+### Sonraki güvenli işlem
+1. Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 kaynak ZIP'ini CRC ve SHA-256 ile doğrula; içindeki ana ilerleme kaydı, manifest ve QA raporunu oku.
+2. Faz 6'da tamamlanan metinleri tekrar çevirmeden, sıradaki açık metadata diliminden devam et.
+3. 155 function, 147 placement, 152 caution envanterini ve 222 kayıt / 40 sahne kimliğini koruyan hedefli regresyonları çalıştır.
+4. Aktif runtime kopyalarını, 14 arayüz dilini, tablet düzenini ve Stage198 Render pinlerini doğrula.
+5. Fazı tamamlandığında kaynak paketi, QA, manifest, changelog, ana kayıt ve devir dosyasını tek bir faz commit'iyle GitHub'a kaydet; dal başını doğrula.

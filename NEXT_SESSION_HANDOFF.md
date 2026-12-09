@@ -1,0 +1,41 @@
+# NEXT_SESSION_HANDOFF — MelodiDNA Stage251
+
+Güncelleme: 2026-12-09
+Depo: `ersindede04-cmyk/songdna-studio-2`
+Dal: `stage251-localization-audit`
+
+## Son doğrulanmış GitHub noktası
+- Önceki dal başı: `f994b7e2bee8a7c45b5ee834c40a34a74567ba50`
+- Bu devir kaydı, ana ilerleme dosyasıyla aynı atomik Git commit'inde kaydedilir. Yeni dal başı bu commit'in SHA'sıdır; oturum açılışında GitHub dalından yeniden okunmalıdır.
+- Sonraki oturumda ilk iş dal başını, bu dosyayı ve `STAGE251_MASTER_PROGRESS.md` dosyasını birlikte doğrulamaktır.
+
+## Son kaynak / faz noktası
+- Library'de listelenen en yeni Ad-lib metadata kaynak arşivi: `MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip`
+- Boyut: 10,141,767 bayt.
+- Önceki oturum notuna göre bu arşiv Faz 6 çalışma noktasıdır; Faz 6'ya ait ana kayıt/QA/manifest içeriği kaynak ZIP'ten açılarak yeniden doğrulanmalıdır.
+- Faz 7 ve Faz 8 adlarıyla daha yeni kaynak arşivleri güncel Library liste görünümünde bulunamadı. Faz 8 tamamlandı varsayılmamalıdır.
+- GitHub dal ağacında 8.1.0 runtime kaynak ZIP'i bulunmuyor. Dalda yer alan mevcut Stage251 Android workflow'u 8.0.9 / versionCode 95 içindir; 8.1.0 / versionCode 96 için build kanıtı değildir.
+
+## Şimdi yapılacak ilk iş
+1. Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ZIP'ini aç; ZIP CRC, SHA-256, güvenli yol denetimi ve manifest kimliğini doğrula.
+2. Arşiv içindeki `STAGE251_MASTER_PROGRESS.md`, QA raporu, manifest ve changelog'u oku. Bu GitHub handoff kaydıyla karşılaştır.
+3. Son tamamlanan fazı ve sıradaki açık fazı kanıta göre belirle. Faz 1–6 işlerini tekrar etme.
+4. Sıradaki Ad-lib metadata diliminde kaynak metin, kültürel bağlam ve özel adları koruyarak ilerle. Envanter: 155 function, 147 placement, 152 caution; katalog: 40 sahne, 222 kayıt.
+5. Her değişiklikten sonra hedefli testleri çalıştır; 14 dil runtime, aktif kopya eşitliği, tablet düzeni ve Stage198 Render pinlerini koru.
+6. Faz tamamlanınca kaynak paketi + master progress + QA + manifest + changelog + bu handoff dosyasını tek faz commit'iyle GitHub'a kaydet ve yeni dal başını yeniden doğrula.
+
+## Tekrar yapılmaması gerekenler
+- Faz 6'da tamamlanmış çevirileri tekrar üretme.
+- Eski 8.0.9 / versionCode 95 workflow'unu 8.1.0 build kanıtı sayma.
+- Kaynak kodu görülmeden runtime'a tahmini yama uygulama.
+- Çalıştırılmamış APK, fiziksel cihaz, WebView veya canlı Render testini PASS olarak raporlama.
+
+## Korunacaklar
+- Stage198 Render backend, API/auth sözleşmesi, yapılandırma ve tek `GEMINI_API_KEY` düzeni.
+- Android `applicationId: com.songdna.studio`.
+- Üretim motorları, katalog kimlikleri, 28 şarkı dili profili, Styles/Lyrics sözleşmesi ve mevcut form kontrol ID/değerleri.
+- 14 arayüz dili, mevcut sekmeli çalışma alanları ve telefon/tablet düzeni.
+- ERSİN kalite ve çalışma standardı; küçük teknik kararlarda gereksiz onay istememe, ciddi mimari/güvenlik/veri değişikliklerinde onay alma.
+
+## Kesinti sonrası kayıt kuralı
+Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal başı doğrulanmadan faz tamamlanmış sayılmaz.
