@@ -11,7 +11,7 @@ Sürüm: 8.0.9 / Android versionCode 95 / com.songdna.studio
 - Stage250 testleri yeniden çalıştırılmadı; tarihsel Stage250 CI kanıtları korunuyor.
 
 ## Stage251 değişikliği
-Hakkında panelindeki eski 8.0.2 · Aşama 243 sabit metni kaldırıldı. Türkçe arayüzde 8.0.9 · Aşama 251, İngilizce arayüzde 8.0.9 · Stage 251 gösterilir. Stage250'nin 155 Ad-lib function English fallback envanteri korunmuştur.
+Hakkında panelindeki eski 8.0.2 · Aşama 243 sabit metni kaldırıldı. Türkçe arayüzde 8.0.9 · Aşama 251, İngilizce arayüzde 8.0.9 · Stage 251 gösterilir. Sürüm etiketleri genel metin çevirisinden ve MutationObserver yeniden yazımından hariç tutulur. Stage250'nin 155 Ad-lib function English fallback envanteri korunmuştur.
 
 ## Test sonuçları
 | Kontrol | Sonuç |
