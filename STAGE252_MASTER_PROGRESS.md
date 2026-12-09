@@ -241,3 +241,11 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 - Stage198 backend'in eski beşli döngü talimatı ile istemcinin 32-slot döngüsü çeliştiği için `/api/story-plan` entegrasyonu değiştirilmeden korunacaktır.
 - Stage252 ürün önceliği hikâye/üretim akışıdır; yerelleştirme beklemededir. Sürüm 8.1.1; Android versionCode henüz doğrulanmış değildir.
 - Bu kayıt dokümantasyon değişikliğidir; runtime kodu değiştirilmedi, yeni test çalıştırılmadı, APK veya canlı servis testi yapılmadı.
+
+
+## 2026-12-09 — Stage159/160 şarkı sözü doğallık standardı korundu
+
+- Stage251 `backend/server.js` içindeki Stage159 Songwriting Quality Standard ve Stage160 Multilingual Songwriting Standard incelendi ve Stage252 hikâye kural belgesine açık kabul ölçütleri olarak aktarıldı.
+- Basit/çocuksu kelime dağarcığına, reklam jingle'ı ve slogan hissine, tekerleme/çocuk şarkısı kalıplarına, mekanik tekrara, klişe ve jenerik AI ifadelerine karşı kurallar eklendi. Doğal söylenebilirlik, konuya özgü hook, anlamlı kelime seçimi, anlatı ilerlemesi, dile özgü şiir/kafiye yapısı ve Music DNA uyumu da korundu.
+- Kaynak: Stage251 `backend/server.js`; bağlayıcı Stage252 belgesi: `STAGE252_STORY_SYSTEM_RULES_TR.md`, bölüm 9.
+- Bu işlem dokümantasyon standardı aktarımıdır. Runtime prompt/kod henüz değiştirilmedi; bu kalite eksenlerine ait yeni otomatik testler henüz çalıştırılmadı.
