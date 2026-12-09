@@ -184,3 +184,11 @@ Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ve birleşik fiki
 - Test senaryoları `STAGE252_USER_TEST_GUIDE_TR.md` dosyasında.
 - Kaynak seviyesi otomatik kontroller PASS; APK, fiziksel cihaz/tablet, WebView ve canlı Render/Gemini testleri NOT TESTED.
 - Kullanıcı bulguları geldikten sonra önce işlevsel ve arayüz sorunları düzeltilecek. Çeviriye daha sonra 69/470 noktasından devam edilecek.
+
+
+## 2026-12-09 — Çeviri çalışması geçici durduruldu; kullanıcı testi önceliği
+
+- Ad-lib metadata çevirileri Faz 2 sonunda durduruldu: 69/470 seçilmiş ifade tamam, 401 açık. Yeni çeviri eklenmedi.
+- 15 senaryolu `STAGE252_USER_TEST_GUIDE_TR.md` ve `STAGE252_USER_TEST_SOURCE_MANIFEST.json` eklendi.
+- Öncelik: gerçek kullanıcı tarafında çalışan/çalışmayan akışları doğrulamak ve bulguları kaydetmek.
+- Kullanıcı testleri ve ekran seviyesi arayüz çalışması sonrasında çeviriler aynı noktadan sürdürülecek.
