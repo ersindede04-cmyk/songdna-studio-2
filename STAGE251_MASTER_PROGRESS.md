@@ -327,3 +327,26 @@ Standart dosyası commit: 3ef798411f66e5a238b9614ae93a3dc8bdf421b3
 - Bir sonraki güvenli adım: 8.1.0 / versionCode 96 kaynak dosyalarının GitHub'da doğrulanmış bir branch/tag/artefakt olarak bulunup bulunmadığını araştırmak. Bulunamazsa mevcut 8.1.0 kaynak paketini kullanıcıya tekrar yükletmeden GitHub'a erişilebilir kılmanın desteklenen yolu belirlenmeli. Kaynak görülmeden UI koduna tahmini yama yapılmayacak.
 
 UI uygulama kabul kriterleri: STAGE251_UI_SIMPLIFICATION_SPEC.md.
+
+## 2026-12-09 — UI sadeleştirme: Müzik Kimliği ve Hikâye sekmeleri
+
+- Güncel kaynak olarak Library'deki en yeni "MELODYDNA_8_1_0_STAGE251_RUNTIME_LOCALIZATION_FIX_SOURCE_2.zip" kullanıldı. Boyut 9,636,950 bayt; SHA-256 "02875aeeb4234da8ad380b827f03b26cebedd76e72eee7e45e9518de4fadbfb0"; 1.550 ZIP kaydı; CRC PASS.
+- Kaynak 8.1.0 / Android versionCode 96 / "com.songdna.studio" kimliğiyle doğrulandı. Kaynakta mevcut beş aktif app.js kopyası ve dört aktif interface-localization.js kopyası eşit bulundu; Stage250 checkpoint kopyaları ayrı tutuldu.
+- Uzun stylePanel üç görev sekmesine ayrıldı: **Temel Kimlik**, **Teknik & Füzyon**, **Dil, Tempo & Profil**.
+- storyPanel üç sekmeye ayrıldı: **Tema & Konu**, **Duygu & Anlatım**, **Ek Ayrıntılar**.
+- Mevcut DOM kontrolleri klonlanmadan taşındı. Kontrol ID/name/değerleri ve mevcut olay bağlantıları korunur. Stage250 erişilebilir sekme altyapısının tablist/tab/tabpanel, aria-selected ve ArrowLeft/ArrowRight/Home/End klavye davranışı yeniden kullanıldı.
+- Sekme başlıkları ve iki tablist erişilebilir adı 13 hedef arayüz diline eklendi; Türkçe kaynak etiketleri korundu.
+- Yeni tests/test-stage251-ui-simplification-tabs.js eklendi. 17 hedefli Stage251/Stage250/localization JavaScript testi PASS; npm --prefix backend run check PASS; scripts/verify-stage251-release.py PASS.
+- Release verifier; beş build manifesti, beş paket manifesti, Android 8.1.0/versionCode 96 kimliği, beş app.js aynası, dört localizer aynası, Stage198 Render arşiv/backend/package/render.yaml SHA-256 pinleri, ZIP CRC ve tek GEMINI_API_KEY düzenini doğruladı.
+- Güncellenmiş kaynak paketi Library'ye "MELODYDNA_8_1_0_STAGE251_UI_SIMPLIFICATION_TABS_SOURCE.zip" adıyla yüklendi. Boyut 9,584,332 bayt; SHA-256 "a1c94ebd0e201f87387add1a47083a45581e125297556a28c1bdb5a17b850a1b"; 1.552 ZIP kaydı; CRC PASS.
+- GitHub dalına tekrarlanabilir uygulama script'i scripts/apply-stage251-ui-simplification-tabs.py ve regresyon testi eklendi. Bu dalda 8.1.0 tam kaynak arşivi bulunmadığından, eski 8.0.9 build-stage251.yml workflow'u 8.1.0 APK kanıtı olarak kullanılmadı.
+- APK derlemesi, fiziksel Android/WebView/telefon/tablet testi ve canlı Render/Gemini çağrısı yapılmadı.
+
+### Açık işler
+1. Onaylı tek Şarkı fikrini anlat alanını doğal komut yorumlama ve kullanıcı hikâye brief'iyle birleştirmek; prompt/parametre sözleşmesini test etmek.
+2. Diğer uzun üretim ayarlarını görev sıklığına göre bölmek; gereksiz sekme/akordeon yığını oluşturmamak.
+3. 14 dilde ekran/bileşen bazlı anlamsal yerelleştirme taraması.
+4. Ad-lib placement/delivery/caution için kalan 434 benzersiz metadata ifadesi.
+5. 31 üretim tekniği etiketinin 14 locale doğal karşılık denetimi.
+6. Doğrulanmış önceki kaynak bulunana kadar Extended African Dance Türkçe karşılığı belirsiz kalır.
+7. 8.1.0 kaynak arşivi GitHub'a erişilebilir hale getirildikten sonra doğru kapsamlı CI/Android APK derlemesi; ardından fiziksel cihaz/WebView testi.
