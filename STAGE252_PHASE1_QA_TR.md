@@ -1,4 +1,4 @@
-# Stage252 / 8.1.1 — Faz 1 QA
+# Stage252 / 8.1.1 — Hikâye-Üretim Faz 1 QA
 
 Tarih: 2026-12-09
 Kaynak tabanı: Stage251 / 8.1.0 Ad-lib Faz 6 arşivi
@@ -34,8 +34,8 @@ Hedef kaynak sürümü Stage252 / 8.1.1'dir. Mevcut Gradle yapılandırması hâ
 - Girdi arşivi: MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip
 - Girdi SHA-256: 83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975
 - Çıktı: MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip
-- Çıktı boyutu: 10,415,065 bayt
-- Çıktı SHA-256: 4787d8cb5ed4e09ae55b882c0957076fb38177e48c104793369ac6374268924f
+- Çıktı boyutu: 10,415,127 bayt
+- Çıktı SHA-256: a25a631f6bf0e03daf5e71845afac47ea969ea07588035a3fb94ca3e5718e202
 - ZIP CRC: PASS
 - Paket durumu: SOURCE_ONLY
 
