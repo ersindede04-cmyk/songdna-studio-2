@@ -159,3 +159,9 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Test senaryoları `STAGE252_USER_TEST_GUIDE_TR.md` dosyasında.
 - Kaynak seviyesi regresyon/bütünlük kontrolleri PASS; APK kurulumu, fiziksel cihaz/WebView ve canlı Render/Gemini testleri NOT TESTED.
 - Kullanıcı testleri sonrasında kritik arayüz/işlev sorunlarını düzelt. Çeviriye daha sonra 69/470 noktasından devam et; tamamlananları tekrarlama.
+
+## Kullanıcı test paketi
+
+- `MELODYDNA_8_1_0_STAGE252_USER_TEST_SOURCE.zip`
+- 15 senaryolu kılavuz: `STAGE252_USER_TEST_GUIDE_TR.md`
+- Test sonuçları henüz alınmadı; kullanıcı testi yapılmadan işlevsel PASS iddiası oluşturma.
