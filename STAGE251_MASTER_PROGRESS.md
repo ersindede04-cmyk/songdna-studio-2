@@ -154,3 +154,17 @@ Bu CI sonucu Stage250 debug APK'sının üretildiğini kanıtlar; fiziksel cihaz
 - Yeni yerel paket: MELODYDNA_8_1_0_STAGE251_ADLIB_LOCALE_FIX_SOURCE.zip; 1.503 dosya; 9.462.081 bayt; SHA-256 45267a09e0e8e45933e9eda0d626c3323b147403c19916ade92884d8d6203390; ZIP CRC PASS.
 - GitHub branch senkronizasyonu açık kalıyor: bu branch'in mevcut kaynak/workflow kimliği 8.0.9 / versionCode 95 çizgisinde. 8.1.0 / versionCode 96 paketinin kaynak dosyaları branch'e aktarılmadığından GitHub Actions APK build çalıştırılmadı.
 - Yerel ortamda Gradle ve Android SDK yok; APK, fiziksel Android/WebView ve canlı Render testi yapılmadı.
+
+## 2026-12-09 — Kullanıcı denetim geri bildirimi ve yeni açık görevler
+
+Kullanıcı, MelodiDNA denetleme sistemini gösteren bir video yükledi ve iki davranışsal kusur bildirdi: (1) denetim ekranının en altındaki buton çalışmıyor; (2) denetleme sistemi kendi geliştirme önerisini üretip sonuç alanına yazmıyor. Video dosyası bu oturumda veri analizi kullanım sınırı nedeniyle kare kare incelenemedi; bu nedenle kök neden, buton kimliği, olay dinleyicisi veya üretim fonksiyonu henüz doğrulanmış değildir. Kod değişikliği yapılmadı. Bu iki madde kullanıcı tarafından bildirilen, kaynak incelemesi ve test bekleyen açık hata olarak kaydedildi.
+
+Kullanıcı ayrıca hamburger menüsünün ekran görüntüsünü paylaştı. Görüntüde “Geleneksel Üretim” kartı hamburger menüsünde, aynı özellik ana menüde de bulunduğundan tekrar olarak işaretlendi. İstenen kapsam: yalnızca hamburger menüsündeki kartı ve ona ait yinelenen menü girişini kaldırmak; ana menüdeki Geleneksel Üretim özelliğini, üretim motorunu, kataloglarını ve ilgili sekmeli çalışma alanını korumak. Boşluk/kaydırma düzeni ve tüm 14 arayüz dili de regresyonda kontrol edilmeli. Henüz kaynak kodunda değişiklik yapılmadı.
+
+Yeni öncelik sırası (mevcut yerelleştirme ve sürüm görevlerine ek):
+1. Denetleme ekranının en alt butonunu kaynakta bul; butonun etkinlik bağını, disable/loading durumunu, form/sonuç akışını ve hata yakalamayı izle. Tıklama sonrası beklenen işlem gerçekten tetiklenmeli; tekrar tıklama ve boş/eksik denetim sonucu durumları test edilmeli.
+2. Denetleme sistemi için kendi önerisini üretme akışını doğrula. Öneri; bulunan sorunlar, denetim bulguları ve mevcut proje bağlamından türetilmeli, genel/geçiştirme metni olmamalı. Öneri oluşturulamazsa sessiz kalmak yerine açık durum/hata gösterilmeli. Sonuç ekranında öneri metninin gerçekten yazıldığı test edilmeli. Mevcut Gemini/Render API sözleşmesi ve tek anahtar düzeni korunmalı; yeni backend veya anahtar modeli eklenmemeli.
+3. Hamburger menüsündeki “Geleneksel Üretim” tekrarını kaldır; ana menüdeki aynı özelliği ve üretim işlevlerini koru. Menü yerleşimi, erişilebilirlik, klavye odağı, kaydırma ve tüm dil karşılıklarını doğrula.
+4. Yukarıdaki değişiklikler için önce kaynak ZIP'inin güncel ve gerçek içeriğini incele; kullanıcı tarafından bildirilen görünümü kaynakla eşleştir. Her kod değişikliğinden sonra hedefli test, kaynak aynası/manifest güncellemesi ve tam Stage251 release verifier çalıştır.
+
+Bu kayıt, kullanıcının gözlemini gereksinim olarak belgeliyor; hataların teknik kök nedeninin bulunduğu veya düzeltildiği anlamına gelmez. Video ve güncel 8.1.0 Phase3 kaynak paketinin içeriği bu oturumda yeniden incelenemedi. Önceki oturumlarda raporlanan Phase3 yerelleştirme ilerlemesi tarihsel çalışma kaydıdır; bu oturumda yeniden doğrulanmış test sonucu olarak sunulmaz.
