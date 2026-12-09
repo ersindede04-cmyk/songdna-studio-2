@@ -360,3 +360,27 @@ UI uygulama kabul kriterleri: STAGE251_UI_SIMPLIFICATION_SPEC.md.
 - Spec commit: `cccd71bcabc493a258d608ebc776358bf7083042`.
 - **Durum: KAPSAM TANIMLANDI, RUNTIME UYGULAMASI AÇIK.** Bu dokümantasyon commit'i tablet arayüzünün düzeltildiği veya cihazda test edildiği anlamına gelmez.
 - Sonraki runtime aşamasında tablet portre/yatay düzeni, breakpoint davranışı ve 14 dilde metin taşması; telefon ve masaüstü regresyonlarıyla birlikte doğrulanacak.
+
+
+## 2026-12-09 — Tek Şarkı fikri alanı ve tablet runtime düzenlemesi
+
+- Güncel başlangıç paketi Library'deki `MELODYDNA_8_1_0_STAGE251_UI_SIMPLIFICATION_TABS_SOURCE(2).zip` olarak doğrulandı: 9,584,332 bayt; SHA-256 `a1c94ebd0e201f87387add1a47083a45581e125297556a28c1bdb5a17b850a1b`; 1.552 ZIP kaydı; CRC PASS.
+- `naturalCommand` doğal komut alanı ile `userStoryRequest` hikâye brief'i tek görünür **Şarkı fikrini anlat** alanında birleştirildi. `songCreationMode` seçimi ve ayrı hikâye textarea'sı kaldırıldı.
+- Tek alan boşsa otomatik hikâye üretimi; doluysa kullanıcı brief'inin en yüksek anlatı önceliği korunur. İç prompt sözleşmesindeki `c.userStoryRequest` alanı korundu.
+- Hazır komut şablonları ve isteği yorumlayıp müzik seçimlerine uygulama eylemi aynı kanonik alanı kullanır. Yeni alan başlığı, yardımcı metin ve örnek metin 13 hedef arayüz diline eklendi.
+- Tablet CSS son-kural normalizasyonu eklendi: 760–1179 px aralığında sol gezinme rayı ve tek aktif içerik paneli; dar/portre tablette tek sütun; 980–1179 px yatay tablette iki sütunlu üretim alanı. Şarkı fikri alanı yatay tablette tam genişlikte kalır.
+- Yeni regresyonlar: `tests/test-stage251-unified-song-idea.js`, `tests/test-stage251-tablet-layout.js`. Kaynak pakette 181 JavaScript test dosyası kayıtlı.
+- PASS: app.js/interface-localization.js syntax; 14 dil altyapısı; 411 ifade sözlüğü; 13 dil runtime; Stage251 Ad-lib UI/locale; Stage250 sekmeler, 31 üretim tekniği, Ad-lib fallback ve katalog envanteri; Stage251 sekme, birleşik fikir alanı, tablet CSS, hikâye hizalama, hikâye belleği ve release-integrity testleri; Stage251 release verifier.
+- Headless Chromium CSS viewport kontrolü PASS: 800×1100, 900×1200, 1024×1366, 1024×768. Document/body yatay taşması bulunmadı; tablet navigasyonu ve yatay düzende tam genişlikli fikir alanı doğrulandı.
+- Üretilen kaynak paketi: `MELODYDNA_8_1_0_STAGE251_UNIFIED_IDEA_TABLET_SOURCE.zip`; 10.104.080 bayt; 1.513 ZIP girdisi; CRC PASS; SHA-256 `bd470958a6e1d74a52ad3b6e47e464c5e4118a425023a3b6915f1c2918eb85a9`. Aynı adla .sha256 sidecar üretildi.
+- 5 aktif HTML, 5 app.js ve 4 interface-localization.js aynası eşit. Stage198 Render arşiv/backend/package/render.yaml pinleri ve tek GEMINI_API_KEY doğrulandı; backend ve canlı Render değişmedi.
+- **Sınırlar:** Fiziksel tablet/Android WebView, gerçek dokunmatik ve ekran döndürme, ekran okuyucu, APK derlemesi ve canlı Render/Gemini testi yapılmadı. Browser viewport emülasyonu fiziksel cihaz testi değildir.
+- **CI uyarısı:** Bu GitHub dalındaki mevcut `.github/workflows/build-stage251.yml` hâlâ 8.0.9 / versionCode 95 Stage251 deneme hattıdır. 8.1.0 / versionCode 96 kaynağını doğrulamaz; bu workflow yeni paket için CI/APK kanıtı olarak kullanılmayacak. Güncel kaynak ZIP'i bu dalda bulunmadığından 8.1.0 CI hattı ayrıca hazırlanmalıdır.
+
+### Güncel açık işler
+1. 14 dilde ekran/bileşen bazlı anlamsal yerelleştirme denetimini sürdürmek.
+2. Ad-lib placement/delivery/caution metadata'sındaki kalan 434 benzersiz ifadenin anlamsal yerelleştirmesi.
+3. 31 üretim tekniği etiketinin native karşılık kalite denetimi.
+4. Gerçek tablet ve Android WebView doğrulaması; 7–8 inç ve 10–11 inç portre/yatay matrisinin fiziksel cihazda tamamlanması.
+5. Doğru 8.1.0 / versionCode 96 kaynak tabanından CI ve Android debug APK derlemesi.
+6. Stage198 Render/Gemini canlı uçtan uca testi yalnızca ayrı ve açık kullanıcı kararıyla.
