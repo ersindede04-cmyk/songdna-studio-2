@@ -117,3 +117,13 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Son Library taramasında Ad-lib Phase 2, 3, 4, 5, 6; unified idea/tablet; UI simplification/tabs; runtime localization fix; audit/menu fix; Ad-lib locale fix ve Ad-lib localization ZIP'leri bulundu.
 - Metadata envanteri ana kayda eklendi. Arşivler bu oturumda açılmadı; dosya bazlı içerik/hash karşılaştırması ve birleştirme yapılmadı.
 - Bir sonraki uygun erişimde önce tüm bu arşivleri karşılaştır; yalnızca Phase 6'yı otomatik ana kaynak sayma. Orijinalleri koru.
+
+
+## 2026-12-09 — Güncel oturum devri: Ad-lib kapsam sayımı
+
+- Son dokümantasyon işlemleri: QA kapsam tutarsızlığı `2bb8b0f29fc8e505784e3131002eb66a350a63c6`; ana proje kaydı `322d2b35786b132448cffd0925506dd70b51ce5e`.
+- Ad-lib kalan ifade sayısı eski kayıtlarda 434; metadata envanterinde placement 147 + delivery 171 + caution 152 = 470. Function 155 ayrı bir sayım olarak geçiyor. Kaynak katalogdan ID/metin bazlı sayım yapılmadan 434/470 rakamlarından biri kesin kabul edilmeyecek.
+- Bu oturumda ZIP açma/CRC/SHA, katalog sayımı, runtime değişikliği, JS testi, APK veya cihaz testi yapılmadı. Veri analizi erişim kısıtı başka bir yürütücüyle aşılmadı.
+- Mevcut build-stage251.yml 8.0.9 / versionCode 95 hattıdır; 8.1.0 / 96 build kanıtı değildir.
+- İlk sonraki teknik iş değişmedi: veri analizi erişimi gerçekten kullanılabilir olduğunda Library'deki Phase 6 ve ilgili UI/runtime paketlerini salt-okunur doğrula; iç master/QA/manifestleri karşılaştır; metadata alanlarını benzersiz ID bazında yeniden say; ardından doğru açık fazı seç.
+- Stage198 Render, API/auth, tek GEMINI_API_KEY, Android applicationId ve üretim motorları korunmuştur.
