@@ -129,6 +129,30 @@ def update_release_records():
         )
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
+
+    verifier_path = ROOT / "scripts/verify-stage251-release.py"
+    if verifier_path.exists():
+        verifier = verifier_path.read_text()
+        verifier = verifier.replace("p['javascript_test_files'] == 178", "p['javascript_test_files'] == 179")
+        marker = "assert (R / 'tests/test-stage251-runtime-localization-regression.js').is_file()"
+        if marker in verifier and "test-stage251-ui-simplification-tabs.js" not in verifier:
+            verifier = verifier.replace(marker, marker + "\nassert (R / 'tests/test-stage251-ui-simplification-tabs.js').is_file()")
+        verifier_path.write_text(verifier)
+    integrity_path = ROOT / "tests/test-stage251-release-integrity.js"
+    if integrity_path.exists():
+        integrity = integrity_path.read_text().replace("pkg.javascript_test_files, 178", "pkg.javascript_test_files, 179")
+        marker = "assert.ok(fs.existsSync(path.join(root, 'tests/test-stage251-runtime-localization-regression.js')));"
+        if marker in integrity and "test-stage251-ui-simplification-tabs.js" not in integrity:
+            integrity = integrity.replace(marker, marker + "\nassert.ok(fs.existsSync(path.join(root, 'tests/test-stage251-ui-simplification-tabs.js')));")
+        integrity_path.write_text(integrity)
+    workflow_path = ROOT / ".github/workflows/build-stage251.yml"
+    if workflow_path.exists():
+        workflow = workflow_path.read_text()
+        marker = "          node tests/test-stage251-adlib-ui-localization.js\n"
+        if marker in workflow and "node tests/test-stage251-ui-simplification-tabs.js" not in workflow:
+            workflow = workflow.replace(marker, marker + "          node tests/test-stage251-ui-simplification-tabs.js\n")
+        workflow_path.write_text(workflow)
+
 if __name__ == "__main__":
     patch_app()
     patch_i18n()
