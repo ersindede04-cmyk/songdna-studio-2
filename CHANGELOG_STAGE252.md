@@ -1,6 +1,6 @@
 # MelodiDNA 8.1.1 — Stage252
 
-## Faz 1 — Hikâye ve Lyrics kalite standardı
+## Hikâye-Üretim Faz 1 — Hikâye ve Lyrics kalite standardı
 
 - Kalıcı Stage159/160 şarkı sözü doğallığı ve profesyonel kalite kuralları üretim prompt'una bağlandı.
 - Çocuk şarkısı/jingle/slogan etkisi, aşırı basitleştirme, klişe, mekanik tekrar ve zoraki kafiye varsayılan üretimden çıkarıldı.
