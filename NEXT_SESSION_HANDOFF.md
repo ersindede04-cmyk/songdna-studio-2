@@ -1,8 +1,10 @@
-# NEXT_SESSION_HANDOFF — MelodiDNA Stage251
+# NEXT_SESSION_HANDOFF — MelodiDNA Stage252
 
 Güncelleme: 2026-12-09
 Depo: `ersindede04-cmyk/songdna-studio-2`
-Dal: `stage251-localization-audit`
+Aktif geliştirme dalı: `stage252-development`
+
+> Bu dosyanın devamındaki Stage251 oturum notları tarihsel kayıt olarak korunmuştur. Yeni geliştirme ve oturum devirleri Stage252 altında yürütülür.
 
 ## Son doğrulanmış GitHub noktası
 - Son doğrulanan dal başı (bu kayıt öncesi): `ec99b9a3bfb7250b42daeda128c4e3c29db42b2b`
@@ -100,3 +102,26 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
 - Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
 - Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.
+
+
+## 2026-12-09 — Stage252 geliştirme hattına geçiş ve kaynak tabanı
+
+- Kullanıcı kararı: Bu tarihten sonraki tüm geliştirmeler Stage252 olarak yürütülecek.
+- Aktif GitHub dalı: `stage252-development`.
+- Stage252 ana kayıt dosyası: `STAGE252_MASTER_PROGRESS.md`.
+- Stage252 başlangıç dalı, Stage251'in doğrulanmış kaynak/ilerleme tabanından ayrılmıştır. Stage251 kayıtları geçmiş olarak korunur; Stage251'de tamamlanmış işler yeniden yapılmış gibi gösterilmez.
+- Kullanıcının APK oluşturmak için kullanacağı güncel kaynak paketi: `MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip`.
+- Bu kaynak paketinin SHA-256 değeri: `b3c7976530171289ebbf87cb114b2483c02af27939255e3df18183d8597379e8`; boyutu 10,404,935 bayt; ZIP girdisi 1,561; ZIP CRC doğrulaması PASS.
+- Paket Stage251/8.1.0 kaynak tabanıdır. Stage252 geliştirmesinin başlangıç kaynağı olarak kullanılabilir; ilk Stage252 kaynak değişikliğinde paket kopyası/manifesti Stage252 kimliğiyle ayrıca oluşturulmalıdır. Orijinal Stage251 ZIP değiştirilmemelidir.
+- Node.js kaynak doğrulayıcısı ve ilgili testler kaynak paketine eklenmiştir. Son kayıtlı doğrulama: 15/15 hedefli test PASS, 11 runtime JS dosyasında `node --check` PASS, Stage198 Render dosya hashleri/ZIP CRC PASS.
+- Bu doğrulamalar APK derlemesi, fiziksel cihaz, Android WebView veya canlı Render/Gemini uçtan uca testi değildir. APK oluşturulmuş veya cihazda çalıştırılmış gibi raporlanmayacak.
+- Korunacaklar: Stage198 Render backend ve API/auth sözleşmesi, tek `GEMINI_API_KEY`, `APP_ACCESS_TOKEN` kontrolü, Android `applicationId: com.songdna.studio`, üretim motorları/katalog kimlikleri, Styles/Lyrics sözleşmesi, 14 arayüz dili, mevcut telefon/tablet davranışı ve çalışan özellikler.
+- Python kotası ancak gerçekten zorunluysa kullanılacak. Öncelik Node.js, JDK/Gradle, GitHub Actions ve diğer mevcut doğrulama yollarında olacak.
+- Her Stage252 fazı ayrı commit ve test kaydıyla ilerleyecek. Her oturum sonunda bu devir dosyası ve `STAGE252_MASTER_PROGRESS.md` güncellenecek; son commit SHA yeniden doğrulanacak.
+
+### Stage252 sonraki ilk işler
+1. Stage252 dalındaki mevcut master kaydı ile güncel kaynak ZIP'indeki master/manifest/QA kayıtlarını karşılaştır; Stage251 tamamlanmış işleri tekrar etme.
+2. Ad-lib metadata Faz 7 kapsamını güncel katalogdan yeniden say; Faz 6'da tamamlanan ifadeleri dışarıda tut.
+3. 14 dil ekran seviyesi denetimi ve 31 üretim tekniği kalite kontrolünü açık görevler olarak sürdür.
+4. Android Gradle/CI hattını güncel 8.1.0 kaynak paketinden gerçekten derlenecek şekilde doğrula; Stage252 sürüm adı ve versionCode'u kaynak/build kimliği doğrulanmadan varsayma.
+5. Önce otomatik UI ve build kontrolleri; ardından APK ve gerçek cihaz/WebView/tablet testleri. Her test için PASS/FAIL/BLOCKED/NOT TESTED durumunu ayrı yaz.
