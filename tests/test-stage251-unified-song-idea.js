@@ -13,27 +13,32 @@ assert.equal((html.match(/id="naturalCommand"/g) || []).length, 1, 'one canonica
 for (const legacy of ['songCreationMode', 'userStoryRequest"', 'songRequestField', 'naturalCommandPanel']) {
   assert.ok(!html.includes(legacy), `duplicate legacy UI element remains: ${legacy}`);
 }
-assert.match(html, /<label for="naturalCommand">Şarkı fikrini anlat<\\/label>/);
-assert.match(html, /id="userStoryRequestCount"/);
-assert.match(html, /id="interpretCommand"/);
-assert.match(html, /id="commandTemplate"/);
-assert.match(html, /maxlength="1200"/);
+assert.ok(html.includes('<label for="naturalCommand">Şarkı fikrini anlat</label>'));
+assert.ok(html.includes('id="userStoryRequestCount"'));
+assert.ok(html.includes('id="interpretCommand"'));
+assert.ok(html.includes('id="commandTemplate"'));
+assert.ok(html.includes('maxlength="1200"'));
 
-assert.match(app, /const userStoryRequest=String\\(v\\('naturalCommand'\\)\\|\\|''\\)\\.trim\\(\\)\\.slice\\(0,1200\\)/);
-assert.match(app, /const automaticStoryMode=!userStoryRequest/);
-assert.match(app, /currentContext\\.userStoryRequest=userStoryRequest/);
-assert.match(app, /USER STORY REQUEST \\(highest narrative priority\\): \\$\\{c\\.userStoryRequest/);
-assert.match(app, /\\$\\('naturalCommand'\\)\\.value=template/);
-assert.doesNotMatch(app, /songCreationMode|selectedCreationMode|id="userStoryRequest"/);
+assert.ok(app.includes("const userStoryRequest=String(v('naturalCommand')||'').trim().slice(0,1200)"));
+assert.ok(app.includes('const automaticStoryMode=!userStoryRequest'));
+assert.ok(app.includes('currentContext.userStoryRequest=userStoryRequest'));
+assert.ok(app.includes('USER STORY REQUEST (highest narrative priority): ${c.userStoryRequest'));
+assert.ok(app.includes("$('naturalCommand').value=template"));
+assert.ok(!app.includes('songCreationMode'));
+assert.ok(!app.includes('selectedCreationMode'));
 
-const match = localization.match(/const UNIFIED_SONG_IDEA_UI_TRANSLATIONS = (\\{[\\s\\S]*?\\});\\nfor \\(const \\[locale, entries\\]/);
-assert.ok(match, 'explicit unified idea translations must be present');
-const translations = JSON.parse(match[1]);
+const marker = 'const UNIFIED_SONG_IDEA_UI_TRANSLATIONS = ';
+const start = localization.indexOf(marker);
+assert.ok(start >= 0, 'explicit unified idea translations must be present');
+const jsonStart = start + marker.length;
+const jsonEnd = localization.indexOf(';\nfor (const [locale, entries]', jsonStart);
+assert.ok(jsonEnd > jsonStart, 'translation map terminator must be present');
+const translations = JSON.parse(localization.slice(jsonStart, jsonEnd));
 const locales = ['en','de','fr','es','pt-br','ru','ar','zh','ja','ko','hi','it','nl'];
 assert.deepEqual(Object.keys(translations).sort(), locales.slice().sort());
 for (const locale of locales) {
-  assert.equal(translations[locale]['Şarkı fikrini anlat']?.length > 0, true, `${locale} title translation missing`);
-  assert.equal(translations[locale]['Konuyu, hikâyeyi veya istediğin şarkıyı kendi cümlelerinle yaz. Boş bırakırsan Gemini özgün fikir oluşturur. Yazdıkların seçtiğin Music DNA ve prodüksiyon ayarlarını değiştirmeden hikâyeye yön verir.']?.length > 0, true, `${locale} helper translation missing`);
+  assert.ok(translations[locale]['Şarkı fikrini anlat'], `${locale} title translation missing`);
+  assert.ok(translations[locale]['Konuyu, hikâyeyi veya istediğin şarkıyı kendi cümlelerinle yaz. Boş bırakırsan Gemini özgün fikir oluşturur. Yazdıkların seçtiğin Music DNA ve prodüksiyon ayarlarını değiştirmeden hikâyeye yön verir.'], `${locale} helper translation missing`);
 }
 for (const p of [
   'www/index.html',
