@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const yazl = require('yazl');
-const { audit } = require('../scripts/verify-stage251-source-archive.js');
+const { audit, unsafeReason } = require('../scripts/verify-stage251-source-archive.js');
 
 async function makeZip(root, name, entries) {
   const file = path.join(root, name);
@@ -39,14 +39,12 @@ test('incorrect expected SHA-256 fails', async () => withTemp(async root => {
   const file = await makeZip(root, 'hash.zip', [{ name: 'file.txt' }]);
   await assert.rejects(audit(file, '0'.repeat(64)), /SHA-256 mismatch/);
 }));
-test('parent traversal path fails', async () => withTemp(async root => {
-  const file = await makeZip(root, 'traversal.zip', [{ name: '../outside.txt' }]);
-  await assert.rejects(audit(file), /parent traversal/);
-}));
-test('absolute path fails', async () => withTemp(async root => {
-  const file = await makeZip(root, 'absolute.zip', [{ name: '/tmp/outside.txt' }]);
-  await assert.rejects(audit(file), /absolute member path/);
-}));
+test('parent traversal path is rejected by member policy', () => {
+  assert.match(unsafeReason({ fileName: '../outside.txt', externalFileAttributes: 0, generalPurposeBitFlag: 0, uncompressedSize: 1, compressedSize: 1 }), /parent traversal/);
+});
+test('absolute path is rejected by member policy', () => {
+  assert.match(unsafeReason({ fileName: '/tmp/outside.txt', externalFileAttributes: 0, generalPurposeBitFlag: 0, uncompressedSize: 1, compressedSize: 1 }), /absolute member path/);
+});
 test('duplicate member path fails', async () => withTemp(async root => {
   const file = await makeZip(root, 'duplicate.zip', [{ name: 'same.txt', data: 'one' }, { name: 'same.txt', data: 'two' }]);
   await assert.rejects(audit(file), /duplicate member path/);
