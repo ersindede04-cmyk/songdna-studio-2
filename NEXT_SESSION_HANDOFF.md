@@ -59,3 +59,15 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Kritik build bulgusu: `.github/workflows/build-stage251.yml` başlığında Stage251 yazsa da Stage249 ZIP + Stage250 overlay kullanıyor; APK kimliğini 8.0.9 / versionCode 95 olarak doğruluyor. Bu workflow 8.1.0 / versionCode 96 kaynağını derlemez ve 8.1.0 kanıtı olarak kullanılamaz.
 - UI-01 kaynak tabanı doğrulaması tamamlanmadan UI-02..UI-06 runtime düzeltmelerine geçilmemeli. Önce 8.1.0 arşivi açılmalı, iç master/QA/manifest/changelog ve dört aktif kaynak kopyası doğrulanmalı.
 - Daha önce doğrulanmış tek fikir alanı, sekmeler ve tablet CSS değişiklikleri tekrar uygulanmayacak. Sonraki UI adımları: tablet/WebView davranışı, sekme erişilebilirliği/form sürekliliği, 14 dil ekran seviyesi, uzun form bilgi mimarisi ve görsel regresyon.
+
+
+## 2026-12-09 — Dört kanallı devam oturumu
+
+- Son doğrulanmış başlangıç HEAD: `d67433bef578c64a1480062f67223813f570ac82`.
+- Library'de Faz 4, Faz 5 ve Faz 6 Ad-lib kaynak arşivleri mevcut; en güncel Faz 6 ZIP 10,141,767 bayt. UI 8.1.0 kaynak paketleri de Library'de listeleniyor.
+- 8.1.0 runtime kaynakları GitHub dalında bulunmuyor. Eski workflow 8.0.9 / versionCode 95 üretir; 8.1.0 / 96 hattı değildir.
+- Sekiz doküman/workflow statik kontrolü PASS; runtime JS testi, ZIP açma, hash/CRC, APK ve fiziksel cihaz testi yapılmadı.
+- Veri analizi sınırı dolanılmadı; terminal üzerinden ZIP çıkarımı yapılmadı.
+- Stage198 Render ve tek Gemini anahtarı düzenine müdahale edilmedi.
+- Ayrıntı: `STAGE251_FOUR_CHANNEL_AUDIT_2026-12-09.md`.
+- Sonraki ilk görev: Faz 6 arşivini izin verilen veri analizi erişimiyle doğrula, iç QA/master/handoff kaydına göre Faz 7 kapsamını belirle.

@@ -448,3 +448,15 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - Sonraki sıralama: tablet/WebView doğrulaması; sekme erişilebilirliği ve form sürekliliği; 14 dil ekran seviyesi denetimi; uzun form bilgi mimarisi incelemesi; görsel tutarlılık ve son regresyon.
 - Library kaydında bulunan UI kaynak arşivi: `MELODYDNA_8_1_0_STAGE251_UI_SIMPLIFICATION_TABS_SOURCE.zip`, 9,584,332 bayt, SHA-256 `a1c94ebd0e201f87387add1a47083a45581e125297556a28c1bdb5a17b850a1b`. Bu hash bu oturumda yeniden hesaplanmadı.
 - Bu oturumda runtime kodu değiştirilmedi; yeni test çalıştırılmadı. Bu kayıt planlama ve oturum devamlılığı içindir, tamamlanmış UI fazı değildir.
+
+
+## 2026-12-09 — Dört kanallı devam denetimi
+
+- GitHub dal başı yeniden doğrulandı: `d67433bef578c64a1480062f67223813f570ac82`.
+- Library envanterinde Ad-lib metadata Faz 4/5/6 paketleri bulundu; en güncel paket Faz 6 ve 10,141,767 bayt. Birleşik fikir/tablet 8.1.0 paketleri de Library'de listeleniyor.
+- GitHub dalında 8.1.0 runtime kaynak ağacı ve kaynak ZIP'i bulunmuyor. Mevcut build-stage251 workflow Stage249 + Stage250 overlay zinciriyle 8.0.9 / versionCode 95 üretir; 8.1.0 / 96 için geçerli değildir.
+- Dal HEAD'i için push-event Actions run listesi boş; yeni CI sonucu doğrulanmadı.
+- Workflow/doküman metinleri üzerinde sekiz statik kontrol PASS. Bunlar runtime JavaScript testleri değildir; kaynak dosyaları mevcut olmadığından node syntax/test çalıştırılmadı.
+- Veri analizi erişim sınırı nedeniyle ZIP başka yürütme ortamında açılmadı. Runtime değişikliği, APK ve cihaz testi yapılmadı.
+- Ayrıntılı kanal raporu: `STAGE251_FOUR_CHANNEL_AUDIT_2026-12-09.md`.
+- Sonraki iş: Faz 6 arşivini veri analizi erişimi kullanılabilir olduğunda doğrula ve iç ana kayıt/QA üzerinden gerçek sonraki fazı belirle.

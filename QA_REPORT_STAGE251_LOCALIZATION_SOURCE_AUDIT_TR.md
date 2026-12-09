@@ -41,3 +41,13 @@ Tarih: 2026-12-09
 ## Koruma koşulları
 
 Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üretim motorları, katalog ID'leri, 28 şarkı dili profili, Styles/Lyrics sözleşmesi, Android applicationId ve mevcut form kontrol kimlikleri korunacak.
+
+
+## 2026-12-09 — Dört kanallı denetim güncellemesi
+
+- GitHub HEAD `d67433bef578c64a1480062f67223813f570ac82` doğrulandı.
+- Library listesinde Faz 4/5/6 Ad-lib kaynakları ve 8.1.0 UI paketleri bulundu; arşivler bu oturumda açılmadı.
+- Mevcut Stage251 workflow 8.0.9 / versionCode 95 içindir; 8.1.0 / versionCode 96 build kanıtı değildir.
+- Sekiz workflow/doküman statik kontrolü PASS. Runtime JS syntax/regresyon testi çalıştırılmadı; runtime dosyaları GitHub dalında yok.
+- ZIP bütünlük doğrulaması, APK, fiziksel cihaz/WebView ve canlı Render testi yapılmadı.
+- Ayrıntılı rapor: `STAGE251_FOUR_CHANNEL_AUDIT_2026-12-09.md`.
