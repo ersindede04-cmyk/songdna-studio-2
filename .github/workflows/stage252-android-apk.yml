@@ -1,0 +1,198 @@
+name: MelodiDNA Stage252 8.1.1 Android APK Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_version_code:
+        description: "Android versionCode (must be greater than the Stage252 source value 96)"
+        required: true
+        default: "97"
+        type: string
+  push:
+    branches:
+      - stage252-development
+    paths:
+      - "MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip"
+      - ".github/workflows/stage252-android-apk.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melodydna-stage252-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-android-apk:
+    name: Verify Stage252 source and build Android Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      RELEASE_VERSION: "8.1.1"
+      RELEASE_VERSION_CODE: ${{ inputs.release_version_code || '97' }}
+      SOURCE_ZIP: MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip
+      EXPECTED_SOURCE_SHA256: dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7
+
+    steps:
+      - name: Checkout Stage252 source branch
+        uses: actions/checkout@v4
+        with:
+          ref: stage252-development
+          fetch-depth: 1
+
+      - name: Validate release version code
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! [[ "$RELEASE_VERSION_CODE" =~ ^[0-9]+$ ]]; then
+            echo "::error::release_version_code must be an integer."
+            exit 1
+          fi
+          if [ "$RELEASE_VERSION_CODE" -le 96 ]; then
+            echo "::error::versionCode must be greater than the source value 96."
+            exit 1
+          fi
+          echo "Building versionName=$RELEASE_VERSION versionCode=$RELEASE_VERSION_CODE"
+
+      - name: Verify Stage252 source archive SHA-256 and ZIP integrity
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$GITHUB_WORKSPACE/$SOURCE_ZIP"
+          ACTUAL="$(sha256sum "$GITHUB_WORKSPACE/$SOURCE_ZIP" | awk '{print $1}')"
+          echo "Expected SHA-256: $EXPECTED_SOURCE_SHA256"
+          echo "Actual SHA-256:   $ACTUAL"
+          test "$ACTUAL" = "$EXPECTED_SOURCE_SHA256"
+          unzip -t "$GITHUB_WORKSPACE/$SOURCE_ZIP"
+          echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Safely extract Stage252 source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="$RUNNER_TEMP/melodydna-stage252"
+          mkdir -p "$PROJECT"
+          while IFS= read -r entry; do
+            case "$entry" in
+              /*|../*|*/../*|*/..)
+                echo "::error::Unsafe ZIP entry: $entry"
+                exit 1
+                ;;
+            esac
+          done < <(unzip -Z1 "$GITHUB_WORKSPACE/$SOURCE_ZIP")
+          unzip -q "$GITHUB_WORKSPACE/$SOURCE_ZIP" -d "$PROJECT"
+          if [ ! -d "$PROJECT/android-wrapper" ]; then
+            FOUND="$(find "$PROJECT" -mindepth 2 -maxdepth 5 -type d -name android-wrapper -print -quit)"
+            if [ -z "$FOUND" ]; then
+              echo "::error::android-wrapper directory was not found in the source archive."
+              exit 1
+            fi
+            PROJECT_ROOT="$(dirname "$FOUND")"
+          else
+            PROJECT_ROOT="$PROJECT"
+          fi
+          test -d "$PROJECT_ROOT/android-wrapper"
+          echo "PROJECT_DIR=$PROJECT_ROOT" >> "$GITHUB_ENV"
+
+      - name: Set Android versionName and versionCode for Stage252
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_FILE="$PROJECT_DIR/android-wrapper/app/build.gradle"
+          if [ ! -f "$BUILD_FILE" ]; then
+            BUILD_FILE="$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          fi
+          test -s "$BUILD_FILE"
+          BUILD_FILE="$BUILD_FILE" RELEASE_VERSION="$RELEASE_VERSION" RELEASE_VERSION_CODE="$RELEASE_VERSION_CODE" node <<'NODE'
+          const fs = require("node:fs");
+          const file = process.env.BUILD_FILE;
+          let source = fs.readFileSync(file, "utf8");
+          const match = source.match(/defaultConfig\\s*\\{([\\s\\S]*?)\\n\\s*\\}/);
+          if (!match) throw new Error("defaultConfig block was not found in " + file);
+          let block = match[1];
+          const codePattern = /versionCode\\s*=?\\s*\\d+/;
+          const namePattern = /versionName\\s*=?\\s*["'][^"']+["']/;
+          if (!codePattern.test(block)) throw new Error("versionCode entry was not found in defaultConfig");
+          if (!namePattern.test(block)) throw new Error("versionName entry was not found in defaultConfig");
+          block = block.replace(codePattern, "versionCode " + process.env.RELEASE_VERSION_CODE);
+          block = block.replace(namePattern, 'versionName "' + process.env.RELEASE_VERSION + '"');
+          source = source.replace(match[0], match[0].replace(match[1], block));
+          fs.writeFileSync(file, source);
+          console.log("Updated " + file);
+          console.log("versionName=" + process.env.RELEASE_VERSION);
+          console.log("versionCode=" + process.env.RELEASE_VERSION_CODE);
+          NODE
+
+      - name: Build clean Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR/android-wrapper"
+          gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+
+      - name: Verify APK package identity and release version
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          echo "$BADGING" | grep -Fq "package: name='com.songdna.studio' versionCode='$RELEASE_VERSION_CODE' versionName='$RELEASE_VERSION'"
+          OUT="$RUNNER_TEMP/melodydna-stage252-apk"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_1_1_STAGE252_DEBUG.apk"
+          cd "$OUT"
+          sha256sum MELODYDNA_8_1_1_STAGE252_DEBUG.apk > SHA256SUMS.txt
+          {
+            echo "Product: MelodiDNA"
+            echo "Stage: 252"
+            echo "Version: $RELEASE_VERSION"
+            echo "Version Code: $RELEASE_VERSION_CODE"
+            echo "Application ID: com.songdna.studio"
+            echo "Build Type: Debug"
+            echo "Source ZIP: $SOURCE_ZIP"
+            echo "Source ZIP SHA-256: $EXPECTED_SOURCE_SHA256"
+            echo "APK SHA-256:"
+            cat SHA256SUMS.txt
+          } > BUILD_INFO.txt
+          echo "apk_path=$OUT/MELODYDNA_8_1_1_STAGE252_DEBUG.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK and build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.1.1-STAGE252-ANDROID-DEBUG
+          path: |
+            ${{ runner.temp }}/melodydna-stage252-apk/MELODYDNA_8_1_1_STAGE252_DEBUG.apk
+            ${{ runner.temp }}/melodydna-stage252-apk/SHA256SUMS.txt
+            ${{ runner.temp }}/melodydna-stage252-apk/BUILD_INFO.txt
+          if-no-files-found: error
+          retention-days: 30
