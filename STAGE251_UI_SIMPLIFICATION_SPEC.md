@@ -1,0 +1,83 @@
+# MelodiDNA Stage251 — Arayüz Sadeleştirme ve Sekmeli Düzen Uygulama Standardı
+
+**Durum:** Tasarım/uygulama kabul kriterleri kaydedildi; runtime uygulaması kaynak erişimi bekliyor.
+**Tarih:** 2026-12-09
+**İlgili standart:** ERSIN_KALITE_VE_CALISMA_STANDARDI.md
+
+## Amaç
+
+Üretim ekranında gereksiz uzun dikey kaydırmayı azaltmak; aynı işleve hizmet eden alanları birleştirmek; uzun ayar kümelerini anlaşılır sekmelere bölmek; mobil, tablet ve masaüstünde seçili değerleri kaybetmeden hızlı kullanım sağlamak.
+
+## Tasarım ilkeleri
+
+1. **Önce sadeleştir, sonra sekmele:** Aynı soruyu veya aynı üretim parametresini isteyen yinelenen alanlar kaldırılmadan yalnızca farklı sekmelere taşınarak saklanamaz.
+2. **Anlamlı gruplama:** Sekmeler görev/amaç temelli olmalı. Birbirinden bağımsız ana çalışma alanları üst düzey sekmelerde; aynı çalışma alanının alt ayarları alt sekmelerde veya gerektiğinde akordeonda gruplanmalı.
+3. **Sekme sayısını sınırlı tut:** Bir seviyede mümkün olduğunca 3–5 anlaşılır sekme hedeflenmeli. Çok sayıda sekme gerekiyorsa konu grupları oluşturulmalı; iç içe sekme/akordeon yığını üretilmemeli.
+4. **Gereksiz kaydırmayı azalt:** Uzun ve seyrek kullanılan ayrıntılar ayrı sekme/katlanabilir gelişmiş alanlara alınmalı. Sık kullanılan temel ayarlar ilk görünümde kalmalı.
+5. **Değerleri koru:** Sekme değişimi input değerlerini, seçili seçenekleri, açık kullanıcı metinlerini, katalog seçimlerini veya üretim promptu bağlantılarını sıfırlamamalı.
+6. **DOM ve durum güvenliği:** Sekme değişiminde içerik mümkünse DOM'dan silinip yeniden oluşturulmamalı. Gizleme yöntemi form durumunu korumalı; odak ve ekran okuyucu davranışı doğru olmalı.
+7. **Üretim akışı görünür:** Ana üretim/oluşturma eylemi sekme değişimlerinde kaybolmamalı. Dar ekranda sabit alt eylem kullanılacaksa klavye, ekran alanı ve safe-area davranışı kontrol edilmeli.
+8. **Hamburger menüsü yardımcı gezinme olmalı:** Ana menüde zaten bulunan özellikler hamburgerde tekrar edilmemeli. Ana çalışma alanlarının tek ve tutarlı erişim noktası olmalı.
+9. **Akordeon ölçülü kullanılmalı:** Akordeon yalnızca aynı sekmedeki ikincil/seyrek ayarları gruplamak için kullanılmalı. Ana iş akışını iç içe açılır panellere bölmemeli.
+10. **14 dil:** Sekme başlıkları, yardımcı metinler, erişilebilir adlar, durum metinleri ve mobil kısa etiketler 14 arayüz dilinde çevrilmeli. DNA, Music DNA, Vocal DNA, Intro DNA yazımları korunmalı.
+
+## Mevcut Stage250 düzeniyle uyum
+
+Stage250 manifestinde aşağıdaki çalışma alanı sekmeleri kayıtlıdır ve korunmalıdır:
+
+- **Geleneksel Üretim:** Bölge & Gelenek / Enstrümanlar / Vokal & Yerel İfade
+- **Vokal DNA:** Ana Vokal / Ad-lib Kataloğu / Kişisel İmza
+- **Intro DNA:** Intro Kimliği / Bölge & Vokal / Süre & Koruma
+
+Bu mevcut sekmelerin üzerine aynı içerikleri tekrar eden yeni sekmeler eklenmemeli. Sadeleştirme, bu çalışma alanlarının dışındaki uzun üretim formu ve gereksiz yinelenen alanların gerçek DOM/JS bağlantıları incelendikten sonra yapılmalı.
+
+## Aday ana bilgi mimarisi
+
+Gerçek kaynak DOM'u incelendikten sonra mevcut kontrolleri kaybetmeden aşağıdaki görev odaklı gruplama değerlendirilecek:
+
+1. **Şarkı Fikri:** Tek kanonik fikir/hikâye metin alanı. Etiket: Şarkı fikrini anlat. Yardımcı metin ve örnek yer tutucu ana proje kaydındaki onaylı metinleri ve 14 dil karşılıklarını kullanmalı.
+2. **Müzik Kimliği:** Tür/alt tür, ritim, tempo, duygu, atmosfer ve müzikal karakter gibi temel seçimler; yalnızca mevcut kaynakta aynı görev grubunda bulunan kontroller.
+3. **Düzenleme ve Vokal:** Düzenleme, vokal, enstrüman ve performans tercihleri; zaten Geleneksel Üretim/Vokal DNA/Intro DNA çalışma alanlarında bulunan kontroller tekrar edilmemeli.
+4. **Gelişmiş Ayarlar:** Seyrek kullanılan, uzmanlık gerektiren ve ana akışta sürekli görünmesi gerekmeyen kontroller. Mevcut üretim davranışı ve prompt parametreleri korunmalı.
+
+Bu başlıklar kaynak denetiminde mevcut kontrollerin gerçek işlevleriyle eşleştirilecek; kaynakta bulunmayan yeni ayar veya davranış uydurulmayacak. Gerekirse sekme adları daha kısa ve doğal hale getirilecek.
+
+## Teknik kabul kriterleri
+
+- Her kontrolün mevcut ID'si, name, değeri, event listener'ı ve üretim parametresi envanterlenmeden DOM taşınması yapılmamalı.
+- Sekmeler role=tablist, role=tab, role=tabpanel, aria-selected, aria-controls, tabindex ilişkilerini doğru uygulamalı.
+- Klavye gezinmesi ArrowLeft/ArrowRight, Home/End ile çalışmalı; odak ve seçili sekme tutarlı olmalı.
+- Mobilde sekme şeridi taşmamalı; gerekirse yatay kaydırma, görünür odak ve dokunma hedefi kullanılmalı. Dikey sayfa kaydırmasıyla çakışmamalı.
+- Sekme değiştirip geri dönme testinde metin, select, checkbox, slider ve katalog seçimleri aynı kalmalı.
+- Üretim isteği/Styles/Lyrics çıktı sözleşmesi aynı kalmalı; aynı fikir iki ayrı parametre olarak prompt'a gönderilmemeli.
+- Ana menü/hamburger bağlantıları tekilleştirilmeli; Geleneksel Üretim ana erişimi korunmalı.
+- Root, www, Android assets root ve Android assets/www kaynak aynaları eşit olmalı.
+- 14 dil için sekme etiketleri, aria-label/title ve yardımcı metinlerde eksik anahtar/fallback sızıntısı test edilmeli.
+- Stage198 Render backend, API/auth sözleşmesi, Render yapılandırması ve tek GEMINI_API_KEY düzeni değişmemeli.
+
+## Zorunlu test senaryoları
+
+1. Her sekmede doğru panel görünür, diğer paneller erişilebilirlik ağacında uygun şekilde gizlidir.
+2. Sekme değişiminde tüm form değerleri ve seçili katalog öğeleri korunur.
+3. Şarkı fikri yalnızca tek kanonik alandan prompt'a aktarılır.
+4. Ana menüdeki ekran bağlantıları hamburgerde yinelenmez.
+5. Mobil dar ekran, tablet portre/yatay ve masaüstü taşma/odak kontrolleri.
+6. 14 dilde sekme başlığı, erişilebilir etiket ve açıklama kontrolleri.
+7. Mevcut Stage250 tab, üretim, katalog ve Styles/Lyrics regresyonları.
+8. Dört kaynak aynası ve Stage198 Render pin doğrulaması.
+
+## Uygulama sırası
+
+1. Güncel 8.1.0 / versionCode 96 kaynak paketinin tam ve doğru kaynağını doğrula; checksum/CRC ve kaynak manifestini kontrol et.
+2. Gerçek uzun ekranı ve kontrol/parametre eşleşmelerini kaynak üzerinden haritala.
+3. Yinelenen Şarkı fikri kontrollerini tek kanonik alana birleştir.
+4. En uzun dikey form alanlarını görev gruplarına ayır; mevcut Stage250 çalışma alanı sekmelerini koru.
+5. Hamburger tekrarlarını ve gereksiz iç içe akordeonları düzelt.
+6. 14 dil çevirilerini ve erişilebilirlik davranışlarını tamamla.
+7. Hedefli testleri çalıştır; sonra kaynak aynaları, manifest, QA, changelog, release verifier ve CI doğrulamasını güncelle.
+
+## Kaynak erişimi / dürüstlük notu
+
+2026-12-09 denetiminde stage251-localization-audit ve stage250-yaml-manifest GitHub ağaçlarında runtime kaynakları ayrı dosyalar olarak bulunmadı. GitHub main dalında erişilebilir en yeni kaynak arşivi 8.0.9 / Stage250 ZIP'i; kullanıcıyla daha önce ilişkilendirilen 8.1.0 / versionCode 96 Phase 3 ZIP'i GitHub dalında bulunmuyor. Bu nedenle güncel 8.1.0 kaynak DOM'u görülmeden UI runtime yaması uygulanması güvenli değil.
+
+Bu belge bir uygulama veya test sonucu değildir. Kaynak kodu değişikliği, test, APK derlemesi ya da UI davranışının doğrulandığı iddiası içermez.
