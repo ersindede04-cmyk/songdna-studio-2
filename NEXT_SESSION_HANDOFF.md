@@ -210,3 +210,12 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Sözler basit/çocuksu dil, reklam jingle'ı, slogan, tekerleme, mekanik tekrar veya jenerik AI klişesi gibi duyulmamalı. Anlaşılır ama nüanslı, konuya özgü, doğal söylenebilir ve seçilen Music DNA ile uyumlu olmalı.
 - Nakarat akılda kalıcı olmalı ancak reklam sloganına dönüşmemeli. Kafiye anlamı, doğal dilbilgisini veya vurguyu bozmamalı.
 - Bunlar şu an bağlayıcı kalite kurallarıdır; runtime prompt'a aktarım ve otomatik kalite testleri sonraki geliştirme görevleridir. Uygulanmış/kanıtlanmış gibi raporlama.
+
+## Kalıcı standart — Stage252 ve sonrası (kullanıcı kararı)
+
+- `STAGE252_STORY_SYSTEM_RULES_TR.md` bölüm 10 artık Stage252 ve sonraki tüm sürümler için değişmez kalite standardıdır; her oturumda ve her yeni Stage'de okunmalıdır.
+- Stage159/160 doğallık standardı korunacak: basit/çocuksu dil değil nüanslı ve doğal dil; reklam jingle'ı/slogan/tekerleme/çocuk şarkısı etkisinden kaçınma; konuya özgü hook; klişesiz anlatım; doğal kafiye/vurgu/nefes; seçilen dil ve Music DNA'ya sadakat; amaçlı ad-lib; her bölümde anlatı ilerlemesi.
+- Açık kullanıcı talebi yalnızca ilgili üretim için istisna oluşturabilir; kalıcı standardı değiştirmez.
+- Yeni Stage kayıtlarında, QA/kabul testlerinde, runtime prompt ve üretim zincirinde bu standardın korunduğu doğrulanmalı. Kullanıcının açık kararı olmadan gevşetilmemeli.
+- Teknik devam görevi: kaynak arşivinden gerçek üretim prompt zincirini incele; kalite maddelerini Lyrics üretim prompt'una kontrollü ve geriye uyumlu şekilde bağla; dil profilleri, Music DNA, kullanıcı hikâyesi önceliği, Styles/Lyrics sözleşmesi ve Stage198 entegrasyonunu koruyan Node.js testleri ekle/çalıştır. Gerçek kaynak ve test olmadan uygulandı diye raporlama.
+- Bu commit dokümantasyon ve kalıcı proje kuralı kaydıdır; runtime kodu, APK, canlı Render/Gemini veya cihaz testi değişikliği değildir.
