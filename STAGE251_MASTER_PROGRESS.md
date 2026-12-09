@@ -584,3 +584,5 @@ Kullanıcının açık talebiyle geliştirme ve test önceliği Python kotasına
 1. Mevcut `build-stage251.yml` içindeki Python tabanlı arşiv çıkarma/overlay/release verifier adımlarını Node.js + sistem ZIP araçlarına taşımak; bu eski hattın 8.0.9/versionCode 95 olduğunu açıkça korumak ve 8.1.0/96 diye sunmamak.
 2. 8.1.0 Stage251 ve Ad-lib Phase6 Library arşivlerinin gerçek baytlarına erişebilecek güvenli, ücretsiz bir kaynak akışı kurmak; arşivler doğrulanmadan runtime koduna tahmini yama uygulamamak.
 3. Gerçek 8.1.0 kaynak GitHub Actions'a alındığında mevcut JS regresyonlarını o kaynak üzerinde çalıştırmak; Node ile katalog/locale/kopya kontrollerini eklemek.
+
+- Tekrarlanabilirlik kontrolü: workflow raporlama güncellemesi sonrası ikinci başarılı Node.js CI run `48384248006`, commit `e98c25bd7599bb002d16a71f3c3a7b7301a9c99e`: SUCCESS; aynı 6/6 test tekrar PASS.
