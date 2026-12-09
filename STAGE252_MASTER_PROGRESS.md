@@ -1,7 +1,7 @@
 # MelodiDNA Stage252 — Ana Geliştirme Kaydı
 
 Güncelleme: 2026-12-09  
-Durum: **Faz 1 tamamlandı; Faz 2 metadata, ekran seviyesi yerelleştirme ve Android doğrulaması açık.**  
+Durum: **Faz 1–2 tamamlandı; çeviri çalışması kullanıcı testleri için durduruldu. Kullanıcı testi ve arayüz/akış doğrulaması öncelikli.**  
 Depo: `ersindede04-cmyk/songdna-studio-2`  
 Dal: `stage252-development`  
 Başlangıç commit'i: `64ccc81ef8cf6be9cfb06368b970051fbecfcaa1` (Stage251 dalı)  
@@ -175,3 +175,12 @@ Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ve birleşik fiki
 - 15 işlevsel regresyon dosyası PASS; Node.js verifier alt testleri 2/2 PASS; beş syntax kontrolü PASS; release/source verifier PASS.
 - Stage198 Render ve tek Gemini anahtarı korundu. APK, fiziksel cihaz/WebView/tablet ve canlı Render/Gemini testleri NOT TESTED.
 - Kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE2_SOURCE.zip`, 10,380,589 bayt, 1,568 ZIP girdisi, CRC PASS, SHA-256 `589f608fa8149a0f1de7c3ddb05fa00505999f96a804cb2f74e4652f07f2ecf7`.
+
+
+## 2026-12-09 — kullanıcı testi için geçici duraklama
+
+- Ad-lib metadata çevirisi Faz 2 sonunda durduruldu; kapsam 69/470 (%14,7), 401 ifade açık.
+- Bu aşamada yeni çeviri eklenmeyecek. Öncelik kullanıcı testleri ve gerçek arayüz/akış bulguları.
+- Test senaryoları `STAGE252_USER_TEST_GUIDE_TR.md` dosyasında.
+- Kaynak seviyesi otomatik kontroller PASS; APK, fiziksel cihaz/tablet, WebView ve canlı Render/Gemini testleri NOT TESTED.
+- Kullanıcı bulguları geldikten sonra önce işlevsel ve arayüz sorunları düzeltilecek. Çeviriye daha sonra 69/470 noktasından devam edilecek.
