@@ -1,8 +1,8 @@
 {
   "project": "MelodiDNA",
-  "release_identity": "8.1.0",
+  "release_identity": "8.1.1",
   "stage": 252,
-  "package_purpose": "user_test_source_snapshot",
+  "package_purpose": "stage252_phase1_source_snapshot",
   "created_at": "2026-12-09",
   "translation_work": "paused_after_phase_2",
   "metadata_localization": {
@@ -13,7 +13,9 @@
   },
   "android": {
     "applicationId": "com.songdna.studio",
-    "versionCode": 96
+    "versionCode": 96,
+    "version_name_status": "pending",
+    "version_code_status": "pending_verification"
   },
   "user_testing": {
     "guide": "STAGE252_USER_TEST_GUIDE_TR.md",
@@ -24,6 +26,12 @@
     "APK build not verified",
     "physical Android device not tested",
     "WebView/tablet not tested",
-    "live Render/Gemini end-to-end not tested"
-  ]
+    "live Render/Gemini end-to-end not tested",
+    "Android versionCode not advanced until verified from release history",
+    "Library ZIP upload blocked by storage quota; verified package provided in current session"
+  ],
+  "source_package": "MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip",
+  "source_package_sha256": "4787d8cb5ed4e09ae55b882c0957076fb38177e48c104793369ac6374268924f",
+  "source_package_size_bytes": 10415065,
+  "source_package_status": "SOURCE_ONLY"
 }
