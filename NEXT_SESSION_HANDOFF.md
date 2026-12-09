@@ -137,3 +137,11 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Bu oturumda Library ZIP içerikleri açılamadı; checksum/CRC, kaynak dosyası karşılaştırması ve katalog sayımı yapılmadı. Python/data-analysis sınırı başka yürütücüye taşınarak aşılmadı.
 - Runtime kodu, testler, APK ve canlı servis değiştirilmedi. Stage198 Render ve çalışan özellikler korunuyor.
 - Sonraki ilk teknik adım: veri analizi erişimi gerçekten kullanılabilir olduğunda Phase 6 ve en güncel 8.1.0 UI/runtime paketlerini doğrula; arşiv içi master/QA/manifest kayıtlarını oku; function/placement/delivery/caution alanlarını benzersiz ID ve kaynak metin bazında yeniden say; ardından eksik fazı seç.
+
+
+## 2026-12-09 — Ad-lib şema ayrımı ve erişim durumu
+
+- Library'deki test-stage250-catalog-inventory.js testi function, placement, caution alanlarını sayıyor; delivery alanı yok. Güvenilir envanter referansı 40 sahne / 222 kayıt / 155 function / 147 placement / 152 caution. Eski 470 toplamı aynı şemadan gelmediği için hedef kabul edilmeyecek; 434 toplamı da kaynak dosyadan alanlar arası tekilleştirme yapılmadan kabul edilmeyecek.
+- Önceki çeviri kaynağı eşleşme taraması 2/155, 2/147, 1/152 olarak raporlanmıştı. Bu sonuçlar Phase6 ZIP'i yeniden açılarak doğrulanmış değildir.
+- Python aracı tanımlı olsa da veri analizi kotasının/erişim engelinin kalktığını doğrulayan bir durum sinyali yok. Reddedilmiş veri analizi işlemi yeniden denenmedi ve başka yürütücüyle aşılmadı. Gerçek ZIP içeriği, SHA/CRC ve yeni katalog sayımı hâlâ beklemede.
+- Önceki cfe2e157... ve 5b030a8... SHA'ları tarihsel commit referanslarıdır; bu handoff güncellemesinden sonra dal başı yeniden doğrulanmalıdır.
