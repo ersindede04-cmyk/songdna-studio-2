@@ -487,3 +487,22 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
 - Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
 - Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.
+
+
+## 2026-12-09 — Oturum devamı: kaynak ve build zinciri yeniden denetimi
+
+- Kullanıcının talebi doğrultusunda ana proje kaydı, son devir dosyası, Stage251 dalındaki workflow, salt-okunur ZIP doğrulayıcı ve sentetik testler yeniden incelendi.
+- Stage251 dalında gerçek 8.1.0 runtime kaynakları ayrı dosyalar halinde bulunmuyor. Dalda app.js, index.html, interface-localization.js ve Ad-lib katalog/çeviri runtime dosyaları yok; bu nedenle güncel kullanıcı arayüzü kodu bu GitHub dalından incelenmiş veya değiştirilmiş sayılamaz.
+- `.github/workflows/build-stage251.yml` hâlâ Stage249 + Stage250 overlay tabanlı 8.0.9 / versionCode 95 build hattıdır. Bu workflow 8.1.0 / versionCode 96 doğrulaması değildir ve mevcut haliyle Stage251 güncel kaynak paketi için çalıştırılmayacaktır.
+- `scripts/verify-stage251-source-archive.py` yalnızca salt-okunur ZIP bütünlük/güvenlik denetimi yapar; gerçek arşivi açmaz. Mevcut altı test sentetik ZIP örnekleri içindir. Önceki CI PASS sonuçları gerçek Library kaynak arşivlerinin doğrulandığı anlamına gelmez.
+- Library'deki 8.1.0 Stage251 ve Phase 6 ZIP'leri korunuyor. Bu oturumda veri analizi/Python erişim kısıtı nedeniyle ZIP içerikleri tekrar açılmadı; aynı işlemi başka yürütme aracıyla yaparak kısıt aşılmadı. Yeni kaynak paketi veya APK oluşturulmadı.
+- Stage198 Render, API/auth sözleşmesi, tek `GEMINI_API_KEY`, Android applicationId ve üretim motorlarına müdahale edilmedi.
+- Bu oturumda runtime kod değişikliği ve runtime testi yapılmadı. Dokümantasyon güncellemesi dışında tamamlanmış bir kod işi raporlanmıyor.
+
+### Güncel güvenli devam sırası
+1. Veri analizi erişimi yeniden gerçekten kullanılabilir olduğunda Library'deki en güncel 8.1.0 Stage251 kaynak arşivini salt-okunur SHA-256/ZIP güvenlik/CRC denetiminden geçir; sonra arşiv içindeki master, QA, manifest ve handoff dosyalarını oku.
+2. Faz 6 Ad-lib metadata kaynağını en güncel UI/runtime paketiyle dosya bazında karşılaştır; yalnızca eksik veya daha yeni dosyaları kontrollü birleştir. Orijinalleri değiştirme.
+3. Gerçek runtime üzerinde önce açık kullanıcı fikri alanı birleştirme ve UI sadeleştirme görevlerini doğrula; tamamlanmış tek fikir alanı/sekme/tablet CSS işlerini yeniden uygulama.
+4. 14 dil ekran seviyesi, Türkçe terminoloji gerilemesi ve Ad-lib placement/delivery/caution anlamsal çevirilerini kaynak katalog üzerinden sürdür.
+5. Her runtime değişikliğinden sonra hedefli test, kaynak aynası kontrolü, manifest/QA/changelog ve bu ana kayıt güncellemesi yap. En son tam regresyon, doğru 8.1.0 / versionCode 96 Android build ve APK kimlik/hash doğrulaması gerçekleştir.
+6. Fiziksel telefon/tablet/WebView testi yapılmadan cihaz uyumluluğu PASS olarak raporlanmayacak.
