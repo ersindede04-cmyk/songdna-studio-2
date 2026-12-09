@@ -1,0 +1,138 @@
+name: MelodiDNA 8.0.9 Stage251 Android Build
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage251-localization-audit]
+    paths:
+      - 'MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip'
+      - 'MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.sha256'
+      - 'scripts/apply-stage251-release.py'
+      - 'scripts/verify-stage251-release.py'
+      - 'tests/test-stage251-about-release-identity.js'
+      - 'CHANGELOG_8_0_9_STAGE251_TR.md'
+      - 'QA_REPORT_8_0_9_STAGE251_TR.md'
+      - '.github/workflows/build-stage251.yml'
+permissions:
+  contents: read
+concurrency:
+  group: melodydna-stage251-android-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify-and-build:
+    name: Apply Stage251 patch, verify and build Android debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout Stage251 controls and Stage249 archive
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Verify Stage249 source SHA-256 and ZIP integrity
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip"
+          SUM="$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.sha256"
+          test -s "$ZIP" && test -s "$SUM"
+          EXPECTED="$(awk 'NR==1 {print $1}' "$SUM")"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          test "$ACTUAL" = "$EXPECTED"
+          test "$ACTUAL" = 'c9d50097a5ec480e5dbb9c880a53a424bae456ba39c13a3314c931e9b7784680'
+          unzip -t "$ZIP"
+          echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+          cache-cleanup: on-success
+      - name: Extract Stage249 source and apply Stage251 patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="$RUNNER_TEMP/melodidna-stage251"
+          mkdir -p "$PROJECT"
+          python - "$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip" "$PROJECT" <<'PY'
+          import pathlib,sys,zipfile
+          archive,destination=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              bad=z.testzip()
+              if bad: raise SystemExit(f"ZIP CRC failure: {bad}")
+              for name in z.namelist():
+                  p=pathlib.PurePosixPath(name)
+                  if p.is_absolute() or '..' in p.parts: raise SystemExit(f"Unsafe archive path: {name}")
+              z.extractall(destination)
+          PY
+          cp "$GITHUB_WORKSPACE/scripts/apply-stage251-release.py" "$PROJECT/scripts/"
+          cp "$GITHUB_WORKSPACE/scripts/verify-stage251-release.py" "$PROJECT/scripts/"
+          cp "$GITHUB_WORKSPACE/tests/test-stage251-about-release-identity.js" "$PROJECT/tests/"
+          cp "$GITHUB_WORKSPACE/CHANGELOG_8_0_9_STAGE251_TR.md" "$PROJECT/"
+          cp "$GITHUB_WORKSPACE/QA_REPORT_8_0_9_STAGE251_TR.md" "$PROJECT/"
+          python "$PROJECT/scripts/apply-stage251-release.py" "$PROJECT"
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+      - name: Verify Stage251 identity and Stage198 Render pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          python scripts/verify-stage251-release.py
+          node tests/test-stage251-about-release-identity.js
+          node --check app.js
+          node --check interface-localization.js
+      - name: Build Android debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
+      - name: Verify APK identity and prepare artifact
+        env:
+          SOURCE_SHA256: ${{ steps.source.outputs.source_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          echo "$BADGING" | grep -Fq "name='com.songdna.studio' versionCode='95' versionName='8.0.9'"
+          OUT="$RUNNER_TEMP/stage251-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_0_9_STAGE251_DEBUG.apk"
+          (cd "$OUT" && sha256sum MELODYDNA_8_0_9_STAGE251_DEBUG.apk > SHA256SUMS.txt)
+          {
+            echo 'Stage: 251'
+            echo 'Version: 8.0.9'
+            echo 'Version Code: 95'
+            echo 'Application ID: com.songdna.studio'
+            echo "Stage249 Source ZIP SHA-256: $SOURCE_SHA256"
+            echo 'APK SHA-256:'
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD_INFO.txt"
+      - name: Upload Stage251 Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.0.9-STAGE251-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage251-output/*
+          if-no-files-found: error
+          retention-days: 30
