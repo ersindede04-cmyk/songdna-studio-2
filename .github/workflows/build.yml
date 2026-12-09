@@ -159,6 +159,7 @@ jobs:
           BUILD_FILE="$BUILD_FILE" RELEASE_VERSION="$RELEASE_VERSION" RELEASE_VERSION_CODE="$RELEASE_VERSION_CODE" node <<'NODE'
           const fs = require("node:fs");
           const file = process.env.BUILD_FILE;
+          const isKotlinDsl = file.endsWith(".kts");
           let source = fs.readFileSync(file, "utf8");
           const match = source.match(/defaultConfig\s*\{([\s\S]*?)\n\s*\}/);
 
@@ -177,12 +178,20 @@ jobs:
             throw new Error("versionName entry was not found in defaultConfig");
           }
 
-          block = block.replace(codePattern, "versionCode " + process.env.RELEASE_VERSION_CODE);
-          block = block.replace(namePattern, 'versionName "' + process.env.RELEASE_VERSION + '"');
+          const codeValue = isKotlinDsl
+            ? "versionCode = " + process.env.RELEASE_VERSION_CODE
+            : "versionCode " + process.env.RELEASE_VERSION_CODE;
+          const nameValue = isKotlinDsl
+            ? 'versionName = "' + process.env.RELEASE_VERSION + '"'
+            : 'versionName "' + process.env.RELEASE_VERSION + '"';
+
+          block = block.replace(codePattern, codeValue);
+          block = block.replace(namePattern, nameValue);
           source = source.replace(match[0], match[0].replace(match[1], block));
           fs.writeFileSync(file, source);
 
           console.log("Updated " + file);
+          console.log("Gradle DSL: " + (isKotlinDsl ? "Kotlin" : "Groovy"));
           console.log("versionName=" + process.env.RELEASE_VERSION);
           console.log("versionCode=" + process.env.RELEASE_VERSION_CODE);
           NODE
