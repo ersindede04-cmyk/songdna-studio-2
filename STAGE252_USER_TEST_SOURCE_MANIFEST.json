@@ -31,7 +31,7 @@
     "Library ZIP upload blocked by storage quota; verified package provided in current session"
   ],
   "source_package": "MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip",
-  "source_package_sha256": "4787d8cb5ed4e09ae55b882c0957076fb38177e48c104793369ac6374268924f",
-  "source_package_size_bytes": 10415065,
+  "source_package_sha256": "a25a631f6bf0e03daf5e71845afac47ea969ea07588035a3fb94ca3e5718e202",
+  "source_package_size_bytes": 10415127,
   "source_package_status": "SOURCE_ONLY"
 }
