@@ -183,3 +183,24 @@ Bu kayıt, kullanıcının gözlemini gereksinim olarak belgeliyor; hataların t
 - Sınırlar: Gerçek Gemini/Render çağrısı, APK derlemesi, fiziksel Android/WebView ve cihaz üzerinde menü testi yapılmadı. Bu nedenle canlı model yanıtı ve cihaz davranışı doğrulanmış sayılmaz.
 
 - 2026-12-09 paket notu: Ana kaynak paketi, kayıt metnindeki etiket değişikliği ifadesi kaldırıldıktan sonra yeniden üretildi. Nihai ZIP SHA-256: `5aafa7a09139826545faf91bd88dcb835b5d435868b06a7d7da1436dabfd0d59`; ZIP CRC PASS. Alt butonun görünen etiketi değiştirilmedi; yalnızca seçim yokken çalışan öneri davranışı eklendi.
+
+## 2026-12-09 — Çok dilli arayüz sızıntıları ve DNA terminolojisi denetimi
+
+Kullanıcı, 2026-12-09 tarihinde İspanyolca arayüzden üç ekran görüntüsü paylaştı ve aynı tür hataların diğer dillerde de yaygın olduğunu bildirdi. Görüntülerde aynı ekranda İspanyolca, İngilizce ve Türkçe metinlerin karıştığı doğrudan görülüyor. Örnekler:
+- `Select a template (isteğe bağlı)`: İngilizce/Türkçe karışık açılır liste seçeneği.
+- `Manuel ve deneysel kontrol` ve `mevcut manuel seçimlerin...`: İspanyolca ekranda Türkçe kalan seçenek/açıklama.
+- `Local instruments · Multiple selection`: İspanyolca ekranda İngilizce kalan dinamik alan etiketi/açıklaması.
+- `Tu idea de canción / Petición de historia` gibi başlıklar aynı ekranda doğru İspanyolca metin örneği olarak mevcut; sorun bütün ekranın çevrilmemesi değil, bazı statik/dinamik metinlerin farklı çeviri yollarında kalmasıdır.
+- Kullanıcı, ürün/teknik terminolojisinde `DNA` yazımının arayüz dillerinde korunmasını ve İspanyolca ekranda `ADN` olarak çevrilmemesini istiyor. Bu, İspanyolca genel dil kullanımından farklı bir ürün-terim kararıdır; sözlükte marka/teknik terim olarak açıkça tanımlanmalı ve bütün arayüzde tutarlı uygulanmalıdır.
+
+Yeni en yüksek öncelikli görev:
+1. 14 arayüz dilinin tamamında gerçek runtime ekran metinleri için kapsamlı yerelleştirme denetimi yap. Statik HTML, JavaScript ile oluşturulan metinler, select/option etiketleri, placeholder/title/aria-label, durum/açıklama satırları, sekmeler, dinamik katalog etiketleri ve sabit metinleri ayrı ayrı tarayıp kaynak anahtarına bağla. Özellikle aynı kart veya ekran içinde Türkçe/İngilizce kalıntılarını yakalayan regresyon testi ekle.
+2. `DNA`, `Music DNA`, `Vocal DNA`, `Intro DNA` gibi ürün ve teknik terimlerin korunacak yazımını merkezi sözlükte sabitle. Kullanıcı isteği doğrultusunda arayüz yerelleştirmesi bu terimleri `ADN` gibi dile özgü biçimlere çevirmemeli; normal açıklama metinleri ise doğal hedef dilde kalmalı.
+3. İspanyolca ekran görüntülerindeki karışık metinlerin kaynaklarını bul ve düzelt; aynı kaynak yollarını kullanan diğer 13 dili de denetle. Tek tek görünen metinleri yamamak yerine ortak çeviri hattı ve fallback davranışını düzelt.
+4. Eksik çeviri için fallback politikası belirgin olsun: Türkçe arayüz dışındaki kullanıcıya sessizce Türkçe metin sızmamalı. Uygun hedef dil çevirisi yoksa mevcut ürün fallback standardı uygulanmalı ve eksik anahtar test/raporda görünür olmalı.
+5. Her değişiklikten sonra hedefli dil-kalıntısı ve terminoloji testlerini çalıştır; tüm aktif HTML/app.js/interface-localization.js kopyalarını eşitle; manifest, QA, changelog ve bu ana proje kaydını güncelle; Stage198 Render dosyalarının pinlerini tekrar doğrula.
+
+Kanıt ve sınırlar:
+- Bu kullanıcı bildirimi, ekli üç ekran görüntüsünde görünen örneklerle desteklenir; diğer 13 dildeki yaygınlık kullanıcı beyanıdır ve henüz tüm ekranlar üzerinde ölçülmüş bir sonuç değildir.
+- Bu güncelleme yalnızca açık görevi ve kabul ölçütlerini kaydeder. Runtime kaynak dosyaları bu işlemde değişmedi; yerelleştirme hatası çözülmüş sayılmaz.
+- Güncel Phase 3 kaynak ZIP'i Library'de mevcuttur: `MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE3_SOURCE.zip` (9,774,796 bayt). Bununla birlikte mevcut veri analizi kullanım sınırı nedeniyle bu oturumda ZIP içeriği açılıp kaynak kodu yeniden incelenemedi. Önceki oturumların test/ZIP sonuçları bu oturumda yeniden çalıştırılmış doğrulama olarak sunulmaz.
