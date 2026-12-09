@@ -1,190 +1,156 @@
 
-name: MELODYDNA 8.0.8 Stage249 Android Build
+# MelodiDNA 8.1.0 Stage251 Node Verifier Update package manifest
+# GitHub repository/path details are based on the user's uploaded GitHub screenshot.
+# Stage250 baseline fields are carried forward from the previous release manifest.
+# Stage251 verifier results not evidenced by the available source package are marked unknown.
 
-on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip"
-      - "MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.sha256"
-      - ".github/workflows/build.yml"
+manifest_version: "1.1"
+product: "MelodiDNA"
 
-permissions:
-  contents: read
+release:
+  stage: 251
+  version: "8.1.0"
+  base_stage: 250
+  base_version: "8.0.9"
+  release_type: "Node verifier update source package"
+  package_status: "uploaded_in_github_ui_commit_not_confirmed"
+  notes:
+    - "This manifest describes the Node Verifier Update source ZIP shown in the GitHub upload screen."
+    - "Do not treat this package as a verified Android release or a completed APK build."
 
-concurrency:
-  group: melodydna-stage249-${{ github.ref }}
-  cancel-in-progress: false
+github:
+  repository_owner: "ersindede04-cmyk"
+  repository_name: "songdna-studio-2"
+  repository: "ersindede04-cmyk/songdna-studio-2"
+  repository_url: "https://github.com/ersindede04-cmyk/songdna-studio-2"
+  default_or_target_branch: "main"
+  upload_directory: "."
+  source_archive_path: "MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip"
+  manifest_path: "BUILD_PACKAGE_MANIFEST_STAGE251_NODE_VERIFIER_UPDATE.yaml"
+  commit_message_suggested: "Add MelodiDNA 8.1.0 Stage251 Node Verifier Update source package"
 
-jobs:
-  verify-and-build:
-    name: Verify Stage249 source and build Android APK
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
+source_archive:
+  filename: "MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip"
+  repository_relative_path: "MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip"
+  sha256: "b3c7976530171289ebbf87cb114b2483c02af27939255e3df18183d8597379e8"
+  size_bytes: null
+  package_file_count: null
+  checksum_status: "checksum_record_available_archive_bytes_not_independently_rechecked_in_this_manifest_generation"
+  upload_evidence:
+    screenshot_filename: "MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip"
+    upload_target_branch_shown: "main"
+    upload_target_directory_shown: "/"
+    upload_completion: "not_confirmed_by_screenshot"
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+android:
+  application_id: "com.songdna.studio"
+  version_code: 95
+  version_name: "8.1.0"
+  min_sdk: 23
+  target_sdk: 35
+  version_code_stage251_verification: "inherited_from_stage250_manifest_not_revalidated_against_stage251_archive"
 
-      - name: Verify source SHA-256 and ZIP integrity
-        id: source
-        shell: bash
-        run: |
-          set -euo pipefail
-          ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip"
-          SUM="$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.sha256"
-          test -s "$ZIP" && test -s "$SUM"
-          EXPECTED="$(awk 'NR==1 {print $1}' "$SUM")"
-          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
-          echo "Expected SHA-256: $EXPECTED"
-          echo "Actual SHA-256:   $ACTUAL"
-          test "$ACTUAL" = "$EXPECTED"
-          unzip -t "$ZIP"
-          echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
+interface_localization:
+  interface_locale_count: 14
+  reference_locale: "tr"
+  locales:
+    - "tr"
+    - "en"
+    - "de"
+    - "fr"
+    - "es"
+    - "pt-br"
+    - "ru"
+    - "ar"
+    - "zh"
+    - "ja"
+    - "ko"
+    - "hi"
+    - "it"
+    - "nl"
+  core_dictionary_phrases_per_non_turkish_locale: 411
+  song_language_catalogue_count: 28
+  song_language_catalogue_is_separate: true
+  status: "carried_forward_from_stage250_manifest_not_revalidated_for_stage251"
 
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
+preserved_baseline:
+  - "Stage250 application architecture and working source baseline"
+  - "Existing generation engines and Music DNA catalogue IDs"
+  - "Styles and Lyrics output contract"
+  - "Existing form controls, control IDs and selected values"
+  - "Stage198 Render archive, backend source, package, render.yaml, API endpoints and authentication contract"
+  - "Single GEMINI_API_KEY contract; no second Gemini key"
+  - "Android applicationId com.songdna.studio"
+  - "28 song-language profiles remain independent from 14 interface locales"
 
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
+stage251_node_verifier_update:
+  package_focus: "Node verifier update"
+  implementation_details: "Not independently inspected from the uploaded ZIP contents during manifest generation."
+  verifier_command: null
+  verifier_script_path: null
+  expected_checks: []
+  actual_test_result: "not_verified"
+  passed_test_count: null
+  failed_test_count: null
+  skipped_test_count: null
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+render_deployment:
+  target_stage: 198
+  changed: false
+  live_deployment_performed: false
+  backend_hashes_and_archive_pinned: true
+  api_endpoints_unchanged: true
+  environment_variables_unchanged: true
+  single_gemini_key: true
+  status: "preserved_from_stage250_manifest_not_revalidated_for_stage251"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+validation:
+  source_archive_integrity: "checksum_record_available_archive_bytes_not_rechecked"
+  node_verifier: "not_verified"
+  javascript_syntax: "not_verified"
+  node_regression: "not_verified"
+  android_debug_apk: "not_built_or_not_confirmed"
+  github_actions: "not_confirmed"
+  physical_device_test: false
+  browser_ui_test: false
+  live_render_gemini_test: false
 
-      - name: Install Android SDK packages
-        shell: bash
-        run: |
-          set -euo pipefail
-          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          yes | sdkmanager --licenses >/dev/null || true
+build:
+  android_project: "android-wrapper/"
+  gradle_version: "8.9"
+  java_version: "17"
+  node_version: "22"
+  command: "gradle -p android-wrapper :app:assembleDebug --no-daemon --max-workers=2"
+  apk_artifact_name: "MELODYDNA-8.1.0-STAGE251-ANDROID-DEBUG"
+  signing: "debug APK only; release signing credentials are not included"
+  status: "inherited_build_recipe_not_verified_against_stage251_archive"
 
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.9"
+stage250_baseline_key_files:
+  - ".github/workflows/build-stage250.yml"
+  - "BUILD_PACKAGE_MANIFEST_STAGE250.yaml"
+  - "CHANGELOG_8_0_9_STAGE250_TR.md"
+  - "QA_REPORT_STAGE250_TR.md"
+  - "STAGE250_RELEASE_STATUS_TR.md"
+  - "app.js"
+  - "index.html"
+  - "interface-localization.js"
+  - "production-technique-engine.js"
+  - "adlib-catalog.js"
+  - "scripts/verify-stage250-release.py"
+  - "tests/test-stage250-tabbed-workspaces.js"
+  - "tests/test-stage250-production-technique-localization.js"
+  - "tests/test-stage250-adlib-function-localization.js"
+  - "tests/test-stage250-catalog-inventory.js"
+  - "android-wrapper/app/build.gradle.kts"
+  - "backend/server.js"
+  - "render.yaml"
 
-      - name: Extract Stage249 source safely
-        shell: bash
-        run: |
-          set -euo pipefail
-          PROJECT="$RUNNER_TEMP/stage249"
-          mkdir -p "$PROJECT"
-          python - "$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip" "$PROJECT" <<'PY'
-          import pathlib, sys, zipfile
-          archive, destination = map(pathlib.Path, sys.argv[1:])
-          with zipfile.ZipFile(archive) as z:
-              bad = z.testzip()
-              if bad:
-                  raise SystemExit(f"ZIP CRC failure: {bad}")
-              for name in z.namelist():
-                  p = pathlib.PurePosixPath(name)
-                  if p.is_absolute() or ".." in p.parts:
-                      raise SystemExit(f"Unsafe archive path: {name}")
-              z.extractall(destination)
-          PY
-          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
-
-      - name: Verify Stage249 manifests and unchanged Stage198 Render pin
-        run: |
-          set -euo pipefail
-          cd "$PROJECT_DIR"
-          python scripts/verify-stage249-release.py
-
-      - name: Check JavaScript syntax and backend package
-        run: |
-          set -euo pipefail
-          cd "$PROJECT_DIR"
-          node --check app.js
-          node --check backend/server.js
-          npm --prefix backend run check
-
-      - name: Run active Stage249 regression suite
-        run: |
-          set -euo pipefail
-          cd "$PROJECT_DIR"
-          node --test \
-            tests/test-stage249-release-integrity.js \
-            tests/test-stage248-client-regression.js \
-            tests/test-independent-score-calibration.js \
-            tests/test-14-language-localization-infrastructure.js \
-            tests/test-localization-runtime.js \
-            tests/test-stage239-interface-localization.js \
-            tests/test-stage234-original-story-memory.js \
-            tests/test-stage227-dynamic-production-integration.js \
-            tests/test-stage227-dynamic-production-intelligence.js \
-            tests/test-stage228-dynamic-production-safety.js \
-            tests/test-stage228-unified-creative-intelligence.js \
-            tests/test-interface-vs-song-language-scope.js \
-            tests/test-lyricmind-full-song-rewrite.js \
-            tests/test-stage29-api-contract.js \
-            tests/test-stage69-gemini-runtime-resilience.js \
-            tests/test-stage90-data-backup.js \
-            tests/test-stage91-backup-integrity.js \
-            tests/test-stage92-backup-version-compatibility.js
-
-      - name: Install pinned Python test dependencies
-        run: |
-          set -euo pipefail
-          python -m pip install --disable-pip-version-check -r "$PROJECT_DIR/requirements-test.txt"
-
-      - name: Run Python CI preflight
-        run: |
-          set -euo pipefail
-          cd "$PROJECT_DIR"
-          python scripts/ci-preflight.py
-
-      - name: Build clean Android Debug APK
-        run: |
-          set -euo pipefail
-          cd "$PROJECT_DIR/android-wrapper"
-          gradle clean :app:assembleDebug \
-            --no-daemon \
-            --no-build-cache \
-            --max-workers=2
-
-      - name: Verify APK identity and generate checksum
-        env:
-          SOURCE_SHA256: ${{ steps.source.outputs.source_sha256 }}
-        run: |
-          set -euo pipefail
-          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
-          test -s "$APK"
-          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          echo "$BADGING"
-          echo "$BADGING" | grep -Fq "name='com.songdna.studio' versionCode='94' versionName='8.0.8'"
-          OUT="$RUNNER_TEMP/stage249-output"
-          mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_0_8_STAGE249_DEBUG.apk"
-          cd "$OUT"
-          sha256sum MELODYDNA_8_0_8_STAGE249_DEBUG.apk > SHA256SUMS.txt
-          {
-            echo "Stage: 249"
-            echo "Version: 8.0.8"
-            echo "Version Code: 94"
-            echo "Application ID: com.songdna.studio"
-            echo "Source ZIP SHA-256: $SOURCE_SHA256"
-            echo "APK SHA-256:"
-            cat SHA256SUMS.txt
-          } > BUILD_INFO.txt
-
-      - name: Upload APK and checksums
-        uses: actions/upload-artifact@v4
-        with:
-          name: MELODYDNA-8.0.8-STAGE249-ANDROID-DEBUG
-          path: |
-            ${{ runner.temp }}/stage249-output/MELODYDNA_8_0_8_STAGE249_DEBUG.apk
-            ${{ runner.temp }}/stage249-output/SHA256SUMS.txt
-            ${{ runner.temp }}/stage249-output/BUILD_INFO.txt
-          if-no-files-found: error
-          retention-days: 30
+handoff:
+  next_action:
+    - "Complete the GitHub upload and commit the ZIP to the main branch."
+    - "Upload this YAML file to the repository root (/) on the same branch."
+    - "After the ZIP is committed, inspect its actual contents and update verifier paths, test commands, file count, size, checksum, and test results from evidence."
+  do_not_claim:
+    - "Do not claim the Node verifier passed until its actual command has been run and the result recorded."
+    - "Do not claim an APK was built until a successful build artifact is available."
+    - "Do not claim the ZIP upload was committed until the commit is visible in GitHub."
