@@ -125,3 +125,14 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 3. 14 dil ekran seviyesi denetimi ve 31 üretim tekniği kalite kontrolünü açık görevler olarak sürdür.
 4. Android Gradle/CI hattını güncel 8.1.0 kaynak paketinden gerçekten derlenecek şekilde doğrula; Stage252 sürüm adı ve versionCode'u kaynak/build kimliği doğrulanmadan varsayma.
 5. Önce otomatik UI ve build kontrolleri; ardından APK ve gerçek cihaz/WebView/tablet testleri. Her test için PASS/FAIL/BLOCKED/NOT TESTED durumunu ayrı yaz.
+
+
+## 2026-12-09 — Stage252 Faz 1 oturum devri
+
+- Son tamamlanan faz: Ad-lib metadata Faz 1.
+- 9 ifade × 13 locale eklendi; seçilmiş kapsam 60/470 (%12,8), kalan 410.
+- Runtime SHA-256: `d24a95cab8363fcf7be140e1b9131ec0f3780168d19456eb18e0bd7cab9882e1`.
+- 15 işlevsel regresyon dosyası PASS; Node.js verifier alt testleri 2/2 PASS; beş syntax kontrolü PASS; release verifier PASS.
+- Kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE1_SOURCE.zip`; SHA-256 `3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546`; CRC PASS.
+- APK/cihaz/WebView/canlı Render-Gemini testleri yapılmadı.
+- Sonraki ilk görev: kalan metadata ifadelerini katalog frekansına göre sırala; Faz 1–6 seçilmiş çevirilerini hariç tut; kültürel/yerel terimlerde tahminî çeviri yapma.

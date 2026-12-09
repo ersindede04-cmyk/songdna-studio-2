@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "project": "MelodiDNA",
+  "development_stage": 252,
+  "phase": 1,
+  "source_archive": "MELODYDNA_8_1_0_STAGE252_PHASE1_SOURCE.zip",
+  "source_archive_bytes": 10365724,
+  "zip_entries": 1567,
+  "zip_crc": "PASS",
+  "source_archive_sha256": "3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546",
+  "base_source_sha256": "b3c7976530171289ebbf87cb114b2483c02af27939255e3df18183d8597379e8",
+  "android_identity": {
+    "version": "8.1.0",
+    "version_code": 96,
+    "application_id": "com.songdna.studio",
+    "changed": false
+  },
+  "runtime_localization_sha256": "d24a95cab8363fcf7be140e1b9131ec0f3780168d19456eb18e0bd7cab9882e1",
+  "adlib_metadata": {
+    "placement": 20,
+    "delivery": 20,
+    "caution": 20,
+    "total_translated": 60,
+    "total_unique": 470,
+    "remaining": 410,
+    "coverage_percent": 12.8,
+    "target_locales": [
+      "en",
+      "de",
+      "fr",
+      "es",
+      "pt-br",
+      "ru",
+      "ar",
+      "zh",
+      "ja",
+      "ko",
+      "hi",
+      "it",
+      "nl"
+    ]
+  },
+  "validation": {
+    "functional_regression_scripts": "15/15 PASS",
+    "node_verifier_subtests": "2/2 PASS",
+    "javascript_syntax": "5/5 PASS",
+    "release_verifier": "PASS",
+    "stage198_integrity": "PASS",
+    "apk": "NOT_TESTED",
+    "device_webview": "NOT_TESTED",
+    "live_render_gemini": "NOT_TESTED"
+  }
+}

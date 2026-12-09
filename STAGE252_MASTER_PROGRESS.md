@@ -1,7 +1,7 @@
 # MelodiDNA Stage252 — Ana Geliştirme Kaydı
 
 Güncelleme: 2026-12-09  
-Durum: **Başlangıç kaydı oluşturuldu; Stage252 runtime geliştirmesi henüz başlamadı.**  
+Durum: **Faz 1 tamamlandı; Faz 2 metadata, ekran seviyesi yerelleştirme ve Android doğrulaması açık.**  
 Depo: `ersindede04-cmyk/songdna-studio-2`  
 Dal: `stage252-development`  
 Başlangıç commit'i: `64ccc81ef8cf6be9cfb06368b970051fbecfcaa1` (Stage251 dalı)  
@@ -149,3 +149,16 @@ Her test sonucu `PASS`, `FAIL`, `BLOCKED` veya `NOT TESTED` olarak yazılacak. S
 
 ### Sonraki ilk görev
 Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ve birleşik fikir/tablet arşivlerini salt okunur doğrula; iç master/QA/manifest/changelog kayıtlarını karşılaştır; ardından P0 deneme kaynak paketini ayrı üret. Kaynak erişimi sağlanana kadar runtime koduna tahmini değişiklik yapma.
+
+
+## 2026-12-09 — Stage252 Faz 1 tamamlandı: Ad-lib metadata
+
+- Stage251 Faz 6 başlangıç noktası: 470 benzersiz metadata ifadesi (147 placement, 171 delivery, 152 caution); seçilmiş çeviri 51/470, 419 açık.
+- Stage252 Faz 1'de her alandan üçer yüksek frekanslı ve kültürel açıdan nötr ifade seçildi; toplam 9 yeni ifade EN/DE/FR/ES/PT-BR/RU/AR/ZH/JA/KO/HI/IT/NL dillerine çevrildi.
+- Her alanın seçilmiş çeviri sayısı 17'den 20'ye çıktı: 60/470 (%12,8); 410 ifade açık.
+- Dört aktif localization runtime aynası byte-identical; runtime SHA-256: `d24a95cab8363fcf7be140e1b9131ec0f3780168d19456eb18e0bd7cab9882e1`.
+- Test: 15 işlevsel regresyon dosyası PASS; Node.js release verifier testleri 2/2 PASS; 5 JavaScript syntax kontrolü PASS; release/source integrity verifier PASS.
+- Stage198 Render archive/backend/package/render.yaml hashleri ve ZIP CRC PASS; tek GEMINI_API_KEY kontrolü PASS. Backend, API/auth ve dağıtım değiştirilmedi.
+- Stage252 kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE1_SOURCE.zip`, 10,365,724 bayt, 1,567 ZIP girdisi, CRC PASS, SHA-256 `3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546`.
+- APK, fiziksel cihaz/WebView/tablet ve canlı Render/Gemini testleri NOT TESTED.
+- Sonraki iş: kalan 410 metadata ifadesini frekans ve kültürel risk sırasıyla dilimlemek; ardından 14 dil ekran seviyesi denetimi ve 31 üretim tekniği kalite kontrolü.
