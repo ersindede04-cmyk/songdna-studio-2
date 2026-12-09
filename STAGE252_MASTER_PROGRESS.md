@@ -249,3 +249,13 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 - Basit/çocuksu kelime dağarcığına, reklam jingle'ı ve slogan hissine, tekerleme/çocuk şarkısı kalıplarına, mekanik tekrara, klişe ve jenerik AI ifadelerine karşı kurallar eklendi. Doğal söylenebilirlik, konuya özgü hook, anlamlı kelime seçimi, anlatı ilerlemesi, dile özgü şiir/kafiye yapısı ve Music DNA uyumu da korundu.
 - Kaynak: Stage251 `backend/server.js`; bağlayıcı Stage252 belgesi: `STAGE252_STORY_SYSTEM_RULES_TR.md`, bölüm 9.
 - Bu işlem dokümantasyon standardı aktarımıdır. Runtime prompt/kod henüz değiştirilmedi; bu kalite eksenlerine ait yeni otomatik testler henüz çalıştırılmadı.
+
+## Kalıcı proje standardı — Stage252 ve sonraki tüm sürümler
+
+- Kullanıcı kararı: Stage252 (8.1.1) ve bundan sonraki bütün Stage sürümlerinde Stage159/160 temelli şarkı sözü doğallığı ve profesyonel kalite kuralları değişmez proje standardıdır.
+- Yetkili ve ayrıntılı kural kaynağı: `STAGE252_STORY_SYSTEM_RULES_TR.md`, özellikle bölüm 9 ve bölüm 10. Gelecek sürümler bu kuralları devralmak ve korumak zorundadır.
+- Varsayılan üretim çocuk şarkısı, tekerleme, reklam jingle'ı veya slogan gibi duyulmayacak; yapay basitleştirme, klişe, jenerik AI kalıbı, zoraki kafiye ve mekanik tekrar kullanılmayacak.
+- Nüanslı ve konuya özgü kelime seçimi, doğal dil/gramer, şarkı söylenebilirliği, anlamlı ve özgün hook, her bölümde anlatı ilerlemesi, seçilen dilin şiirsel özellikleri ve Music DNA/vokal kimliği korunacak.
+- Kullanıcının belirli bir üretim için açıkça istediği farklı üslup yalnızca o üretime istisnadır; kalıcı standart kendiliğinden değişmez.
+- Her yeni Stage/oturum başlangıcında bu standart okunacak; prompt/runtime, testler, QA, kaynak paketi ve handoff değişikliklerinde korunup kontrol edilecek. Kullanıcının açık kararı olmadan gevşetilmeyecek.
+- Bu kayıt bir proje standardı kararıdır. Runtime prompt entegrasyonu ve otomatik kalite testlerinin tamamlandığı anlamına gelmez; bunlar ayrı teknik görev olarak kanıtlanacaktır.
