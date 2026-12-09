@@ -5,7 +5,7 @@ Depo: `ersindede04-cmyk/songdna-studio-2`
 Dal: `stage251-localization-audit`
 
 ## Son doğrulanmış GitHub noktası
-- Önceki dal başı: `f994b7e2bee8a7c45b5ee834c40a34a74567ba50`
+- Son doğrulanan dal başı (bu kayıt öncesi): `ec99b9a3bfb7250b42daeda128c4e3c29db42b2b`
 - Bu devir kaydı, ana ilerleme dosyasıyla aynı atomik Git commit'inde kaydedilir. Yeni dal başı bu commit'in SHA'sıdır; oturum açılışında GitHub dalından yeniden okunmalıdır.
 - Sonraki oturumda ilk iş dal başını, bu dosyayı ve `STAGE251_MASTER_PROGRESS.md` dosyasını birlikte doğrulamaktır.
 
@@ -48,3 +48,14 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Sonraki işler sırasıyla tablet/WebView, erişilebilirlik/form sürekliliği, 14 dil ekran seviyesi denetimi, uzun form bilgi mimarisi ve görsel regresyondur.
 - Fiziksel tablet/WebView ve ekran okuyucu testleri yapılmadan PASS denmeyecek.
 - Bu oturumda yalnızca iş kuyruğu ve kayıtlar hazırlandı; runtime kodu değiştirilmedi ve yeni UI testi çalıştırılmadı.
+
+
+## 2026-12-09 — Arayüz devam oturumu doğrulaması
+
+- Dal başı, çalışma öncesinde GitHub üzerinden yeniden doğrulandı: `ec99b9a3bfb7250b42daeda128c4e3c29db42b2b`.
+- Güncel birleşik fikir/tablet kaynak paketi Library'de mevcut: `MELODYDNA_8_1_0_STAGE251_UNIFIED_IDEA_TABLET_SOURCE.zip`, 10,104,080 bayt.
+- Sidecar ve önceki SHA-256 doğrulama kaydı: `bd470958a6e1d74a52ad3b6e47e464c5e4118a425023a3b6915f1c2918eb85a9`; önceki oturumda ZIP CRC PASS olarak kaydedilmiş. Bu oturumda arşiv yeniden açılmadı ve iç kaynaklar incelenemedi.
+- GitHub dal ağacında 8.1.0 runtime dosyaları (`app.js`, `interface-localization.js` vb.) bulunmuyor. Dolayısıyla bu oturumda gerçek UI koduna güvenli bir yama uygulanamadı; test/cihaz sonucu veya runtime commit'i üretilmedi.
+- Kritik build bulgusu: `.github/workflows/build-stage251.yml` başlığında Stage251 yazsa da Stage249 ZIP + Stage250 overlay kullanıyor; APK kimliğini 8.0.9 / versionCode 95 olarak doğruluyor. Bu workflow 8.1.0 / versionCode 96 kaynağını derlemez ve 8.1.0 kanıtı olarak kullanılamaz.
+- UI-01 kaynak tabanı doğrulaması tamamlanmadan UI-02..UI-06 runtime düzeltmelerine geçilmemeli. Önce 8.1.0 arşivi açılmalı, iç master/QA/manifest/changelog ve dört aktif kaynak kopyası doğrulanmalı.
+- Daha önce doğrulanmış tek fikir alanı, sekmeler ve tablet CSS değişiklikleri tekrar uygulanmayacak. Sonraki UI adımları: tablet/WebView davranışı, sekme erişilebilirliği/form sürekliliği, 14 dil ekran seviyesi, uzun form bilgi mimarisi ve görsel regresyon.
