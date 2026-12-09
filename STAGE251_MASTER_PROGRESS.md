@@ -530,3 +530,12 @@ Yeni Library taramasında aşağıdaki Stage251 ZIP'leri bulundu. Bu liste dosya
 - Phase 2→6 ve UI/localization overlay'leri içerik, manifest, dosya hash'i ve zaman damgası bazında karşılaştırılacak.
 - Aynı dosyanın farklı paketlerdeki sürümleri için en yeni olduğu kanıtlanan sürüm seçilecek; farklı işlevleri olan dosyalar körlemesine ezilmeyecek.
 - Bütün orijinal Library arşivleri salt-okunur korunacak. Deneme paketi ayrı üretilecek.
+
+
+## 2026-12-09 — Ad-lib metadata kapsam sayısı için QA düzeltmesi
+
+- Yerelleştirme QA raporuna kapsam tutarsızlığı eklendi: eski açık işlerde kalan ifade sayısı **434** olarak geçerken, aynı proje kayıtlarında placement **147** + delivery **171** + caution **152** = **470** olarak listeleniyor.
+- Başka bir envanterde function **155**, placement **147**, caution **152** sayıları yer alıyor. Alan grupları farklı tanımlandığından bu değerler doğrudan birbirinin yerine kullanılamaz.
+- Gerçek Phase 6/runtime katalogları açılıp benzersiz ID ve kaynak metin bazında sayım yapılana kadar 434 veya 470 üzerinden faz tamamlandı denmeyecek. Function/placement/delivery/caution ayrı ayrı raporlanacak; alanlar arası aynı metin tekrarları ayrıca sayılacak.
+- QA kaydı güncellendi: QA_REPORT_STAGE251_LOCALIZATION_SOURCE_AUDIT_TR.md; dokümantasyon commit 2bb8b0f29fc8e505784e3131002eb66a350a63c6.
+- Kaynak ZIP erişim kısıtı nedeniyle bu oturumda katalog sayımı, runtime değişikliği veya test yapılmadı. Stage198 Render ve çalışan özelliklere müdahale edilmedi.
