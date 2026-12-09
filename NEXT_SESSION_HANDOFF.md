@@ -127,3 +127,13 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Mevcut build-stage251.yml 8.0.9 / versionCode 95 hattıdır; 8.1.0 / 96 build kanıtı değildir.
 - İlk sonraki teknik iş değişmedi: veri analizi erişimi gerçekten kullanılabilir olduğunda Library'deki Phase 6 ve ilgili UI/runtime paketlerini salt-okunur doğrula; iç master/QA/manifestleri karşılaştır; metadata alanlarını benzersiz ID bazında yeniden say; ardından doğru açık fazı seç.
 - Stage198 Render, API/auth, tek GEMINI_API_KEY, Android applicationId ve üretim motorları korunmuştur.
+
+
+## 2026-12-09 — Ad-lib metadata sayım tutarsızlığı ve oturum devamı
+
+- Güncel doğrulanmış branch HEAD: `cfe2e157dde07f3d5003232181535432d21d6589`.
+- QA ve ana proje kaydına eklenen sayım uyarısı bu handoff'a da işlendi: eski kayıtlardaki 434 kalan ifade ile placement 147 + delivery 171 + caution 152 = 470 toplamı çelişiyor; ayrıca function 155 ayrı alan sayımı. Gerçek katalog ID/metin bazında yeniden sayılmadan hiçbir toplam kesin kabul edilmeyecek.
+- Son QA commit: `2bb8b0f29fc8e505784e3131002eb66a350a63c6`; ana kayıt commit: `322d2b35786b132448cffd0925506dd70b51ce5e`; son handoff öncesi HEAD: `cfe2e157dde07f3d5003232181535432d21d6589`.
+- Bu oturumda Library ZIP içerikleri açılamadı; checksum/CRC, kaynak dosyası karşılaştırması ve katalog sayımı yapılmadı. Python/data-analysis sınırı başka yürütücüye taşınarak aşılmadı.
+- Runtime kodu, testler, APK ve canlı servis değiştirilmedi. Stage198 Render ve çalışan özellikler korunuyor.
+- Sonraki ilk teknik adım: veri analizi erişimi gerçekten kullanılabilir olduğunda Phase 6 ve en güncel 8.1.0 UI/runtime paketlerini doğrula; arşiv içi master/QA/manifest kayıtlarını oku; function/placement/delivery/caution alanlarını benzersiz ID ve kaynak metin bazında yeniden say; ardından eksik fazı seç.
