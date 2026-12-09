@@ -161,3 +161,15 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 7. Gerçek kaynak dosyaları erişilebilir değilse bunu açıkça belirt; dokümantasyon düzenlemelerini runtime ilerlemesi gibi sunma.
 
 Her değişiklik sonrası test komutu/sonucu ve commit SHA kaydedilecek. Stage198 Render, API/auth sözleşmesi, tek `GEMINI_API_KEY`, mobil/tablet arayüzü ve çalışan özellikler korunacak.
+
+
+## 2026-12-09 — Node.js arşiv denetimi altyapısı eklendi
+
+- Python gerektirmeyen Node.js ZIP denetleyicisi: `scripts/verify-stage251-source-archive.js`.
+- Node testleri: `tests/test-stage251-source-archive-verifier.test.js`; 6/6 PASS.
+- GitHub Actions run `48384183110`, commit `31d658b87c097bd3e2149bb7faa496b19547336b`: SUCCESS.
+- Workflow: `.github/workflows/stage251-source-audit.yml`; Node 22 + yauzl/yazl + sistem unzip kullanır. Bu workflow'da Python kurulumu yok.
+- Testler sentetik ZIP'ler içindir; gerçek 8.1.0 Stage251 veya Phase6 Library arşivi henüz test edilmedi.
+- Sonraki görev: eski `build-stage251.yml` içindeki Python arşiv/overlay/release adımlarını Node.js'e taşımak. Bu workflow'un 8.0.9/versionCode 95 kimliğini 8.1.0/96 ile karıştırma.
+- Ardından 8.1.0/Phase6 Library kaynaklarının GitHub Actions'a güvenli aktarımı için ücretsiz yol kur; gerçek kaynak olmadan runtime değişikliği veya APK iddiasında bulunma.
+- Güncel workflow düzenleme commit'i: `e98c25bd7599bb002d16a71f3c3a7b7301a9c99e`.
