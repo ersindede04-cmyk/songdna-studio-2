@@ -113,3 +113,22 @@ Stage251 kaynak ağacındaki `backend/server.js` içinde bulunan Stage159 Songwr
 - Music DNA, seçilen gelenek ve vokal kimliğiyle uyum
 
 Bu bölüm mevcut Stage159/160 kalite standardını Stage252 için açık ve test edilebilir hale getirir. Kullanıcı özellikle reklam jingle'ı, çocuk şarkısı, tekerleme veya sade çocuk dili isterse bu yasaklar o talep kapsamında uygulanmaz; kullanıcı tercihi esas alınır.
+
+## 10. Stage252 ve sonraki tüm sürümler için değişmez kalite kuralları
+
+Bu bölüm Stage252 (8.1.1) ile başlar ve Stage253, Stage254 ve sonraki bütün Stage sürümlerinde kalıcı proje standardıdır. Yeni faz, sürüm, kaynak paketi, model/prompt yenilemesi, refactor veya arayüz değişikliği bu standardı zayıflatamaz, silemez ya da varsayılan davranıştan çıkaramaz.
+
+- Bu standardın sahibi Stage252 kural belgesidir. Gelecek sürümlerin master progress, kalite standardı, QA/kabul testleri ve oturum devir kayıtlarında bu belgeye açık referans bulunmalıdır.
+- Üretim prompt'ları ve ilgili kalite denetimleri, bu standardı yalnızca dokümantasyonda anmakla kalmamalı; gerçek şarkı sözü üretim zincirinde uygulamalıdır.
+- Dilin doğal ve anlaşılır olması, kelimelerin basit/çocuksu, yüzeysel veya tekdüze olması anlamına gelmez. Konuya ve anlatıcıya uygun nüanslı, canlı ve özgün ifade tercih edilir.
+- Varsayılan çıktı reklam jingle'ı, marka sloganı, kampanya metni, tekerleme veya çocuk şarkısı gibi duyulmamalıdır. Kullanıcı açıkça böyle bir tür/üslup istemedikçe bu estetik üretime sızmamalıdır.
+- Nakaratın akılda kalıcılığı slogan tekrarıyla sağlanmamalı; hook şarkının konusu, hikâyesi ve duygusundan doğmalıdır. Tekrar yalnızca müzikal/anlamsal işlevi varsa kullanılmalıdır.
+- Kafiye, ölçü, ritim ve ses uyumu anlamı, doğal dilbilgisini, kelime seçimini, vurgu veya telaffuzu bozmamalıdır. Kafiye uğruna anlamsız kelime, devrik/bozuk cümle veya dolgu satırı yazılamaz.
+- Her bölüm yeni bir olay, bakış, ayrıntı veya duygusal gelişim sağlamalı; aynı düşünce eş anlamlılarla döndürülmemelidir.
+- Şarkı, seçilen dilde doğrudan yazılmalı; başka dilden çevrilmiş gibi duran sözdizimi ve deyimler kullanılmamalıdır. Her dilin kendi doğal şiir, vurgu, kafiye, lehçe ve söyleyiş özellikleri gözetilmelidir.
+- Seçilen Music DNA, tür, gelenek ve vokal kimliği korunmalı; kullanıcı seçmediği bölgesel/kültürel klişeler eklenmemelidir.
+- Ad-lib ana sözlerin önüne geçmemeli; yoğunluğu bağlama ve müzikal boşluklara göre belirlenmeli, stok ünlemlerle satırlar doldurulmamalıdır.
+- Her üretimde teslim öncesi editoryal kalite kontrol yapılmalı; jingle/çocuk şarkısı hissi, yapay basitleştirme, klişe, jenerik AI ifadesi, zoraki kafiye, anlamsız tekrar ve söylenemez satırlar düzeltilmelidir.
+- Kullanıcının belirli bir isteği (ör. bilerek çocuk şarkısı veya reklam jingle'ı yazdırması) yalnızca o üretim için açık istisnadır; kalıcı proje standardını değiştirmez. Kullanıcının hikâyesi, konusu, özel ifadeleri ve diğer açık yaratıcı tercihleri korunur.
+
+**Sürüm geçişi şartı:** Her Stage252+ sürümünde değişiklik yapan kişi bu kuralları okuduğunu, koruduğunu ve ilgili runtime prompt/test kapsamını kontrol ettiğini master progress ve handoff dosyasında belirtmelidir. Kuralları etkileyen bir değişiklik ancak kullanıcının açık kararıyla ve kapsamı belgelenerek yapılabilir.
