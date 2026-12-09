@@ -234,3 +234,29 @@ Kullanıcı, önceki aşamalarda Türkçeleştirilmiş bazı müzik türü/alt t
 - 2026-12-09: Kullanıcı, Türkçe terminoloji gerilemesini nihai pakete girmeden önce kapatılması gereken hata olarak açıkça onayladı.
 - 2026-12-09: Bu gereksinim ana proje kaydına eklendi. Bu kayıt güncellemesi kaynak kodunun incelendiği, düzeltildiği veya test edildiği anlamına gelmez.
 - 2026-12-09: Güncel Phase 3 kaynak arşivi Library'de mevcuttur; bu oturumda mevcut veri analizi/Python kullanım sınırı nedeniyle arşiv yeniden açılamadı. Kaynak üzerinde kod değişikliği, test, APK derlemesi veya nihai paket üretimi yapılmadı. Bir sonraki gerçek kod çalışması, kaynak arşivini izin verilen çalışma ortamında açıp önceki sürüm/commit karşılaştırmasıyla Türkçe kanonik terminoloji envanterini çıkarmak olmalıdır.
+
+
+## 2026-12-09 — Üretim ekranında yinelenen şarkı fikri alanlarının birleştirilmesi
+
+**Durum: AÇIK — Stage251 arayüz sadeleştirme görevi.** Kullanıcı, üretim arayüzünde `Nasıl bir şarkı istiyorsun?` alanı ile `Şarkı fikrim / Hikâye` bölümündeki `Konuyu ben belirleyeceğim` seçeneğinin aynı işlevi tekrar ettiğini bildirdi. Bu iki giriş yolu tek ve anlaşılır bir alanda birleştirilecek.
+
+### İstenen düzenleme
+- Tek alan etiketi: **Şarkı fikrini anlat**
+- Yardımcı metin: “Nasıl bir şarkı istediğini, konusunu veya hikâyesini yaz. Ayrıntıları sen belirleyebilirsin.”
+- Örnek yer tutucu: “Örneğin: Ayrılık sonrası yeniden ayağa kalkmayı anlatan, duygusal ama umutlu bir şarkı...”
+- Ayrı `Nasıl bir şarkı istiyorsun?` seçeneği ve `Şarkı fikrim / Hikâye` altındaki `Konuyu ben belirleyeceğim` seçeneği yinelenen kontrol olarak kaldırılacak.
+- İki mevcut işlevin anlamı tek girişte korunacak; üretim promptuna aynı fikri iki ayrı parametre olarak gönderen yinelenme oluşmayacak.
+- Tek alanın etiketi, yardımcı metni, yer tutucusu ve ilgili durum mesajları 14 arayüz dilinin tamamında doğal biçimde yerelleştirilecek.
+
+### Kabul ve regresyon ölçütleri
+1. Kullanıcı şarkı fikrini yalnızca tek bir alana girebilmeli; aynı işi yapan ikinci seçim/kontrol görünmemeli.
+2. Mevcut üretim akışı, konu belirleme davranışı ve kullanıcı girdisi kaybolmamalı; tek kanonik prompt alanından doğru parametre üretilmeli.
+3. 14 arayüz dilinde alan ve yardımcı metinler tutarlı olmalı; Türkçe/İngilizce metin sızıntısı veya yinelenen çeviri anahtarı kalmamalı.
+4. Mobil/tablet yerleşimi, erişilebilir etiketler, form kontrol ID/değerleri ve mevcut üretim özellikleri korunmalı.
+5. Hedefli testler; tek alanın görünürlüğünü, yinelenen kontrolün kaldırılmasını, prompt parametresinin tekilleştirilmesini ve 14 dil karşılıklarını doğrulamalı. Değişiklikten sonra ilgili regresyonlar ve Stage251 release verifier çalıştırılmalı.
+6. Stage198 Render backend, API sözleşmesi ve tek `GEMINI_API_KEY` düzeni değiştirilmeyecek.
+
+### Kayıt sınırı
+- 2026-12-09: Gereksinim kullanıcı tarafından onaylandı ve yapılacaklar listesine eklendi.
+- Bu kayıt güncellemesinde uygulama kaynak kodu değiştirilmedi; UI düzenlemesi uygulanmış veya test edilmiş sayılmaz.
+- Uygulama değişikliği, güncel kaynak ZIP'i izin verilen çalışma alanında incelenip gerçek alan/parametre bağlantıları doğrulandıktan sonra yapılacak.
