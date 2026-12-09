@@ -84,3 +84,12 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - Bu nedenle 434 sayısı geçici/şüpheli kabul edilecek; gerçek katalogdan benzersiz metin ID'leri ve alan türleri çıkarılıp tekrar sayılmadan kapsam kapatılmayacak. Function etiketlerinin tamamlanmış olduğu da kaynak paketindeki gerçek eşlemeler görülmeden kesinleştirilmeyecek.
 - Kabul ölçütü: function, placement/delivery ve caution ayrı ayrı benzersiz ID + kaynak metin bazında sayılacak; alanlar arası aynı metin tekrarları ayrıca raporlanacak. Toplam benzersiz ifade ve çevrilmemiş ifade sayısı bu sayımdan türetilecek.
 - Bu kayıt yalnızca QA kapsamındaki sayım tutarsızlığını görünür kılar. Library ZIP'i açılamadığı için kaynak katalog yeniden sayılmadı; runtime kodu/testi değiştirilmedi.
+
+
+## 2026-12-09 — Ad-lib sayım şemasının kaynak testle netleştirilmesi
+
+- Library'deki test-stage250-catalog-inventory.js dosyası yeniden incelendi. Test, 40 sahne ve 222 kayıt üzerinde yalnızca function, placement, caution alanlarını sayıyor; beklenen benzersiz metin sayıları sırasıyla 155, 147 ve 152.
+- Bu testte delivery alanı bulunmuyor. Dolayısıyla eski kayıtlardaki placement 147 + delivery 171 + caution 152 = 470 hesabı, bu testin doğruladığı şemayla aynı şey değil ve Stage251 hedef kapsamı olarak kullanılamaz.
+- 434 sayısı da bu testten türetilemiyor. Alanlar arası aynı metinlerin tekilleştirilmiş toplamı ancak gerçek katalog kaynak dosyası üzerinden hesaplanabilir.
+- Mevcut sağlam referans: 40 sahne / 222 kayıt / function 155 / placement 147 / caution 152. Önceki çeviri kaynağı eşleşme denetimi: 2 / 155, 2 / 147, 1 / 152. Bunlar çeviri tamlığına ilişkin eski kaynak denetimi sonuçlarıdır; ZIP Phase6 içeriği henüz yeniden açılıp doğrulanmadı.
+- Bu bulgu dokümantasyon/şema netleştirmesidir; runtime kaynak değişikliği veya yeni test çalıştırması değildir.
