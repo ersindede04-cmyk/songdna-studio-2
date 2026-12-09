@@ -204,3 +204,33 @@ Kanıt ve sınırlar:
 - Bu kullanıcı bildirimi, ekli üç ekran görüntüsünde görünen örneklerle desteklenir; diğer 13 dildeki yaygınlık kullanıcı beyanıdır ve henüz tüm ekranlar üzerinde ölçülmüş bir sonuç değildir.
 - Bu güncelleme yalnızca açık görevi ve kabul ölçütlerini kaydeder. Runtime kaynak dosyaları bu işlemde değişmedi; yerelleştirme hatası çözülmüş sayılmaz.
 - Güncel Phase 3 kaynak ZIP'i Library'de mevcuttur: `MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE3_SOURCE.zip` (9,774,796 bayt). Bununla birlikte mevcut veri analizi kullanım sınırı nedeniyle bu oturumda ZIP içeriği açılıp kaynak kodu yeniden incelenemedi. Önceki oturumların test/ZIP sonuçları bu oturumda yeniden çalıştırılmış doğrulama olarak sunulmaz.
+
+
+## 2026-12-09 — Türkçe müzik terminolojisi gerilemesi (nihai paket engelleyici)
+
+Kullanıcı, önceki aşamalarda Türkçeleştirilmiş bazı müzik türü/alt türü, ritim, dans ve prodüksiyon terimlerinin sonraki yerelleştirme çalışmalarında yeniden İngilizceye döndüğünü bildirdi. Örnek olarak `Emotional Trap` ifadesinin Türkçe arayüzde yeniden görünmesi ve `Extended African Dance` gibi tür/dans adlarının Türkçe karşılıklarının kaybolması belirtildi. Bu, yalnızca eksik çeviri değil, mevcut Türkçe terminolojinin geriye dönük bozulmasıdır.
+
+**Durum: AÇIK — nihai Stage251 kaynak paketi ve APK teslimini engelleyen hata.** Bu madde kullanıcı onayıyla kapatılması zorunlu kabul kriteri olarak işaretlendi. Henüz kaynak kodu üzerinde bu hata için değişiklik veya test yapılmış değildir.
+
+### Zorunlu düzeltme kapsamı
+1. Güncel Stage251 kaynak paketi ile erişilebilen önceki Stage249/250 kaynakları, manifestler, sözlükler ve Git geçmişi karşılaştırılarak Türkçeleştirilmiş olup sonradan İngilizceye dönmüş etiketler bulunmalı. Önceki Türkçe karşılığı kaynakta veya geçmişte kanıtlanamayan terim için karşılık uydurulmamalı; belirsiz kayıt inceleme listesinde kalmalı.
+2. Türkçe, yalnızca 14 dilden biri olarak değil, ürünün kanonik müzik terminolojisi referansı olarak ele alınmalı. Müzik türü/alt türü, ritim, dans, vokal, duygu/karakter ve prodüksiyon tekniği etiketleri için merkezi Türkçe terminoloji tabanı oluşturulmalı veya mevcut kaynak korunarak tek referans noktası belirlenmeli.
+3. Diğer 13 arayüz dilinin çevirileri bu Türkçe kanonik etiketleri değiştirmemeli. Locale sözlükleri veya fallback düzenlemesi Türkçe etiketleri İngilizceye geri yazamamalı; kaynak katalog kimlikleri ve seçim değerleri değişmemeli.
+4. Örnek terimler ve bütün katalog taraması ayrı ayrı doğrulanmalı. `Emotional Trap` için Türkçe arayüzde önceki doğal Türkçe karşılık korunmalı; `Extended African Dance` için gerçek önceki kaynak/commit karşılığı bulunup aynen esas alınmalı. Bulunamazsa kullanıcıya ait doğrulanmamış bir çeviri kesinleştirilmemeli.
+5. Ürün/teknik terim istisnaları açık allowlist ile korunmalı. Özellikle `DNA` bütün arayüz dillerinde aynen `DNA` kalmalı; genel müzik terminolojisi ise hedef dilde doğal ve tutarlı olmalı.
+6. Türkçe locale regresyon testi; katalog ve runtime üzerinde bilinen İngilizce sızıntılarını yakalamalı, yalnızca açıkça izin verilen teknik/marka terimlerini istisna tutmalı. 13 diğer locale için de boş/yanlış fallback, karışık dil ve Türkçe metin sızıntısı testleri eklenmeli.
+7. Düzeltme sonrası tüm aktif HTML, app.js ve interface-localization.js kopyaları, sözlükler, paket/build manifestleri, QA raporu ve changelog eşitlenmeli. Katalog ID envanteri, üretim motorları, Styles/Lyrics sözleşmesi ve Stage198 Render backend/arşiv/API/environment pinleri korunmalı.
+8. Nihai paket öncesi tüm 14 dilde tür/alt tür, ritim, dans, vokal, duygu/karakter ve prodüksiyon tekniği katalogları ile gerçek runtime etiketleri denetlenmeli. Her değişiklikten sonra hedefli regresyonlar ve son aşamada tam release verifier/CI çalıştırılmalı.
+
+### Kabul ölçütleri
+- Önceki sürümde Türkçe olan hiçbir doğal kullanıcı arayüzü/katalog etiketi Türkçe locale'de İngilizceye dönmüş kalmayacak.
+- Kaynağı doğrulanmış Türkçe karşılıklar merkezi ve regresyon testleriyle korunacak.
+- `DNA` istisnası bütün 14 locale'de aynen korunacak.
+- 14 locale'de ilgili katalog alanlarında karışık dil veya Türkçe/İngilizce fallback sızıntısı kalmayacak; doğrulanamayan terimler açıkça raporlanacak.
+- Mevcut katalog kimlikleri, üretim özellikleri, çalışan arayüz ve Stage198 Render entegrasyonu değişmeyecek.
+- QA raporu sayısal kapsamı, bulunan/düzeltilen terim sayısını, istisnaları ve gerçekten çalıştırılmış test sonuçlarını gösterecek. Bu madde tüm kabul ölçütleri test kanıtıyla sağlanmadan kapatılmayacak.
+
+### Son işlem / erişim notu
+- 2026-12-09: Kullanıcı, Türkçe terminoloji gerilemesini nihai pakete girmeden önce kapatılması gereken hata olarak açıkça onayladı.
+- 2026-12-09: Bu gereksinim ana proje kaydına eklendi. Bu kayıt güncellemesi kaynak kodunun incelendiği, düzeltildiği veya test edildiği anlamına gelmez.
+- 2026-12-09: Güncel Phase 3 kaynak arşivi Library'de mevcuttur; bu oturumda mevcut veri analizi/Python kullanım sınırı nedeniyle arşiv yeniden açılamadı. Kaynak üzerinde kod değişikliği, test, APK derlemesi veya nihai paket üretimi yapılmadı. Bir sonraki gerçek kod çalışması, kaynak arşivini izin verilen çalışma ortamında açıp önceki sürüm/commit karşılaştırmasıyla Türkçe kanonik terminoloji envanterini çıkarmak olmalıdır.
