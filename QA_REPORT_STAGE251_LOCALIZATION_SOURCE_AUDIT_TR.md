@@ -104,3 +104,12 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - Denetleyici arşivi çıkarmadan SHA-256, ZIP üye güvenliği ve `unzip -t` ile CRC kontrolü yapar.
 - Workflow Python yerine Node.js 22 kullanır; bu denetim hattı için Python kotası gerekmez.
 - Kapsam sınırı: Sentetik test arşivleri doğrulandı. Library'deki gerçek Stage251 8.1.0/Phase6 ZIP'i bu run'da incelenmedi. Runtime kaynak testi, APK veya cihaz testi sonucu değildir.
+
+
+## 2026-12-09 — Node.js Stage250 overlay yardımcı testi
+
+- `scripts/apply-stage250-delta.js` Node.js overlay helper eklendi.
+- `tests/test-stage250-delta-overlay.test.js`: 4/4 PASS.
+- GitHub Actions run `48385156883`: SUCCESS; commit `c8edf8d516b6842db9de7fb7d4da324857883f4e`.
+- Testler geçici sentetik klasörlerde çalıştı. Gerçek Stage249/Stage250 ZIP'i, Stage251 8.1.0 kaynak ZIP'i, APK veya Render backend'i kullanılmadı.
+- Helper eski build workflow'una henüz bağlanmadı; Python tabanlı release patch/verifier adımları taşınmayı bekliyor. Bu sonuç yalnızca overlay yardımcı kodunun sentetik testidir.
