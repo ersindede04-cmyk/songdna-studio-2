@@ -404,3 +404,17 @@ UI uygulama kabul kriterleri: STAGE251_UI_SIMPLIFICATION_SPEC.md.
 - Bu oturumda runtime dosyaları veya testler değiştirilmedi; yalnızca denetim raporu eklendi. PASS olarak raporlanmış yeni test yok.
 - Ayrıntı: `QA_REPORT_STAGE251_LOCALIZATION_SOURCE_AUDIT_TR.md`.
 - Sıradaki teknik iş: 8.1.0 kaynak ağacını bağlayıp Ad-lib metadata eşlemelerini 13 dilde anlamsal olarak tamamlama ve envanter regresyonu ekleme.
+
+
+## 2026-12-09 — Faz bazlı GitHub kayıt zorunluluğu
+
+Kullanıcının açık talimatı: Stage251 geliştirmesinde bundan sonraki **her faz**, tamamlandığı anda GitHub'a kalıcı olarak kaydedilecek.
+
+- Depo: `ersindede04-cmyk/songdna-studio-2`
+- Çalışma dalı: `stage251-localization-audit`
+- Her faz sonunda ilgili kaynak kodu/değişiklikleri, `STAGE251_MASTER_PROGRESS.md`, QA raporu, build/package manifestleri ve changelog birlikte güncellenecek.
+- Fazın kapsamına uygun testler çalıştırılacak; PASS/FAIL ve çalıştırılmayan kontroller açıkça raporlanacak.
+- Kaynak ve kayıt dosyaları GitHub'a commit/push edilecek; commit SHA ve dal başı doğrulanmadan faz tamamlandı sayılmayacak.
+- Her fazın commit'i ayrı ve açıklayıcı mesajla tutulacak; sonraki faz, doğrulanmış son commit üzerinden başlayacak.
+- Stage198 Render entegrasyonu, çalışan özellikler ve kullanıcı tarafından belirlenen ERSİN kalite/çalışma standardı korunacak. Canlı servis veya köklü mimari değişiklikler için gerekli onay alınacak.
+- Bu kayıt yalnızca çalışma kuralını kalıcılaştırır; yeni runtime kodu değiştirilmedi ve faz tamamlanmış sayılmaz.
