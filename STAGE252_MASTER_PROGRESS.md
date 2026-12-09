@@ -230,3 +230,14 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 
 ### Sonraki ilk geliştirme
 Önce güncel tek fikir alanı sözleşmesine uyarlanmış Stage233 test düzeltmesini Stage252 kaynak paketine dahil et. Ardından story-diversity-engine.js içinde seed bileşenleri arasında nedensel uyum sağlayan, mevcut 32-slot kategori/aşk döngüsünü ve 8 başarılı üretimlik bileşen cooldown'unu bozmayan küçük bir coherence seçici geliştir; sentetik ve mevcut story testleriyle doğrula.
+
+
+## 2026-12-09 — Hikâye sistemi bağlayıcı kuralları
+
+- ERSİN kalite standardı Stage252 dalında orijinal içeriğiyle korunuyor.
+- Hikâye sistemi için bağlayıcı ürün kuralları ve 10 maddelik kabul testi listesi `STAGE252_STORY_SYSTEM_RULES_TR.md` dosyasına eklendi.
+- Kesin davranış kuralları: kullanıcı hikâyesi otomatik plandan üstündür; boş hikâye alanında 32-slot otomatik döngü kullanılır; mevcut 8 başarılı üretimlik cooldown korunur; otomatik seed altı bileşeni nedensel olarak tutarlı olmalıdır; Lyrics onaylı hikâye planına sadık kalmalıdır; bellek ve sayaçlar yalnızca başarılı teslimatta güncellenir.
+- Bunlar mevcut davranışın tümünün doğrulandığı anlamına gelmez. Baseline QA'da 15/15 hikâye/üretim regresyonu ve 4/4 syntax kontrolü kaydedilmiştir; yeni kabul maddelerinin tamamı ayrıca test edilmelidir.
+- Stage198 backend'in eski beşli döngü talimatı ile istemcinin 32-slot döngüsü çeliştiği için `/api/story-plan` entegrasyonu değiştirilmeden korunacaktır.
+- Stage252 ürün önceliği hikâye/üretim akışıdır; yerelleştirme beklemededir. Sürüm 8.1.1; Android versionCode henüz doğrulanmış değildir.
+- Bu kayıt dokümantasyon değişikliğidir; runtime kodu değiştirilmedi, yeni test çalıştırılmadı, APK veya canlı servis testi yapılmadı.
