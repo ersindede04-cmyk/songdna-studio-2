@@ -7,6 +7,8 @@ on:
     paths:
       - 'scripts/verify-stage251-source-archive.js'
       - 'tests/test-stage251-source-archive-verifier.test.js'
+      - 'scripts/apply-stage250-delta.js'
+      - 'tests/test-stage250-delta-overlay.test.js'
       - '.github/workflows/stage251-source-audit.yml'
 
 permissions:
@@ -31,6 +33,8 @@ jobs:
         run: npm install --no-save yauzl yazl
       - name: Run Node.js archive safety tests
         run: node --test --test-reporter=spec tests/test-stage251-source-archive-verifier.test.js
+      - name: Run Node.js Stage250 overlay tests
+        run: node --test --test-reporter=spec tests/test-stage250-delta-overlay.test.js
       - name: Verify test runner and ZIP utility
         run: |
           node --version
