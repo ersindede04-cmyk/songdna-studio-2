@@ -298,3 +298,19 @@ Kullanıcı bugünkü çalışmanın arayüz sadeleştirmesine odaklanmasını i
 - Ana proje kaydındaki önceki işlem notu, daha önceki 8.1.0 Stage251 kaynak paketinde hamburger menüsündeki yinelenen `data-open-screen="dnaPanel"` Geleneksel Üretim kartının kaldırıldığını; ana `worldMusicPanel`, üretim motorları ve ana üretim modunun korunduğunu bildiriyor. Bu önceki çalışma kaydıdır; bu turda güncel kaynak arşivinden yeniden doğrulanmış değildir.
 - Güncel 8.1.0 kaynak arşivinin içeriği bu turda açılıp incelenemedi. Önceki oturumda bildirilen Python/veri analizi kullanım kısıtını başka bir yürütme ortamında aynı arşiv açma/analiz işlemini yaparak dolanma yoluna gidilmedi.
 - Bu nedenle bu turda runtime kodu değiştirilmedi; hamburger/akordeon düzeltmesi uygulanmış veya test edilmiş olarak işaretlenmedi. Kaynak erişimi yeniden mümkün olduğunda ilk kod denetimi: hamburger menüsündeki yinelenen ekran bağlantıları, Geleneksel Üretim'in ana menüde tek erişim noktası olarak kalması, akordeon iç içe geçme/uzunluk ve mobil görünüm.
+
+
+## 2026-12-09 — ERSİN Kalite ve Çalışma Standardı kabul edildi
+
+Kullanıcının açık talebiyle `ERSIN_KALITE_VE_CALISMA_STANDARDI.md` dosyası oluşturuldu ve bu ana ilerleme kaydına bağlandı.
+
+- Kalıcı çalışma standardının adı **ERSİN** olarak belirlendi.
+- GitHub birincil/kalıcı çalışma alanı; Python ise yalnızca zorunlu istisnai araç olarak tanımlandı.
+- Gereksiz Python kullanımı, tekrar analizleri ve kullanım sınırını başka yürütme ortamına taşıyarak dolanma yasaklandı.
+- Her yeni oturumda bu standart, ana proje kaydı, son commit ve CI sonuçları okunarak devam edilmesi; tamamlanan işlerin tekrarlanmaması zorunlu hale getirildi.
+- Tamamlanan işler, açık görevler, engeller, test kanıtları ve sonraki adımların GitHub'da kalıcı tutulması; kullanıcıdan aynı talimatların ve dosyaların tekrar istenmemesi çalışma standardına eklendi.
+- Küçük/geri alınabilir teknik kararlarda onay istenmemesi; ciddi mimari, veri, güvenlik veya canlı servis değişikliklerinde kullanıcı onayı alınması kaydedildi.
+- Stage198 Render entegrasyonu, tek `GEMINI_API_KEY`, mevcut üretim özellikleri, katalog kimlikleri ve yerelleştirme kalite koşulları değişmez koruma maddeleri olarak yazıldı.
+- Bu işlem dokümantasyon değişikliğidir; runtime kaynak kodu veya uygulama davranışı değiştirilmedi. Test/derleme çalıştırılmadı.
+
+Standart dosyası commit: 3ef798411f66e5a238b9614ae93a3dc8bdf421b3
