@@ -74,3 +74,13 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
 - Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
 - Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.
+
+
+## 2026-12-09 — Ad-lib metadata kapsam sayısı tutarsızlığı
+
+- Ana kayıt ve eski açık iş maddelerinde kalan metadata kapsamı yer yer **434** benzersiz ifade olarak yazılmış.
+- Aynı kayıtların envanterinde ise placement **147**, delivery **171**, caution **152** olarak veriliyor; bu üç grubun aritmetik toplamı **470**.
+- Ayrı bir envanterde function **155**, placement **147**, caution **152** sayıları yer alıyor. Bu iki gösterim aynı alan gruplarını tanımlamıyor ve 434 sayısını tek başına doğrulamıyor.
+- Bu nedenle 434 sayısı geçici/şüpheli kabul edilecek; gerçek katalogdan benzersiz metin ID'leri ve alan türleri çıkarılıp tekrar sayılmadan kapsam kapatılmayacak. Function etiketlerinin tamamlanmış olduğu da kaynak paketindeki gerçek eşlemeler görülmeden kesinleştirilmeyecek.
+- Kabul ölçütü: function, placement/delivery ve caution ayrı ayrı benzersiz ID + kaynak metin bazında sayılacak; alanlar arası aynı metin tekrarları ayrıca raporlanacak. Toplam benzersiz ifade ve çevrilmemiş ifade sayısı bu sayımdan türetilecek.
+- Bu kayıt yalnızca QA kapsamındaki sayım tutarsızlığını görünür kılar. Library ZIP'i açılamadığı için kaynak katalog yeniden sayılmadı; runtime kodu/testi değiştirilmedi.
