@@ -393,3 +393,14 @@ UI uygulama kabul kriterleri: STAGE251_UI_SIMPLIFICATION_SPEC.md.
 - QA raporu: `af5e5ab2027839ac97a1d45cd13d01aed33deb6c`
 - Birleşik fikir regresyonu: `fd9deded867480b8f14a3c66480ae4640ce949ae`
 - Tablet düzeni regresyonu: `b67c02271aa58d2371b7499e3ebabc4598bee44c`
+
+
+## 2026-12-09 — Yerelleştirme envanteri ve kaynak erişim denetimi
+
+- GitHub dalının recursive tree görünümünde 8.1.0 kaynak ağacı (`app.js`, `interface-localization.js`, `adlib-catalog.js`, `production-technique-engine.js`) ve 8.1.0 ZIP görünmüyor; runtime dosyaları bu dal üzerinden düzenlenemedi.
+- Mevcut build workflow 8.0.9 / versionCode 95 üretmek üzere tasarlanmış; 8.1.0 / versionCode 96 için kanıt değildir. Yeni sürüme körlemesine uyarlanmadı.
+- Library geçmiş kayıtlarıyla yerelleştirme envanteri doğrulandı: 14 arayüz dili, hedef dil başına 411 ana sözlük ifadesi; 40 Ad-lib sahnesi / 222 kayıt; benzersiz function 155, placement 147, caution 152. Önceki audit, bu üç metadata grubunda kaynak çeviri tablosunda yalnızca 2/155, 2/147, 1/152 tam eşleşme bulmuştu.
+- Önceki Stage250 raporlarında 31 üretim tekniği × 13 dil çevrisi tamamlandı olarak kaydedilmiş; Stage251 8.1.0 runtime kopyalarında bu oturumda doğrulanamadı.
+- Bu oturumda runtime dosyaları veya testler değiştirilmedi; yalnızca denetim raporu eklendi. PASS olarak raporlanmış yeni test yok.
+- Ayrıntı: `QA_REPORT_STAGE251_LOCALIZATION_SOURCE_AUDIT_TR.md`.
+- Sıradaki teknik iş: 8.1.0 kaynak ağacını bağlayıp Ad-lib metadata eşlemelerini 13 dilde anlamsal olarak tamamlama ve envanter regresyonu ekleme.
