@@ -260,3 +260,23 @@ Kullanıcı, önceki aşamalarda Türkçeleştirilmiş bazı müzik türü/alt t
 - 2026-12-09: Gereksinim kullanıcı tarafından onaylandı ve yapılacaklar listesine eklendi.
 - Bu kayıt güncellemesinde uygulama kaynak kodu değiştirilmedi; UI düzenlemesi uygulanmış veya test edilmiş sayılmaz.
 - Uygulama değişikliği, güncel kaynak ZIP'i izin verilen çalışma alanında incelenip gerçek alan/parametre bağlantıları doğrulandıktan sonra yapılacak.
+
+
+## 2026-12-09 — Devam denetimi: kaynak zinciri ve açık işlerin yeniden doğrulanması
+
+- Kullanıcının talimatı doğrultusunda tamamlanmış işler tekrar uygulanmadı; ana proje kaydı ve Stage251 dalının güncel Git ağacı yeniden incelendi.
+- `stage251-localization-audit` dalının Git ağacında uygulama runtime kaynakları (`app.js`, `index.html`, `interface-localization.js`, Ad-lib katalog/çeviri dosyaları) bulunmuyor. Dalda görünen uygulama ile ilgili dosyalar Stage250/Stage251 workflow ve sürüm yardımcı scriptleri, backend dosyaları, eski Stage250 manifesti ve 8.0.9 etiketli QA/changelog dosyalarıdır. Bu nedenle dal üzerinden kullanıcı arayüzü veya yerelleştirme düzeltmesi kaynak seviyesinde güvenle yapılamaz.
+- Dalın `.github/workflows/build-stage251.yml` dosyası ve QA/changelog dosya adları 8.0.9 / versionCode 95 çizgisini temsil ediyor. Önceki ana kayıt güncel yerel kaynak paketini 8.1.0 / versionCode 96 olarak tanımlıyor. Bu iki kaynak durumu birbirinden ayrıdır; eski workflow'un başarılı run'ı güncel 8.1.0 paketinin derlendiğini kanıtlamaz.
+- GitHub Actions son kayıtlı run 48233709944 SUCCESS olarak görüldü; bu run 8.0.9 etiketli workflow ve commit 99724421214b2f66078aae91c9ccb7db555afc1e içindir. 8.1.0 / versionCode 96 için yeni CI/Android build kanıtı olarak kullanılmayacaktır.
+- Önceki kullanıcı talimatındaki kaynak ZIP erişim kısıtı korunmuştur: güncel 8.1.0 kaynak arşivini farklı bir yürütme aracı veya GitHub'a alternatif yükleme yoluyla açarak erişim engeli dolanılmadı. Bu denetim turunda uygulama kaynak kodu değiştirilmedi, test/derleme çalıştırılmadı ve yeni paket üretilmedi.
+
+### Güncel açık işler ve güvenli devam sırası
+1. 8.1.0 / versionCode 96 gerçek kaynak ağacına izin verilen çalışma yoluyla erişim sağlanmadan runtime düzeltmesine başlanmamalı. Kaynak erişimi sağlandığında ilk iş; arşiv checksum/CRC, kaynak aynaları ve Stage198 Render pinlerini doğrulamak, ardından bu günlüğün 8.1.0 kimliğiyle tutarlı CI/build dosyalarını hazırlamaktır.
+2. Kullanıcının daha önce kaydettiği 14 dil runtime karışıklığı ve fallback sızıntıları denetimi açık kalır.
+3. Türkçe müzik terminolojisi gerilemesi (önceden Türkçeleştirilmiş tür/ritim/dans/prodüksiyon adlarının İngilizceye dönmesi) nihai paket engelleyicisi olarak açık kalır.
+4. Ad-lib açıklamalarında placement 147, delivery 171 ve caution 152 benzersiz metnin 12 hedef dilde anlamsal yerelleştirmesi açık kalır; yalnızca function etiketi çevirileri tamamlanmış sayılır.
+5. Şarkı fikri alanlarının tek alanda birleştirilmesi açık kalır; bu kaydın önceki bölümündeki kabul ölçütleri geçerlidir.
+6. Kullanıcının daha önce bildirdiği denetim ekranı alt eylemi ve öneri üretme davranışına ilişkin kayıt, önceki kaynak paketinde düzeltildiği raporlanmış olsa da güncel 8.1.0 paketinde aynı düzeltmenin bulunduğu henüz doğrulanmadığından 8.1.0 kaynak doğrulamasına tabidir. Hamburger menüsü yinelenen bağlantı kaldırma düzeltmesi için de aynı kaynak sürümü doğrulaması gerekir.
+7. Kaynak zinciri düzeltildikten sonra yalnızca eksik olan testler çalıştırılmalı; Stage250'de tarihsel olarak tamamlanmış testler gereksiz yere tekrarlanmamalı. Her yeni değişiklikte hedefli test, release verifier, manifest/QA/changelog ve bu ana kayıt güncellenmeli.
+
+- Bu kayıt bir durum/erişim denetimidir; uygulama hatalarının düzeltildiği veya açık işlerin kapatıldığı anlamına gelmez.
