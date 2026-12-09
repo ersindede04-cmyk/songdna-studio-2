@@ -1,0 +1,43 @@
+# Stage251 — Yerelleştirme ve Kaynak Erişimi Denetimi
+
+Tarih: 2026-12-09
+Çalışma dalı: `stage251-localization-audit`
+
+## Bu oturumda doğrulanan kaynak durumu
+
+- GitHub dalının recursive tree görünümünde `app.js`, `interface-localization.js`, `adlib-catalog.js`, `production-technique-engine.js` ve 8.1.0 birleşik kaynak ZIP'i bulunmuyor.
+- Dalda mevcut olan Stage251 scriptleri, testleri, manifest/dokümantasyon ve eski 8.0.9 / versionCode 95 build workflow'u okunabildi.
+- Workflow, Stage249 ZIP + Stage250 overlay üzerinden 8.0.9 / versionCode 95 oluşturuyor. Bu hat 8.1.0 / versionCode 96 için kullanılabilir veya güncel kanıt kabul edilemez.
+- Bu nedenle runtime yerelleştirme değişikliği veya 8.1.0 build workflow değişikliği bu oturumda yapılmadı. Kaynak kodu görülmeden tahmini çeviri veya build yamaları uygulanmadı.
+
+## Doğrulanmış yerelleştirme envanteri
+
+- Ana arayüz: 14 dil (Türkçe + 13 hedef dil).
+- Ana sözlük: 411 ifade / hedef dil.
+- Üretim teknikleri: toplam 70 modül, 31 üretim tekniği; önceki Stage250 raporunda 31 etiket × 13 dil çevirisi yapılmış olarak kayıtlı. 8.1.0 paketinde birebir runtime/ayna doğrulaması bu oturumda yapılamadı.
+- Ad-lib katalog: 40 sahne, 222 kayıt.
+- Benzersiz metadata: function 155, placement 147, caution 152.
+- Önceki denetimde kaynak çeviri tablosunda tam eşleşme bulunanlar sırasıyla yalnızca 2/155, 2/147 ve 1/152 idi. Bu nedenle tam anlamsal yerelleştirme açık.
+- Ad-lib işlev/yerleşim/uyarı alanlarının mevcut `interfaceText()` fonksiyonuna bağlandığı, dil değişiminde listelerin yeniden kurulduğu ve seçili kayıtların ID ile korunduğu daha önce raporlanmıştı. Bu, bütün metadata'nın çevrildiği anlamına gelmez.
+- Kültürel kaynaklı vokal örnekleri, özel isimler, geleneksel terimler ve kaynak ifadeler çevrilerek bozulmamalı; uyarı metinleri kültürel ve icra bağlamını korumalı.
+
+## Bu oturumda yapılanlar
+
+- GitHub dalı ve son commit geçmişi kontrol edildi.
+- Ana proje kaydı, ERSİN çalışma standardı, Stage251 UI şartnamesi, release verifier, Stage250 overlay scripti, Stage251 release scripti, build workflow'u ve mevcut tablet/şarkı fikri regresyon testleri incelendi.
+- Önceki katalog denetimi, Ad-lib yerelleştirme bağlantısı raporu, 31 teknik etiketi raporu ve 14 dil/411 ifade baseline kayıtları Library aramasından yeniden doğrulandı.
+- Runtime kaynak dosyaları bu GitHub dalında bulunmadığı için bu oturumda kaynak kodu veya test sonucu değiştirilmedi; bu kayıt bir kaynak erişim/denetim güncellemesidir, runtime tamamlanması değildir.
+
+## Sonraki işlem sırası
+
+1. 8.1.0 / versionCode 96 kaynak ağacını güvenilir biçimde çalışma alanına bağla; dosya hashleri ve Stage198 pinleriyle doğrula.
+2. Ad-lib katalogdan 155/147/152 benzersiz metni bağlamına göre grupla; çeviri belleği oluştururken kaynak ifade, özel ad ve kültürel terimleri koru.
+3. İlk dil diliminde tüm 13 hedef dilin function/placement/caution eşlemelerini ekle; eksik anahtar ve kaynak dile düşen değerleri yakalayan regresyon testi oluştur.
+4. Dört aktif runtime kopyasını eşitle; 222 kayıt, 40 sahne ve 155/147/152 benzersiz değer envanterini değişmez olarak test et.
+5. 31 teknik etiketin 13 dildeki karşılıklarını 8.1.0 kaynak ağacında birebir doğrula; eksik varsa düzelt.
+6. 8.1.0 / versionCode 96 için ayrı CI ve debug APK hattı kur; 8.0.9 workflow'unu yeni sürüm kanıtı gibi kullanma.
+7. Fiziksel tablet/WebView ve canlı servis kontrollerini ayrı kanıtlarla tamamla. Stage198 canlı dağıtımına açık kullanıcı kararı olmadan dokunma.
+
+## Koruma koşulları
+
+Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üretim motorları, katalog ID'leri, 28 şarkı dili profili, Styles/Lyrics sözleşmesi, Android applicationId ve mevcut form kontrol kimlikleri korunacak.
