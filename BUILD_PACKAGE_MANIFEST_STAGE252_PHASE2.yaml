@@ -1,0 +1,204 @@
+# MelodiDNA Stage252 / 8.1.1 — Faz 2 tam kaynak paketi manifesti
+# Bu manifest, doğrulanmış Faz 2 kaynak paketi ve QA kayıtlarına dayanır.
+# SOURCE_ONLY: APK veya canlı dağıtım çıktısı değildir.
+
+manifest_version: "1.0"
+manifest_type: full_source_release
+product: MelodiDNA
+
+release:
+  stage: 252
+  version: "8.1.1"
+  phase: 2
+  workstream: story-production
+  name: "Hikâye Tutarlılığı ve Nedensel Seed Seçimi"
+  release_type: "story coherence runtime refinement"
+  release_date: "2026-12-10"
+  status: completed_source_package
+  package_status: SOURCE_ONLY
+
+repository:
+  name: ersindede04-cmyk/songdna-studio-2
+  working_branch: stage252-development
+  master_progress: STAGE252_MASTER_PROGRESS.md
+  phase_qa: STAGE252_PHASE2_STORY_COHERENCE_QA_TR.md
+  phase_changelog: CHANGELOG_STAGE252_PHASE2_TR.md
+  source_manifest_json: STAGE252_STORY_COHERENCE_PHASE2_SOURCE_MANIFEST.json
+  source_archive: MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip
+
+source_archive:
+  filename: MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip
+  size_bytes: 10172141
+  zip_entry_count: 1522
+  zip_crc: PASS
+  sha256: dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7
+  package_type: source_only
+  apk_included: false
+  archive_integrity_status: verified
+
+base_source:
+  stage: 251
+  version: "8.1.0"
+  archive: MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip
+  sha256: 83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975
+  role: "Faz 2 kaynak tabanının doğrulanmış başlangıç arşivi"
+
+changes:
+  summary:
+    - "story-diversity-engine.js içine deterministik scoreCoherence(seed) puanlayıcısı eklendi."
+    - "Rol, mekân, olay, çatışma, dönüm noktası ve final bileşenleri anlamsal etiketlerle değerlendirilir."
+    - "Altı ilişki ağırlıklı olarak puanlanır: rol-mekân, rol-olay, mekân-olay, olay-çatışma, çatışma-dönüm noktası ve dönüm noktası-final."
+    - "Cooldown filtrelerinden geçen 96 aday değerlendirilir ve en yüksek tutarlılık puanına sahip seed seçilir."
+    - "Seed nesnesine coherenceScore alanı eklendi."
+    - "Story brief içine karakter, mekân, olay, çatışma, dönüm noktası ve final arasında nedensel zincir şartları eklendi."
+    - "Beş aktif runtime kopyası byte-byte eşitlendi."
+  runtime_files:
+    - story-diversity-engine.js
+    - www/story-diversity-engine.js
+    - android-wrapper/app/src/main/assets/story-diversity-engine.js
+    - android-wrapper/app/src/main/assets/www/story-diversity-engine.js
+    - android-wrapper/app/src/main/assets-runtime/www/story-diversity-engine.js
+
+story_coherence:
+  scoring_function: scoreCoherence(seed)
+  deterministic: true
+  evaluated_candidate_count: 96
+  selected_seed_field: coherenceScore
+  semantic_components:
+    - character_role
+    - setting
+    - initiating_event
+    - conflict
+    - turning_point
+    - ending
+  weighted_relationships:
+    - role_setting
+    - role_event
+    - setting_event
+    - event_conflict
+    - conflict_turning_point
+    - turning_point_ending
+  story_brief_requirements:
+    - "Karakter rolü seçilen mekâna uygun olmalıdır."
+    - "Başlatıcı olay mekândan doğal biçimde doğmalıdır."
+    - "Çatışma başlatıcı olayın sonucu olmalıdır."
+    - "Dönüm noktası çatışmanın yönünü veya koşullarını değiştirmelidir."
+    - "Final dönüm noktasının doğal sonucu olmalıdır."
+  scoring_method: "deterministic heuristic semantic-label scoring"
+  limitation: "Bu puanlayıcı anlamsal sezgisel etiketler kullanır; gerçek LLM üretim kalitesi veya kullanıcı kabul testi yerine geçmez."
+
+preserved_contracts:
+  story_cycle:
+    slot_count: 32
+    pattern: "16 kategori; her kategorinin ardından bir aşk hikâyesi"
+    changed: false
+  component_cooldown:
+    successful_generation_window: 8
+    unit: successful_deliveries
+    changed: false
+  memory_and_counters:
+    generate_mutates_memory: false
+    remember_after_successful_delivery_only: true
+    failed_delivery_advances_cycle: false
+    changed: false
+  user_story_priority:
+    user_supplied_story_has_priority: true
+    canonical_input_field: naturalCommand
+    changed: false
+  duplicate_protection:
+    previous_seed_signature_check_preserved: true
+  output_contract:
+    styles_lyrics_contract_preserved: true
+  music_dna:
+    existing_catalogue_ids_preserved: true
+
+android:
+  application_id: com.songdna.studio
+  target_release_version: "8.1.1"
+  configured_version_name: "8.1.0"
+  version_code: 96
+  version_name_matches_target: false
+  version_code_verified_for_target_release: false
+  build_status: BLOCKED_PENDING_VERSION_CODE_VERIFICATION
+  apk_built: false
+  apk_status: NOT_TESTED
+
+backend_and_services:
+  stage198_render_backend_preserved: true
+  backend_source_changed: false
+  render_configuration_changed: false
+  api_auth_contract_changed: false
+  app_access_token_contract_changed: false
+  single_gemini_api_key_preserved: true
+  second_gemini_api_key_created: false
+  live_render_gemini_test: NOT_TESTED
+  live_deployment_performed: false
+
+validation:
+  story_regressions:
+    result: PASS
+    passed: 10
+    total: 10
+  javascript_syntax:
+    result: PASS
+    passed: 5
+    total: 5
+  runtime_mirror_integrity:
+    result: PASS
+    passed: 5
+    total: 5
+  synthetic_coherence_test: PASS
+  paired_32_slot_category_love_cycle: PASS
+  eight_success_component_cooldown: PASS
+  generate_without_remember_does_not_advance_memory: PASS
+  apk: NOT_TESTED
+  physical_android_device: NOT_TESTED
+  real_webview: NOT_TESTED
+  live_render_gemini: NOT_TESTED
+  user_acceptance_test: NOT_TESTED
+
+quality_and_release_gates:
+  source_archive_crc: PASS
+  source_archive_sha256_recorded: true
+  runtime_mirrors_byte_identical: PASS
+  source_only_package_label_present: true
+  android_release_build: BLOCKED_PENDING_VERSION_CODE_VERIFICATION
+  no_unverified_test_marked_pass: true
+
+not_included_or_not_verified:
+  - "Android APK derlenmedi."
+  - "Fiziksel Android cihaz testi yapılmadı."
+  - "Gerçek WebView testi yapılmadı."
+  - "Canlı Render/Gemini uçtan uca testi yapılmadı."
+  - "Gerçek kullanıcı kabul testi yapılmadı."
+  - "Android versionName/versionCode hedef 8.1.1 için doğrulanmadı."
+
+protected_integration:
+  stage198_render_backend: true
+  api_authentication_contract: true
+  app_access_token: true
+  single_gemini_api_key: true
+  android_application_id: com.songdna.studio
+  live_deployment: false
+
+next_phase:
+  priority: P0
+  task: "Onaylı hikâye planı ile Lyrics çıktısı arasındaki sadakati denetlemek."
+  required_checks:
+    - "Ana olay sözlerde korunuyor mu?"
+    - "Karakter rolleri ve ilişkileri korunuyor mu?"
+    - "Çatışma ve dönüm noktası doğru aktarılıyor mu?"
+    - "Final, onaylı hikâye planıyla uyumlu mu?"
+    - "Kullanıcı hikâyesi, özel isimler ve olay sırası korunuyor mu?"
+    - "Yalnızca anlamı bozan sapmalar için sınırlı onarım uygulanıyor mu?"
+    - "Başarılı/başarısız teslimat sayaçları ve hafıza sözleşmesi değişmeden kalıyor mu?"
+  constraints:
+    - "Kullanıcının verdiği hikâye otomatik seed veya plan tarafından ezilemez."
+    - "Özel isimler ve olay sırası izinsiz yeniden yazılamaz."
+    - "Başarısız teslimat sayaç veya hikâye hafızasını ilerletemez."
+    - "Stage198 Render backend ve kimlik doğrulama sözleşmesi korunur."
+
+notes:
+  - "Bu YAML, GitHub'daki Stage252 Faz 2 JSON manifesti, QA raporu, changelog ve ana geliştirme kaydıyla uyumlu tam sürüm manifestidir."
+  - "Faz 2 kaynak paketi doğrulanmıştır; APK veya yayın sürümü olarak değerlendirilmemelidir."
+  - "Stage251 sürümü 8.1.0 olarak kalır; Stage252 sürüm kimliği 8.1.1'dir."
