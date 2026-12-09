@@ -177,3 +177,16 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - stage252-development dal HEAD'i dokümantasyon güncellemesinden önce 28ec00faf20b11d8fc5150e6e2f0c9f3e68562ef idi; ana kayıt dosyası yeni bir dokümantasyon commit'iyle güncellendi.
 - Dal ağacında runtime app.js, index.html ve hikâye motorları bulunmuyor. Bu nedenle henüz runtime kodu değiştirilmedi. Sonraki ilk görev, Library'deki gerçek Stage251 birleşik kaynak ZIP'ini bulup Node.js ile doğrulamak ve hikâye/üretim veri akışını kaynak üzerinden çıkarmaktır.
 - Bu oturumda runtime test, APK, cihaz testi veya Render/Gemini çağrısı yapılmadı. Dokümantasyon güncellemesi ürün kodu değişikliği olarak raporlanmamalı.
+
+
+## 2026-12-09 — Hikâye kaynak tabanı ve test başlangıç noktası
+
+- QA kaydı: STAGE252_STORY_SYSTEM_BASELINE_QA_TR.md.
+- Birleşik fikir/tablet arşivi SHA-256 bd470958a6e1d74a52ad3b6e47e464c5e4118a425023a3b6915f1c2918eb85a9; 10,104,080 bayt; 1.513 ZIP girdisi; CRC PASS.
+- Ad-lib Faz 6 arşivi SHA-256 83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975; 10,141,767 bayt; 1.513 ZIP girdisi; CRC PASS. İki arşivde temel story/runtime dosyaları byte-identical; Faz 6 çalışma tabanı olarak seçildi.
+- Hikâye ve üretim testleri: 15/15 PASS; app.js ve üç story engine syntax: 4/4 PASS. Toplam 19/19 PASS. Eski Stage233 testinin kontrol/versiyon beklentileri güncel değildi; yalnızca izole çalışma kopyasında yeni tek naturalCommand alanı ve mevcut hikâye akışına göre düzeltildi. Bu test düzeltmesi henüz Stage252 kaynak paketine alınmadı.
+- Mevcut otomatik seed motoru karakter, mekân, olay, çatışma, dönüm noktası ve finali bağımsız havuzlardan seçiyor. Bir sonraki runtime işi, 32-slot döngüyü ve 8 başarılı üretimlik cooldown'u bozmadan bu bileşenlerin nedensel/anlamsal uyumunu artırmak.
+- Gemini Lyrics çıktısının onaylı hikâye planına bağlılığı ayrıca doğrulanmalı. Kullanıcı hikâyesi en yüksek öncelik olarak kalmalı.
+- Stage198 /api/story-plan backend talimatında eski beşli döngü içeriyor; Stage198 değiştirilmeyecek ve 32-slot frontend döngüsüne bağlanmayacak.
+- Sonraki ilk görev: test düzeltmesini kaynak paketine al; sonra story-diversity-engine.js için küçük coherence seçiciyi geliştir, mevcut ve yeni testleri çalıştır. Stage198 Render, API/auth, tek GEMINI_API_KEY, çalışan üretim özellikleri ve Styles/Lyrics sözleşmesini koru.
+- Dil/yerelleştirme işleri beklemede: 69/470 metadata ifadesi tamam, 401 açık. Şimdilik çeviri başlatma.
