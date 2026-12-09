@@ -1,19 +1,19 @@
-name: Stage251 Source Archive Verifier Tests
+name: Stage251 Node.js Source Archive Verifier
 
 on:
   workflow_dispatch:
   push:
     branches: [stage251-localization-audit]
     paths:
-      - 'scripts/verify-stage251-source-archive.py'
-      - 'tests/test_stage251_source_archive_verifier.py'
+      - 'scripts/verify-stage251-source-archive.js'
+      - 'tests/test-stage251-source-archive-verifier.test.js'
       - '.github/workflows/stage251-source-audit.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: stage251-source-audit-${{ github.ref }}
+  group: stage251-node-source-audit-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -23,11 +23,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
         with:
-          python-version: '3.11'
-      - name: Compile verifier and tests
-        run: python -m py_compile scripts/verify-stage251-source-archive.py tests/test_stage251_source_archive_verifier.py
-      - name: Run synthetic archive safety tests
-        run: python -m unittest discover -s tests -p 'test_stage251_source_archive_verifier.py' -v
+          node-version: '22'
+      - name: Install ZIP inspection libraries
+        run: npm install --no-save yauzl yazl
+      - name: Run Node.js archive safety tests
+        run: node --test tests/test-stage251-source-archive-verifier.test.js
+      - name: Verify test runner and ZIP utility
+        run: |
+          node --version
+          unzip -v | head -n 2
