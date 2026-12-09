@@ -147,3 +147,15 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE2_SOURCE.zip`; SHA-256 `589f608fa8149a0f1de7c3ddb05fa00505999f96a804cb2f74e4652f07f2ecf7`; ZIP CRC PASS.
 - APK/cihaz/WebView/canlı Render-Gemini testleri yapılmadı.
 - Sonraki ilk görev: kalan 401 metadata ifadesini frekans ve kültürel risk sırasıyla sırala; 69 tamamlanmış ifadeyi dışarıda tut.
+
+
+---
+
+## 2026-12-09 güncel devir notu — kullanıcı testi önceliği
+
+- Stage252 Ad-lib metadata Faz 1 ve Faz 2 tamamlandı.
+- Çeviri çalışması kullanıcı testleri için şimdilik durduruldu. 470 benzersiz ifadenin 69'u 13 hedef locale için çevrildi; 401 ifade açık.
+- Yeni metadata çevirisi ekleme. Önce kullanıcı test bulgularını al; açılış, arayüz, Ad-lib seçiminin üretim akışına aktarılması, dil değişimi ve telefon/tablet yerleşimini kontrol et.
+- Test senaryoları `STAGE252_USER_TEST_GUIDE_TR.md` dosyasında.
+- Kaynak seviyesi regresyon/bütünlük kontrolleri PASS; APK kurulumu, fiziksel cihaz/WebView ve canlı Render/Gemini testleri NOT TESTED.
+- Kullanıcı testleri sonrasında kritik arayüz/işlev sorunlarını düzelt. Çeviriye daha sonra 69/470 noktasından devam et; tamamlananları tekrarlama.
