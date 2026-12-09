@@ -28,3 +28,8 @@
 - 760–1179 px tablet aralığı tek aktif içerik alanı ve sol gezinme rayı ile normalize edildi; yatay 10–11 inç aralığında iki sütunlu üretim düzeni kullanılır.
 - Headless Chromium viewport kontrolleri 800×1100, 900×1200, 1024×1366 ve 1024×768 boyutlarında yatay taşma olmadığını doğruladı.
 - Fiziksel tablet/Android WebView, APK ve canlı Render/Gemini testi yapılmadı.
+
+## Node.js doğrulama hattı
+- Stage251 release verifier, gerçek 8.1.0/96 kaynak ağacında bağımlılıksız Node.js'e taşındı.
+- Stage251 Android CI akışından Python kurulumu ve Python verifier çağrısı kaldırıldı.
+- Yeni Node verifier testi 2/2 PASS; Stage198 Render hash/CRC kontrolleri korundu.

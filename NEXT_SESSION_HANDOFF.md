@@ -185,3 +185,18 @@ Her değişiklik sonrası test komutu/sonucu ve commit SHA kaydedilecek. Stage19
 - Bu helper henüz `build-stage251.yml` içine bağlanmadı. Python kullanan release patch ve verifier adımları sırada; eski Android build workflow'u henüz Node.js'e tamamen taşınmış değildir.
 - 8.0.9/95 workflow'unu 8.1.0/96 sayma. Gerçek Stage251 kaynak ZIP'i, APK ve cihaz testleri hâlâ beklemede.
 - Son doğrulanmış HEAD: `c8edf8d516b6842db9de7fb7d4da324857883f4e`.
+
+## 2026-12-09 — Gerçek kaynak ve Node.js doğrulama devri
+
+- Gerçek kaynak: MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip; SHA-256 83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975; 1,513 kayıt; CRC/yol güvenliği PASS.
+- Güncel kaynak paketi çıktısı: MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip; SHA-256 f56dcb63ddcbc3678134e9606c29e58fdf07130fc9341dfd303430fc734a9bb1; 1,561 kayıt; CRC PASS.
+- Node release verifier ve 2/2 test PASS; 13 hedefli Stage251/Stage250 regresyonu PASS; 11 runtime JS syntax kontrolü PASS.
+- Stage198 Render hash pinleri ve arşiv CRC PASS; tek GEMINI_API_KEY korunuyor. Runtime kodu/backend/Render değişmedi; APK/cihaz/canlı servis testi yapılmadı.
+- Faz 6 metadata kapsamı 51/470 (%10,9); 419 ifade açık. Tamamlanmış Faz 1–6 çevirilerini tekrarlama.
+
+### Sonraki ilk görev
+1. Faz 7 Ad-lib metadata için kalan placement/delivery/caution değerlerini benzersiz ID/metin bazında say; Faz 6'nın 51 ifadesini dışarıda bırak.
+2. Node.js doğrulayıcıyı ve yeni testi gerçek Stage251 kaynak ağacında CI'a bağla; 8.1.0/versionCode 96 APK derlemesini ayrı çalıştır.
+3. 14 dil ekran seviyesi denetimi ve 31 üretim tekniği native kalite kontrolüne devam et.
+4. Stage198 Render, API/auth, tek GEMINI_API_KEY, üretim motorları, katalog kimlikleri, tablet düzeni ve Styles/Lyrics sözleşmesini koru.
+5. Python kotası kullanma; Node.js/JDK/Gradle/GitHub Actions öncelikli. Her faz ayrı commit ve test kanıtıyla kaydedilecek.

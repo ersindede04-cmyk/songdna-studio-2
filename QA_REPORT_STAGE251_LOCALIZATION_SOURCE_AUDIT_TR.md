@@ -113,3 +113,12 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - GitHub Actions run `48385156883`: SUCCESS; commit `c8edf8d516b6842db9de7fb7d4da324857883f4e`.
 - Testler geçici sentetik klasörlerde çalıştı. Gerçek Stage249/Stage250 ZIP'i, Stage251 8.1.0 kaynak ZIP'i, APK veya Render backend'i kullanılmadı.
 - Helper eski build workflow'una henüz bağlanmadı; Python tabanlı release patch/verifier adımları taşınmayı bekliyor. Bu sonuç yalnızca overlay yardımcı kodunun sentetik testidir.
+
+## 2026-12-09 — Gerçek kaynak arşivi ve Node.js release verifier
+
+- Üç Library arşivi Node.js ile SHA-256, ZIP merkezi dizin güvenliği, güvenli yol ve CRC kontrolünden geçirildi: PASS.
+- Faz 6 gerçek kaynak paketi: 1,513 kayıt; SHA-256 83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975.
+- Gerçek Stage251 kaynak üzerinde Node.js release verifier: PASS; 5 build manifesti, 5 package manifesti, Android 8.1.0/96 kimliği, runtime kopyaları ve Stage198 Render pinleri doğrulandı.
+- Yeni Node verifier testi: 2/2 PASS. Ayrı hedefli regresyonlar: 13/13 PASS. Runtime JS syntax: 11/11 PASS.
+- Kaynak paketinde Android build workflow Python kurulumunu ve Python release verifier çağrısını kaldırdı.
+- Bu kayıt runtime uygulama kodunun değiştiğini veya APK üretildiğini iddia etmez. APK, cihaz/WebView ve canlı Render/Gemini testleri yapılmadı.

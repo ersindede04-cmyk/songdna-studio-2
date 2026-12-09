@@ -597,3 +597,17 @@ Kullanıcının açık talebiyle geliştirme ve test önceliği Python kotasına
 - Bu, eski Android build workflow'una henüz bağlanmış değildir. `build-stage251.yml` içindeki Python tabanlı release patch ve release verifier adımları henüz taşınmadı; Android build hattı bu commit'te çalıştırılmadı.
 - Gerçek Stage249/Stage250 ZIP'leri veya 8.1.0/96 kaynak ZIP'i bu testte kullanılmadı. Runtime, APK ve Stage198 Render değişikliği yoktur.
 - Son doğrulanmış dal başı: `c8edf8d516b6842db9de7fb7d4da324857883f4e`.
+
+## 2026-12-09 — Gerçek Stage251 kaynak erişimi ve Node.js doğrulayıcı
+
+- Library'deki ana Stage251, birleşik fikir/tablet ve Ad-lib Faz 6 arşivleri Node.js tabanlı SHA-256, ZIP merkezi dizin güvenliği, CRC ve güvenli yol kontrollerinden geçirildi; üçü de PASS. Orijinal arşivler salt-okunur bırakıldı.
+- Güncel birleştirilmiş kaynak olarak Faz 6 arşivi esas alındı: app.js ve index.html içerikleri birleşik fikir/tablet paketiyle eşleşiyor; Faz 6 metadata localization dosyaları ve testi daha yeni.
+- Gerçek kaynak kimliği 8.1.0 / Stage251 / Android versionCode 96 / com.songdna.studio olarak doğrulandı.
+- Kaynak paketine scripts/verify-stage251-release.js eklendi. Beş build manifesti, beş package manifesti, Android kimliği, runtime kopyaları, Stage198 Render SHA-256 pinleri/ZIP CRC ve tek Gemini anahtarı Node.js ile denetleniyor.
+- tests/test-stage251-release-verifier-node.js: 2/2 PASS. Gerçek kaynak doğrulaması PASS.
+- Kaynak paketindeki Stage251 Android workflow Python kurulumunu ve Python verifier çağrısını kaldıracak şekilde güncellendi; Node.js doğrulayıcı ve testi çağırıyor.
+- Faz 6 Ad-lib metadata kapsamı: 51/470 benzersiz placement/delivery/caution ifadesi (%10,9); 419 ifade açık. Faz 6 çevirileri tekrar edilmeyecek.
+- 13 Stage251/Stage250 hedefli regresyon + 2 Node verifier testi PASS; 11 runtime JS dosyası node --check PASS.
+- Stage198 Render arşivi/backend/package/render.yaml hashleri ve ZIP CRC PASS. Backend, API/auth, tek GEMINI_API_KEY ve canlı dağıtım değiştirilmedi.
+- Güncellenmiş kaynak paketi: MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip; 10,404,133 bayt; SHA-256 f56dcb63ddcbc3678134e9606c29e58fdf07130fc9341dfd303430fc734a9bb1; 1,561 ZIP kaydı; CRC PASS.
+- APK, fiziksel Android/WebView/tablet ve canlı Render/Gemini testi yapılmadı. Uygulama runtime dosyaları değiştirilmedi.
