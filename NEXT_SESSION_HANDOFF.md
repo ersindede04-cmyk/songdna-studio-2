@@ -175,3 +175,13 @@ Her değişiklik sonrası test komutu/sonucu ve commit SHA kaydedilecek. Stage19
 - Güncel workflow düzenleme commit'i: `e98c25bd7599bb002d16a71f3c3a7b7301a9c99e`.
 
 - Tekrarlanabilirlik kontrolü: workflow raporlama güncellemesi sonrası ikinci başarılı Node.js CI run `48384248006`, commit `e98c25bd7599bb002d16a71f3c3a7b7301a9c99e`: SUCCESS; aynı 6/6 test tekrar PASS.
+
+
+## 2026-12-09 — Node.js Stage250 overlay adımı ve CI sonucu
+
+- Yeni Node.js overlay uygulaması: `scripts/apply-stage250-delta.js`; Python overlay betiğinin ilk parçasını karşılar: Stage250 manifest kimliği, SHA-256 ile dosya farkı, 49 dosya delta sınırı, symlink reddi ve silme yapmama.
+- Test: `tests/test-stage250-delta-overlay.test.js`; 4/4 senaryo PASS.
+- CI: run `48385156883`, commit `c8edf8d516b6842db9de7fb7d4da324857883f4e`, **SUCCESS**. Kaynak ZIP'leri bu run'da kullanılmadı.
+- Bu helper henüz `build-stage251.yml` içine bağlanmadı. Python kullanan release patch ve verifier adımları sırada; eski Android build workflow'u henüz Node.js'e tamamen taşınmış değildir.
+- 8.0.9/95 workflow'unu 8.1.0/96 sayma. Gerçek Stage251 kaynak ZIP'i, APK ve cihaz testleri hâlâ beklemede.
+- Son doğrulanmış HEAD: `c8edf8d516b6842db9de7fb7d4da324857883f4e`.
