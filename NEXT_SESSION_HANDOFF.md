@@ -16,3 +16,17 @@
 
 ## Kalıcı kalite standardı
 `STAGE252_STORY_SYSTEM_RULES_TR.md` bölüm 9–10 Stage252 ve sonraki bütün sürümlerde zorunludur. Varsayılan Lyrics çıktısı basit/çocuksu, reklam jingle'ı, slogan, tekerleme veya jenerik AI metni gibi olmayacak; nüans, doğal dil, özgün hook, anlatı ilerlemesi, doğal kafiye ve söylenebilirlik korunacak.
+
+
+## 2026-12-10 — Son tamamlanan iş: Hikâye-Üretim Faz 2
+
+- `scoreCoherence(seed)` deterministik puanlayıcısı eklendi; rol/mekân/olay/çatışma/dönüm noktası/final ilişkileri ölçülüyor.
+- 96 adaylı otomatik seed seçimi en yüksek tutarlılığı seçiyor; mevcut 32-slot döngü ve 8-success cooldown korunuyor.
+- Story brief'e açık nedensel zincir şartları eklendi.
+- Beş aktif runtime mirror byte-byte eşitlendi.
+- Testler: hedefli hikâye regresyonları 10/10 PASS; JS syntax 5/5 PASS; mirror 5/5 PASS; seed üretimi tek başına memory/cycle ilerletmiyor.
+- Kaynak ZIP: `MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip`; 10,172,141 bayt; SHA-256 `dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7`; SOURCE_ONLY.
+- APK/cihaz/WebView/canlı servis testleri NOT TESTED; Gradle 8.1.0/96 nedeniyle APK build blocked.
+
+### Sonraki ilk görev
+Lyrics çıktısı ile onaylı storyPlan sadakatini test et. Önce sentetik testler ekle; ana olay, karakter rolleri, çatışma, dönüm noktası ve finalin korunmasını doğrula. Sınırlı onarım yalnızca anlamı bozan sapmaları düzeltmeli; kullanıcı hikâyesini, özel isimleri ve olay sırasını değiştirmemeli. Başarılı/başarısız teslimat sayaçları sabit kalmalı.
