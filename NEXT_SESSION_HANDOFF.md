@@ -110,3 +110,10 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Veri analizi/Python kısıtı başka yürütme aracıyla aşılmadı. Yeni kaynak ZIP'i veya APK üretilmedi.
 - Runtime kodu değiştirilmedi; Stage198 Render, tek GEMINI_API_KEY, API/auth ve üretim motorları korunuyor.
 - İlk sonraki görev: izin verilen veri analizi erişimi gerçekten yeniden kullanılabilir olduğunda en güncel 8.1.0 ZIP'i güvenli şekilde doğrula, iç master/QA/manifest/handoff dosyalarını oku ve Faz 6 Ad-lib kaynaklarıyla kontrollü fark analizi yap.
+
+
+## 2026-12-09 — Library envanter ek notu
+
+- Son Library taramasında Ad-lib Phase 2, 3, 4, 5, 6; unified idea/tablet; UI simplification/tabs; runtime localization fix; audit/menu fix; Ad-lib locale fix ve Ad-lib localization ZIP'leri bulundu.
+- Metadata envanteri ana kayda eklendi. Arşivler bu oturumda açılmadı; dosya bazlı içerik/hash karşılaştırması ve birleştirme yapılmadı.
+- Bir sonraki uygun erişimde önce tüm bu arşivleri karşılaştır; yalnızca Phase 6'yı otomatik ana kaynak sayma. Orijinalleri koru.
