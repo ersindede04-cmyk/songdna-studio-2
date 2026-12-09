@@ -470,3 +470,5 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - GitHub Actions run #11 (`48233709944`) başarılı; 8.0.9 / versionCode 95 APK derlemesi ve kimlik kontrolü tamamlanmış. Artifact: `MELODYDNA-8.0.9-STAGE251-ANDROID-DEBUG`, 4,695,110 bayt, henüz süresi dolmamış. Bu 8.1.0 / versionCode 96 değildir.
 - Sonraki kaynak adayları Library'de tarih sırasıyla: Faz 4 (16:46), Faz 5 (16:50), Faz 6 (16:52); ayrıca Audit Menu Fix (09:40), Runtime Localization Fix (10:03) ve ikinci Runtime Localization Fix paketi (14:05). Faz 6 için ayrı SHA-256 sidecar listelenmiyor; gerçek SHA-256 daha sonra hesaplanmalı.
 - Runtime kaynakları GitHub dalına henüz bağlanmadı; kaynak ZIP'leri bu oturumda açılmadı.
+
+- Bağımsız CI eklendi: `.github/workflows/stage251-source-audit.yml`; yalnızca doğrulayıcı ve sentetik test değişikliklerinde Python 3.11 compile + unittest çalıştırır, Android build tetiklemez.

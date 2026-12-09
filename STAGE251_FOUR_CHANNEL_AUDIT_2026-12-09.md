@@ -52,3 +52,5 @@ Başlangıç HEAD: `d67433bef578c64a1480062f67223813f570ac82`
 - Runtime Localization Fix sidecar: `02875aeeb4234da8ad380b827f03b26cebedd76e72eee7e45e9518de4fadbfb0`. Audit Menu Fix sidecar: `5aafa7a09139826545faf91bd88dcb835b5d435868b06a7d7da1436dabfd0d59`.
 - Terminal doğrulayıcı hazırlandı; sentetik test 6/6 PASS, Python compile PASS. Gerçek proje arşivi açılmadı.
 - GitHub Actions run #11 başarılı: 8.0.9 / versionCode 95; artifact 4,695,110 bayt. 8.1.0 build kanıtı değildir.
+
+- Arşiv doğrulayıcı sentetik testleri için bağımsız GitHub Actions workflow eklendi: `.github/workflows/stage251-source-audit.yml`. Kaynak arşivlerini indirmez/açmaz ve Android build tetiklemez.

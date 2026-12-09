@@ -82,3 +82,5 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - GitHub Actions run #11 başarılı; yalnızca 8.0.9 / versionCode 95 APK. Artifact `MELODYDNA-8.0.9-STAGE251-ANDROID-DEBUG` (4,695,110 bayt).
 - Library'de Faz 4/5/6 ve Audit Menu Fix / Runtime Localization Fix kaynak adayları var. Faz 6 ZIP'i 10,141,767 bayt; sidecar SHA dosyası listede yok.
 - Sonraki ilk iş: erişim yeniden kullanılabilir olduğunda Faz 6 ZIP'i doğrulayıcıyla salt-okunur kontrol et, sonra iç manifest/QA/master kayıtlarını incele. Önceki fazları yeniden yapma.
+
+- Bağımsız doğrulayıcı CI: `.github/workflows/stage251-source-audit.yml`; sentetik arşiv testlerini Python 3.11 ile çalıştırır, Android APK iş akışından ayrıdır.

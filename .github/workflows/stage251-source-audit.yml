@@ -1,0 +1,33 @@
+name: Stage251 Source Archive Verifier Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage251-localization-audit]
+    paths:
+      - 'scripts/verify-stage251-source-archive.py'
+      - 'tests/test_stage251_source_archive_verifier.py'
+      - '.github/workflows/stage251-source-audit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage251-source-audit-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  archive-verifier-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile verifier and tests
+        run: python -m py_compile scripts/verify-stage251-source-archive.py tests/test_stage251_source_archive_verifier.py
+      - name: Run synthetic archive safety tests
+        run: python -m unittest discover -s tests -p 'test_stage251_source_archive_verifier.py' -v
