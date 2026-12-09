@@ -181,3 +181,5 @@ Bu kayıt, kullanıcının gözlemini gereksinim olarak belgeliyor; hataların t
 - `python3 scripts/verify-stage251-release.py` PASS: beş build manifesti, beş paket manifesti, beş app.js, beş index.html, dört localizer kopyası, Android kimliği, Stage198 archive/backend/package/render.yaml hashleri, ZIP CRC ve tek Gemini anahtarı doğrulandı.
 - Güncel kaynak paketi üretildi: `MELODYDNA_8_1_0_STAGE251_AUDIT_MENU_FIX_SOURCE.zip`; SHA-256 `d30d2882a437df1abfffccfffb286fd62d612a933e500ee8855219144dbe5711`. ZIP CRC PASS.
 - Sınırlar: Gerçek Gemini/Render çağrısı, APK derlemesi, fiziksel Android/WebView ve cihaz üzerinde menü testi yapılmadı. Bu nedenle canlı model yanıtı ve cihaz davranışı doğrulanmış sayılmaz.
+
+- 2026-12-09 paket notu: Ana kaynak paketi, kayıt metnindeki etiket değişikliği ifadesi kaldırıldıktan sonra yeniden üretildi. Nihai ZIP SHA-256: `5aafa7a09139826545faf91bd88dcb835b5d435868b06a7d7da1436dabfd0d59`; ZIP CRC PASS. Alt butonun görünen etiketi değiştirilmedi; yalnızca seçim yokken çalışan öneri davranışı eklendi.
