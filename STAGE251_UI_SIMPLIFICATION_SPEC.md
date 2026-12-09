@@ -1,6 +1,6 @@
 # MelodiDNA Stage251 — Arayüz Sadeleştirme ve Sekmeli Düzen Uygulama Standardı
 
-**Durum:** Tasarım/uygulama kabul kriterleri kaydedildi; runtime uygulaması kaynak erişimi bekliyor.
+**Durum:** İlk runtime sadeleştirme dilimleri uygulandı ve hedefli/browser viewport kontrolleri geçti; fiziksel tablet/WebView doğrulaması açık.
 **Tarih:** 2026-12-09
 **İlgili standart:** ERSIN_KALITE_VE_CALISMA_STANDARDI.md
 
@@ -125,3 +125,14 @@ Tablet desteği mobil görünümün büyütülmüş hali olarak kabul edilmeyece
 7. Gerçek tablet/WebView testi yapılmadıysa bu kapsam PASS olarak raporlanmamalı; emülatör/screenshot ve fiziksel cihaz kanıtları ayrı belirtilmeli.
 
 Bu bölüm test kapsamını tanımlar; runtime kodunun tablet için düzeltildiği veya fiziksel cihazda doğrulandığı anlamına gelmez.
+
+
+## 2026-12-09 — Runtime update: unified song idea and tablet layout
+
+- The visible `naturalCommand` and `userStoryRequest` entry points are now one **Şarkı fikrini anlat** field. The redundant `songCreationMode` selector and second textarea are removed.
+- Empty brief preserves automatic story generation; a filled brief remains the authoritative story direction. The internal `c.userStoryRequest` prompt contract remains intact.
+- Prepared command templates and the command interpretation action use the same field.
+- New visible copy is translated for all 13 non-Turkish interface locales.
+- Tablet CSS is normalized for 760–1179 px: one navigation rail and one active content workspace; single-column portrait/narrow-tablet layout; two-column 980–1179 px landscape production layout. The primary song-idea section spans both landscape columns.
+- Headless Chromium viewport checks passed at 800×1100, 900×1200, 1024×1366 and 1024×768 with no horizontal document overflow.
+- Physical tablet/Android WebView, touchscreen rotation, screen reader, APK and live Render/Gemini checks remain open.
