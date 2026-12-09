@@ -280,3 +280,21 @@ Kullanıcı, önceki aşamalarda Türkçeleştirilmiş bazı müzik türü/alt t
 7. Kaynak zinciri düzeltildikten sonra yalnızca eksik olan testler çalıştırılmalı; Stage250'de tarihsel olarak tamamlanmış testler gereksiz yere tekrarlanmamalı. Her yeni değişiklikte hedefli test, release verifier, manifest/QA/changelog ve bu ana kayıt güncellenmeli.
 
 - Bu kayıt bir durum/erişim denetimidir; uygulama hatalarının düzeltildiği veya açık işlerin kapatıldığı anlamına gelmez.
+
+
+## 2026-12-09 — UI sadeleştirme ve hamburger/akordeon denetimi (kullanıcı önceliği)
+
+Kullanıcı bugünkü çalışmanın arayüz sadeleştirmesine odaklanmasını istedi. Özellikle ana menüde bulunan işlevlerin hamburger menüsünde ikinci kez listelenmemesi; hamburger menüsünün kısa, sade ve yardımcı gezinme alanı olarak kalması; akordeon gruplarının gereksiz yere uzamaması istendi.
+
+### Uygulama önceliği
+1. **UI-1 — Tekrarlı alanları kaldır / birleştir:** Önceden kaydedilen “Şarkı fikrini anlat” tek alan düzenlemesi dahil, aynı işi yapan alan ve seçenekleri tekilleştir. Mevcut kontrol ID'leri, değerleri ve üretim promptu bağlantıları korunmalı.
+2. **UI-2 — Sekme ve akordeon hiyerarşisi:** Birbirinden bağımsız ana çalışma alanları sekmelerde; aynı işlevin alt seçenekleri gerektiğinde akordeonda gruplanmalı. Akordeon başlıkları kısa olmalı, gereksiz iç içe akordeonlardan kaçınılmalı. Sekme değişiminde seçili değerler kaybolmamalı.
+3. **UI-3 — Hamburger menüsü:** Ana menüde zaten erişilebilen ekran/özellik kartları hamburger içinde tekrar edilmemeli. Hamburger menüsü yalnızca gerçekten ikincil gezinme, hesap/yardım veya ana menüde bulunmayan kısa yolları içermeli. “Geleneksel Üretim” için daha önceki Stage251 kaynak çalışmasında yinelenen hamburger kartının kaldırıldığı raporlanmıştı; bu düzeltmenin güncel 8.1.0 kaynak paketinde de bulunduğu kaynak üzerinden doğrulanmalı. Ana menüdeki Geleneksel Üretim, üretim motoru ve kataloglar kesinlikle korunmalı.
+4. **UI-4 — Mobil/tablet kararlılığı ve metinler:** Taşma, üst üste binme, kaydırma/odak sorunları; açılır-kapanır alanların dokunma hedefleri; kısa başlıklar ve sade yardımcı açıklamalar kontrol edilmeli. 14 arayüz dilinin tümünde aynı bilgi mimarisi korunmalı.
+5. Her küçük değişiklikten sonra hedefli test; ardından HTML/JS kaynak aynaları, manifest ve release verifier kontrolü. Stage198 Render backend/API/tek GEMINI_API_KEY düzenine dokunulmamalı.
+
+### Bu denetimde doğrulanan mevcut gerçekler
+- `stage251-localization-audit` dalında uygulama runtime dosyaları ayrı metin dosyaları olarak bulunmuyor; dalda ana proje kaydı ve CI/yardımcı dosyalar bulunuyor. Bu nedenle yalnızca GitHub dalındaki mevcut dosyalara bakarak hamburger veya akordeon davranışını kaynak seviyesinde doğrulamak mümkün değil.
+- Ana proje kaydındaki önceki işlem notu, daha önceki 8.1.0 Stage251 kaynak paketinde hamburger menüsündeki yinelenen `data-open-screen="dnaPanel"` Geleneksel Üretim kartının kaldırıldığını; ana `worldMusicPanel`, üretim motorları ve ana üretim modunun korunduğunu bildiriyor. Bu önceki çalışma kaydıdır; bu turda güncel kaynak arşivinden yeniden doğrulanmış değildir.
+- Güncel 8.1.0 kaynak arşivinin içeriği bu turda açılıp incelenemedi. Önceki oturumda bildirilen Python/veri analizi kullanım kısıtını başka bir yürütme ortamında aynı arşiv açma/analiz işlemini yaparak dolanma yoluna gidilmedi.
+- Bu nedenle bu turda runtime kodu değiştirilmedi; hamburger/akordeon düzeltmesi uygulanmış veya test edilmiş olarak işaretlenmedi. Kaynak erişimi yeniden mümkün olduğunda ilk kod denetimi: hamburger menüsündeki yinelenen ekran bağlantıları, Geleneksel Üretim'in ana menüde tek erişim noktası olarak kalması, akordeon iç içe geçme/uzunluk ve mobil görünüm.
