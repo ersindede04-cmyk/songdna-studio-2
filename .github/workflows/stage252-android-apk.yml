@@ -134,11 +134,11 @@ jobs:
           const fs = require("node:fs");
           const file = process.env.BUILD_FILE;
           let source = fs.readFileSync(file, "utf8");
-          const match = source.match(/defaultConfig\\s*\\{([\\s\\S]*?)\\n\\s*\\}/);
+          const match = source.match(/defaultConfig\s*\{([\s\S]*?)\n\s*\}/);
           if (!match) throw new Error("defaultConfig block was not found in " + file);
           let block = match[1];
-          const codePattern = /versionCode\\s*=?\\s*\\d+/;
-          const namePattern = /versionName\\s*=?\\s*["'][^"']+["']/;
+          const codePattern = /versionCode\s*=?\s*\d+/;
+          const namePattern = /versionName\s*=?\s*["'][^"']+["']/;
           if (!codePattern.test(block)) throw new Error("versionCode entry was not found in defaultConfig");
           if (!namePattern.test(block)) throw new Error("versionName entry was not found in defaultConfig");
           block = block.replace(codePattern, "versionCode " + process.env.RELEASE_VERSION_CODE);
