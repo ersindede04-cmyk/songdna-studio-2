@@ -586,3 +586,14 @@ Kullanıcının açık talebiyle geliştirme ve test önceliği Python kotasına
 3. Gerçek 8.1.0 kaynak GitHub Actions'a alındığında mevcut JS regresyonlarını o kaynak üzerinde çalıştırmak; Node ile katalog/locale/kopya kontrollerini eklemek.
 
 - Tekrarlanabilirlik kontrolü: workflow raporlama güncellemesi sonrası ikinci başarılı Node.js CI run `48384248006`, commit `e98c25bd7599bb002d16a71f3c3a7b7301a9c99e`: SUCCESS; aynı 6/6 test tekrar PASS.
+
+
+### 2026-12-09 — Stage250 overlay adımı Node.js'e taşındı (ilk parça)
+
+- Yeni uygulama: `scripts/apply-stage250-delta.js`. Eski Python overlay betiğinin Stage250 manifest kimliği denetimi, dosya bazlı SHA-256 karşılaştırması, değişen/eklenen dosyaları kopyalama, sembolik bağlantı reddi ve 49 dosyalık delta kontrolünü Node.js ile uygular.
+- Yeni test: `tests/test-stage250-delta-overlay.test.js`; 4 senaryo (49 dosyalık başarılı overlay, hatalı manifest, symlink reddi, beklenmeyen delta boyutu).
+- `.github/workflows/stage251-source-audit.yml` bu testi CI'a ekledi.
+- GitHub Actions run `48385156883`, commit `c8edf8d516b6842db9de7fb7d4da324857883f4e`: **SUCCESS**. Arşiv güvenlik testleri ve yeni overlay testleri PASS.
+- Bu, eski Android build workflow'una henüz bağlanmış değildir. `build-stage251.yml` içindeki Python tabanlı release patch ve release verifier adımları henüz taşınmadı; Android build hattı bu commit'te çalıştırılmadı.
+- Gerçek Stage249/Stage250 ZIP'leri veya 8.1.0/96 kaynak ZIP'i bu testte kullanılmadı. Runtime, APK ve Stage198 Render değişikliği yoktur.
+- Son doğrulanmış dal başı: `c8edf8d516b6842db9de7fb7d4da324857883f4e`.
