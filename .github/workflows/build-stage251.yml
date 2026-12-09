@@ -6,6 +6,7 @@ on:
     paths:
       - 'MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip'
       - 'MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.sha256'
+      - 'scripts/apply-stage250-delta.py'
       - 'scripts/apply-stage251-release.py'
       - 'scripts/verify-stage251-release.py'
       - 'tests/test-stage251-about-release-identity.js'
@@ -19,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify-and-build:
-    name: Apply Stage251 patch, verify and build Android debug APK
+    name: Port Stage250 delta onto Stage249, verify Stage251 and build APK
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -27,20 +28,31 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: Verify Stage249 source SHA-256 and ZIP integrity
+      - name: Checkout verified Stage250 reference archive from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: stage250-reference
+          fetch-depth: 1
+      - name: Verify Stage249 and Stage250 source archive hashes
         id: source
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip"
-          SUM="$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.sha256"
-          test -s "$ZIP" && test -s "$SUM"
-          EXPECTED="$(awk 'NR==1 {print $1}' "$SUM")"
-          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
-          test "$ACTUAL" = "$EXPECTED"
-          test "$ACTUAL" = 'c9d50097a5ec480e5dbb9c880a53a424bae456ba39c13a3314c931e9b7784680'
-          unzip -t "$ZIP"
-          echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
+          Z249="$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip"
+          S249="$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.sha256"
+          Z250="$GITHUB_WORKSPACE/stage250-reference/MELODYDNA_8_0_9_STAGE250_SOURCE.zip"
+          test -s "$Z249" && test -s "$S249" && test -s "$Z250"
+          H249="$(sha256sum "$Z249" | awk '{print $1}')"
+          E249="$(awk 'NR==1 {print $1}' "$S249")"
+          H250="$(sha256sum "$Z250" | awk '{print $1}')"
+          test "$H249" = "$E249"
+          test "$H249" = 'c9d50097a5ec480e5dbb9c880a53a424bae456ba39c13a3314c931e9b7784680'
+          test "$H250" = '34436649ac38118281b13d0139b22db62fde8c576e47be205896a7838120a4f1'
+          unzip -t "$Z249"
+          unzip -t "$Z250"
+          echo "stage249_sha256=$H249" >> "$GITHUB_OUTPUT"
+          echo "stage250_sha256=$H250" >> "$GITHUB_OUTPUT"
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -67,31 +79,43 @@ jobs:
         with:
           gradle-version: '8.9'
           cache-cleanup: on-success
-      - name: Extract Stage249 source and apply Stage251 patch
+      - name: Extract Stage249 base and Stage250 overlay archives
         shell: bash
         run: |
           set -euo pipefail
           PROJECT="$RUNNER_TEMP/melodidna-stage251"
-          mkdir -p "$PROJECT"
+          STAGE250="$RUNNER_TEMP/melodidna-stage250-reference"
+          mkdir -p "$PROJECT" "$STAGE250"
           python - "$GITHUB_WORKSPACE/MELODYDNA_8_0_8_STAGE249_FINAL_SOURCE.zip" "$PROJECT" <<'PY'
           import pathlib,sys,zipfile
           archive,destination=map(pathlib.Path,sys.argv[1:])
           with zipfile.ZipFile(archive) as z:
-              bad=z.testzip()
-              if bad: raise SystemExit(f"ZIP CRC failure: {bad}")
+              if z.testzip(): raise SystemExit('Stage249 ZIP CRC failure')
               for name in z.namelist():
                   p=pathlib.PurePosixPath(name)
-                  if p.is_absolute() or '..' in p.parts: raise SystemExit(f"Unsafe archive path: {name}")
+                  if p.is_absolute() or '..' in p.parts: raise SystemExit(f'Unsafe path: {name}')
               z.extractall(destination)
           PY
+          python - "$GITHUB_WORKSPACE/stage250-reference/MELODYDNA_8_0_9_STAGE250_SOURCE.zip" "$STAGE250" <<'PY'
+          import pathlib,sys,zipfile
+          archive,destination=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit('Stage250 ZIP CRC failure')
+              for name in z.namelist():
+                  p=pathlib.PurePosixPath(name)
+                  if p.is_absolute() or '..' in p.parts: raise SystemExit(f'Unsafe path: {name}')
+              z.extractall(destination)
+          PY
+          cp "$GITHUB_WORKSPACE/scripts/apply-stage250-delta.py" "$PROJECT/scripts/"
           cp "$GITHUB_WORKSPACE/scripts/apply-stage251-release.py" "$PROJECT/scripts/"
           cp "$GITHUB_WORKSPACE/scripts/verify-stage251-release.py" "$PROJECT/scripts/"
           cp "$GITHUB_WORKSPACE/tests/test-stage251-about-release-identity.js" "$PROJECT/tests/"
           cp "$GITHUB_WORKSPACE/CHANGELOG_8_0_9_STAGE251_TR.md" "$PROJECT/"
           cp "$GITHUB_WORKSPACE/QA_REPORT_8_0_9_STAGE251_TR.md" "$PROJECT/"
+          python "$PROJECT/scripts/apply-stage250-delta.py" "$STAGE250" "$PROJECT"
           python "$PROJECT/scripts/apply-stage251-release.py" "$PROJECT"
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
-      - name: Verify Stage251 identity and Stage198 Render pins
+      - name: Verify Stage251 identity and preserved Stage198 Render integration
         shell: bash
         run: |
           set -euo pipefail
@@ -107,7 +131,8 @@ jobs:
           gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
       - name: Verify APK identity and prepare artifact
         env:
-          SOURCE_SHA256: ${{ steps.source.outputs.source_sha256 }}
+          STAGE249_SHA256: ${{ steps.source.outputs.stage249_sha256 }}
+          STAGE250_SHA256: ${{ steps.source.outputs.stage250_sha256 }}
         shell: bash
         run: |
           set -euo pipefail
@@ -125,7 +150,8 @@ jobs:
             echo 'Version: 8.0.9'
             echo 'Version Code: 95'
             echo 'Application ID: com.songdna.studio'
-            echo "Stage249 Source ZIP SHA-256: $SOURCE_SHA256"
+            echo "Stage249 base SHA-256: $STAGE249_SHA256"
+            echo "Stage250 overlay SHA-256: $STAGE250_SHA256"
             echo 'APK SHA-256:'
             cat "$OUT/SHA256SUMS.txt"
           } > "$OUT/BUILD_INFO.txt"
