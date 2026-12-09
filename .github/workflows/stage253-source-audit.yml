@@ -1,0 +1,71 @@
+name: MelodiDNA Stage253 Source Baseline Audit
+
+on:
+  push:
+    branches:
+      - stage253-development
+    paths:
+      - ".github/workflows/stage253-source-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melodydna-stage253-source-audit
+  cancel-in-progress: false
+
+jobs:
+  verify-and-stage-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Stage252 source archive from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source-main
+          sparse-checkout: |
+            MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Verify Stage252 archive identity and CRC
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="source-main/MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip"
+          test -s "$ZIP"
+          EXPECTED="dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          echo "Expected SHA-256: $EXPECTED"
+          echo "Actual SHA-256:   $ACTUAL"
+          test "$ACTUAL" = "$EXPECTED"
+          unzip -t "$ZIP"
+
+      - name: Safely extract and inventory source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="$GITHUB_WORKSPACE/source-main/MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip"
+          OUT="$RUNNER_TEMP/stage252-source"
+          mkdir -p "$OUT"
+          while IFS= read -r entry; do
+            case "$entry" in
+              /*|../*|*/../*|*/..) echo "::error::Unsafe ZIP entry: $entry"; exit 1 ;;
+            esac
+          done < <(unzip -Z1 "$ZIP")
+          unzip -q "$ZIP" -d "$OUT"
+          echo "Extracted source inventory:"
+          find "$OUT" -type f | sed "s#^$OUT/##" | sort | grep -Ei 'story|lyrics|app.js$|render.yaml|package.json|gradle|test' | head -240 || true
+          echo "Story and prompt symbols:"
+          grep -RInE 'makeLyricsPrompt|storyPlan|story-diversity-engine|original-story-memory|StoryDNA|story-blend|lyrics-audit' "$OUT" --include='*.js' --include='*.json' --include='*.html' | head -240 || true
+          echo "SOURCE_ROOT=$OUT" >> "$GITHUB_ENV"
+
+      - name: Upload verified extracted source for Stage253 inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: STAGE253-STAGE252-VERIFIED-SOURCE-BASELINE
+          path: ${{ runner.temp }}/stage252-source/
+          if-no-files-found: error
+          retention-days: 7
