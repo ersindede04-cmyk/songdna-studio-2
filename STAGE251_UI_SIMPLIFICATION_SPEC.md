@@ -96,3 +96,32 @@ Bu belge bir uygulama veya test sonucu değildir. Kaynak kodu değişikliği, te
 - No APK, physical device/WebView, or live Render/Gemini test was performed.
 
 Remaining: unify the approved single song-idea field without changing prompt semantics; continue the 14-locale screen-level audit; complete Ad-lib metadata and production-technique localization; verify the hamburger/accordion behavior in the current source; prepare a correct 8.1.0 CI path once the source archive is available in GitHub.
+
+
+## 2026-12-09 — Tablet arayüzü için zorunlu çalışma kapsamı
+
+Tablet desteği mobil görünümün büyütülmüş hali olarak kabul edilmeyecek; ayrı bir yerleşim hedefi ve QA kapısı olarak ele alınacaktır. Runtime kaynakları üzerinde uygulama yapılırken aşağıdaki kontroller zorunludur:
+
+### Tablet test matrisi
+
+- **Dikey tablet:** 7–8 inç ve 10–11 inç sınıflarında dar/orta genişlik; tek sütun ve iki sütun geçişlerinin kontrolü.
+- **Yatay tablet:** 8–11 inç sınıfında geniş görünüm; ana form, yan paneller ve sekme şeritlerinin dengeli kullanımı.
+- **Ara genişlikler:** Telefon ile tablet ve tablet ile masaüstü arasındaki breakpoint geçişlerinde ani sıçrama, sıkışma veya gereksiz boşluk olmaması.
+- **Ekran yoğunluğu:** Uzun etiketler, Almanca gibi genişleyen çeviriler, butonlar, select alanları ve sekme başlıklarında kırpılma/üst üste binme olmaması.
+- **Dokunma ve odak:** Sekmeler ve akordeon başlıkları rahat dokunulabilir; klavye/fiziksel klavye odağı görünür; yatay sekme kaydırması dikey sayfa kaydırmasını kilitlemez.
+- **Form sürekliliği:** Dikey-yatay döndürme, breakpoint değişimi ve sekmeler arası geçişte textarea, select, checkbox, slider, katalog seçimleri ve açık panellerin durumu korunur.
+- **Üretim eylemi:** Oluşturma/üretim eylemi tablet görünümünde erişilebilir kalır; sabit alt eylem kullanılıyorsa safe-area, klavye açılması ve içerik örtüşmesi test edilir.
+- **Yoğunluk dengesi:** Geniş ekranda her kontrol gereksiz yere tam genişliğe yayılmaz; anlamlı gruplar yan yana yerleşebilir. Dar tablet genişliğinde okunabilirlik uğruna tek sütuna düşebilir.
+- **Erişilebilirlik:** Tablist/tab/tabpanel ilişkileri, aria-label metinleri, görünür odak ve ekran okuyucu sırası hem portre hem yatay düzende doğrulanır.
+
+### Tablet kabul ölçütleri
+
+1. 7–8 inç dikey, 10–11 inç dikey ve 10–11 inç yatay görünümlerde yatay sayfa taşması bulunmamalı.
+2. Kritik alanlar (şarkı fikri, temel müzik kimliği, üretim düğmesi ve seçili çalışma alanı) ilk bakışta anlaşılır olmalı.
+3. Sekmelerin tamamı görünür veya açıkça kaydırılabilir olmalı; son sekmeye erişim gizli/tesadüfi olmamalı.
+4. İki sütunlu yerleşimde etiket ve kontrol eşleşmeleri görsel olarak karışmamalı; dar genişlikte güvenli tek sütuna dönülmeli.
+5. Portre/yatay dönüşte kullanıcı girdileri ve üretim ayarları kaybolmamalı.
+6. 14 dilde uzun metinler için taşma ve kesilme kontrolü yapılmalı.
+7. Gerçek tablet/WebView testi yapılmadıysa bu kapsam PASS olarak raporlanmamalı; emülatör/screenshot ve fiziksel cihaz kanıtları ayrı belirtilmeli.
+
+Bu bölüm test kapsamını tanımlar; runtime kodunun tablet için düzeltildiği veya fiziksel cihazda doğrulandığı anlamına gelmez.
