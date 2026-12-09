@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "project": "MelodiDNA",
+  "development_stage": 252,
+  "release": "8.1.1",
+  "workstream": "story-production",
+  "phase": 2,
+  "source_archive": "MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip",
+  "source_archive_bytes": 10172141,
+  "zip_entries": 1522,
+  "zip_crc": "PASS",
+  "source_archive_sha256": "dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7",
+  "base_archive": "MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip",
+  "base_archive_sha256": "83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975",
+  "runtime_files": [
+    "story-diversity-engine.js",
+    "www/story-diversity-engine.js",
+    "android-wrapper/app/src/main/assets/story-diversity-engine.js",
+    "android-wrapper/app/src/main/assets/www/story-diversity-engine.js",
+    "android-wrapper/app/src/main/assets-runtime/www/story-diversity-engine.js"
+  ],
+  "validation": {
+    "story_regressions": "10/10 PASS",
+    "javascript_syntax": "5/5 PASS",
+    "runtime_mirrors": "5/5 PASS",
+    "coherence_synthetic_test": "PASS",
+    "paired_32_slot_cycle": "PASS",
+    "eight_success_component_cooldown": "PASS",
+    "generate_without_remember_does_not_advance_memory": "PASS",
+    "apk": "NOT_TESTED",
+    "physical_device": "NOT_TESTED",
+    "webview": "NOT_TESTED",
+    "live_render_gemini": "NOT_TESTED"
+  },
+  "android": {
+    "version_name_configured": "8.1.0",
+    "version_code": 96,
+    "target_version": "8.1.1",
+    "build_status": "BLOCKED_PENDING_VERSION_CODE_VERIFICATION",
+    "application_id": "com.songdna.studio"
+  },
+  "protected": {
+    "stage198_render_backend": true,
+    "api_auth": true,
+    "app_access_token": true,
+    "single_gemini_api_key": true,
+    "live_deployment": false
+  },
+  "package_status": "SOURCE_ONLY"
+}
