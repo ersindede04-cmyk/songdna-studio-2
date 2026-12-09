@@ -80,3 +80,36 @@ Aşağıdaki maddeler Stage252 hikâye sisteminin kabul ölçütleridir. Henüz 
 - Her değişiklik küçük, geri alınabilir ve ayrı commit olmalıdır; ilgili Node.js testleri ve syntax kontrolleri çalıştırılır.
 - Her kabul maddesi **PASS**, **FAIL**, **NOT TESTED** veya **BLOCKED** olarak raporlanır. Kaynak seviyesi test, gerçek Gemini/Render testi veya fiziksel cihaz testi yerine gösterilmez.
 - Kaynakta doğrulanmayan davranışa yama yapılmaz. Önce gerçek çağrı zinciri ve veri akışı izlenir.
+
+
+## 9. Önceden tanımlanmış şarkı sözü doğallığı ve profesyonel kalite standardı
+
+Stage251 kaynak ağacındaki `backend/server.js` içinde bulunan Stage159 Songwriting Quality Standard ve Stage160 Multilingual Songwriting Standard, Stage252 için korunacak kalite tabanıdır. Bu kurallar hikâye kurallarına ek olarak uygulanır; onların yerine geçmez.
+
+1. **Basitlik, basitleştirilmiş/çocuksu anlatım değildir.** Anlaşılır ve doğal dil kullanılmalı; sırf kolay anlaşılır olsun diye çocuk şarkısı dili, aşırı temel kelime dağarcığı, yapay tekrar veya slogan cümlelerine düşülmemelidir.
+2. **Reklam jingle'ı / marka sloganı hissi yasaktır.** Şarkı, ürün tanıtımı, kampanya sloganı, reklam metni veya sürekli aynı kısa sloganı tekrarlayan jenerik bir jingle gibi yazılmamalıdır.
+3. **Çocuk şarkısı hissi varsayılan olamaz.** Kullanıcı özellikle çocuk şarkısı istemedikçe tekerleme, aşırı basit uyak, mekanik tekrar, yapay neşe ve okul öncesi şarkı kalıpları kullanılmamalıdır.
+4. **Kelime seçimi konuya ve müzikal kimliğe uygun olmalı.** Somut, anlamlı, doğal konuşma/şiir dili kullanılmalı; basitlik adına duygu, nüans, karakter sesi ve özgünlük silinmemelidir. Gerektiğinde zengin ama gösterişsiz kelime seçimi yapılmalıdır.
+5. **Nakarat akılda kalıcı olmalı, sloganlaşmamalıdır.** Hook konuya özgü, duygusal ve melodik olarak söylenebilir olmalı; ezberletmek için anlamı boşaltan tekrar veya reklam sloganı ritmi kullanılmamalıdır. Tekrar yalnızca dramatik/müzikal işlevi varsa yapılmalıdır.
+6. **Her bölüm anlatıya hizmet etmeli.** Kıta, pre-chorus, nakarat, bridge ve outro aynı fikri eş anlamlı kelimelerle döndürmemeli; uygun olduğunda hikâyeyi ilerletmeli, duyguyu derinleştirmeli veya bakış açısını geliştirmelidir.
+7. **Zoraki şiirsellik ve yapay edebiyat yok.** Üst üste klişe metaforlar, soyut dolgu, sahte atasözleri, anlamsız büyük laflar, yalnızca kafiye için seçilmiş kelimeler ve doğal olmayan ters dizim kullanılmamalıdır.
+8. **Kafiye anlamın hizmetinde olmalı.** Kafiye, ölçü ve ses uyumu anlamı, dilbilgisini, doğal vurguyu veya telaffuzu bozamaz. Türkçede yalnızca aynı eki tekrarlayarak kafiye üretmek yeterli kabul edilmez.
+9. **Doğal söylenebilirlik zorunludur.** Her satır seçilen dilin doğal vurgu, nefes, hece/ifade uzunluğu ve telaffuz akışına uygun olmalıdır. Kâğıt üzerinde şiirsel görünen ama şarkı olarak ağızda takılan satır düzeltilmelidir.
+10. **Özgün, konuya kök salmış anlatım.** Genel geçer AI kalıpları, konuya bağlanmayan duygusal cümleler, stok metaforlar ve her şarkıda kullanılabilecek jenerik nakaratlar ayıklanmalıdır.
+11. **Dil seçilen dilde yazılır.** Sözler önce başka dilde yazılıp çevrilmez. Her dilin kendi deyimleri, sözdizimi, vurgu, şiir geleneği ve doğal kafiye alışkanlıkları korunur. Kullanıcı belirli lehçe/ağız veya gelenek seçtiyse o seçim önceliklidir.
+12. **Müzik DNA'sı ve gelenekle uyum.** Seçilen tür, gelenek, bölge ve vokal kimliği söz varlığını ve anlatım biçimini etkileyebilir; ancak seçilmemiş bölgesel klişeler, enstrümanlar, ağızlar veya kültürel ayrıntılar uydurulamaz.
+13. **Ad-lib'ler ana sözlerin yerine geçmez.** Ad-lib yoğunluğu duygu, groove, BPM, boşluklar ve vokal düzenine göre belirlenir; her satıra doldurulmaz, stok ünlemlerle tekrara düşülmez ve kullanıcının özel ifadeleri aynen korunur.
+14. **Sessiz editör kontrolü.** Çıktıdan önce yapay, klişe, çocuk şarkısı/jingle gibi, anlamsız tekrarlı, zoraki kafiyeli, çevrilmiş gibi duran veya melodik olarak söylenemeyen satırlar iç denetimden geçirilip düzeltilmelidir.
+
+### Kalite kontrolünde ayrı ayrı değerlendirilecek eksenler
+
+- Dil doğallığı ve deyimsel doğruluk
+- Kelime dağarcığının konuya uygunluğu ve yeterli nüansı
+- Çocuk şarkısı/jingle/slogan hissinden kaçınma
+- Klişe ve jenerik AI kalıbı yoğunluğu
+- Hook'un özgünlüğü ve anlamlı tekrarı
+- Hikâye ilerlemesi ve duygusal mantık
+- Kafiye, vurgu, nefes ve söylenebilirlik
+- Music DNA, seçilen gelenek ve vokal kimliğiyle uyum
+
+Bu bölüm mevcut Stage159/160 kalite standardını Stage252 için açık ve test edilebilir hale getirir. Kullanıcı özellikle reklam jingle'ı, çocuk şarkısı, tekerleme veya sade çocuk dili isterse bu yasaklar o talep kapsamında uygulanmaz; kullanıcı tercihi esas alınır.
