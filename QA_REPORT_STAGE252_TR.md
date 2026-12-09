@@ -43,3 +43,11 @@ SHA-256: `3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546`.
 Faz 2 runtime SHA-256: `795b600b74e402caa2d42369fdd4895f568da937d55c2789588cb23fa4489fc1`.
 
 Kaynak paketi SHA-256: `589f608fa8149a0f1de7c3ddb05fa00505999f96a804cb2f74e4652f07f2ecf7`.
+
+
+## Kullanıcı testi paketi — 2026-12-09
+
+- Çeviri çalışması: Faz 2 sonrasında geçici durduruldu; 69/470 seçilmiş ifade, 401 açık.
+- 15 senaryolu kullanıcı test kılavuzu: CREATED.
+- Gerçek kullanıcı sonuçları: PENDING.
+- APK/cihaz/WebView/tablet/canlı servis: NOT TESTED.
