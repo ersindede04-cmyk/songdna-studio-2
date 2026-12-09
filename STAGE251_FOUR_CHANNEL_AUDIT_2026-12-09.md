@@ -61,3 +61,10 @@ Başlangıç HEAD: `d67433bef578c64a1480062f67223813f570ac82`
 - GitHub Actions run `48373239918`: PASS; Python 3.11 compile ve altı sentetik ZIP güvenlik testi başarılı.
 - Run `48373305541` son kontrolde in_progress idi.
 - Bu workflow gerçek Library arşivlerini indirmez veya açmaz; yalnızca sentetik test arşivlerini kullanır.
+
+
+## 2026-12-09 — CI son durum düzeltmesi
+
+- En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
+- Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
+- Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.

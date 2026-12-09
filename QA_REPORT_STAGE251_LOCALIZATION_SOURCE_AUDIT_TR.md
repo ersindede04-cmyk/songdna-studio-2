@@ -67,3 +67,10 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - GitHub Actions run `48373239918`: PASS — Python 3.11 compile + 6 sentetik ZIP testi.
 - Run `48373305541` son kontrolde devam ediyordu.
 - Gerçek Stage251 ZIP bütünlük kontrolü henüz yapılmadı.
+
+
+## 2026-12-09 — CI son durum düzeltmesi
+
+- En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
+- Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
+- Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.

@@ -93,3 +93,10 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Bu CI gerçek Library ZIP'lerini kullanmıyor. Faz 6 ZIP'i açılmadı, SHA/CRC hesaplanmadı. İlk sonraki iş, veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6'yı salt-okunur doğrulayıcıyla denetlemek.
 - 8.0.9 / versionCode 95 APK run #11 başarılı; 8.1.0 / 96 build kanıtı değildir.
 - Stage198 Render, API/auth, tek GEMINI_API_KEY, Android applicationId ve üretim motorları değiştirilmedi.
+
+
+## 2026-12-09 — Oturum kapanış doğrulaması
+
+- En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
+- Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
+- Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.

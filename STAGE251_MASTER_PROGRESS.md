@@ -480,3 +480,10 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - Aynı iş akışının en son commit için ikinci çalışması: run `48373305541`; son kontrol sırasında in_progress. İlk PASS sonucu kod ve test dosyalarının aynı olduğu `fc5c046` commit'inde doğrulandı.
 - Bu CI yalnızca sentetik ZIP örneklerini kullanır; Library'deki gerçek Stage251 arşivlerini indirmez, açmaz veya doğrulamaz.
 - Son kaynak/araç commit'i: `04cecb13a2e1616d36c50d3dfdb5053e59041c2f`.
+
+
+## 2026-12-09 — CI son durum düzeltmesi
+
+- En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
+- Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
+- Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.
