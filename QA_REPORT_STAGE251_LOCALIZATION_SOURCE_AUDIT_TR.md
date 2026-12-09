@@ -122,3 +122,4 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - Yeni Node verifier testi: 2/2 PASS. Ayrı hedefli regresyonlar: 13/13 PASS. Runtime JS syntax: 11/11 PASS.
 - Kaynak paketinde Android build workflow Python kurulumunu ve Python release verifier çağrısını kaldırdı.
 - Bu kayıt runtime uygulama kodunun değiştiğini veya APK üretildiğini iddia etmez. APK, cihaz/WebView ve canlı Render/Gemini testleri yapılmadı.
+- Son güncellenmiş kaynak paketi: 10.404.935 bayt; SHA-256 b3c7976530171289ebbf87cb114b2483c02af27939255e3df18183d8597379e8; ZIP CRC PASS. Test envanteri 182; hedefli testler 15/15 PASS.

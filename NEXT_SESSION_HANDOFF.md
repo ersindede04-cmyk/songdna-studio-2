@@ -189,7 +189,7 @@ Her değişiklik sonrası test komutu/sonucu ve commit SHA kaydedilecek. Stage19
 ## 2026-12-09 — Gerçek kaynak ve Node.js doğrulama devri
 
 - Gerçek kaynak: MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE6_SOURCE.zip; SHA-256 83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975; 1,513 kayıt; CRC/yol güvenliği PASS.
-- Güncel kaynak paketi çıktısı: MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip; SHA-256 f56dcb63ddcbc3678134e9606c29e58fdf07130fc9341dfd303430fc734a9bb1; 1,561 kayıt; CRC PASS.
+- Güncel kaynak paketi çıktısı: MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip; SHA-256 b3c7976530171289ebbf87cb114b2483c02af27939255e3df18183d8597379e8; 1,561 kayıt; CRC PASS.
 - Node release verifier ve 2/2 test PASS; 13 hedefli Stage251/Stage250 regresyonu PASS; 11 runtime JS syntax kontrolü PASS.
 - Stage198 Render hash pinleri ve arşiv CRC PASS; tek GEMINI_API_KEY korunuyor. Runtime kodu/backend/Render değişmedi; APK/cihaz/canlı servis testi yapılmadı.
 - Faz 6 metadata kapsamı 51/470 (%10,9); 419 ifade açık. Tamamlanmış Faz 1–6 çevirilerini tekrarlama.
@@ -200,3 +200,4 @@ Her değişiklik sonrası test komutu/sonucu ve commit SHA kaydedilecek. Stage19
 3. 14 dil ekran seviyesi denetimi ve 31 üretim tekniği native kalite kontrolüne devam et.
 4. Stage198 Render, API/auth, tek GEMINI_API_KEY, üretim motorları, katalog kimlikleri, tablet düzeni ve Styles/Lyrics sözleşmesini koru.
 5. Python kotası kullanma; Node.js/JDK/Gradle/GitHub Actions öncelikli. Her faz ayrı commit ve test kanıtıyla kaydedilecek.
+- Son üretilen kaynak paketi: 10.404.935 bayt; SHA-256 b3c7976530171289ebbf87cb114b2483c02af27939255e3df18183d8597379e8; CRC PASS. Son hedefli test turu 15/15 PASS.

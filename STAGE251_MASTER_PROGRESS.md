@@ -609,5 +609,6 @@ Kullanıcının açık talebiyle geliştirme ve test önceliği Python kotasına
 - Faz 6 Ad-lib metadata kapsamı: 51/470 benzersiz placement/delivery/caution ifadesi (%10,9); 419 ifade açık. Faz 6 çevirileri tekrar edilmeyecek.
 - 13 Stage251/Stage250 hedefli regresyon + 2 Node verifier testi PASS; 11 runtime JS dosyası node --check PASS.
 - Stage198 Render arşivi/backend/package/render.yaml hashleri ve ZIP CRC PASS. Backend, API/auth, tek GEMINI_API_KEY ve canlı dağıtım değiştirilmedi.
-- Güncellenmiş kaynak paketi: MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip; 10,404,133 bayt; SHA-256 f56dcb63ddcbc3678134e9606c29e58fdf07130fc9341dfd303430fc734a9bb1; 1,561 ZIP kaydı; CRC PASS.
+- Güncellenmiş kaynak paketi: MELODYDNA_8_1_0_STAGE251_NODE_VERIFIER_UPDATE_SOURCE.zip; 10,404,935 bayt; SHA-256 b3c7976530171289ebbf87cb114b2483c02af27939255e3df18183d8597379e8; 1,561 ZIP kaydı; CRC PASS.
 - APK, fiziksel Android/WebView/tablet ve canlı Render/Gemini testi yapılmadı. Uygulama runtime dosyaları değiştirilmedi.
+- Son paket doğrulaması: 1.561 ZIP kaydı, 10.404.935 bayt, CRC PASS; SHA-256 b3c7976530171289ebbf87cb114b2483c02af27939255e3df18183d8597379e8. Test envanteri 182 olarak güncellendi; 15/15 hedefli test PASS.
