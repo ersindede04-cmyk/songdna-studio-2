@@ -384,3 +384,12 @@ UI uygulama kabul kriterleri: STAGE251_UI_SIMPLIFICATION_SPEC.md.
 4. Gerçek tablet ve Android WebView doğrulaması; 7–8 inç ve 10–11 inç portre/yatay matrisinin fiziksel cihazda tamamlanması.
 5. Doğru 8.1.0 / versionCode 96 kaynak tabanından CI ve Android debug APK derlemesi.
 6. Stage198 Render/Gemini canlı uçtan uca testi yalnızca ayrı ve açık kullanıcı kararıyla.
+
+
+### GitHub kayıtları
+- Ana proje kaydı: `21cd3dd478db51eec3836d9b2249233b7cf3c637`
+- UI sadeleştirme şartnamesi: `355185cc2a4e60b637e7f4364fb48c616477efa3`
+- Değişiklik günlüğü: `f3cfa08fadfde15e0cb53cedba47156abb70d735`
+- QA raporu: `af5e5ab2027839ac97a1d45cd13d01aed33deb6c`
+- Birleşik fikir regresyonu: `fd9deded867480b8f14a3c66480ae4640ce949ae`
+- Tablet düzeni regresyonu: `b67c02271aa58d2371b7499e3ebabc4598bee44c`
