@@ -259,3 +259,21 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 - Kullanıcının belirli bir üretim için açıkça istediği farklı üslup yalnızca o üretime istisnadır; kalıcı standart kendiliğinden değişmez.
 - Her yeni Stage/oturum başlangıcında bu standart okunacak; prompt/runtime, testler, QA, kaynak paketi ve handoff değişikliklerinde korunup kontrol edilecek. Kullanıcının açık kararı olmadan gevşetilmeyecek.
 - Bu kayıt bir proje standardı kararıdır. Runtime prompt entegrasyonu ve otomatik kalite testlerinin tamamlandığı anlamına gelmez; bunlar ayrı teknik görev olarak kanıtlanacaktır.
+
+
+## 2026-12-09 — Stage252 Faz 1: kalıcı Lyrics kalite standardı runtime entegrasyonu
+
+- Güncel Stage251 Faz 6 kaynak arşivi yeniden doğrulandı: 10,141,767 bayt, 1,513 ZIP girdisi, SHA-256 83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975, CRC PASS.
+- Kaynak ağacı açıldı; güncel kanonik alanın `naturalCommand` olduğu, eski `userStoryRequest` ve `songCreationMode` kontrollerinin bulunmadığı doğrulandı.
+- Stage159/160 temelli kalıcı şarkı sözü kalite kuralları gerçek `makeLyricsPrompt` üretim prompt'una eklendi: nüanslı/doğal dil, reklam jingle'ı/slogan/tekerleme/çocuk şarkısı etkisinden kaçınma, konuya özgü hook, anlatı ilerlemesi, doğal kafiye ve söylenebilirlik.
+- Eski Stage233 testi güncel tek alan ve teslimat akışına göre düzeltildi; aktif root/www/Android assets/Android assets-runtime HTML/JS aynaları eşitlendi. Tarihsel checkpoint dosyaları korunarak değişmeden bırakıldı.
+- Hedefli hikâye/üretim/UI regresyonları: 15/15 PASS. JavaScript syntax: 8/8 PASS. Aktif runtime mirror bütünlüğü: 8/8 PASS.
+- Kaynak paketi: `MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip`; 10,415,065 bayt; ZIP CRC PASS; SHA-256 `4787d8cb5ed4e09ae55b882c0957076fb38177e48c104793369ac6374268924f`.
+- Paket SOURCE_ONLY. Android Gradle hâlâ versionName 8.1.0 / versionCode 96; yeni versionCode doğrulanmadığından APK build BLOCKED. applicationId `com.songdna.studio` korunuyor.
+- Stage198 Render backend, backend/package, render.yaml, API/auth, APP_ACCESS_TOKEN ve tek GEMINI_API_KEY değiştirilmedi. Canlı dağıtım yapılmadı.
+- APK, fiziksel Android cihaz, WebView ve canlı Render/Gemini testleri NOT TESTED.
+- Library ZIP yüklemesi depolama kotası nedeniyle reddedildi; ZIP çalışma alanında doğrulandı ve bu oturumun kaynak çıktısı olarak hazırlandı. SHA-256 sidecar Library'ye kaydedildi.
+- Ad-lib metadata çevirisi 69/470 noktasında bekliyor; 401 ifade açık. Yerelleştirme başlatılmadı.
+
+### Sonraki ilk teknik görev
+`story-diversity-engine.js` içinde otomatik seed karakter/mekân/olay/çatışma/dönüm noktası/final bileşenlerinin nedensel-anlamsal uyumunu küçük ve geri alınabilir bir seçiciyle artır. 32-slot kategori/aşk döngüsünü, 8 başarılı üretimlik cooldown'u ve başarısız üretimde sayaç/bellek sabitliği değiştirme. Önce yeni sentetik coherence testlerini ekle; sonra mevcut story regresyonlarını çalıştır.
