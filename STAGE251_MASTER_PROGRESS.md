@@ -539,3 +539,8 @@ Yeni Library taramasında aşağıdaki Stage251 ZIP'leri bulundu. Bu liste dosya
 - Gerçek Phase 6/runtime katalogları açılıp benzersiz ID ve kaynak metin bazında sayım yapılana kadar 434 veya 470 üzerinden faz tamamlandı denmeyecek. Function/placement/delivery/caution ayrı ayrı raporlanacak; alanlar arası aynı metin tekrarları ayrıca sayılacak.
 - QA kaydı güncellendi: QA_REPORT_STAGE251_LOCALIZATION_SOURCE_AUDIT_TR.md; dokümantasyon commit 2bb8b0f29fc8e505784e3131002eb66a350a63c6.
 - Kaynak ZIP erişim kısıtı nedeniyle bu oturumda katalog sayımı, runtime değişikliği veya test yapılmadı. Stage198 Render ve çalışan özelliklere müdahale edilmedi.
+
+
+## 2026-12-09 — Ad-lib envanter şeması netleştirmesi
+
+Library'deki test-stage250-catalog-inventory.js testi 40 sahne / 222 kayıt üzerinde function=155, placement=147, caution=152 benzersiz değerlerini kontrol ediyor. Testte delivery alanı yok. Bu nedenle önceki 147 + 171 + 152 = 470 toplamı farklı/eskimiş bir şemaya ait olabilir; Stage251 için geçerli toplam olarak kullanılmayacak. 434 toplamı da kaynak katalogdan alanlar arası tekilleştirme yapılmadan doğrulanamaz. Çeviri eşleşmesi denetimindeki 2/155, 2/147, 1/152 sonuçları önceki kaynak taramasıdır; gerçek Phase6 ZIP'i henüz açılıp tekrar doğrulanmadı. Bu not kod değişikliği veya yeni test sonucu değildir.
