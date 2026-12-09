@@ -26,6 +26,17 @@ Hakkında panelindeki eski 8.0.2 · Aşama 243 sabit metni kaldırıldı. Türk�
 | app.js ve interface-localization.js sözdizimi | PASS |
 | Stage198 Render arşivi/backend/package/render.yaml SHA-256 | PASS |
 | Stage198 ZIP CRC ve tek Gemini anahtarı | PASS |
-| Android Debug APK | Güncel Stage251 CI bekleniyor |
+| Android Debug APK | PASS, GitHub Actions run 48233709944 |
+| APK SHA-256 | 5b44436067f60c36d5a64e4440e2c1838614531b430bb7f0bc6bd77e3f382a3b |
 | Fiziksel cihaz | Test edilmedi |
 | Canlı Render/Gemini E2E | Test edilmedi; dağıtım yapılmadı |
+
+## Derleme kanıtı
+- GitHub Actions run: 48233709944, SUCCESS.
+- GitHub artifact ID: 16251176791.
+- APK boyutu: 4,798,556 bytes.
+- APK SHA-256: 5b44436067f60c36d5a64e4440e2c1838614531b430bb7f0bc6bd77e3f382a3b.
+- Artifact ZIP SHA-256: 42fbb3e1e999783eb36ec13526e6fe160461d4c469fd8f60a049db4b690ef685.
+- CI aapt doğrulaması package, versionCode ve versionName değerlerini onayladı.
+
+Chromium browser smoke test ortam politikası nedeniyle yerel file/localhost navigasyonuna izin vermedi; bu nedenle tarayıcı runtime testi sonucu iddia edilmez. Fiziksel cihaz testi ayrıca yapılmadı.
