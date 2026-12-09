@@ -30,7 +30,7 @@ jobs:
       - name: Install ZIP inspection libraries
         run: npm install --no-save yauzl yazl
       - name: Run Node.js archive safety tests
-        run: node --test tests/test-stage251-source-archive-verifier.test.js
+        run: node --test --test-reporter=spec tests/test-stage251-source-archive-verifier.test.js
       - name: Verify test runner and ZIP utility
         run: |
           node --version
