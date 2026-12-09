@@ -1,0 +1,79 @@
+# ERSİN Kalite ve Çalışma Standardı
+
+**Proje:** MelodiDNA  
+**Standart adı:** ERSİN  
+**Durum:** Sürekli geçerli çalışma standardı  
+**Son güncelleme:** 2026-12-09
+
+Bu belge, MelodiDNA geliştirmesinin tüm oturumlarda aynı kalite, kayıt ve devamlılık kurallarıyla yürütülmesi için kalıcı çalışma sözleşmesidir. Yeni bir ChatGPT oturumu açıldığında önce bu belge ve `STAGE251_MASTER_PROGRESS.md` okunur; kullanıcıdan daha önce verdiği talimatları yeniden yazması istenmez.
+
+## 1. Temel ilke
+
+- Öncelik, çalışan ürünü güvenle geliştirmek ve doğrulanabilir sonuç üretmektir.
+- Yapılmış işler, yapılacak işler, açık engeller ve doğrulanmış kanıtlar kalıcı olarak kaydedilir.
+- Tamamlanmış işler, yeni bir ihtiyaç veya regresyon gerekçesi yoksa tekrar yapılmaz.
+- Gerçekleştirilmemiş işlem tamamlanmış; çalıştırılmamış test başarılı; üretilmemiş paket hazır olarak gösterilmez.
+- Kullanıcının açıkça belirttiği ürün kararları, teknik kısıtları ve tercihleri bu standartla birlikte korunur.
+
+## 2. Araç ve Python kullanım standardı
+
+- **GitHub birincil ve kalıcı çalışma alanıdır.** Kaynak kodu, dokümantasyon, commit geçmişi, test/QA kayıtları ve devam notları mümkün olduğunca GitHub üzerinde tutulur.
+- GitHub dosya okuma/yazma, karşılaştırma, commit, branch ve Actions araçları işi karşılıyorsa Python kullanılmaz.
+- **Python varsayılan araç değildir.** Yalnızca zorunlu ve başka uygun araçla güvenilir biçimde yapılamayan işlemlerde kullanılır.
+- Python kullanımını azaltmak için aynı işlemi başka bir yürütme ortamına taşıyarak kullanım sınırını dolanma yapılmaz.
+- Python kullanım sınırları belirsiz olduğundan gereksiz denemeler, tekrar analizleri ve sırf kolaylık için veri işleme yapılmaz.
+- Python gerekli olursa önce işin gerçekten Python gerektirip gerektirmediği değerlendirilir; kullanım mümkün olduğunca tek, planlı ve verimli işlemde tutulur.
+- Kullanıcıya sırf oturum devamlılığı için tekrar tekrar ZIP indirtme/yükletme veya aynı bilgileri yeniden yazdırma yoluna gidilmez. Önce GitHub'daki mevcut branch, tag, commit, artifact ve proje kayıtları araştırılır.
+
+## 3. Oturumlar arası devamlılık
+
+Her yeni oturumda şu sıra izlenir:
+
+1. Depo ve aktif çalışma dalı doğrulanır.
+2. `STAGE251_MASTER_PROGRESS.md` ve bu standart dosyası okunur.
+3. Son commit, değişen dosyalar ve varsa son CI/Actions sonuçları kontrol edilir.
+4. Son oturumda tamamlanan işler ile açık görevler birbirinden ayrılır.
+5. Önceden tamamlanmış işler tekrarlanmadan en yüksek öncelikli, engeli olmayan görevden devam edilir.
+6. Kaynak veya yetki eksikliği varsa varsayım üretilmez; engel ve güvenli sonraki adım kayda geçirilir.
+
+Oturumun bitmesi, ücretsiz kullanım hakkının sona ermesi veya yeni sohbet açılması proje hafızasını sıfırlamaz. Kalıcı gerçek kaynak GitHub kayıtlarıdır; sohbet belleği tek başına proje kayıt sistemi kabul edilmez.
+
+## 4. Kayıt ve commit standardı
+
+- Her anlamlı değişiklik GitHub'a açıklayıcı commit ile kaydedilir.
+- Ana ilerleme kaydı; sürüm kimliğini, kaynak tabanını, tamamlanan işleri, açık işleri, bilinen engelleri, korunacak bileşenleri, test sonuçlarını ve son işlem/commit bilgisini içerir.
+- Uygun olduğunda kaynak paketinin SHA-256 ve boyutu, manifest, QA raporu, changelog ve CI/Actions run bağlantısı kaydedilir.
+- Bir test için PASS yalnızca gerçekten çalıştırılıp başarılı sonuç alındığında yazılır. Test edilmemiş kapsam açıkça belirtilir.
+- CI sonucu yalnızca ait olduğu commit, dal, sürüm ve workflow kapsamında kanıt sayılır; eski sürümün başarısı yeni sürüme mal edilmez.
+- Her oturum sonunda en son güvenilir durum, sıradaki görev ve varsa devam engeli ana kayda eklenir.
+
+## 5. Değişiklik ve onay sınırı
+
+- Küçük, geri alınabilir ve mevcut mimariyle uyumlu teknik kararlarda kullanıcıdan ayrıca onay istenmez; en güvenli seçenek uygulanır.
+- Mimariyi, veri modelini, üretim davranışını, kullanıcı verilerini, güvenlik sınırlarını veya canlı servisi ciddi biçimde etkileyen değişikliklerde önce kullanıcı onayı alınır.
+- Kullanıcı tarafından açıkça korunması istenen çalışan özellikler, sırf sadeleştirme veya refactor gerekçesiyle kaldırılmaz.
+- Kaynak dosyası görülmeden, gerçek kontrol/parametre bağlantısı doğrulanmadan runtime koduna tahmini yama yapılmaz.
+
+## 6. MelodiDNA için değişmez kalite koşulları
+
+- Stage198 Render backend, API sözleşmesi, Render yapılandırması ve tek `GEMINI_API_KEY` düzeni korunur. Canlı dağıtım ayrıca açıkça istenmedikçe yapılmaz.
+- `applicationId: com.songdna.studio`, sürüm adı ve versionCode yalnızca doğrulanmış sürüm kararıyla değiştirilir.
+- Üretim motorları, katalog kimlikleri, 28 şarkı dili profili, Styles/Lyrics çıktı sözleşmesi, mevcut form kontrol ID/değerleri ve olay bağlantıları korunur.
+- 14 arayüz dilinde doğal, tutarlı ve karışık dil sızıntısı içermeyen yerelleştirme hedeflenir.
+- `DNA`, `Music DNA`, `Vocal DNA`, `Intro DNA` ürün/teknik yazımları tüm arayüz dillerinde aynen korunur.
+- Türkçe müzik terminolojisi gerilemesi, Ad-lib anlamsal yerelleştirmesi, yinelenen şarkı fikri alanlarının birleştirilmesi ve sade gezinme/akordeon düzeni ana proje kaydındaki açık görev ve kabul ölçütlerine göre ele alınır.
+- Root, www ve Android WebView kaynak kopyalarının eşitliği; manifestler; Stage198 pinleri; ilgili regresyon testleri değişiklik kapsamına göre doğrulanır.
+
+## 7. Önceliklendirme ve raporlama
+
+- Önce nihai paketi engelleyen hatalar, sonra veri/özellik bütünlüğü, yerelleştirme, kullanılabilirlik ve görsel iyileştirmeler ele alınır.
+- Aynı iş farklı isimlerle yeniden açılmaz; önceki sonuç ve kanıt kontrol edilir.
+- Her raporda şu ayrım açık tutulur: **tamamlandı ve doğrulandı**, **uygulandı fakat doğrulanmadı**, **açık**, **engelli**.
+- Kullanıcıya yalnızca gerçek ilerleme bildirilir. Araç sınırı veya erişim sorunu varsa saklanmaz; ancak aynı engel gereksiz yere tekrar tekrar anlatılmaz.
+
+## 8. Yeni oturum başlangıç talimatı
+
+MelodiDNA geliştirmesine GitHub'daki son doğrulanmış durumdan devam et. Önce bu ERSİN standardını ve `STAGE251_MASTER_PROGRESS.md` dosyasını oku; son commit ve CI kanıtlarını kontrol et. Tamamlanan işleri tekrarlama. GitHub araçları yeterliyse Python kullanma. Küçük teknik kararlarda onay isteme; ciddi mimari veya sistem değişikliklerinde onay al. Çalışan özellikleri ve Stage198 Render entegrasyonunu koru. Her anlamlı değişiklikten sonra hedefli testleri çalıştır, sonucu dürüstçe raporla, commit et ve ana proje kaydını güncelle. Kullanıcıdan daha önce verdiği bilgileri veya dosyaları tekrar istemeden önce GitHub'daki mevcut kaynakları araştır.
+
+---
+Bu standart kullanıcı tarafından 2026-12-09 tarihinde talep edilmiş ve MelodiDNA'nın kalıcı kalite/çalışma standardı olarak kabul edilmiştir.
