@@ -39,3 +39,12 @@ Dal: `stage251-localization-audit`
 
 ## Kesinti sonrası kayıt kuralı
 Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal başı doğrulanmadan faz tamamlanmış sayılmaz.
+
+
+## Arayüz için sıradaki işler
+- Öncelik kuyruğu: `STAGE251_UI_NEXT_WORK_QUEUE.md`.
+- Önce UI kaynak ZIP bütünlüğü ve iç master/QA/manifest/changelog doğrulanacak; ardından kaynak kopyaları ve mevcut UI regresyonları kontrol edilecek.
+- Daha önce raporlanmış sekme sadeleştirmesi, tek Şarkı fikri alanı ve tablet CSS değişiklikleri yeniden uygulanmayacak.
+- Sonraki işler sırasıyla tablet/WebView, erişilebilirlik/form sürekliliği, 14 dil ekran seviyesi denetimi, uzun form bilgi mimarisi ve görsel regresyondur.
+- Fiziksel tablet/WebView ve ekran okuyucu testleri yapılmadan PASS denmeyecek.
+- Bu oturumda yalnızca iş kuyruğu ve kayıtlar hazırlandı; runtime kodu değiştirilmedi ve yeni UI testi çalıştırılmadı.
