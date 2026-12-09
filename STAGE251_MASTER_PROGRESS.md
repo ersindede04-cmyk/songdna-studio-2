@@ -544,3 +544,25 @@ Yeni Library taramasında aşağıdaki Stage251 ZIP'leri bulundu. Bu liste dosya
 ## 2026-12-09 — Ad-lib envanter şeması netleştirmesi
 
 Library'deki test-stage250-catalog-inventory.js testi 40 sahne / 222 kayıt üzerinde function=155, placement=147, caution=152 benzersiz değerlerini kontrol ediyor. Testte delivery alanı yok. Bu nedenle önceki 147 + 171 + 152 = 470 toplamı farklı/eskimiş bir şemaya ait olabilir; Stage251 için geçerli toplam olarak kullanılmayacak. 434 toplamı da kaynak katalogdan alanlar arası tekilleştirme yapılmadan doğrulanamaz. Çeviri eşleşmesi denetimindeki 2/155, 2/147, 1/152 sonuçları önceki kaynak taramasıdır; gerçek Phase6 ZIP'i henüz açılıp tekrar doğrulanmadı. Bu not kod değişikliği veya yeni test sonucu değildir.
+
+
+## 2026-12-09 — Kalıcı geliştirme yöntemi kararı: Python son seçenek
+
+Kullanıcının açık talebiyle geliştirme ve test önceliği Python kotasına bağımlı olmayacak şekilde değiştirildi. Bu karar sonraki Stage251 oturumlarında varsayılan çalışma standardıdır.
+
+### Öncelik sırası
+1. **GitHub kaynak yönetimi:** Gerçek kaynak dosyalarını doğrudan depoda incele/düzenle; küçük, izlenebilir commit'ler ve ayrı geliştirme dalı kullan. Kaynak arşivi tek başına depoda duruyorsa, arşivin içeriğine erişim için uygun ve izinli bir yöntem belirle; erişim yoksa bunu açıkça engel olarak kaydet.
+2. **Node.js tabanlı analiz ve test:** JavaScript kaynak denetimi, katalog envanteri, ID tekrarları, eksik alanlar, locale anahtarları, metin fallback'leri, runtime kopyası eşitliği ve JSON/YAML doğrulamalarını Node.js betikleriyle yap.
+3. **JDK/Gradle/Android araç zinciri:** Android derleme, manifest/package kimliği, versionCode/versionName, JUnit ve mevcut Android testlerini kullan. Uygun test altyapısı yoksa projeye uygun olanı ekle.
+4. **GitHub Actions:** Node/JDK/Gradle testlerini her commit/PR üzerinde otomatik çalıştır; gerçek kaynak arşivini doğrulayan, açan ve beklenen kaynak ağacını test eden workflow kur. Sentetik ZIP testleri gerçek proje ZIP'i test edilmiş gibi sunulmayacak.
+5. **Tarayıcı/arayüz testleri:** Mevcut web uygulaması mimarisine uygun ücretsiz otomasyon (ör. Playwright) ile mobil/tablet viewport, temel kullanıcı akışları ve regresyonları test et. Fiziksel cihaz testi ayrı ve açıkça etiketli kalır.
+6. **Ücretsiz çalışma ortamları:** GitHub Actions'ın ücretsiz kotaları ve varsa Codespaces ücretsiz kotası ölçülü kullanılır. Kullanım/derleme sınırları izlenir; ücretli servise zorunlu geçiş varsayılmaz.
+7. **Python:** Yalnızca yukarıdaki araçlarla güvenilir biçimde yapılamayan, gerçekten zorunlu veri işleme/analiz işlemlerinde ve kota erişimi uygunsa kullanılır. Rutin ZIP kontrolü, kaynak taraması, test, derleme veya paketleme için Python varsayılan araç değildir. Python kotası doluysa iş akışı durdurulup kullanıcıya yük bindirilmez; önce ücretsiz alternatif araç zinciri değerlendirilir.
+
+### Zorunlu raporlama standardı
+- Her iş için kullanılan araç, değişen dosyalar, commit SHA, gerçek test komutu ve PASS/FAIL sonucu kaydedilir.
+- Test çalıştırılmadıysa **TEST EDİLMEDİ**; yalnızca statik inceleme yapıldıysa **STATİK İNCELEME** denir.
+- Dokümantasyon güncellemesi kod geliştirmesi olarak raporlanmaz.
+- Kaynak arşivi, kaynak dosyası veya APK gerçekten açılmadan/üretilmeden içeriği ya da sonucu doğrulanmış gibi gösterilmez.
+- Stage198 Render entegrasyonu ve çalışan özellikler korunur.
+- Bu yöntem kararı, önceki “Python/veri analizi erişimi gelince ilk iş ZIP'i aç” önceliğinin yerine geçer. İlk sonraki teknik adım, GitHub'daki mevcut kaynak ağacını ve workflow'ları inceleyerek Node.js/JDK/Gradle tabanlı gerçek kaynak test hattını kurmak; kaynak ZIP içeriğine erişim için Python dışı uygun yolu da bu hat içinde değerlendirmektir.
