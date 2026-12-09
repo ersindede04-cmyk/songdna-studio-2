@@ -2,10 +2,10 @@
 
 - Sürüm: **8.1.1**.
 - Depo/dal: `ersindede04-cmyk/songdna-studio-2` / `stage252-development`.
-- Son tamamlanan faz: Faz 1 — Stage159/160 kalıcı şarkı sözü kalite standardı gerçek Lyrics üretim prompt'una bağlandı; Stage233 testi güncel tek `naturalCommand` alanına uyarlandı.
+- Son tamamlanan faz: Hikâye-Üretim Faz 1 — Stage159/160 kalıcı şarkı sözü kalite standardı gerçek Lyrics üretim prompt'una bağlandı; Stage233 testi güncel tek `naturalCommand` alanına uyarlandı.
 - Son kaynak tabanı: Stage251 Ad-lib Faz 6 arşivi; SHA-256 `83d3e7b2606aaadfb7f955919b574638e691a162a2b587def2e14bb2de055975`; CRC PASS.
 - Son doğrulama: hedefli hikâye/üretim/UI regresyonları **15/15 PASS**; JavaScript syntax **8/8 PASS**; aktif HTML/JS mirror **8/8 PASS**.
-- Kaynak paketi: `MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip`; SHA-256 `4787d8cb5ed4e09ae55b882c0957076fb38177e48c104793369ac6374268924f`; SOURCE_ONLY. Library depolama kotası ZIP yüklemesini engelledi; çalışma alanındaki paket doğrulandı.
+- Kaynak paketi: `MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip`; SHA-256 `a25a631f6bf0e03daf5e71845afac47ea969ea07588035a3fb94ca3e5718e202`; SOURCE_ONLY. Library depolama kotası ZIP yüklemesini engelledi; çalışma alanındaki paket doğrulandı.
 - Android Gradle hâlâ versionName 8.1.0 / versionCode 96. Yeni versionCode doğrulanmadan tahmin edilmeyecek; APK build BLOCKED. `applicationId: com.songdna.studio` korunuyor.
 - Stage198 Render, API/auth, Render yapılandırması, APP_ACCESS_TOKEN ve tek GEMINI_API_KEY korunuyor. Canlı dağıtım yok.
 - APK, fiziksel cihaz, WebView ve canlı Render/Gemini testleri NOT TESTED.
