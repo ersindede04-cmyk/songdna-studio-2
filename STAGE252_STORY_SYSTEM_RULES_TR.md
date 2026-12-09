@@ -141,3 +141,13 @@ Bu bölüm Stage252 (8.1.1) ile başlar ve Stage253, Stage254 ve sonraki bütün
 - Nüanslı ve konuya özgü kelime seçimi, seçilen dilin doğal sözdizimi, söylenebilirlik, bölüm bazlı anlatı ilerlemesi, anlamlı hook ve Music DNA sadakati zorunludur.
 - Stage233 regresyon testi bu kuralları prompt çıktısında doğrular. Hedefli regresyonlar 15/15 PASS; JS syntax 8/8 PASS.
 - APK, fiziksel cihaz, WebView ve canlı Gemini/Render testleri bu kayıtta NOT TESTED olarak kalır.
+
+
+## 12. Hikâye seed nedensel tutarlılığı
+
+- Otomatik seed; karakter, mekân, başlatıcı olay, çatışma, dönüm noktası ve final arasında açık nedensel bağ kurmalıdır.
+- Karakterin rolü seçilen mekâna makul biçimde ait olmalı; olay mekânın ve karakterin durumundan doğal biçimde doğmalıdır.
+- Çatışma, olayın yarattığı sonuç veya baskıdan kaynaklanmalı; dönüm noktası karakterin çatışmayla baş etme biçimini değiştirmeli; final dönüm noktasının doğal sonucu olmalıdır.
+- Birbirine bağlanamayan bileşenler yalnızca çeşitlilik uğruna aynı seed'e doldurulamaz. Otomatik seçimde anlamsal/nedensel puanlama kullanılabilir.
+- Bu puanlama kullanıcı tarafından açıkça verilen hikâyeyi yeniden yazma yetkisi vermez. Kullanıcı hikâyesi her zaman önceliklidir.
+- 32-slot kategori/aşk eşleşmesi, 8 başarılı üretim cooldown'u ve yalnızca başarılı teslimatta bellek/sayaç ilerlemesi değişmezdir.
