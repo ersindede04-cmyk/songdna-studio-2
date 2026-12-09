@@ -100,3 +100,13 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
 - Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
 - Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.
+
+
+## 2026-12-09 — Son oturum devri (kaynak/build denetimi)
+
+- Ana kayıt güncellendi: Stage251 dalında güncel 8.1.0 runtime dosyaları ayrı dosyalar halinde yok; gerçek Library ZIP içerikleri bu oturumda açılamadı.
+- Mevcut build-stage251.yml yalnızca 8.0.9 / versionCode 95 hattıdır; 8.1.0 / 96 APK kanıtı değildir.
+- ZIP doğrulayıcı ve altı sentetik test gerçek Library arşivlerini doğrulamaz. Önceki CI PASS sonuçları yalnızca sentetik test kapsamındadır.
+- Veri analizi/Python kısıtı başka yürütme aracıyla aşılmadı. Yeni kaynak ZIP'i veya APK üretilmedi.
+- Runtime kodu değiştirilmedi; Stage198 Render, tek GEMINI_API_KEY, API/auth ve üretim motorları korunuyor.
+- İlk sonraki görev: izin verilen veri analizi erişimi gerçekten yeniden kullanılabilir olduğunda en güncel 8.1.0 ZIP'i güvenli şekilde doğrula, iç master/QA/manifest/handoff dosyalarını oku ve Faz 6 Ad-lib kaynaklarıyla kontrollü fark analizi yap.
