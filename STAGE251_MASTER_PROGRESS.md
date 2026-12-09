@@ -168,3 +168,16 @@ Yeni öncelik sırası (mevcut yerelleştirme ve sürüm görevlerine ek):
 4. Yukarıdaki değişiklikler için önce kaynak ZIP'inin güncel ve gerçek içeriğini incele; kullanıcı tarafından bildirilen görünümü kaynakla eşleştir. Her kod değişikliğinden sonra hedefli test, kaynak aynası/manifest güncellemesi ve tam Stage251 release verifier çalıştır.
 
 Bu kayıt, kullanıcının gözlemini gereksinim olarak belgeliyor; hataların teknik kök nedeninin bulunduğu veya düzeltildiği anlamına gelmez. Video ve güncel 8.1.0 Phase3 kaynak paketinin içeriği bu oturumda yeniden incelenemedi. Önceki oturumlarda raporlanan Phase3 yerelleştirme ilerlemesi tarihsel çalışma kaydıdır; bu oturumda yeniden doğrulanmış test sonucu olarak sunulmaz.
+
+
+## 2026-12-09 — LYRICMIND alt eylemi ve hamburger menüsü yinelenen bağlantı düzeltmesi
+
+- Güncel kaynak tabanı Library'deki `MELODYDNA_8_1_0_STAGE251_ADLIB_METADATA_PHASE3_SOURCE.zip` arşivinden açıldı ve uygulama kaynakları incelendi.
+- Kaynakta `runSmartRewrite()` en alttaki LYRICMIND eyleminin yalnızca textarea'da seçili metin aralığı varsa çalıştığı; seçim yoksa kullanıcıya metin seçmesini söyleyip çıktığı doğrulandı. Bu, bildirilen davranışın doğrudan nedeniydi.
+- Düzeltme: seçim varsa mevcut güvenli seçili-bölüm yeniden yazma akışı korunur; seçim yoksa tüm şarkı sözleri ve müzikal bağlam üzerinden Gemini'den tek, somut ve uygulanabilir öneri istenir. Öneri ayrı sonuç alanında gösterilir, otomatik uygulanmaz. Boş söz, boş yanıt, servis hatası ve istek sırasında buton durumu ele alındı. Mevcut `/api/lyrics-audit` endpoint'i kullanıldı; backend, API sözleşmesi ve Gemini anahtar düzeni değiştirilmedi.
+- Hamburger menüsündeki yinelenen `data-open-screen="dnaPanel"` Geleneksel Üretim kartı kaldırıldı. Ana `worldMusicPanel`, üretim motorları ve ana üretim modu korundu.
+- Beş aktif `app.js` ve beş aktif `index.html` kopyası eşitlendi. Stage250 checkpoint ve Stage198 Render dosyalarına dokunulmadı.
+- Yeni `tests/test-stage251-audit-recommendation-and-drawer.js` PASS; `tests/test-stage229-unified-audit-contract.js` PASS. Metadata, Ad-lib UI/function, bölgesel locale, Türkçe terminoloji, release identity, Stage250 katalog/teknik/sekme, 14 dil altyapısı, 411 sözlük, English fallback ve runtime regresyonları dahil toplam 16 hedefli JavaScript testi PASS. `node --check app.js` PASS.
+- `python3 scripts/verify-stage251-release.py` PASS: beş build manifesti, beş paket manifesti, beş app.js, beş index.html, dört localizer kopyası, Android kimliği, Stage198 archive/backend/package/render.yaml hashleri, ZIP CRC ve tek Gemini anahtarı doğrulandı.
+- Güncel kaynak paketi üretildi: `MELODYDNA_8_1_0_STAGE251_AUDIT_MENU_FIX_SOURCE.zip`; SHA-256 `d30d2882a437df1abfffccfffb286fd62d612a933e500ee8855219144dbe5711`. ZIP CRC PASS.
+- Sınırlar: Gerçek Gemini/Render çağrısı, APK derlemesi, fiziksel Android/WebView ve cihaz üzerinde menü testi yapılmadı. Bu nedenle canlı model yanıtı ve cihaz davranışı doğrulanmış sayılmaz.
