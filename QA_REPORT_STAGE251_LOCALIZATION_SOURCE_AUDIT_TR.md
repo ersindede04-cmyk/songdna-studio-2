@@ -93,3 +93,14 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - 434 sayısı da bu testten türetilemiyor. Alanlar arası aynı metinlerin tekilleştirilmiş toplamı ancak gerçek katalog kaynak dosyası üzerinden hesaplanabilir.
 - Mevcut sağlam referans: 40 sahne / 222 kayıt / function 155 / placement 147 / caution 152. Önceki çeviri kaynağı eşleşme denetimi: 2 / 155, 2 / 147, 1 / 152. Bunlar çeviri tamlığına ilişkin eski kaynak denetimi sonuçlarıdır; ZIP Phase6 içeriği henüz yeniden açılıp doğrulanmadı.
 - Bu bulgu dokümantasyon/şema netleştirmesidir; runtime kaynak değişikliği veya yeni test çalıştırması değildir.
+
+
+## 2026-12-09 — Node.js ZIP güvenlik denetimi
+
+- Yeni doğrulayıcı: `scripts/verify-stage251-source-archive.js`.
+- Yeni test: `tests/test-stage251-source-archive-verifier.test.js`.
+- GitHub Actions run: `48384183110` — SUCCESS.
+- Sonuç: 6/6 Node.js test PASS. Testler geçerli ZIP/SHA, SHA uyuşmazlığı, üst dizin geçişi, mutlak yol, yinelenen üye ve sembolik bağlantı senaryolarını kapsar.
+- Denetleyici arşivi çıkarmadan SHA-256, ZIP üye güvenliği ve `unzip -t` ile CRC kontrolü yapar.
+- Workflow Python yerine Node.js 22 kullanır; bu denetim hattı için Python kotası gerekmez.
+- Kapsam sınırı: Sentetik test arşivleri doğrulandı. Library'deki gerçek Stage251 8.1.0/Phase6 ZIP'i bu run'da incelenmedi. Runtime kaynak testi, APK veya cihaz testi sonucu değildir.
