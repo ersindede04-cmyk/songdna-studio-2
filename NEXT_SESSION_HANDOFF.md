@@ -202,3 +202,11 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Stage198 backend ve /api/story-plan eski beşli döngü çelişkisi çözülmeden değiştirilmez/istemciye bağlanmaz.
 - Sonraki teknik iş: kaynak paketindeki story-diversity-engine.js ve prompt/lyrics üretim çağrı zincirini incele; test sözleşmesini güncel naturalCommand alanına uyarla; coherence seçiciyi küçük ve geri alınabilir değişiklikle uygula; ardından ilgili testleri çalıştır.
 - Bu kuralların tüm kabul testleri geçilmiş değildir; her biri PASS/FAIL/NOT TESTED/BLOCKED olarak kanıtlanmalıdır.
+
+
+## Şarkı sözü doğallık standardı: ek zorunlu okuma
+
+- `STAGE252_STORY_SYSTEM_RULES_TR.md` bölüm 9, Stage251 `backend/server.js` içindeki Stage159/160 kalite standardını korur.
+- Sözler basit/çocuksu dil, reklam jingle'ı, slogan, tekerleme, mekanik tekrar veya jenerik AI klişesi gibi duyulmamalı. Anlaşılır ama nüanslı, konuya özgü, doğal söylenebilir ve seçilen Music DNA ile uyumlu olmalı.
+- Nakarat akılda kalıcı olmalı ancak reklam sloganına dönüşmemeli. Kafiye anlamı, doğal dilbilgisini veya vurguyu bozmamalı.
+- Bunlar şu an bağlayıcı kalite kurallarıdır; runtime prompt'a aktarım ve otomatik kalite testleri sonraki geliştirme görevleridir. Uygulanmış/kanıtlanmış gibi raporlama.
