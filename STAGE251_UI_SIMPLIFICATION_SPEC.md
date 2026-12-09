@@ -81,3 +81,18 @@ Bu başlıklar kaynak denetiminde mevcut kontrollerin gerçek işlevleriyle eşl
 2026-12-09 denetiminde stage251-localization-audit ve stage250-yaml-manifest GitHub ağaçlarında runtime kaynakları ayrı dosyalar olarak bulunmadı. GitHub main dalında erişilebilir en yeni kaynak arşivi 8.0.9 / Stage250 ZIP'i; kullanıcıyla daha önce ilişkilendirilen 8.1.0 / versionCode 96 Phase 3 ZIP'i GitHub dalında bulunmuyor. Bu nedenle güncel 8.1.0 kaynak DOM'u görülmeden UI runtime yaması uygulanması güvenli değil.
 
 Bu belge bir uygulama veya test sonucu değildir. Kaynak kodu değişikliği, test, APK derlemesi ya da UI davranışının doğrulandığı iddiası içermez.
+
+## 2026-12-09 implementation update — first UI simplification slice
+
+**Status:** Implemented in the current 8.1.0 source archive and verified with targeted tests.
+
+- The long Music Identity / Styles area now uses three task-focused tabs: Basic Identity, Technique & Fusion, and Language, Tempo & Profile.
+- The Story / Creative Ideas area now uses three tabs: Theme & Topic, Mood & Narrative, and Additional Details.
+- Existing DOM controls are moved, not cloned or recreated. Existing IDs, names, values, and event handlers remain attached to the same elements.
+- The Stage250 accessible tab controller is reused, preserving tablist/tab/tabpanel semantics, selected state, and ArrowLeft/ArrowRight/Home/End keyboard navigation.
+- Eight visible/accessibility labels are localized in all 13 non-Turkish interface locales; Turkish source labels remain canonical.
+- Regression: tests/test-stage251-ui-simplification-tabs.js PASS. Seventeen targeted Stage251/Stage250/localization JS tests PASS; backend package check PASS; Stage251 release verifier PASS.
+- The updated source archive is stored in Library as MELODYDNA_8_1_0_STAGE251_UI_SIMPLIFICATION_TABS_SOURCE.zip (9,584,332 bytes; SHA-256 a1c94ebd0e201f87387add1a47083a45581e125297556a28c1bdb5a17b850a1b; 1,552 ZIP entries; CRC PASS).
+- No APK, physical device/WebView, or live Render/Gemini test was performed.
+
+Remaining: unify the approved single song-idea field without changing prompt semantics; continue the 14-locale screen-level audit; complete Ad-lib metadata and production-technique localization; verify the hamburger/accordion behavior in the current source; prepare a correct 8.1.0 CI path once the source archive is available in GitHub.
