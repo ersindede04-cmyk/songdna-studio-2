@@ -566,3 +566,21 @@ Kullanıcının açık talebiyle geliştirme ve test önceliği Python kotasına
 - Kaynak arşivi, kaynak dosyası veya APK gerçekten açılmadan/üretilmeden içeriği ya da sonucu doğrulanmış gibi gösterilmez.
 - Stage198 Render entegrasyonu ve çalışan özellikler korunur.
 - Bu yöntem kararı, önceki “Python/veri analizi erişimi gelince ilk iş ZIP'i aç” önceliğinin yerine geçer. İlk sonraki teknik adım, GitHub'daki mevcut kaynak ağacını ve workflow'ları inceleyerek Node.js/JDK/Gradle tabanlı gerçek kaynak test hattını kurmak; kaynak ZIP içeriğine erişim için Python dışı uygun yolu da bu hat içinde değerlendirmektir.
+ 
+
+## 2026-12-09 — Python bağımlılığını azaltma: Node.js ZIP denetimi
+
+- Stage251 kaynak arşivi doğrulayıcısının Node.js karşılığı eklendi: `scripts/verify-stage251-source-archive.js`.
+- Doğrulayıcı SHA-256, ZIP merkezi dizin girdileri, boş/NUL ad, ters eğik çizgi, mutlak/yol geçişi, Windows sürücü yolu, yinelenen üye, sembolik bağlantı, şifreli üye, dosya boyutu, toplam açılmış boyut ve sıkıştırma oranı kontrollerini yapar. CRC kontrolü sistem `unzip -t` aracıyla yapılır. Arşiv çıkarılmaz.
+- Node testleri eklendi: `tests/test-stage251-source-archive-verifier.test.js`. Test kapsamı 6 senaryo: geçerli arşiv + SHA, hatalı SHA, üst dizin geçişi, mutlak yol, yinelenen üye ve sembolik bağlantı.
+- `.github/workflows/stage251-source-audit.yml` Python 3.11 tabanlı sentetik testten Node.js 22 tabanlı test hattına geçirildi. Bu workflow artık Python kurulumu/çalıştırması gerektirmiyor.
+- İlk CI denemesinde ZIP yazma kütüphanesi güvenli olmayan dosya adlarını fixture aşamasında reddetti; testler, yol güvenlik politikasını doğrudan denetleyecek şekilde düzeltildi.
+- GitHub Actions run `48384183110`, commit `31d658b87c097bd3e2149bb7faa496b19547336b`: **SUCCESS**, 6/6 Node.js testi PASS. Node v22.23.5 ve UnZip 6.00 kullanıldı.
+- Doğrulama sınırı: Bu run sentetik ZIP örneklerini test etti; Library'deki gerçek 8.1.0 Stage251/Phase6 ZIP'lerini açmadı veya doğrulamadı. Gerçek kaynak arşivi henüz GitHub Actions iş akışına girdi olarak bağlanmış değil.
+- Yeni dosya commit'leri: doğrulayıcı `49c2b9ab08e1b99d5f05ff9d2804a16155503cea`; testler `f209519949f6f5ee3d51175c29d2a28696f614b7`; workflow `6b2d8d18742b8b7978a06c516e5ea6d5b16de8bb`; test düzeltmesi `31d658b87c097bd3e2149bb7faa496b19547336b`; son workflow raporlama düzenlemesi `e98c25bd7599bb002d16a71f3c3a7b7301a9c99e`.
+- Bu iş yalnızca test/altyapı geliştirmesidir; uygulama runtime kodu, APK veya Stage198 Render değişikliği değildir.
+
+### Sonraki teknik öncelik
+1. Mevcut `build-stage251.yml` içindeki Python tabanlı arşiv çıkarma/overlay/release verifier adımlarını Node.js + sistem ZIP araçlarına taşımak; bu eski hattın 8.0.9/versionCode 95 olduğunu açıkça korumak ve 8.1.0/96 diye sunmamak.
+2. 8.1.0 Stage251 ve Ad-lib Phase6 Library arşivlerinin gerçek baytlarına erişebilecek güvenli, ücretsiz bir kaynak akışı kurmak; arşivler doğrulanmadan runtime koduna tahmini yama uygulamamak.
+3. Gerçek 8.1.0 kaynak GitHub Actions'a alındığında mevcut JS regresyonlarını o kaynak üzerinde çalıştırmak; Node ile katalog/locale/kopya kontrollerini eklemek.
