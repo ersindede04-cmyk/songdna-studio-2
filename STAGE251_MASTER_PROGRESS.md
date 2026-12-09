@@ -314,3 +314,16 @@ Kullanıcının açık talebiyle `ERSIN_KALITE_VE_CALISMA_STANDARDI.md` dosyası
 - Bu işlem dokümantasyon değişikliğidir; runtime kaynak kodu veya uygulama davranışı değiştirilmedi. Test/derleme çalıştırılmadı.
 
 Standart dosyası commit: 3ef798411f66e5a238b9614ae93a3dc8bdf421b3
+
+
+## 2026-12-09 — ERSİN standardı kapsamında UI sadeleştirme çalışması
+
+- Kullanıcı, üretim arayüzündeki uzun dikey kaydırmayı azaltma, daha uzun alanları görev odaklı sekmelere ayırma, arayüzü sadeleştirme ve verimliliği artırma çalışmalarının sürdürülmesini istedi.
+- GitHub'daki stage251-localization-audit ve stage250-yaml-manifest ağaçları yeniden incelendi. İki dalda da runtime kaynak dosyaları ayrı dosyalar olarak bulunmuyor; kaynak kodu ZIP arşivlerinde tutuluyor.
+- GitHub main dalında bulunan en yeni uygulama kaynak arşivi Stage250 / 8.0.9. Kullanıcının daha önce belirttiği 8.1.0 / versionCode 96 Phase 3 kaynak ZIP'i bu GitHub deposu ağacında bulunmuyor. Bu nedenle güncel 8.1.0 DOM ve JS bağlantıları doğrulanamıyor.
+- Stage250 manifestindeki mevcut sekmeli çalışma alanları doğrulandı: Geleneksel Üretim (Bölge & Gelenek / Enstrümanlar / Vokal & Yerel İfade), Vokal DNA (Ana Vokal / Ad-lib Kataloğu / Kişisel İmza), Intro DNA (Intro Kimliği / Bölge & Vokal / Süre & Koruma). Bu mevcut yapı korunacak; aynı içerik yeni sekmelerle tekrar edilmeyecek.
+- STAGE251_UI_SIMPLIFICATION_SPEC.md oluşturuldu. Bu dosya; bilgi mimarisi, sekme/akordeon ilkeleri, form değerlerinin korunması, erişilebilirlik, mobil/tablet davranışı, 14 dil, test senaryoları ve güvenli uygulama sırasını tanımlar.
+- UI tasarım kriterleri ve kaynak erişim engeli kaydedildi. Runtime kodu değiştirilmedi; test veya derleme çalıştırılmadı. Bu nedenle arayüz sadeleştirmesi uygulanmış sayılmaz.
+- Bir sonraki güvenli adım: 8.1.0 / versionCode 96 kaynak dosyalarının GitHub'da doğrulanmış bir branch/tag/artefakt olarak bulunup bulunmadığını araştırmak. Bulunamazsa mevcut 8.1.0 kaynak paketini kullanıcıya tekrar yükletmeden GitHub'a erişilebilir kılmanın desteklenen yolu belirlenmeli. Kaynak görülmeden UI koduna tahmini yama yapılmayacak.
+
+UI uygulama kabul kriterleri: STAGE251_UI_SIMPLIFICATION_SPEC.md.
