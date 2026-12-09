@@ -25,7 +25,11 @@
     "Stage252: prevent default childish simplification, advertising jingle, slogan, nursery-rhyme, mechanical repetition and forced-rhyme effects unless explicitly requested for that song.",
     "Stage252: preserve nuanced native-language writing, story-specific hook, section progression, singability and Music DNA identity.",
     "Stage252: repair the stale Stage233 test against the canonical naturalCommand field and current successful-delivery gate.",
-    "Stage252: synchronize active root/www/Android assets/Android assets-runtime copies; historical checkpoints remain unchanged."
+    "Stage252: synchronize active root/www/Android assets/Android assets-runtime copies; historical checkpoints remain unchanged.",
+    "Stage252 Phase 2: add deterministic semantic/causal coherence scoring across role, setting, inciting event, conflict, turning point and ending.",
+    "Stage252 Phase 2: evaluate 96 candidate seeds and select the strongest coherent candidate while retaining existing eight-success component cooldown and signature anti-repeat behavior.",
+    "Stage252 Phase 2: add explicit causal-chain constraints to the generated story brief and expose coherenceScore for QA.",
+    "Stage252 Phase 2: synchronize five active story-diversity-engine.js runtime mirrors and add synthetic coherence regression coverage."
   ],
   "preserved": [
     "Stage198 Render backend, API/auth, Render configuration, APP_ACCESS_TOKEN and single GEMINI_API_KEY unchanged.",
@@ -40,7 +44,14 @@
     "apk": "NOT_TESTED",
     "physical_device": "NOT_TESTED",
     "webview": "NOT_TESTED",
-    "live_render_gemini": "NOT_TESTED"
+    "live_render_gemini": "NOT_TESTED",
+    "phase_2_story_regressions": "10/10 PASS",
+    "phase_2_javascript_syntax": "5/5 PASS",
+    "phase_2_runtime_mirrors": "5/5 PASS",
+    "phase_2_story_coherence": "PASS",
+    "paired_32_slot_cycle": "PASS",
+    "eight_success_component_cooldown": "PASS",
+    "generate_without_remember_does_not_advance_memory": "PASS"
   },
   "release_status": {
     "package": "SOURCE_ONLY",
@@ -48,9 +59,12 @@
     "live_deployment": false
   },
   "source_package": {
-    "filename": "MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip",
-    "size_bytes": 10415127,
-    "sha256": "a25a631f6bf0e03daf5e71845afac47ea969ea07588035a3fb94ca3e5718e202"
+    "filename": "MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip",
+    "size_bytes": 10172141,
+    "zip_entries": 1522,
+    "crc": "PASS",
+    "sha256": "dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7",
+    "status": "SOURCE_ONLY"
   },
-  "phase_label": "story_production_phase_1"
+  "phase_label": "story_production_phase_2"
 }
