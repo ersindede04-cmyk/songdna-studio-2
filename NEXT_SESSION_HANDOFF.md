@@ -84,3 +84,12 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Sonraki ilk iş: erişim yeniden kullanılabilir olduğunda Faz 6 ZIP'i doğrulayıcıyla salt-okunur kontrol et, sonra iç manifest/QA/master kayıtlarını incele. Önceki fazları yeniden yapma.
 
 - Bağımsız doğrulayıcı CI: `.github/workflows/stage251-source-audit.yml`; sentetik arşiv testlerini Python 3.11 ile çalıştırır, Android APK iş akışından ayrıdır.
+
+
+## 2026-12-09 — Son oturum devir notu
+
+- Son doğrulanmış başlangıç HEAD: `04cecb13a2e1616d36c50d3dfdb5053e59041c2f`; bu devir kaydı ayrı commit ile güncellenecek.
+- Arşiv doğrulayıcı ve sentetik testler GitHub Actions run `48373239918` ile PASS. Python 3.11 compile ve 6 test başarılı. En son commit'e ait run `48373305541` son kontrolde sürüyordu.
+- Bu CI gerçek Library ZIP'lerini kullanmıyor. Faz 6 ZIP'i açılmadı, SHA/CRC hesaplanmadı. İlk sonraki iş, veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6'yı salt-okunur doğrulayıcıyla denetlemek.
+- 8.0.9 / versionCode 95 APK run #11 başarılı; 8.1.0 / 96 build kanıtı değildir.
+- Stage198 Render, API/auth, tek GEMINI_API_KEY, Android applicationId ve üretim motorları değiştirilmedi.

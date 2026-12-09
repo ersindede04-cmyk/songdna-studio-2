@@ -54,3 +54,10 @@ Başlangıç HEAD: `d67433bef578c64a1480062f67223813f570ac82`
 - GitHub Actions run #11 başarılı: 8.0.9 / versionCode 95; artifact 4,695,110 bayt. 8.1.0 build kanıtı değildir.
 
 - Arşiv doğrulayıcı sentetik testleri için bağımsız GitHub Actions workflow eklendi: `.github/workflows/stage251-source-audit.yml`. Kaynak arşivlerini indirmez/açmaz ve Android build tetiklemez.
+
+
+## Bağımsız doğrulayıcı CI sonucu
+
+- GitHub Actions run `48373239918`: PASS; Python 3.11 compile ve altı sentetik ZIP güvenlik testi başarılı.
+- Run `48373305541` son kontrolde in_progress idi.
+- Bu workflow gerçek Library arşivlerini indirmez veya açmaz; yalnızca sentetik test arşivlerini kullanır.

@@ -472,3 +472,11 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - Runtime kaynakları GitHub dalına henüz bağlanmadı; kaynak ZIP'leri bu oturumda açılmadı.
 
 - Bağımsız CI eklendi: `.github/workflows/stage251-source-audit.yml`; yalnızca doğrulayıcı ve sentetik test değişikliklerinde Python 3.11 compile + unittest çalıştırır, Android build tetiklemez.
+
+
+## 2026-12-09 — Bağımsız arşiv doğrulayıcı CI sonucu
+
+- Doğrulayıcı ve sentetik testler GitHub Actions'ta da çalıştırıldı: run `48373239918` PASS (Python 3.11 compile + 6 sentetik test).
+- Aynı iş akışının en son commit için ikinci çalışması: run `48373305541`; son kontrol sırasında in_progress. İlk PASS sonucu kod ve test dosyalarının aynı olduğu `fc5c046` commit'inde doğrulandı.
+- Bu CI yalnızca sentetik ZIP örneklerini kullanır; Library'deki gerçek Stage251 arşivlerini indirmez, açmaz veya doğrulamaz.
+- Son kaynak/araç commit'i: `04cecb13a2e1616d36c50d3dfdb5053e59041c2f`.

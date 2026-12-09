@@ -60,3 +60,10 @@ Stage198 Render backend/API/render.yaml, tek `GEMINI_API_KEY` sözleşmesi, üre
 - Faz 6 ZIP'i Library'de 10,141,767 bayt olarak listeleniyor; ayrı SHA sidecar yok. Bu oturumda arşiv açılmadı veya hash hesaplanmadı.
 
 - Arşiv doğrulayıcı için bağımsız Python 3.11 CI workflow'u eklendi; Android build'den ayrıdır.
+
+
+## Bağımsız arşiv doğrulayıcı CI
+
+- GitHub Actions run `48373239918`: PASS — Python 3.11 compile + 6 sentetik ZIP testi.
+- Run `48373305541` son kontrolde devam ediyordu.
+- Gerçek Stage251 ZIP bütünlük kontrolü henüz yapılmadı.
