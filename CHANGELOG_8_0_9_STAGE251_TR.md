@@ -9,7 +9,7 @@
 ## Stage251 düzeltmesi
 - Hakkında alanındaki eski 8.0.2 · Aşama 243 metni kaldırıldı.
 - Türkçe arayüz: 8.0.9 · Aşama 251. İngilizce arayüz: 8.0.9 · Stage 251.
-- Belge başlığı, footer ve Hakkında sürüm satırı aynı kimliği kullanır.
+- Belge başlığı, footer ve Hakkında sürüm satırı aynı kimliği kullanır; sürüm etiketleri genel çeviri gözlemcisinden hariç tutulur.
 - Android kimliği: com.songdna.studio / versionCode 95 / versionName 8.0.9.
 - Dört aktif HTML ve dört localization runtime kopyası eşitlendi.
 - Stage198 Render arşivi, backend, render.yaml, API/auth sözleşmesi, ortam değişkenleri ve tek GEMINI_API_KEY değiştirilmedi.
