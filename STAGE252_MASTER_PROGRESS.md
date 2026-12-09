@@ -277,3 +277,20 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 
 ### Sonraki ilk teknik görev
 `story-diversity-engine.js` içinde otomatik seed karakter/mekân/olay/çatışma/dönüm noktası/final bileşenlerinin nedensel-anlamsal uyumunu küçük ve geri alınabilir bir seçiciyle artır. 32-slot kategori/aşk döngüsünü, 8 başarılı üretimlik cooldown'u ve başarısız üretimde sayaç/bellek sabitliği değiştirme. Önce yeni sentetik coherence testlerini ekle; sonra mevcut story regresyonlarını çalıştır.
+
+
+## 2026-12-10 — Hikâye-Üretim Faz 2 tamamlandı
+
+- `story-diversity-engine.js` içine deterministik `scoreCoherence(seed)` eklendi. Rol, mekân, olay, çatışma, dönüm noktası ve final için alan odaklı anlamsal etiketler ile altı ağırlıklı ilişki değerlendirilir.
+- Otomatik seed seçimi, mevcut cooldown filtrelerini koruyarak 96 aday üretir ve en yüksek nedensel/anlamsal puanı seçer. `coherenceScore` seed'e eklenir.
+- Story brief'e nedensel zincir kuralı eklendi: karakter-mekân uyumu, olayın mekândan doğal doğması, çatışmanın olaydan çıkması, dönüm noktasının çatışmayı değiştirmesi ve finalin dönüm noktasını izlemesi.
+- Root, www, Android assets, Android assets/www ve Android assets-runtime/www engine kopyaları byte-byte eşitlendi.
+- Yeni sentetik coherence regresyonu önce eski engine üzerinde RED verdi; uygulamadan sonra PASS.
+- Hedefli hikâye regresyonları 10/10 PASS; JS syntax 5/5 PASS; aktif runtime mirror 5/5 PASS.
+- 32-slot 16 kategori→aşk eşleşmesi PASS; 8 başarılı üretim cooldown PASS; `generate()` çağrısının tek başına sayaç/hafıza ilerletmemesi PASS.
+- Kaynak paketi: `MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip`; 10,172,141 bayt; 1,522 girdi; CRC PASS; SHA-256 `dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7`.
+- APK, fiziksel cihaz, gerçek WebView ve canlı Render/Gemini testleri NOT TESTED. Gradle versionName 8.1.0 / versionCode 96 nedeniyle APK BLOCKED_PENDING_VERSION_CODE_VERIFICATION.
+- Stage198 Render/backend/API/auth/APP_ACCESS_TOKEN/tek GEMINI_API_KEY ve applicationId değişmedi.
+
+### Sonraki ilk görev
+Onaylı hikâye planı ile Lyrics çıktısı arasındaki sadakat denetimini incele. Önce planın ana olay, karakter rolleri, çatışma, dönüm noktası ve finalinin sözlerde korunup korunmadığını doğrulayan sentetik testler yaz. Ardından yalnızca anlamı bozan sapmalar için sınırlı onarım davranışını test et; kullanıcı hikâyesini, özel isimleri ve olay sırasını yeniden yazma. Başarılı/başarısız teslimat sayaçlarını değiştirme.
