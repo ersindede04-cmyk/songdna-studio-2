@@ -190,3 +190,15 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Stage198 /api/story-plan backend talimatında eski beşli döngü içeriyor; Stage198 değiştirilmeyecek ve 32-slot frontend döngüsüne bağlanmayacak.
 - Sonraki ilk görev: test düzeltmesini kaynak paketine al; sonra story-diversity-engine.js için küçük coherence seçiciyi geliştir, mevcut ve yeni testleri çalıştır. Stage198 Render, API/auth, tek GEMINI_API_KEY, çalışan üretim özellikleri ve Styles/Lyrics sözleşmesini koru.
 - Dil/yerelleştirme işleri beklemede: 69/470 metadata ifadesi tamam, 401 açık. Şimdilik çeviri başlatma.
+
+
+## 2026-12-09 — Hikâye sistemi kuralları ve sonraki görev
+
+- Bağlayıcı kurallar: `STAGE252_STORY_SYSTEM_RULES_TR.md` dosyasını oturum başında oku.
+- Öncelik kullanıcı hikâyesindedir; otomatik 32-slot plan yalnızca kullanıcı hikâyesi alanı boşsa devreye girer.
+- 32-slot kategori/aşk döngüsü ve 8 başarılı üretimlik cooldown korunur. Başarısız/iptal/teslim edilemeyen üretim sayaçları veya Original Story Memory'yi ilerletmez.
+- Otomatik plan karakter, mekân, başlatıcı olay, çatışma, dönüm noktası ve final arasında nedensel tutarlılık kurmalıdır.
+- Lyrics, onaylı planın ana olaylarına ve sonucuna sadık olmalı; üretim sonrası sadakat kontrolü ve sınırlı onarım test edilmelidir.
+- Stage198 backend ve /api/story-plan eski beşli döngü çelişkisi çözülmeden değiştirilmez/istemciye bağlanmaz.
+- Sonraki teknik iş: kaynak paketindeki story-diversity-engine.js ve prompt/lyrics üretim çağrı zincirini incele; test sözleşmesini güncel naturalCommand alanına uyarla; coherence seçiciyi küçük ve geri alınabilir değişiklikle uygula; ardından ilgili testleri çalıştır.
+- Bu kuralların tüm kabul testleri geçilmiş değildir; her biri PASS/FAIL/NOT TESTED/BLOCKED olarak kanıtlanmalıdır.
