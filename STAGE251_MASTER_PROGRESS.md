@@ -437,3 +437,14 @@ Kullanıcının açık talimatıyla her faz ve her oturum kesintisi için yenide
 3. 155 function, 147 placement, 152 caution envanterini ve 222 kayıt / 40 sahne kimliğini koruyan hedefli regresyonları çalıştır.
 4. Aktif runtime kopyalarını, 14 arayüz dilini, tablet düzenini ve Stage198 Render pinlerini doğrula.
 5. Fazı tamamlandığında kaynak paketi, QA, manifest, changelog, ana kayıt ve devir dosyasını tek bir faz commit'iyle GitHub'a kaydet; dal başını doğrula.
+
+
+## 2026-12-09 — Arayüz işleri için önceliklendirilmiş çalışma kuyruğu
+
+Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlanabilen UI planlama ve kayıt işleri öne alındı. Ayrıntılı kuyruk `STAGE251_UI_NEXT_WORK_QUEUE.md` dosyasına eklendi.
+
+- UI tarafında daha önce uygulandığı raporlanan işler tekrar edilmeyecek: Müzik Kimliği ve Hikâye sekmeleri, tek Şarkı fikri alanı, tablet CSS düzeni ve headless viewport kontrolleri.
+- Sıradaki ilk iş UI kaynak arşivinin bütünlük ve içerik doğrulaması; ardından kaynak kopyaları ve mevcut UI regresyonlarının doğrulanması.
+- Sonraki sıralama: tablet/WebView doğrulaması; sekme erişilebilirliği ve form sürekliliği; 14 dil ekran seviyesi denetimi; uzun form bilgi mimarisi incelemesi; görsel tutarlılık ve son regresyon.
+- Library kaydında bulunan UI kaynak arşivi: `MELODYDNA_8_1_0_STAGE251_UI_SIMPLIFICATION_TABS_SOURCE.zip`, 9,584,332 bayt, SHA-256 `a1c94ebd0e201f87387add1a47083a45581e125297556a28c1bdb5a17b850a1b`. Bu hash bu oturumda yeniden hesaplanmadı.
+- Bu oturumda runtime kodu değiştirilmedi; yeni test çalıştırılmadı. Bu kayıt planlama ve oturum devamlılığı içindir, tamamlanmış UI fazı değildir.
