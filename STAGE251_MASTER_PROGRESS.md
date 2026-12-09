@@ -350,3 +350,13 @@ UI uygulama kabul kriterleri: STAGE251_UI_SIMPLIFICATION_SPEC.md.
 5. 31 üretim tekniği etiketinin 14 locale doğal karşılık denetimi.
 6. Doğrulanmış önceki kaynak bulunana kadar Extended African Dance Türkçe karşılığı belirsiz kalır.
 7. 8.1.0 kaynak arşivi GitHub'a erişilebilir hale getirildikten sonra doğru kapsamlı CI/Android APK derlemesi; ardından fiziksel cihaz/WebView testi.
+
+
+## 2026-12-09 — Tablet arayüzü açık iş kapsamına eklendi
+
+- Kullanıcı, Stage251 arayüz sadeleştirmesi kapsamında tablet görünümünün de özellikle ele alınmasını istedi.
+- `STAGE251_UI_SIMPLIFICATION_SPEC.md` dosyasına ayrı tablet QA matrisi eklendi: 7–8 inç ve 10–11 inç dikey görünümler, 10–11 inç yatay görünüm, ara breakpoint geçişleri, uzun yerelleştirilmiş metinler, iki/tek sütun dengesi, sekme erişimi, dokunma/klavye odağı, ekran döndürmede form durumu ve sabit üretim eylemi.
+- Tablet kabul kriterleri ve fiziksel cihaz/WebView kanıtı olmadan PASS raporlanmaması şartı kaydedildi.
+- Spec commit: `cccd71bcabc493a258d608ebc776358bf7083042`.
+- **Durum: KAPSAM TANIMLANDI, RUNTIME UYGULAMASI AÇIK.** Bu dokümantasyon commit'i tablet arayüzünün düzeltildiği veya cihazda test edildiği anlamına gelmez.
+- Sonraki runtime aşamasında tablet portre/yatay düzeni, breakpoint davranışı ve 14 dilde metin taşması; telefon ve masaüstü regresyonlarıyla birlikte doğrulanacak.
