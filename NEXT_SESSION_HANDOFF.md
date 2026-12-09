@@ -165,3 +165,15 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - `MELODYDNA_8_1_0_STAGE252_USER_TEST_SOURCE.zip`
 - 15 senaryolu kılavuz: `STAGE252_USER_TEST_GUIDE_TR.md`
 - Test sonuçları henüz alınmadı; kullanıcı testi yapılmadan işlevsel PASS iddiası oluşturma.
+
+
+## 2026-12-09 — Güncel devir: hikâye sistemi öncelikli
+
+- Kullanıcı kararı: önce uygulamanın çalışan iskeleti ve hikâye/üretim akışı tam anlamıyla kullanılabilir hale getirilecek. Dil güncellemeleri bu aşamadan sonra yapılacak.
+- Stage252 sürüm kimliği: **8.1.1**. Stage251: 8.1.0. Android versionCode, gerçek Gradle kaynağı incelenmeden varsayılmayacak.
+- Ad-lib metadata çevirisi 69/470'te duruyor; 401 açık. Yeni çeviri veya yerelleştirme işi başlatma.
+- Öncelikli inceleme: kullanıcı hikâyesi -> Story DNA -> Story Diversity -> Original Story Memory -> Gemini prompt assembly -> Styles/Lyrics çıktısı. Olay örgüsü, karakter devamlılığı, özgünlük/tekrar ve sözlere aktarım testleri oluştur.
+- Stage198 Render, API/auth, tek GEMINI_API_KEY, mevcut çalışan üretim özellikleri, Music DNA katalogları ve Styles/Lyrics sözleşmesi korunacak. Canlı dağıtım yok.
+- stage252-development dal HEAD'i dokümantasyon güncellemesinden önce 28ec00faf20b11d8fc5150e6e2f0c9f3e68562ef idi; ana kayıt dosyası yeni bir dokümantasyon commit'iyle güncellendi.
+- Dal ağacında runtime app.js, index.html ve hikâye motorları bulunmuyor. Bu nedenle henüz runtime kodu değiştirilmedi. Sonraki ilk görev, Library'deki gerçek Stage251 birleşik kaynak ZIP'ini bulup Node.js ile doğrulamak ve hikâye/üretim veri akışını kaynak üzerinden çıkarmaktır.
+- Bu oturumda runtime test, APK, cihaz testi veya Render/Gemini çağrısı yapılmadı. Dokümantasyon güncellemesi ürün kodu değişikliği olarak raporlanmamalı.
