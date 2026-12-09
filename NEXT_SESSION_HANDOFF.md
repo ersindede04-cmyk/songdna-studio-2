@@ -136,3 +136,14 @@ Her faz ayrı commit; her oturum sonunda bu dosya güncel. Commit SHA ve dal ba�
 - Kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE1_SOURCE.zip`; SHA-256 `3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546`; CRC PASS.
 - APK/cihaz/WebView/canlı Render-Gemini testleri yapılmadı.
 - Sonraki ilk görev: kalan metadata ifadelerini katalog frekansına göre sırala; Faz 1–6 seçilmiş çevirilerini hariç tut; kültürel/yerel terimlerde tahminî çeviri yapma.
+
+
+## 2026-12-09 — Stage252 Faz 2 oturum devri
+
+- Son tamamlanan fazlar: Ad-lib metadata Faz 1 ve Faz 2.
+- 470 benzersiz metadata ifadesinin 69'u 13 hedef locale için çevrildi; 401 ifade açık.
+- Faz 2 runtime SHA-256: `795b600b74e402caa2d42369fdd4895f568da937d55c2789588cb23fa4489fc1`.
+- 15 işlevsel regresyon dosyası PASS; Node.js verifier alt testleri 2/2 PASS; beş syntax kontrolü PASS; release verifier PASS.
+- Kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE2_SOURCE.zip`; SHA-256 `589f608fa8149a0f1de7c3ddb05fa00505999f96a804cb2f74e4652f07f2ecf7`; ZIP CRC PASS.
+- APK/cihaz/WebView/canlı Render-Gemini testleri yapılmadı.
+- Sonraki ilk görev: kalan 401 metadata ifadesini frekans ve kültürel risk sırasıyla sırala; 69 tamamlanmış ifadeyi dışarıda tut.

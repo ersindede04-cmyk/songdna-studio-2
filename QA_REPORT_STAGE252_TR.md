@@ -25,3 +25,21 @@ Boyut: 10,365,724 bayt; ZIP girdisi: 1,567; CRC: PASS.
 SHA-256: `3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546`.
 
 Çeviriler teknik bağlam gözetilerek hazırlanmıştır; 13 hedef dil için yerel müzik uzmanı onayı iddia edilmez. 410 benzersiz metadata ifadesi hâlâ açık.
+
+
+## Faz 2 ek doğrulaması
+
+| Kontrol | Sonuç |
+|---|---|
+| Faz 2 yeni çeviri | PASS: 9 yeni ifade × 13 locale |
+| Toplam seçilmiş metadata kapsamı | PASS: 69/470 (%14,7); 401 açık |
+| 15 işlevsel regresyon dosyası | PASS |
+| Node.js verifier alt testleri | PASS: 2/2 |
+| Beş JavaScript syntax kontrolü | PASS |
+| Node.js release/source integrity verifier | PASS |
+| Stage198 Render hashleri/ZIP CRC ve tek Gemini anahtarı | PASS |
+| APK, cihaz/WebView ve canlı servis | NOT TESTED |
+
+Faz 2 runtime SHA-256: `795b600b74e402caa2d42369fdd4895f568da937d55c2789588cb23fa4489fc1`.
+
+Kaynak paketi SHA-256: `589f608fa8149a0f1de7c3ddb05fa00505999f96a804cb2f74e4652f07f2ecf7`.

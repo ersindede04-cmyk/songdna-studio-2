@@ -162,3 +162,16 @@ Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ve birleşik fiki
 - Stage252 kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE1_SOURCE.zip`, 10,365,724 bayt, 1,567 ZIP girdisi, CRC PASS, SHA-256 `3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546`.
 - APK, fiziksel cihaz/WebView/tablet ve canlı Render/Gemini testleri NOT TESTED.
 - Sonraki iş: kalan 410 metadata ifadesini frekans ve kültürel risk sırasıyla dilimlemek; ardından 14 dil ekran seviyesi denetimi ve 31 üretim tekniği kalite kontrolü.
+
+
+## 2026-12-09 — Stage252 Faz 2 tamamlandı: Ad-lib metadata
+
+- Faz 1'de eklenen 9 ifade korunarak her alana 3 yeni yüksek frekanslı ifade eklendi; Faz 2 toplam 9 yeni ifade içerir.
+- Placement: `Melodik nakarat cevabı veya outro`, `Kıta arası veya geçiş`, `Senkoplu geçiş veya ölçü sonu`.
+- Delivery: `Kısa hece dizisi; davulla yarışmadan`, `Söylenebilir, melodik ve kısa`, `Üç kısa ve eşit vokal vuruşu`.
+- Caution: `Kullanıcı seçimi; ölçülü kullan`, `Dilsel ünlem anlamı yükleme; seçilen kalıp olarak kullan`, `Gereksiz uzun vokal doldurması yapma`.
+- Her alan 23, toplam seçilmiş kapsam 69/470 (%14,7); 401 ifade açık.
+- Runtime SHA-256: `795b600b74e402caa2d42369fdd4895f568da937d55c2789588cb23fa4489fc1`.
+- 15 işlevsel regresyon dosyası PASS; Node.js verifier alt testleri 2/2 PASS; beş syntax kontrolü PASS; release/source verifier PASS.
+- Stage198 Render ve tek Gemini anahtarı korundu. APK, fiziksel cihaz/WebView/tablet ve canlı Render/Gemini testleri NOT TESTED.
+- Kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE2_SOURCE.zip`, 10,380,589 bayt, 1,568 ZIP girdisi, CRC PASS, SHA-256 `589f608fa8149a0f1de7c3ddb05fa00505999f96a804cb2f74e4652f07f2ecf7`.
