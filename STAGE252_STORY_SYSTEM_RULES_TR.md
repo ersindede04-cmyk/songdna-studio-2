@@ -132,3 +132,12 @@ Bu bölüm Stage252 (8.1.1) ile başlar ve Stage253, Stage254 ve sonraki bütün
 - Kullanıcının belirli bir isteği (ör. bilerek çocuk şarkısı veya reklam jingle'ı yazdırması) yalnızca o üretim için açık istisnadır; kalıcı proje standardını değiştirmez. Kullanıcının hikâyesi, konusu, özel ifadeleri ve diğer açık yaratıcı tercihleri korunur.
 
 **Sürüm geçişi şartı:** Her Stage252+ sürümünde değişiklik yapan kişi bu kuralları okuduğunu, koruduğunu ve ilgili runtime prompt/test kapsamını kontrol ettiğini master progress ve handoff dosyasında belirtmelidir. Kuralları etkileyen bir değişiklik ancak kullanıcının açık kararıyla ve kapsamı belgelenerek yapılabilir.
+
+
+## 11. Runtime uygulama ve doğrulama kaydı — 2026-12-09
+
+- Kalıcı Stage159/160 kalite kuralları artık gerçek client-side `makeLyricsPrompt` üretim prompt'una uygulanıyor; yalnızca dokümantasyon notu değil.
+- Prompt, varsayılan üretimde basit/çocuksu dil, reklam jingle'ı, marka sloganı, tekerleme, çocuk şarkısı, mekanik tekrar, jenerik klişe ve zoraki kafiyeyi açıkça engeller. Kullanıcı yalnızca ilgili üretim için açıkça bu üslubu isterse istisna uygulanır.
+- Nüanslı ve konuya özgü kelime seçimi, seçilen dilin doğal sözdizimi, söylenebilirlik, bölüm bazlı anlatı ilerlemesi, anlamlı hook ve Music DNA sadakati zorunludur.
+- Stage233 regresyon testi bu kuralları prompt çıktısında doğrular. Hedefli regresyonlar 15/15 PASS; JS syntax 8/8 PASS.
+- APK, fiziksel cihaz, WebView ve canlı Gemini/Render testleri bu kayıtta NOT TESTED olarak kalır.
