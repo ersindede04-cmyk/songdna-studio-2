@@ -353,3 +353,14 @@ Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından y
 - Canlı Render/Gemini çağrısı, environment secret görüntüleme/değiştirme veya deploy yapılmadı.
 - Ayrıntılı rapor: `STAGE252_RENDER_REBUILD_AUDIT_TR.md`.
 - Sonraki ilk görev: Render bağlantısı ile deploy commit, Root Directory, Build/Start komutları, runtime/deploy logları ve env değişken adlarının/varlık durumunun salt-okunur denetimi. Ardından ilk gerçek hata koduna göre düzeltme planı. Eski servis silinmeyecek.
+
+## Render / Gemini — 2026-12-10 yeni teşhis bulgusu
+
+- Kullanıcının Render `GEMINI_MODELS` değeri: `gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite`.
+- `backend/server.js` model allowlist'i yalnızca `gemini-3.1-flash-lite`, `gemini-3.6-flash`, `gemini-3.8-flash` içeriyor; yapılandırılmış listedeki iki 3.5 modeli sessizce filtreleniyor.
+- İzole Node.js testi, mevcut filtreyle kabul edilen tek modelin `gemini-3.1-flash-lite` olduğunu doğruladı (PASS).
+- Google resmi model kataloğu her iki 3.5 Flash kimliğini de Gemini Developer API kararlı model adı olarak listeliyor.
+- Bu, Render logundaki 3.1 yoğunluk hatasıyla tutarlı güçlü bir kod kusurudur; canlı dağıtımın aynı kaynak blob'unu çalıştırdığı ve fallback döngüsünün davranışı henüz doğrulanmadı.
+- Render ortamı, API anahtarı, backend kaynak kodu ve dağıtım değiştirilmedi. Canlı Gemini/Render çağrısı yapılmadı.
+- Sonraki iş: model allowlist/fallback davranışını izole testlerle doğrulamak; ardından kullanıcı onayıyla Stage198 uyumlu düzeltmeyi kontrollü dağıtmak.
+- Ayrıntılı kanıt: `STAGE252_RENDER_REBUILD_AUDIT_TR.md`.
