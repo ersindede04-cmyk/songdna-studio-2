@@ -551,3 +551,9 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - Güncellenen QA raporu: `QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md`. Backend README de güncellendi.
 - **Canlı durum:** Render `melodidna-parallel-api` autoDeploy=off; halen önceki deploy commit'i `1492fe5139743a3e06ac0a47e1ea4752d17e74c0` üzerinde. Yeni prompt commit'leri Render'a dağıtılmadı. Gerçek Gemini üretim kalitesi ve canlı audit henüz test edilmedi. ERSİN 9.2 gereği canlı Gemini çağrısı / deploy için ayrı açık kullanıcı onayı gerekir; eski `songdna-ai-api` hizmetine dokunulmadı.
 - Sıradaki en yüksek öncelik: Stage252 istemciye uyumlu sabit bir Türkçe canlı değerlendirme seti ile yeni promptları mevcut baseline'a karşı ölçmek; kullanıcı onayı sonrası paralel Render üzerinde sınırlı gerçek Gemini üretim ve audit testi yapmak; örnekleri hikâye nedenselliği, anlatıcı/karakter tutarlılığı, özgünlük, doğal Türkçe, yetişkin anlatım, jingle/çocuk şarkısı riski, söylenebilirlik ve ana DNA uyumuna göre ayrı puanlamak. Kalite sorunları görülürse prompt ve denetim kuralları tekrar iyileştirilecek. UI/çeviri işleri bu kapı geçilene kadar bekleyecek.
+
+### Gerçek üretim karşılaştırması için sabit test seti
+
+- `STAGE253_TURKISH_LIVE_QUALITY_EVAL_SET.md` eklendi. Beş farklı anlatı ve Music DNA bağlamı için aynı istemle tekrarlanabilir kalite karşılaştırması, bağımsız puanlama ölçütleri ve düzeltme kararları tanımlandı.
+- Test seti; ilişki kararı, başarı/kıskançlık çatışması, sorumluluk ve güven, sessiz dayanışma, geçmişle hesaplaşma konularını kullanır. Klişe sahne aileleri ve çocukça/jingle anlatımı özellikle kontrol edilir.
+- Bu vakalar henüz canlı Gemini'de çalıştırılmadı; PASS sonucu yok. Canlı test ve Render deploy için ERSİN 9.2 uyarınca ayrı açık kullanıcı onayı beklenir.
