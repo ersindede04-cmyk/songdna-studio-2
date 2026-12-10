@@ -40,6 +40,35 @@ assert.equal(parsed.storyPlan.issues[0].evidenceVerified,true);
 assert.equal(parsed.lyrics.issues[0].evidenceVerified,true);
 assert.equal(parsed.storyPlan.dimensions.causal_logic,8);
 
+const missingLyrics=engine.parseAssessment(assessment,{storyPlan:plan,lyrics:'',fidelityReport:fidelity});
+assert.equal(missingLyrics.lyrics.status,'insufficient_source');
+assert.equal(missingLyrics.lyrics.score,null);
+const malformed=engine.parseAssessment('{ definitely not json',{storyPlan:plan,lyrics,fidelityReport:fidelity});
+assert.equal(malformed.storyPlan.status,'invalid_payload');
+assert.equal(malformed.lyrics.score,null);
+assert.equal(malformed.assessedDomains,0);
+const nonObject=engine.parseAssessment('[]',{storyPlan:plan,lyrics,fidelityReport:fidelity});
+assert.equal(nonObject.storyPlan.status,'invalid_payload');
+const invalidDomain=engine.parseAssessment({story_plan:{status:'approved',overall_score:9},lyrics:{status:'assessed',overall_score:'not-a-number'},fidelity:{}},{storyPlan:plan,lyrics,fidelityReport:null});
+assert.notEqual(invalidDomain.storyPlan.status,'assessed');
+assert.equal(invalidDomain.lyrics.status,'insufficient');
+assert.equal(invalidDomain.lyrics.score,null);
+const duplicateAndLong='x'.repeat(501);
+const quoteChecks=engine.parseAssessment({story_plan:{status:'assessed',overall_score:7,issues:[
+ {code:'MOTIVATION_GAP',severity:'medium',quote:'Gençler onun yöntemlerine güvenmez',finding:'first'},
+ {code:'MOTIVATION_GAP',severity:'high',quote:'Gençler onun yöntemlerine güvenmez',finding:'duplicate'},
+ {code:'CAUSAL_GAP',severity:'high',quote:duplicateAndLong,finding:'too long'}
+]},lyrics:{status:'assessed',overall_score:7,issues:[]},fidelity:{status:'assessed',overall_score:8,issues:[]}}, {storyPlan:plan,lyrics:lyrics+'\n'+duplicateAndLong,fidelityReport:null});
+assert.equal(quoteChecks.storyPlan.issues.length,1);
+assert.equal(quoteChecks.storyPlan.issues[0].finding,'first');
+const fidelityEvidence=engine.parseAssessment({story_plan:{status:'insufficient_source'},lyrics:{status:'assessed',overall_score:8,issues:[]},fidelity:{status:'assessed',overall_score:7,issues:[
+ {code:'FIDELITY_DRIFT',severity:'high',quote:'Eski eldiven durur duvarda',finding:'verified'},
+ {code:'FIDELITY_DRIFT',severity:'high',quote:'Hikâyede olmayan söz',finding:'invented'}
+]}},{storyPlan:plan,lyrics,fidelityReport:null});
+assert.equal(fidelityEvidence.fidelity.issues.length,1);
+assert.equal(fidelityEvidence.fidelity.issues[0].source,'fidelity');
+assert.equal(fidelityEvidence.fidelity.issues[0].evidenceVerified,true);
+
 const noPlan=engine.parseAssessment(assessment,{storyPlan:null,lyrics,fidelityReport:fidelity});
 assert.equal(noPlan.storyPlan.status,'insufficient_source');
 assert.equal(noPlan.storyPlan.score,null,'no story-plan score may be fabricated from a short brief');
