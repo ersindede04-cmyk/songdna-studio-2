@@ -38,7 +38,7 @@ const LYRICS = [
 function buildSystemInstruction(task) {
   if (task === 'style') return BASE + ' Return one Suno STYLE prompt in English, maximum 1000 characters. No lyrics.';
   if (task === 'command') return BASE + ' Return valid JSON only, with explicitly requested fields from: genre, language, fusion, energy, leadVoice, backingVoice, adlib, vocalEffect, technique, bpm, theme, notes. Omit unspecified fields.';
-  if (task === 'lyrics-audit') return BASE + ' Audit existing lyrics only; do not rewrite them. Evaluate story fidelity, originality, natural language, singability, genre/DNA fit, cliché and jingle/children-song risk independently. Return valid JSON only, with concrete evidence from the supplied lyrics.';
+  if (task === 'lyrics-audit') return BASE + ' Audit existing lyrics only; do not rewrite them. Follow the exact audit scope, criteria and JSON schema supplied in the user prompt; never add keys or unrequested dimensions. When requested by that scope, evaluate story fidelity, originality, natural language, singability, genre/DNA fit, cliché and jingle/children-song risk as independent dimensions, with concrete evidence from the supplied lyrics. Return valid JSON only.';
   if (task === 'story-plan') return BASE + ' ' + STORY_PLAN;
   return BASE + ' ' + LYRICS;
 }
