@@ -1,7 +1,7 @@
 # MelodiDNA Stage252 — Ana Geliştirme Kaydı
 
-Güncelleme: 2026-12-09  
-Durum: **Faz 1–2 tamamlandı; çeviri çalışması kullanıcı testleri için durduruldu. Kullanıcı testi ve arayüz/akış doğrulaması öncelikli.**  
+Güncelleme: 2026-12-10  
+Durum: **Hikâye-Üretim Faz 1–3 tamamlandı; Faz 3 kaynak paketiyle Android Debug APK üretildi ve APK içindeki hikâye sadakati motoru doğrulandı. Gerçek kullanıcı/cihaz ve canlı Gemini/Render doğrulaması açık.**  
 Depo: `ersindede04-cmyk/songdna-studio-2`  
 Dal: `stage252-development`  
 Başlangıç commit'i: `64ccc81ef8cf6be9cfb06368b970051fbecfcaa1` (Stage251 dalı)  
@@ -312,3 +312,23 @@ Onaylı hikâye planı ile Lyrics çıktısı arasındaki sadakat denetimini inc
 
 ### Sonraki ilk görev
 Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından yazılmış hikâyeler üret; ana olay, özel isimler, olay sırası, dönüm noktası ve finalin gerçek Gemini çıktılarında korunup korunmadığını gözlemle. Canlı servis testi yapılmadan model performansı PASS sayılmayacak.
+
+
+## 2026-12-10 — Stage252 Faz 3 Android APK derlemesi ve paket doğrulaması
+
+- GitHub Actions run: **48479219561** — SUCCESS.
+- Workflow commit: `98979968f59a8739563cbe0ffbc187523eaa9577`; o commit'teki workflow `.github/workflows/build.yml` Stage252 8.1.1 Phase3 kaynak ZIP'ini kullandı. Bu workflow dosyası daha sonra main üzerinde Stage254 workflow'u ile değiştirildi; run kanıtı tarihsel olarak geçerlidir.
+- Kaynak ZIP: `MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip`; run logunda ölçülen SHA-256 `58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9`; Phase3 manifestindeki SHA-256 ile eşleşiyor. `unzip -t` PASS.
+- Derleme ortamı: Java 17, Gradle 8.9, Android SDK platform/build-tools 35.
+- APK kimliği: versionName `8.1.1`, versionCode `97`, applicationId `com.songdna.studio`; workflow `aapt dump badging` kontrolü PASS.
+- Artifact: `MELODYDNA-8.1.1-STAGE252-ANDROID-APK`, artifact ID `16369506979`; artifact ZIP SHA-256 `1930b78bc2e11792c0c3268355b160d5055deb0ec8f451288c8e8987df5d4fb7`.
+- İndirilen APK: 4,906,654 bayt; SHA-256 `f074ed638d691b41e1a848cf7392ef814904272a548ff3a0d5df654381a920e7`. Artifact ZIP CRC kontrolü PASS.
+- APK içindeki `assets/lyrics-coherence-engine.js` ve `assets/www/lyrics-coherence-engine.js` dosyaları `1.8-stage252-story-fidelity` sürüm işaretini içeriyor; iki dosyanın SHA-256 değeri `72552d896fece96eae46f973b5e3dfe87eab9cb4a39ec2386abfc793f785ccfa` ve byte-identical. `assets/app.js` ile `assets/www/app.js` SHA-256 `14572edb1b2d0bdf57a1e58449181099c52b9571dba219bd3839da9b670e8aa3`; byte-identical. Böylece Phase3 runtime kodunun APK içine girdiği doğrudan doğrulandı.
+- Bu kanıt Phase3 APK derlemesini doğrular; gerçek Gemini/Render üretim davranışı, fiziksel Android cihaz ve WebView testi yerine geçmez. Bunlar **NOT TESTED**.
+- Workflow sertleştirme notu: başarılı tarihsel Stage252 run'ı kaynak SHA-256 değerini logladı ve ZIP CRC kontrolü yaptı, ancak beklenen SHA ile karşılaştırma adımı yoktu; BUILD_INFO.txt de kaynak ZIP SHA değerini kaydetmedi. Ayrıca `stage252-development` dalındaki `.github/workflows/stage252-android-apk.yml` hâlâ Phase2 kaynak ZIP'ine işaret ediyor. Gelecek Stage252 yeniden derlemesinden önce bu workflow Phase3 kaynağına sabitlenmeli, beklenen SHA karşılaştırması ve kaynak hash kaydı eklenmeli. VersionCode 97 kullanılmıştır; sonraki kurulum-güncelleme APK'sı için yeni versionCode ayrıca doğrulanmalıdır.
+- Bu işlemde runtime kaynak kodu veya Stage198 Render backend değiştirilmedi.
+
+### Güncel sonraki öncelik
+1. Gerçek kullanıcı testi kılavuzundaki otomatik hikâye ve kullanıcı hikâyesi senaryolarında çıktı sadakatini gözlemle. Gerçek Gemini/Render çağrısı, kullanıcı talimatındaki/ERSİN standardındaki açık servis sınırı nedeniyle ayrıca açık onay olmadan yapılmayacak.
+2. Canlı servis onayı beklenirken, Phase3 başarısız denetim/onarım yollarının sayaç ve hikâye belleğini ilerletmediğini doğrulayan mevcut test kapsamını kaynak kodu üzerinden incele; eksikse küçük ve izole regresyon ekle.
+3. Stage252 dalındaki APK workflow'unu Phase3 kaynak SHA'sına bağla ve hash doğrulamasını zorunlu kıl; yeniden APK derlemeden önce versionCode benzersizliğini doğrula.

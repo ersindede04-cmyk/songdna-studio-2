@@ -51,3 +51,29 @@ Kaynak paketi SHA-256: `589f608fa8149a0f1de7c3ddb05fa00505999f96a804cb2f74e4652f
 - 15 senaryolu kullanıcı test kılavuzu: CREATED.
 - Gerçek kullanıcı sonuçları: PENDING.
 - APK/cihaz/WebView/tablet/canlı servis: NOT TESTED.
+
+
+## Faz 3 — Hikâye sadakati ve Android APK doğrulaması
+
+| Kontrol | Sonuç |
+|---|---|
+| Story fidelity hedefli regresyon | PASS: 8/8 |
+| JavaScript syntax | PASS: 9/9 |
+| Aktif runtime mirror | PASS: 9/9 |
+| Kaynak ZIP SHA-256 | PASS: run logundaki 58b637f... değeri Phase3 manifestiyle eşleşti |
+| Kaynak ZIP CRC | PASS |
+| Android Debug APK | PASS: Actions run 48479219561 |
+| Gradle / Java | PASS: Gradle 8.9 / Java 17 |
+| APK kimliği | PASS: com.songdna.studio / 8.1.1 / versionCode 97 |
+| APK SHA-256 | PASS: f074ed638d691b41e1a848cf7392ef814904272a548ff3a0d5df654381a920e7 |
+| APK içi Phase3 motor işareti | PASS: 1.8-stage252-story-fidelity |
+| APK içi root/www runtime aynaları | PASS: app.js ve lyrics-coherence-engine.js byte-identical |
+| Artifact ZIP bütünlüğü | PASS: unzip -t |
+| Fiziksel Android / WebView / tablet | NOT TESTED |
+| Gerçek Gemini/Render uçtan uca | NOT TESTED |
+
+GitHub Actions run: `48479219561`; artifact ID: `16369506979`; artifact ZIP SHA-256: `1930b78bc2e11792c0c3268355b160d5055deb0ec8f451288c8e8987df5d4fb7`.
+
+APK: 4,906,654 bayt. APK SHA-256, artifact içindeki SHA256SUMS.txt ile ve indirilen dosyanın yerel hash'iyle eşleşti.
+
+**Sınırlama:** Build workflow kaynak ZIP SHA-256 değerini logladı ancak beklenen hash ile karşılaştırmadı; bu nedenle QA'daki kaynak hash PASS, manifest/log eşitliği kontrolüdür, workflow içi zorunlu pin doğrulaması değildir. Stage252 dalındaki ayrı APK workflow'u hâlâ Phase2 kaynağını kullanıyor ve düzeltilmelidir.

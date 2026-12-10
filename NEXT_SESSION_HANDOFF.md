@@ -1,26 +1,37 @@
 # Stage252 — Oturum Devri
 
 - Sürüm: **8.1.1**.
-- Depo/dal: ersindede04-cmyk/songdna-studio-2 / stage252-development.
-- Son tamamlanan iş: **Hikâye-Üretim Faz 3 — Lyrics sadakat denetimi ve sınırlı onarım**.
-- Güncel kaynak paketi: MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip (SOURCE_ONLY).
-- Paket: 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9.
-- Yeni engine sürümü: lyrics-coherence-engine.js 1.8-stage252-story-fidelity.
-- Hedefli regresyonlar: **8/8 PASS**. JavaScript syntax: **9/9 PASS**. Aktif runtime mirrors: **9/9 PASS**.
-- Eski tests/test-stage241-editorial-gate.js, orijinal kaynakta da bulunmayan eski app sözleşmelerini aradığı için stale baseline FAIL olarak not edildi; değiştirilmedi.
-- Android Gradle hâlâ versionName 8.1.0 / versionCode 96; APK build BLOCKED_PENDING_VERSION_CODE_VERIFICATION.
-- APK, fiziksel cihaz, WebView ve canlı Render/Gemini testleri NOT TESTED.
-- Stage198 Render, API/auth, APP_ACCESS_TOKEN, tek GEMINI_API_KEY ve applicationId com.songdna.studio korundu.
-- 32-slot kategori/aşk döngüsü, 8 başarılı üretim cooldown'u ve başarılı teslimat dışındaki sayaç/bellek yazmama koşulu korunuyor.
+- Depo/dal: `ersindede04-cmyk/songdna-studio-2` / `stage252-development`.
+- Son tamamlanan runtime fazı: **Hikâye-Üretim Faz 3 — Lyrics sadakat denetimi ve sınırlı onarım**.
+- Kaynak paketi: `MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip`.
+- Kaynak: 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 `58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9`.
+- Faz 3 testleri: hedefli regresyon 8/8 PASS; JavaScript syntax 9/9 PASS; runtime mirror 9/9 PASS.
+- Faz 2 testleri: hedefli hikâye regresyonu 10/10 PASS; syntax 5/5 PASS; mirror 5/5 PASS.
+- APK: **üretildi ve Phase3 runtime içeriği ayrıca doğrulandı**.
+  - GitHub Actions run: `48479219561` — SUCCESS.
+  - Workflow commit: `98979968f59a8739563cbe0ffbc187523eaa9577`.
+  - VersionName `8.1.1`; versionCode `97`; applicationId `com.songdna.studio`.
+  - Artifact ID: `16369506979`; artifact ZIP SHA-256 `1930b78bc2e11792c0c3268355b160d5055deb0ec8f451288c8e8987df5d4fb7`.
+  - APK boyutu: 4,906,654 bayt.
+  - APK SHA-256: `f074ed638d691b41e1a848cf7392ef814904272a548ff3a0d5df654381a920e7`.
+  - APK içindeki `lyrics-coherence-engine.js` iki aktif WebView konumunda da `1.8-stage252-story-fidelity` işaretini taşıyor; iki kopya eşit. app.js root/www APK kopyaları da eşit.
+- APK artifact ZIP CRC: PASS. Build workflow logunda kaynak ZIP SHA-256 Phase3 manifest değeriyle eşleşiyor; ZIP CRC PASS. Tarihsel workflow beklenen SHA karşılaştırmasını zorunlu kılmıyordu ve BUILD_INFO kaynak SHA yazmıyordu; bu iyileştirme açık görevdir.
+- Stage252 dalındaki `.github/workflows/stage252-android-apk.yml` Phase2 kaynak ZIP'ine işaret ediyor; Phase3 APK'nın başarılı olduğu tarihsel workflow main dalındaki `.github/workflows/build.yml` dosyasıydı. Main'deki bu dosya sonradan Stage254 workflow'una dönüştürüldü. Stage252 dalı workflow'u ayrıca Phase3'e hizalanmalı.
+- Stage198 Render/backend/API/auth/APP_ACCESS_TOKEN/tek GEMINI_API_KEY ve `com.songdna.studio` applicationId korundu; canlı dağıtım yapılmadı.
+- 32-slot kategori/aşk döngüsü, 8 başarılı üretim cooldown'u ve başarısız teslimatta sayaç/bellek ilerletmeme kuralları korunuyor.
+- **NOT TESTED:** gerçek Gemini/Render uçtan uca üretim, fiziksel Android cihaz, gerçek WebView ve tablet testi.
+- **VersionCode 97 kullanıldı.** Sonraki APK'nın versionCode değeri, repo/Actions sürüm envanteri yeniden kontrol edilmeden belirlenmeyecek.
 
-## Faz 3 uygulaması
+## Faz 3 uygulama özeti
 
-- Otomatik plan altı başlıkta denetlenir: ana olay, karakter/roller, çatışma, dönüm noktası, final ve kronoloji.
-- Kullanıcı hikâyesi varsa naturalCommand / userStoryRequest doğrudan yetkili kaynak kabul edilir.
-- Anlamı koruyan metafor/sahne anlatımı kelime eşleşmesi eksik diye reddedilmez.
-- Eksik/tekrarlı JSON kontrolleri ve doğrulanamayan alıntılar güvenli biçimde ele alınır.
-- Tek sınırlı onarım sonrası sadakat tekrar denetlenir. Başarısızsa teslimat iptal edilir; cycle ve memory yazımı gerçekleşmez.
-- QA: STAGE252_PHASE3_STORY_FIDELITY_QA_TR.md.
+- Otomatik plan: ana olay, karakter/roller, çatışma, dönüm noktası, final ve kronoloji.
+- Kullanıcı hikâyesi varsa `naturalCommand` / kullanıcı hikâye metni yetkili kaynak.
+- Anlamı koruyan metafor/sahne anlatımı literal kelime eşleşmesi yok diye reddedilmez.
+- Zorunlu JSON kapsamı ve gerçek Lyrics alıntısı kontrol edilir.
+- Orta/yüksek güvenli sapmada tek sınırlı onarım ve ikinci denetim; başarısızsa teslimat, cycle ve memory yazımı durur.
 
 ## Sonraki ilk görev
-Gerçek kullanıcı testi ve ayrı onayla gerçek Gemini/Render çıktılarında sadakat gözlemi. Otomatik hikâye ve kullanıcı hikâyesi senaryolarında özel isim, olay sırası, çatışma, dönüm noktası ve final korunumu raporlanacak. Canlı servis testi yapılmadan bu alan PASS sayılmayacak.
+
+1. Canlı servis çağrısı yapmadan önce başarısız sadakat denetimi/onarım senaryolarında cycle ve memory'nin değişmediğini doğrulayan mevcut testleri incele; eksik regresyonu ekle.
+2. Stage252 dalındaki APK workflow'unu Phase3 kaynak dosya adı ve beklenen SHA-256 ile hizala; kaynak SHA karşılaştırmasını ve BUILD_INFO kaydını zorunlu kıl. Yeniden derleme öncesinde versionCode benzersizliğini doğrula.
+3. Gerçek Gemini/Render kullanıcı testi yalnızca açık servis testi onayı alındığında yapılır. Canlı servis testi olmadan gerçek model davranışı PASS sayılmaz.
