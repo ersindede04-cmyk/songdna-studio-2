@@ -364,3 +364,13 @@ Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından y
 - Render ortamı, API anahtarı, backend kaynak kodu ve dağıtım değiştirilmedi. Canlı Gemini/Render çağrısı yapılmadı.
 - Sonraki iş: model allowlist/fallback davranışını izole testlerle doğrulamak; ardından kullanıcı onayıyla Stage198 uyumlu düzeltmeyi kontrollü dağıtmak.
 - Ayrıntılı kanıt: `STAGE252_RENDER_REBUILD_AUDIT_TR.md`.
+
+## 2026-12-11 — Stage252 bağımsız Render hedefi ve devam kararı
+
+- Kullanıcının güncel ve bağlayıcı kararı: **Stage252 birincil ve bağımsız backend/Render hedefidir. Stage198 zorunlu temel değildir.** Stage198 yalnızca eski istemci uyumluluğu, karşılaştırma veya kontrollü geri dönüş için opsiyonel alternatif olabilir.
+- Önceki bölümlerde geçen “Stage198 backend korunacak”, “Stage252 istemci + Stage198 backend” ve Stage198'in yeni geliştirme için temel olduğu yönündeki ifadeler tarihsel nottur; yeni mimari karar olarak kullanılmayacaktır.
+- Stage252 kendi kodu, servisi, deploy'u, API/auth ve runtime davranışıyla bağımsız çalışmalıdır. Stage198'e zorunlu kod, servis, istek, veri, oturum, failover veya dağıtım bağımlılığı kurulmayacaktır.
+- Render'da Stage252 servisinin güncellendiği kullanıcı tarafından bildirildi; bu oturumda Render paneli, deploy commit'i, Root Directory, Build/Start komutları, environment değişkenlerinin isim/varlık durumu veya canlı health/üretim çağrısı yeniden doğrulanmadı. Bu nedenle canlı Stage252 backend doğrulaması **BEKLEMEDE / NOT TESTED**.
+- Canlı servis ve secret üzerinde değişiklik yapılmadı. Gerçek Gemini/Render testi için kullanıcıdan ayrıca açık onay alınacak; secret değerleri okunmayacak veya kaydedilmeyecek.
+- Sıradaki teknik işler: (1) Faz 3 başarısız audit/onarım yollarında cycle ve memory state'in değişmediğini izole dinamik testle doğrula; (2) Stage252 APK workflow'unu Phase3 kaynak ZIP'i ve SHA-256 ile eşleştir; (3) versionCode benzersizliğini doğrulamadan yeni APK build başlatma; (4) Stage252 Render servisinin salt-okunur metadata/health kontrolünü, canlı üretim çağrısı olmadan mümkün olan kapsamda yap.
+- Stage252 APK workflow dosyası şu anda Phase2 ZIP ve SHA değerine sabitlenmiş durumda; Phase3'e hizalanması açık görevdir. Mevcut workflow default versionCode 97 kullanıyor; 97 önceki APK'da kullanıldığı için yeni build öncesi bu varsayılan düzeltilmeli ve sürüm envanteri kontrol edilmelidir.
