@@ -35,9 +35,12 @@ POST body: `{ "prompt": "...", "model": "optional-model-id" }`; auth header: `X-
 Success responses preserve Stage198 field names: `lyrics`, `style`, `command`, `audit`, or `storyPlan`, with `provider`, `model`, `fallbackUsed` and `usage`.
 
 ## Verification and status
-- GitHub Actions run 48596874755: SUCCESS on Node.js 22.23.5.
-- `npm run check`: PASS; `npm test`: 6/6 PASS, 0 FAIL (local Gemini mock only).
+- GitHub Actions run 48599749789: SUCCESS on Node.js 22.23.5 (commit `1665c6e049b89cb0f8f901016d64ab9a6ad8e106`).
+- `npm run check`: PASS; `npm test`: 11/11 PASS, 0 FAIL (local Gemini mock only).
+- The previous run 48599277209 failed only because the empty-response test mock returned an empty response for every fallback model; the mock now empties only the primary model and the fallback test passes.
 - No production deployment has been performed.
 - Tests use a local mock of Gemini; they do not contact Google.
 - The complete Stage252 client source archive still needs recovery so the actual client request/response contract can be compared before calling compatibility complete.
-- Do not provision the new Render service, add secrets, send live Gemini requests, redirect app traffic, or change the old service without explicit user approval.
+- Render service creation is separately approved by the user but remains pending workspace confirmation and creation.
+- The Render MCP create-service action does not expose `rootDir`; use `cd backend-stage253 && npm install` and `cd backend-stage253 && npm start` if direct creation is selected.
+- Do not add secrets, send live Gemini requests, redirect app traffic, or change the old service without separate explicit approval. The old `songdna-ai-api` service and its environment variables remain untouched.
