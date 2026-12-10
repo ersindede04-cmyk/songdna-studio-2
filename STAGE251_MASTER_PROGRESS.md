@@ -532,3 +532,8 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - İlgili rapor: `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`. APK incelemesi statiktir; gerçek cihaz/WebView veya canlı Gemini testi değildir.
 - Stage253 kalite talimatları ayrıca denetim kapsamı/JSON şemasını çağıran prompt'a bırakacak ve istemcinin TITLE + Lyrics çıktı biçimini koruyacak şekilde düzeltildi. Son CI: run `48619593073`, SUCCESS; Node.js 22.23.5; `npm run check` PASS; `npm test` 14/14 PASS. Test edilen kaynak commit'i `5157fbd54e983a4e39f328d9c302be626d37658c`.
 - Güncel QA raporları: `QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md` ve `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`. Yeni prompt kodu henüz Render'a dağıtılmadı; gerçek Gemini/Render kalitesi NOT TESTED.
+
+### Stage253 son dokümantasyon CI doğrulaması
+
+- Backend README güncellemesi commit'i `201d38e0e6c5b802dff01dc6e0994b4c0d846540` için Actions run `48619781479`: SUCCESS; `npm run check` PASS; `npm test` PASS (14/14).
+- README/QA kayıtlarından sonra APK statik denetim bulguları bu ana kayda işlendi. Son doğrulanmış dal HEAD'i: `04fee99afc2e85c95466c3d1cb5b3821dffbce74`. Backend kodu bu CI'dan sonra değiştirilmedi.
