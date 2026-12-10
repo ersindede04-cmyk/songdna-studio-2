@@ -97,3 +97,18 @@ Integrate `stage254-story-quality-engine.js` as an advisory-only module in all a
 - Test düzeltme commit'i: `706a330ac602820f331be43c13460c210068263c`.
 - Doğrulanmış branch HEAD: `706a330ac602820f331be43c13460c210068263c`.
 - Kaynak paket çıktısı: `MELODYDNA_8_1_1_STAGE254_VERIFIED_FIDELITY_SOURCE.zip`; yerel QA testleri PASS, canlı/cihaz testleri NOT TESTED.
+
+
+## Stage254 advisory runtime integration completed — 2026-12-10
+
+- Stage254 engine version: `1.1-stage254-verified-fidelity`.
+- Script order: Stage254 engine loads before `app.js` in all five active HTML entrypoints.
+- Final Lyrics audit launches a separate non-blocking Stage254 assessment; stale responses are discarded and request failures are isolated.
+- Output: separate `storyQualityAssessment` metadata and read-only advisory report. No delivery, repair, memory, Story DNA or cycle state changes.
+- Verified Stage252 Fidelity fallback reads `storyFidelity.score` and requires `storyFidelity.verified === true`.
+- Tests: Stage254 integration + verified-context + Stage252 fidelity PASS; 8 additional story regressions PASS; JS syntax 10/10 PASS; mirrors 15/15 PASS.
+- Source archive: `MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip`; SHA-256 `496b303547c617f32b284cc93a3f25328cb4e91384f10b3662a419be240c6954`.
+- Live Gemini/Render, APK, physical device, WebView and deployment NOT TESTED.
+
+### Next step
+Review the advisory report's usefulness against the existing four-example evaluation corpus, add false-positive/false-negative and Turkish naturalness calibration cases, then decide whether the read-only UI presentation needs refinement. Do not enable auto-repair or delivery gating.

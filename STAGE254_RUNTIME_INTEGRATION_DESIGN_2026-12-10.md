@@ -84,3 +84,17 @@ Design only. Runtime integration, script changes, mirrored asset updates and bro
 On 2026-12-10, the Stage252 source ZIP was uploaded and cryptographically verified. The parser already returned an explicit `verified` boolean, but `currentContext.storyFidelity` omitted it. The snapshot now retains it using the conservative mapping `verified: fidelity.verified === true` in all five active `app.js` mirrors. Regression and syntax checks passed. No Stage252 decision or delivery behavior changed.
 
 The next phase remains the advisory-only Stage254 module integration described above.
+
+
+## Implemented — 2026-12-10
+
+The first advisory-only runtime integration is now implemented in the verified Stage252 source archive:
+- Stage254 engine is loaded before app.js in all five active HTML mirrors.
+- Assessment runs separately after the final Lyrics editorial audit and is fire-and-forget.
+- Results are stored in a separate storyQualityAssessment context property and displayed in a separate advisory report.
+- Request ID, audit request ID, context revision and exact Lyrics snapshot guard against stale responses.
+- Failure is isolated; existing LYRICMIND output remains available.
+- Verified Stage252 Fidelity fallback accepts the runtime snapshot's score property only when verified is exactly true.
+- No delivery gate, repair, Story DNA, memory or cycle state is changed.
+
+Source-level regression tests and mirror/syntax checks pass. Live Gemini/Render, APK, physical Android, WebView and deployment remain NOT TESTED. See STAGE254_ADVISORY_RUNTIME_INTEGRATION_QA_2026-12-10.md.

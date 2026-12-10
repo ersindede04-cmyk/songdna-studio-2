@@ -1,0 +1,31 @@
+{
+  "product": "MelodiDNA",
+  "stage": "254",
+  "version": "8.1.1",
+  "change": "Advisory-only Story Quality runtime integration",
+  "runtime": {
+    "app_js_mirrors": 5,
+    "html_entrypoints": 5,
+    "stage254_engine_mirrors": 5,
+    "script_order": "Stage254 engine before app.js"
+  },
+  "invariants": [
+    "Story Plan, Lyrics and Fidelity remain independent scores",
+    "No cross-domain average",
+    "Stage252 fidelity fallback requires verified === true",
+    "No Stage254 delivery gate or automatic repair",
+    "No Stage254 story memory, Story DNA or cycle writes",
+    "Fire-and-forget assessment with request, context and Lyrics stale guards",
+    "Assessment failure does not fail existing LYRICMIND audit"
+  ],
+  "tests": {
+    "Stage254 runtime integration": "PASS",
+    "Stage254 verified context": "PASS",
+    "Stage252 story fidelity": "PASS",
+    "Stage252 story coherence": "PASS",
+    "additional story regressions": "8/8 PASS",
+    "JavaScript syntax": "10/10 PASS",
+    "runtime mirrors": "15/15 PASS"
+  },
+  "not_tested": ["Live Gemini/Render", "APK", "physical Android", "WebView", "deployment"]
+}

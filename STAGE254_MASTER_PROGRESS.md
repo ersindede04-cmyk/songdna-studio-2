@@ -195,3 +195,16 @@ Stage254 runtime entegrasyonu için Stage252 Phase 3 SOURCE_ONLY ZIP'in kendisi 
 - Test sözleşmesindeki kaçış karakterleri ayrıca gözden geçirilip düzeltildi; test dosyası düzeltme commit'i: `706a330ac602820f331be43c13460c210068263c`.
 - Dal HEAD'i GitHub branch API üzerinden `706a330ac602820f331be43c13460c210068263c` olarak tekrar okundu.
 - Yerel kaynak ZIP'e aynı runtime değişikliği ve Stage254 test/QA dosyaları eklendi; paket SHA-256 ayrıca manifestte kaydedildi.
+
+
+## 18. 2026-12-10 — Stage254 advisory runtime integration
+
+- Stage254 engine updated to `1.1-stage254-verified-fidelity`; verified Stage252 fallback now reads the actual snapshot's `score` property as well as `overallScore`, and still requires `verified === true`.
+- When no structured approved Story Plan exists, prompt explicitly requests `insufficient_source` for Story Plan and Fidelity; a verified Stage252 report may still populate Fidelity.
+- Stage254 engine loaded before `app.js` in all five active HTML entrypoints; five engine copies, five app.js copies and five HTML files are byte-identical within their respective mirror groups.
+- Existing final-Lyrics audit launches a separate fire-and-forget Stage254 assessment. Results are stored only in `last.context.storyQualityAssessment` and rendered in a separate advisory section.
+- Stale request ID, audit request ID, context revision and exact Lyrics snapshot are checked. Request errors are isolated and cannot fail existing LYRICMIND.
+- No changes to `qualityTargetMet`, delivery eligibility/decision, repairs, Story DNA, memory, successful-delivery counters or 32-slot cycle.
+- Tests: Stage254 runtime integration, verified context and Stage252 fidelity PASS; eight additional story regressions PASS; JS syntax 10/10 PASS; mirror equality 15/15 PASS.
+- Full updated source package and checksum are delivered as `MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip`.
+- Live Gemini/Render, APK, device, WebView and deployment remain NOT TESTED.
