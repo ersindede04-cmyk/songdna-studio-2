@@ -1,447 +1,307 @@
 
-# ============================================================
-# MELODYDNA STAGE252 - PHASE 3 SOURCE PACKAGE MANIFEST
-# Story Fidelity Engine
-# ============================================================
-
-manifest_version: "1.0"
-
-project:
-  name: "MelodiDNA"
-  application: "MelodiDNA Studio"
-  repository: "ersindede04-cmyk/songdna-studio-2"
-  branch: "stage252-development"
-
-release:
-  stage: 252
-  version: "8.1.1"
-  previous_stage: 251
-  previous_version: "8.1.0"
-  phase: 3
-  phase_name: "Story Fidelity"
-  workstream: "story-production/story-fidelity"
-  status: "SOURCE_ONLY"
-
-package:
-  filename: "MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip"
-  source_type: "FULL_SOURCE_PACKAGE"
-  package_status: "SOURCE_ONLY"
-  archive_format: "ZIP"
-  file_count: 1526
-  directory_entries: 45
-  total_zip_entries: 1571
-  archive_integrity: "PASS"
-  zip_crc: "PASS"
-
-  sha256: "58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9"
-  sha256_file: "MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip.sha256"
-  sha256_verification: "VERIFIED"
-
-source_base:
-  filename: "MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE-3.zip"
-  sha256: "dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7"
-
-# ------------------------------------------------------------
-# PHASE 3 OBJECTIVE
-# ------------------------------------------------------------
-
-objective:
-  title: "Lyrics Story Fidelity Validation"
-
-  description: >
-    Üretim öncesinde onaylanan hikâye planı veya kullanıcının
-    doğrudan verdiği hikâye ile Gemini tarafından üretilen
-    Lyrics çıktısının anlamsal ve olay örgüsü bakımından
-    aynı hikâyeyi korumasını sağlamak.
-
-  primary_goals:
-    - "Hikâyenin ana olayını korumak."
-    - "Karakterleri ve karakter rollerini korumak."
-    - "Çatışmanın anlamını ve nedenini korumak."
-    - "Dönüm noktasını korumak."
-    - "Hikâyenin finalini korumak."
-    - "Olay sırasını ve neden-sonuç ilişkisini korumak."
-    - "Kullanıcının doğrudan verdiği hikâyeye öncelik vermek."
-    - "Anlamsız veya hikâyeyi bozan sapmaları sınırlı biçimde onarmak."
-
-# ------------------------------------------------------------
-# IMPLEMENTED FEATURES
-# ------------------------------------------------------------
-
-story_fidelity:
-  engine:
-    file: "lyrics-coherence-engine.js"
-    version: "1.8-stage252-story-fidelity"
-
-  authority:
-    approved_plan:
-      - "approvedStoryPlan"
-      - "autoStorySeed.approvedPlan"
-
-    user_story:
-      - "naturalCommand"
-      - "userStoryRequest"
-
-    priority_rule: >
-      Kullanıcının doğrudan verdiği hikâye, otomatik oluşturulan
-      hikâye planından önceliklidir. Kullanıcı hikâyesi mevcutsa
-      otomatik seed kullanıcı metnini geçersiz kılamaz.
-
-  automatic_story_checks:
-    - id: "main_event"
-      name: "Ana olay"
-      required: true
-
-    - id: "character_roles"
-      name: "Karakterler ve roller"
-      required: true
-
-    - id: "conflict"
-      name: "Çatışma"
-      required: true
-
-    - id: "turning_point"
-      name: "Dönüm noktası"
-      required: true
-
-    - id: "ending"
-      name: "Final"
-      required: true
-
-    - id: "chronology"
-      name: "Olay sırası ve neden-sonuç zinciri"
-      required: true
-
-  user_story_checks:
-    - "explicit_events"
-    - "named_entities"
-    - "relationships"
-    - "event_order"
-    - "requested_outcome"
-
-    rule: >
-      Kullanıcının açıkça belirtmediği ayrıntılar zorunlu
-      hikâye unsuru olarak uydurulmaz. Uygun durumlarda
-      not_applicable kullanılabilir.
-
-  semantic_validation:
-    literal_keyword_matching_required: false
-    accepts_equivalent_meaning: true
-    accepted_expression_types:
-      - "Sahne anlatımı"
-      - "Diyalog"
-      - "Eylem"
-      - "Sonuç"
-      - "Metafor"
-      - "Anlamı koruyan farklı ifade"
-
-    protected_elements:
-      - "Özel isimler"
-      - "Karakter kimlikleri"
-      - "Karakter rolleri"
-      - "Ana olay"
-      - "Olay sırası"
-      - "Çatışma"
-      - "Dönüm noktası"
-      - "Final"
-
-    music_dna_awareness: true
-    selected_song_language_awareness: true
-
-# ------------------------------------------------------------
-# VALIDATION AND REPAIR PIPELINE
-# ------------------------------------------------------------
-
-validation_pipeline:
-  pre_delivery_audit:
-    enabled: true
-    function: "buildStoryFidelityPrompt"
-    source_file: "lyrics-coherence-engine.js"
-    endpoint: "/api/lyrics-audit"
-    position: "Before successful delivery and cycle-memory updates"
-
-  response_parser:
-    function: "parseStoryFidelityResponse"
-    requirements:
-      - "All required check keys must exist."
-      - "Duplicate check keys are rejected."
-      - "Missing check keys are rejected."
-      - "Score must be between 0 and 100."
-      - "Evidence quotations must match actual Lyrics lines."
-      - "Unverified contradiction quotations are downgraded."
-      - "Automatic plans cannot bypass core checks through arbitrary not_applicable values."
-
-  repair:
-    enabled: true
-    function: "buildStoryFidelityRepairPrompt"
-    maximum_repair_attempts: 1
-    re_audit_required: true
-
-    repair_rules:
-      - "Original story authority must be preserved."
-      - "Character names must not be changed."
-      - "Character roles must not be reassigned."
-      - "Event chronology must be preserved."
-      - "The original ending must be preserved."
-      - "Suno section tags must be preserved."
-      - "User-protected phrases must be preserved."
-      - "Meaning has priority over rhyme."
-
-  acceptance:
-    minimum_score: 85
-    repair_on_medium_or_high_confidence_partial: true
-    repair_on_medium_or_high_confidence_missing: true
-    repair_on_medium_or_high_confidence_contradiction: true
-    second_audit_required_after_repair: true
-
-  failed_fidelity:
-    delivery_allowed: false
-    cycle_advancement_allowed: false
-    story_memory_write_allowed: false
-
-  successful_fidelity:
-    delivery_allowed: true
-    story_fidelity_result_saved: true
-    cycle_advancement: "Existing success-only rules"
-    story_memory_write: "Existing success-only rules"
-
-# ------------------------------------------------------------
-# SOURCE FILES MODIFIED
-# ------------------------------------------------------------
-
-changed_files:
-  - path: "app.js"
-    sha256: "14572edb1b2d0bdf57a1e58449181099c52b9571dba219bd3839da9b670e8aa3"
-
-  - path: "lyrics-coherence-engine.js"
-    sha256: "72552d896fece96eae46f973b5e3dfe87eab9cb4a39ec2386abfc793f785ccfa"
-
-  - path: "www/app.js"
-    sha256: "14572edb1b2d0bdf57a1e58449181099c52b9571dba219bd3839da9b670e8aa3"
-
-  - path: "android-wrapper/app/src/main/assets/app.js"
-    sha256: "14572edb1b2d0bdf57a1e58449181099c52b9571dba219bd3839da9b670e8aa3"
-
-  - path: "android-wrapper/app/src/main/assets/www/app.js"
-    sha256: "14572edb1b2d0bdf57a1e58449181099c52b9571dba219bd3839da9b670e8aa3"
-
-  - path: "android-wrapper/app/src/main/assets-runtime/www/app.js"
-    sha256: "14572edb1b2d0bdf57a1e58449181099c52b9571dba219bd3839da9b670e8aa3"
-
-  - path: "www/lyrics-coherence-engine.js"
-    sha256: "72552d896fece96eae46f973b5e3dfe87eab9cb4a39ec2386abfc793f785ccfa"
-
-  - path: "android-wrapper/app/src/main/assets/lyrics-coherence-engine.js"
-    sha256: "72552d896fece96eae46f973b5e3dfe87eab9cb4a39ec2386abfc793f785ccfa"
-
-  - path: "android-wrapper/app/src/main/assets/www/lyrics-coherence-engine.js"
-    sha256: "72552d896fece96eae46f973b5e3dfe87eab9cb4a39ec2386abfc793f785ccfa"
-
-  - path: "tests/test-stage252-story-fidelity.js"
-    sha256: "08c9b0f65ccc88818f7be61b36b6d4481e13578639ef03745c4b8d764b3d3039"
-
-  - path: "tests/test-stage179-story-lyrics-alignment.js"
-    sha256: "567ff4e110bd809e104f57fd49654a298fef331532aba22af06a5bf250b17388"
-
-  - path: "STAGE252_PHASE3_STORY_FIDELITY_QA_TR.md"
-    sha256: "34ea9d79823a5936bc333cc209086087d8b77c4d73fc4ec55a74555842243da8"
-
-  - path: "CHANGELOG_STAGE252_PHASE3_TR.md"
-    sha256: "1818b9db0805bc5d4c939a9414cfde4ed43aa360d13be3da1092b68773ed5b5c"
-
-  - path: "STAGE252_MASTER_PROGRESS.md"
-    sha256: "2c73061225a8ec02a1c1632ea67cf9c08fd7401ba27a865f3083b2950590ac5f"
-
-  - path: "NEXT_SESSION_HANDOFF.md"
-    sha256: "9c2aed32c4227f06e95f367953b65fb4a0d2e2c378c217b0a73cc956f352d6ef"
-
-  - path: "CHANGELOG_STAGE252.md"
-    sha256: "25b98d4583a959acbd47c49e288a5dfee5a6b78be66b0403242101e4c74074af"
-
-  - path: "BUILD_PACKAGE_MANIFEST_STAGE252.json"
-    sha256: "17df343f70e5a8f5131f782698899cecd4333b14515f13530160ace8c1b09372"
-
-# ------------------------------------------------------------
-# RUNTIME MIRROR VALIDATION
-# ------------------------------------------------------------
-
-runtime_mirrors:
-  app_js:
-    sha256: "14572edb1b2d0bdf57a1e58449181099c52b9571dba219bd3839da9b670e8aa3"
-    copies:
-      - "app.js"
-      - "www/app.js"
-      - "android-wrapper/app/src/main/assets/app.js"
-      - "android-wrapper/app/src/main/assets/www/app.js"
-      - "android-wrapper/app/src/main/assets-runtime/www/app.js"
-
-  lyrics_coherence_engine:
-    sha256: "72552d896fece96eae46f973b5e3dfe87eab9cb4a39ec2386abfc793f785ccfa"
-    copies:
-      - "lyrics-coherence-engine.js"
-      - "www/lyrics-coherence-engine.js"
-      - "android-wrapper/app/src/main/assets/lyrics-coherence-engine.js"
-      - "android-wrapper/app/src/main/assets/www/lyrics-coherence-engine.js"
-
-  mirror_validation: "9/9 PASS"
-
-# ------------------------------------------------------------
-# PROTECTED FILES - MUST REMAIN UNCHANGED
-# ------------------------------------------------------------
-
-protected_unchanged:
-  - path: "server.js"
-    sha256: "c90bc5f3962c1a6ef51d2fa20c00ad6998376a661fa9d37341401f66aa62af70"
-
-  - path: "render.yaml"
-    sha256: "eff7167d4cba92ec82d0d69839c6ddfb1486326a741ef044078406715eaca245"
-
-  - path: "android-wrapper/app/build.gradle.kts"
-    sha256: "7ff4d2ac9d89ea71759f12baa2a78f8184770dd84a81c679915753e1c05d7932"
-
-  - path: "android-wrapper/app/src/main/AndroidManifest.xml"
-    sha256: "0142466fa8967e20efea9aba67983cb75203720eb66ae5ca926a97ef3ad888a4"
-
-preserved_integrations:
-  stage198_render: true
-  render_backend: true
-  api_authentication: true
-  app_access_token: true
-  single_gemini_api_key: true
-  application_id: "com.songdna.studio"
-
-  story_system:
-    paired_cycle_slots: 32
-    category_slots: 16
-    love_story_slots: 16
-    successful_generation_component_cooldown: 8
-    user_story_priority: true
-    success_only_cycle_advancement: true
-    success_only_story_memory: true
-
-  music_system:
-    music_dna_catalogs: "PRESERVED"
-    styles_lyrics_contract: "PRESERVED"
-    song_language_profiles: 28
-    ui_languages: 14
-
-# ------------------------------------------------------------
-# TEST RESULTS
-# ------------------------------------------------------------
-
-tests:
-  targeted_regressions:
-    result: "PASS"
-    passed: 8
-    total: 8
-
-  javascript_syntax:
-    result: "PASS"
-    passed: 9
-    total: 9
-
-  runtime_mirrors:
-    result: "PASS"
-    passed: 9
-    total: 9
-
-  synthetic_story_fidelity:
-    result: "PASS"
-
-  regression_suites:
-    - "test-stage252-story-fidelity.js"
-    - "test-stage179-story-lyrics-alignment.js"
-    - "test-stage223-automatic-lyric-repair.js"
-    - "test-stage252-story-coherence.js"
-    - "test-stage233-story-request-and-output-contract.js"
-    - "test-stage234-original-story-memory.js"
-    - "test-stage237-story-architecture.js"
-    - "test-stage157-user-creative-input-fidelity.js"
-
-  known_baseline_issue:
-    test: "tests/test-stage241-editorial-gate.js"
-    status: "STALE_BASELINE_FAIL"
-    reason: >
-      Test, orijinal kaynakta bulunmayan eski app-level
-      buildFullSongRewritePrompt ve MAX_REPAIR_PASSES=2
-      sözleşmelerini beklemektedir. Bu fazın değişikliği
-      kaynaklı bir regresyon değildir. Test değiştirilmemiştir.
-
-# ------------------------------------------------------------
-# NOT TESTED / RELEASE BLOCKERS
-# ------------------------------------------------------------
-
-not_tested:
-  live_gemini: true
-  live_render: true
-  apk: true
-  physical_android_device: true
-  webview: true
-  live_deployment: true
-
-release_status:
-  source_package: "SOURCE_ONLY"
-  android_build: "BLOCKED_PENDING_VERSION_CODE_VERIFICATION"
-  live_deployment: false
-
-android:
-  application_id: "com.songdna.studio"
-  current_gradle_version_name: "8.1.0"
-  current_gradle_version_code: 96
-  target_release_version: "8.1.1"
-  version_code_policy: >
-    Gerçek release geçmişi ve build ayarları doğrulanmadan
-    versionCode tahmin edilmez veya değiştirilmez.
-
-# ------------------------------------------------------------
-# NEXT SESSION HANDOFF
-# ------------------------------------------------------------
-
-next_session:
-  first_task: >
-    Gerçek kullanıcı testlerinde otomatik hikâye ve kullanıcı
-    tarafından yazılmış hikâye senaryolarını çalıştır. Ana olay,
-    özel isimler, karakter rolleri, olay sırası, çatışma,
-    dönüm noktası ve finalin Lyrics çıktısında korunmasını incele.
-
-  required_checks:
-    - "Otomatik hikâye senaryoları"
-    - "Kullanıcı tarafından yazılmış hikâye senaryoları"
-    - "Özel isimlerin korunması"
-    - "Olay sırasının korunması"
-    - "Çatışma ve dönüm noktası sadakati"
-    - "Final sadakati"
-    - "Tek onarım sınırının korunması"
-    - "Başarısız üretimde cycle ve memory ilerlememesi"
-
-  live_service_policy: >
-    Gerçek Gemini ve Render testleri ayrı onay gerektirir.
-    Canlı servis testi yapılmadan model performansı PASS
-    olarak raporlanamaz.
-
-  do_not_repeat:
-    - "Tamamlanmış Phase 3 story-fidelity entegrasyonunu yeniden yazma."
-    - "Tamamlanmış 8 hedefli regresyonu gereksiz yere tekrarlama."
-    - "Stage198 Render entegrasyonunu değiştirme."
-    - "Android versionCode değerini tahmin etme."
-
-# ------------------------------------------------------------
-# PACKAGE COMPLETION
-# ------------------------------------------------------------
-
-completion:
-  phase_3_source_changes: "COMPLETE"
-  targeted_tests: "PASS"
-  syntax_checks: "PASS"
-  runtime_mirror_checks: "PASS"
-  archive_crc: "PASS"
-  sha256: "VERIFIED"
-
-  live_model_validation: "PENDING"
-  android_release: "BLOCKED_PENDING_VERSION_CODE_VERIFICATION"
-
-  final_status: >
-    Stage252 version 8.1.1 Phase 3 story-fidelity source
-    implementation and synthetic validation are complete.
-    This package is source-only and is not an APK or a
-    live-service validation release.
+name: MelodiDNA Stage252 8.1.1 Android APK Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_version_code:
+        description: "Android versionCode"
+        required: true
+        default: "97"
+        type: string
+
+  push:
+    branches:
+      - stage252-development
+    paths:
+      - ".github/workflows/stage252-android-apk.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melodydna-stage252-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-android-apk:
+    name: Build MelodiDNA 8.1.1 APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+
+    env:
+      RELEASE_VERSION: "8.1.1"
+      RELEASE_VERSION_CODE: ${{ inputs.release_version_code || '97' }}
+      SOURCE_ZIP: "MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip"
+
+    steps:
+      - name: Checkout workflow
+        uses: actions/checkout@v4
+        with:
+          ref: stage252-development
+          path: workflow
+
+      - name: Checkout Stage252 source package
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source
+          sparse-checkout: |
+            MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Validate version code
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if ! [[ "$RELEASE_VERSION_CODE" =~ ^[0-9]+$ ]]; then
+            echo "::error::Version code must be numeric."
+            exit 1
+          fi
+
+          if [ "$RELEASE_VERSION_CODE" -le 96 ]; then
+            echo "::error::Version code must be greater than 96."
+            exit 1
+          fi
+
+      - name: Verify source ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ZIP_PATH="$GITHUB_WORKSPACE/source/$SOURCE_ZIP"
+
+          if [ ! -s "$ZIP_PATH" ]; then
+            echo "::error::Stage252 Phase3 source ZIP was not found in main branch root."
+            exit 1
+          fi
+
+          sha256sum "$ZIP_PATH"
+          unzip -t "$ZIP_PATH"
+
+          echo "SOURCE_ZIP_PATH=$ZIP_PATH" >> "$GITHUB_ENV"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Extract source package safely
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PROJECT="$RUNNER_TEMP/melodydna-stage252"
+          mkdir -p "$PROJECT"
+
+          python - "$SOURCE_ZIP_PATH" "$PROJECT" <<'PY'
+          import pathlib
+          import sys
+          import zipfile
+
+          archive = pathlib.Path(sys.argv[1])
+          destination = pathlib.Path(sys.argv[2])
+
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+
+              for name in z.namelist():
+                  path = pathlib.PurePosixPath(name)
+                  if path.is_absolute() or ".." in path.parts:
+                      raise SystemExit(f"Unsafe archive path: {name}")
+
+              z.extractall(destination)
+          PY
+
+          ANDROID_DIR="$(find "$PROJECT" -type d -name android-wrapper -print -quit)"
+
+          if [ -z "$ANDROID_DIR" ]; then
+            echo "::error::android-wrapper directory not found."
+            exit 1
+          fi
+
+          PROJECT_DIR="$(dirname "$ANDROID_DIR")"
+
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Set Android release version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          BUILD_FILE="$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+
+          if [ ! -f "$BUILD_FILE" ]; then
+            BUILD_FILE="$PROJECT_DIR/android-wrapper/app/build.gradle"
+          fi
+
+          if [ ! -s "$BUILD_FILE" ]; then
+            echo "::error::Android Gradle file not found."
+            exit 1
+          fi
+
+          BUILD_FILE="$BUILD_FILE" \
+          RELEASE_VERSION="$RELEASE_VERSION" \
+          RELEASE_VERSION_CODE="$RELEASE_VERSION_CODE" node <<'NODE'
+          const fs = require("node:fs");
+
+          const file = process.env.BUILD_FILE;
+          const kotlin = file.endsWith(".kts");
+
+          let source = fs.readFileSync(file, "utf8");
+
+          const start = source.search(/defaultConfig\s*\{/);
+
+          if (start < 0) {
+            throw new Error("defaultConfig block not found.");
+          }
+
+          const open = source.indexOf("{", start);
+          let depth = 0;
+          let end = -1;
+
+          for (let i = open; i < source.length; i++) {
+            if (source[i] === "{") depth++;
+            if (source[i] === "}") depth--;
+
+            if (depth === 0) {
+              end = i;
+              break;
+            }
+          }
+
+          if (end < 0) {
+            throw new Error("Could not locate end of defaultConfig.");
+          }
+
+          let block = source.slice(open + 1, end);
+
+          const codePattern = /versionCode\s*(?:=\s*)?\d+/;
+          const namePattern = /versionName\s*(?:=\s*)*["'][^"']+["']/;
+
+          if (!codePattern.test(block)) {
+            throw new Error("versionCode not found.");
+          }
+
+          if (!namePattern.test(block)) {
+            throw new Error("versionName not found.");
+          }
+
+          const codeValue = kotlin
+            ? "versionCode = " + process.env.RELEASE_VERSION_CODE
+            : "versionCode " + process.env.RELEASE_VERSION_CODE;
+
+          const nameValue = kotlin
+            ? 'versionName = "' + process.env.RELEASE_VERSION + '"'
+            : 'versionName "' + process.env.RELEASE_VERSION + '"';
+
+          block = block.replace(codePattern, codeValue);
+          block = block.replace(namePattern, nameValue);
+
+          source = source.slice(0, open + 1) + block + source.slice(end);
+
+          fs.writeFileSync(file, source);
+
+          console.log("Version: " + process.env.RELEASE_VERSION);
+          console.log("Version code: " + process.env.RELEASE_VERSION_CODE);
+          NODE
+
+      - name: Build Android APK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cd "$PROJECT_DIR/android-wrapper"
+
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew clean :app:assembleDebug \
+              --no-daemon \
+              --no-build-cache \
+              --max-workers=2
+          else
+            gradle clean :app:assembleDebug \
+              --no-daemon \
+              --no-build-cache \
+              --max-workers=2
+          fi
+
+      - name: Verify APK and create build information
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+
+          if [ ! -s "$APK" ]; then
+            echo "::error::APK was not generated."
+            exit 1
+          fi
+
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+
+          echo "$BADGING"
+
+          EXPECTED="package: name='com.songdna.studio' versionCode='$RELEASE_VERSION_CODE' versionName='$RELEASE_VERSION'"
+
+          if ! grep -Fq "$EXPECTED" <<< "$BADGING"; then
+            echo "::error::APK identity or version mismatch."
+            exit 1
+          fi
+
+          OUT="$RUNNER_TEMP/melodydna-stage252-output"
+          mkdir -p "$OUT"
+
+          cp "$APK" "$OUT/MELODYDNA_8_1_1_STAGE252_DEBUG.apk"
+
+          cd "$OUT"
+
+          sha256sum MELODYDNA_8_1_1_STAGE252_DEBUG.apk > SHA256SUMS.txt
+
+          {
+            echo "Application: MelodiDNA"
+            echo "Stage: 252"
+            echo "Version: $RELEASE_VERSION"
+            echo "Version Code: $RELEASE_VERSION_CODE"
+            echo "Application ID: com.songdna.studio"
+            echo "Build Type: Debug"
+            echo "Source ZIP: $SOURCE_ZIP"
+            echo "APK SHA-256:"
+            cat SHA256SUMS.txt
+          } > BUILD_INFO.txt
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.1.1-STAGE252-ANDROID-APK
+          path: |
+            ${{ runner.temp }}/melodydna-stage252-output/MELODYDNA_8_1_1_STAGE252_DEBUG.apk
+            ${{ runner.temp }}/melodydna-stage252-output/SHA256SUMS.txt
+            ${{ runner.temp }}/melodydna-stage252-output/BUILD_INFO.txt
+          if-no-files-found: error
+          retention-days: 30
