@@ -1,0 +1,19 @@
+--- a/tests/test-stage210-lyricmind-editorial.js
++++ b/tests/test-stage210-lyricmind-editorial.js
+@@ -3,6 +3,8 @@
+ const fs=require('node:fs');
+ const path=require('node:path');
+ const root=path.resolve(__dirname,'..');
++// Load the calibration dependency explicitly; the parser intentionally does not own global load order.
++require(path.join(root,'score-calibration-engine.js'));
+ const engine=require(path.join(root,'www/lyrics-coherence-engine.js'));
+@@ -14,8 +16,10 @@
+ assert.equal(parsed.issues[0].suggested_replacement,'burkulur');
+ assert.equal(parsed.issues[0].line_number,2);
+ const bounded=engine.parseAuditResponse(JSON.stringify({overall:'good',overall_score:14,scores:{language_naturalness:-2},summary:'OK',issues:[]}),lyrics,{});
+-assert.equal(bounded.overallScore,0,'a zero-rated dimension must prevent an inflated overall score');
+-assert.equal(bounded.scores.language_naturalness,0,'dimension score is bounded');
++assert.equal(bounded.overallScore,null,'one available dimension is insufficient for a reliable calibrated overall score');
++assert.equal(bounded.calibration.status,'insufficient','calibration must reject under-covered dimension sets');
++assert.equal(bounded.scores.language_naturalness,0,'the zero-rated dimension itself remains a valid zero');
++assert.equal(bounded.overall,'review','an unscored assessment must never be rendered as a clean pass');
