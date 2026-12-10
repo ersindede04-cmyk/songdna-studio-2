@@ -133,3 +133,17 @@ Stage254 runtime entegrasyonu için Stage252 Phase 3 SOURCE_ONLY ZIP'in kendisi 
 - Önemli mimari bulgu: `approvedStoryPlan` tam düzyazı hikâyesi değil, seed'den oluşturulan yapılandırılmış taslaktır. Story Plan denetimi eksik sahne ayrıntıları uydurmamalı. Kısa kullanıcı brief'lerinde yeterli kaynak yoksa puan `insufficient_source` olmalıdır.
 - Mevcut Stage252 sadakat kapısı ve LYRICMIND birbirinden ayrı kalacak. Stage254 ilk entegrasyonu tavsiye niteliğinde olacak; teslimat, bellek ve döngü davranışı değiştirilmeden önce parser/şema testleri yazılacak.
 - Runtime koduna henüz Stage254 değişikliği yapılmadı. Sonraki iş: Story Quality Engine sözleşmesi ve regresyon testleri; testler geçmeden runtime entegrasyonu yok.
+
+
+## 13. 2026-12-10 — Story Quality Engine sözleşmesi (test-first)
+
+- İlk olarak tests/test-stage254-story-quality-contract.js eklendi; motor bulunmadığı için beklenen RED alındı.
+- Sonra stage254-story-quality-engine.js eklendi ve test GREEN oldu.
+- Parser bağımsız storyPlan, lyrics, fidelity puanları üretir; ortak ortalama yoktur.
+- Yapılandırılmış Story Plan yoksa insufficient_source; uydurma puan yoktur.
+- Skorlar 0–10 aralığına clamp edilir; null/boş boyutlar yok sayılır.
+- Issue kanıtı ilgili kaynak metinde birebir doğrulanır; quote bulunamazsa issue dışarı alınmaz.
+- Prompt doğal Türkçe/anlam, gramer, zorlanmış kafiye, motivasyon, nedensellik, süreklilik, klişe/slogan, bölüm işlevi ve genre fit konularını kapsar.
+- İlgili regresyonlar 13/13 PASS; yeni Stage254 sözleşme testiyle 14/14 PASS. Yeni motor ve test syntax kontrolleri PASS.
+- Stage210 LYRICMIND legacy testi FAIL olarak kaldı: kalibrasyon modülü olmadan 8.25 yerine 7.2 uyuşmazlığı; kalibrasyon modülüyle sonraki tek-boyutlu sıfır skor beklentisinde null/0 uyuşmazlığı. Ayrı inceleme gerektirir.
+- Bu aşamada motor üretim çağrı zincirine bağlanmadı ve runtime aynalarına kopyalanmadı. Otomatik onarım, teslimat, bellek veya döngü davranışında değişiklik yok.
