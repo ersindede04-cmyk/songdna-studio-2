@@ -51,3 +51,16 @@ Motor henüz üretim çağrı zincirine bağlı değildir ve root/www/Android et
 6. Her tamamlanan fazı ayrı commit yap; handoff ve master progress güncelle; son branch HEAD'i doğrula.
 
 Canlı Gemini/Render çağrısı, APK derlemesi veya dağıtım yapma.
+
+
+## Sonraki oturum: parser hardening sonrası
+
+- Son iş paketi: parser payload/evidence hardening ve Stage210 calibration test sözleşmesi.
+- Stage254 parser: JSON string desteği; bozuk/missing/non-object payload için invalid_payload; 500 karakterden uzun ve duplicate evidence quote reddi.
+- Stage254 parser hedefli testleri: 8/8 PASS (izole JS runtime); test syntax PASS.
+- Stage210 legacy test: calibration engine yükleme sırası patch'i ve insufficient coverage null-score beklentisi düzeltildi; yerel kaynak ağacında PASS.
+- İlgili yerel regresyonlar + Stage210 + independent calibration: 15/15 PASS.
+- Patch dosyası: `patches/stage254-stage210-calibration-test-fix.patch`. Yeni kaynak ZIP henüz üretilmedi.
+- Sonraki iş: Stage254 prompt/parser çıktısını mevcut Gemini çağrı zincirine bağlamadan önce gerçek `app.js` çağrı zincirini incele; çağrı başına token/maliyet, timeout ve hata davranışlarını not et. Ardından advisory-only entegrasyon planını çıkar.
+- Runtime aynaları, HTML script sırası, otomatik onarım, teslimat kapısı, bellek ve 32-slot döngüsü bu pakette değiştirilmedi.
+- Canlı Gemini/Render, APK, cihaz, WebView ve deployment testleri yapılmadı.
