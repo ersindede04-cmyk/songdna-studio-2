@@ -3,7 +3,7 @@
 **Proje:** MelodiDNA  
 **Standart adı:** ERSİN  
 **Durum:** Sürekli geçerli çalışma standardı  
-**Son güncelleme:** 2026-12-09
+**Son güncelleme:** 2026-12-11
 
 Bu belge, MelodiDNA geliştirmesinin tüm oturumlarda aynı kalite, kayıt ve devamlılık kurallarıyla yürütülmesi için kalıcı çalışma sözleşmesidir. Yeni bir ChatGPT oturumu açıldığında önce bu belge ve `STAGE251_MASTER_PROGRESS.md` okunur; kullanıcıdan daha önce verdiği talimatları yeniden yazması istenmez.
 
@@ -30,7 +30,7 @@ Bu belge, MelodiDNA geliştirmesinin tüm oturumlarda aynı kalite, kayıt ve de
 Her yeni oturumda şu sıra izlenir:
 
 1. Depo ve aktif çalışma dalı doğrulanır.
-2. `STAGE251_MASTER_PROGRESS.md` ve bu standart dosyası okunur.
+2. `STAGE252_MASTER_PROGRESS.md` (yoksa en güncel Stage252 ana ilerleme kaydı) ve bu standart dosyası okunur.
 3. Son commit, değişen dosyalar ve varsa son CI/Actions sonuçları kontrol edilir.
 4. Son oturumda tamamlanan işler ile açık görevler birbirinden ayrılır.
 5. Önceden tamamlanmış işler tekrarlanmadan en yüksek öncelikli, engeli olmayan görevden devam edilir.
@@ -56,13 +56,18 @@ Oturumun bitmesi, ücretsiz kullanım hakkının sona ermesi veya yeni sohbet a�
 
 ## 6. MelodiDNA için değişmez kalite koşulları
 
-- Stage198 Render backend, API sözleşmesi, Render yapılandırması ve tek `GEMINI_API_KEY` düzeni korunur. Canlı dağıtım ayrıca açıkça istenmedikçe yapılmaz.
+- **Birincil backend/Render referansı Stage252'dir.** MelodiDNA uygulaması Stage198'e mimari veya dağıtım açısından bağımlı kabul edilmez.
+- Stage198, gerektiğinde eski uygulama sürümleriyle uyumluluk, karşılaştırma veya geçici geri dönüş için tutulabilecek **ikinci/alternatif backend** konumundadır; Stage252'nin yerine zorunlu temel değildir.
+- Stage252'ye geçişte mevcut uygulamanın API sözleşmesi, kimlik doğrulaması, `APP_ACCESS_TOKEN`/uygulama erişim düzeni, Gemini anahtarının sunucu tarafında tutulması ve üretim akışları korunur. İstemciyi yeni backend'e bağlamak için gerekli adres/yapılandırma değişikliği kontrollü ve testli yapılır; çalışan uygulama özellikleri kaldırılmaz.
+- Stage198 ve Stage252 arasında otomatik failover veya eşzamanlı çift istek varsayılmaz. Böyle bir davranış ancak açıkça tasarlanıp test edilirse eklenir. Stage198'in varlığı, Stage252'nin doğru çalıştığının kanıtı sayılmaz.
+- Render servisinin Stage252 olarak güncellenmiş olması yeni geliştirme tabanıdır; bundan sonraki değişikliklerde gerçek servis kimliği, deploy commit'i, Root Directory, Build/Start komutları ve environment değişkenlerinin isim/varlık durumu kayda alınır. Gizli değerler asla okunmaz veya loglanmaz.
+- Canlı serviste yıkıcı değişiklik, servis silme, secret değiştirme veya deploy davranışını değiştirme öncesinde kanıt ve gerekli kullanıcı onayı aranır.
 - `applicationId: com.songdna.studio`, sürüm adı ve versionCode yalnızca doğrulanmış sürüm kararıyla değiştirilir.
 - Üretim motorları, katalog kimlikleri, 28 şarkı dili profili, Styles/Lyrics çıktı sözleşmesi, mevcut form kontrol ID/değerleri ve olay bağlantıları korunur.
 - 14 arayüz dilinde doğal, tutarlı ve karışık dil sızıntısı içermeyen yerelleştirme hedeflenir.
 - `DNA`, `Music DNA`, `Vocal DNA`, `Intro DNA` ürün/teknik yazımları tüm arayüz dillerinde aynen korunur.
 - Türkçe müzik terminolojisi gerilemesi, Ad-lib anlamsal yerelleştirmesi, yinelenen şarkı fikri alanlarının birleştirilmesi ve sade gezinme/akordeon düzeni ana proje kaydındaki açık görev ve kabul ölçütlerine göre ele alınır.
-- Root, www ve Android WebView kaynak kopyalarının eşitliği; manifestler; Stage198 pinleri; ilgili regresyon testleri değişiklik kapsamına göre doğrulanır.
+- Root, www ve Android WebView kaynak kopyalarının eşitliği; manifestler; Stage252 backend yapılandırması/API sözleşmesi; Stage198 alternatif uyumluluk kontrolleri ve ilgili regresyon testleri değişiklik kapsamına göre doğrulanır.
 
 ## 7. Önceliklendirme ve raporlama
 
@@ -73,7 +78,7 @@ Oturumun bitmesi, ücretsiz kullanım hakkının sona ermesi veya yeni sohbet a�
 
 ## 8. Yeni oturum başlangıç talimatı
 
-MelodiDNA geliştirmesine GitHub'daki son doğrulanmış durumdan devam et. Önce bu ERSİN standardını ve `STAGE251_MASTER_PROGRESS.md` dosyasını oku; son commit ve CI kanıtlarını kontrol et. Tamamlanan işleri tekrarlama. GitHub araçları yeterliyse Python kullanma. Küçük teknik kararlarda onay isteme; ciddi mimari veya sistem değişikliklerinde onay al. Çalışan özellikleri ve Stage198 Render entegrasyonunu koru. Her anlamlı değişiklikten sonra hedefli testleri çalıştır, sonucu dürüstçe raporla, commit et ve ana proje kaydını güncelle. Kullanıcıdan daha önce verdiği bilgileri veya dosyaları tekrar istemeden önce GitHub'daki mevcut kaynakları araştır.
+MelodiDNA geliştirmesine GitHub'daki son doğrulanmış durumdan devam et. Önce bu ERSİN standardını ve `STAGE251_MASTER_PROGRESS.md` dosyasını oku; son commit ve CI kanıtlarını kontrol et. Tamamlanan işleri tekrarlama. GitHub araçları yeterliyse Python kullanma. Küçük teknik kararlarda onay isteme; ciddi mimari veya sistem değişikliklerinde onay al. Stage252 Render altyapısını birincil hedef kabul et; Stage198'i yalnızca gerektiğinde kullanılabilecek alternatif/uyumluluk seçeneği olarak koru, zorunlu bağımlılık yapma. Her anlamlı değişiklikten sonra hedefli testleri çalıştır, sonucu dürüstçe raporla, commit et ve ana proje kaydını güncelle. Kullanıcıdan daha önce verdiği bilgileri veya dosyaları tekrar istemeden önce GitHub'daki mevcut kaynakları araştır.
 
 ---
-Bu standart kullanıcı tarafından 2026-12-09 tarihinde talep edilmiş ve MelodiDNA'nın kalıcı kalite/çalışma standardı olarak kabul edilmiştir.
+Bu standart kullanıcı tarafından 2026-12-09 tarihinde talep edilmiş, 2026-12-11 tarihinde Stage252 birincil Render altyapısı ve Stage198 alternatif backend kararıyla güncellenmiştir; MelodiDNA'nın kalıcı kalite/çalışma standardıdır.
