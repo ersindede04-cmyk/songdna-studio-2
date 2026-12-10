@@ -511,3 +511,11 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - QA raporu: `QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md`.
 - **Henüz yapılmadı:** yeni promptların Render canlı servisine dağıtımı ve gerçek Gemini çağrısı; Stage252 istemci kaynak zincirinin `/api/story-plan` ile bağlantısının doğrulanması; yeni backend'de üretim sonrası plan-sadakat denetimi ve sınırlı onarım; APK/cihaz testi. Mevcut Render paralel servisi daha önceki commit üzerinde kalır; auto-deploy kapalıdır. Eski `songdna-ai-api` hizmetine ve trafiğine müdahale edilmedi.
 - Sıradaki öncelik: Stage252 gerçek istemci kaynak ZIP'ini bulup doğrulamak; hikâye planının istemciden üretime kadar gerçek aktarımını izlemek; 32-slot kategori/aşk döngüsü, 8 başarılı üretim cooldown'u, kullanıcı hikâyesi önceliği ve başarılı teslimat sonrası bellek yazımı kurallarını koruyarak plan kabul/çeşitlendirme ve üretim sonrası hikâye sadakati kapısını geliştirmek. Genel kalite puanı düşük diye ilk geçerli Lyrics çıktısı engellenmeyecek/silinmeyecek.
+
+### Stage253 hikâye kalitesi fazı — kayıt tamamlayıcı not
+
+- Kalite raporu `QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md` commit'i: `1d94fa1285a9a115f04a254a127f34c94f90c500`.
+- Paralel backend README'si, mevcut Render servisinin önceden dağıtılmış Stage253 baseline üzerinde olduğunu ve yeni prompt commit'inin henüz dağıtılmadığını açıkça gösterecek şekilde düzeltildi.
+- README commit'i: `c7defd89944b366cfa25d7589bde2adb3963cbbe`.
+- README dahil son kaynak dalı commit'i için GitHub Actions run `48618765168`: SUCCESS; `npm run check` PASS; `npm test` PASS (13/13).
+- Bu kayıttaki en son doğrulanmış kaynak dalı HEAD'i: `c7defd89944b366cfa25d7589bde2adb3963cbbe`.
