@@ -1,0 +1,54 @@
+# Stage253 — Paralel Backend Yenileme Planı
+
+Tarih: 2026-12-10
+Dal: `stage253-parallel-backend`
+Temel: `stage252-development`
+Durum: **İzole geliştirme dalı açıldı; kaynak envanteri ve mimari hazırlık sürüyor. Kod/Render geçişi henüz yapılmadı.**
+
+## Amaç
+
+Stage252 uygulamasını temel alarak yeni, bağımsız bir MelodiDNA backend servisi hazırlamak. Mevcut `songdna-ai-api` Render servisi ve Stage198 dağıtımı yeni servis doğrulanana kadar çalışır durumda kalacak.
+
+## Kesin koruma sınırları
+
+- Eski `songdna-ai-api` servisini silme, durdurma veya yapılandırmasını değiştirme.
+- Yeni servisi ayrı Render hizmeti olarak tasarla; mevcut servisin adresini ve environment değerlerini değiştirme.
+- `GEMINI_API_KEY` ve `APP_ACCESS_TOKEN` değerlerini kaynak koda, testlere veya loglara koyma.
+- Android applicationId `com.songdna.studio` ve Stage252 istemci API sözleşmesini koru.
+- Mevcut endpoint'ler: `/health`, `/api/lyrics`, `/api/style`, `/api/command`, `/api/lyrics-audit`, `/api/story-plan`.
+- Canlı Gemini çağrısı, Render servisi oluşturma ve deploy için ayrı açık onay al.
+
+## Doğrulanmış ilk bulgular
+
+- GitHub `backend/server.js` blob SHA: `44d2f4a50019962019f80b3e24eebfd32a5db8f5`.
+- Bu dosyadaki model allowlist `gemini-3.1-flash-lite`, `gemini-3.6-flash`, `gemini-3.8-flash` kimlikleriyle sınırlı.
+- Kullanıcının Render'da gözle doğruladığı `GEMINI_MODELS` listesinde `gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite` bulunuyor. Mevcut kod ilk iki kimliği sessizce filtreliyor.
+- Bu bulgu gerçek canlı deploy'un aynı dosya olduğunu henüz kanıtlamaz; Render deploy commit/build/start ayrıntıları ayrıca doğrulanmalıdır.
+- Repo kökünde Stage252 manifestleri ve raporları var; ancak bu dalın kökünde Stage252 tam kaynak ZIP'i görünmüyor. Uygulama kaynak ağacı doğrulanmadan tahmini istemci değişikliği yapılmayacak.
+
+## Yeni servis tasarım hedefleri
+
+1. Ayrı `backend-stage253/` kaynak dizini; mevcut `backend/` dosyalarına dokunulmayacak.
+2. Node.js LTS uyumlu, küçük bağımlılık yüzeyi ve açık health/version bilgisi.
+3. Desteklenen Gemini Developer API metin modelleri için doğrulanmış allowlist; bilinmeyen model kimlikleri sessizce kaybolmayacak, güvenli başlangıç uyarısı/konfigürasyon hatası verecek.
+4. Model sırası ortam değişkeninden okunacak; tekrarlar kaldırılacak ve desteklenmeyen değerler açıkça raporlanacak.
+5. Geçici 429/500/502/503/504, ağ hatası ve timeout için sınırlı fallback; 400/401/403 gibi kalıcı istek/kimlik hatalarında gereksiz model dolaşımı yapılmayacak.
+6. Her model denemesi için model adı, HTTP durum sınıfı ve süre gibi anahtar/prompt içermeyen tanılama kaydı.
+7. Tek `GEMINI_API_KEY`, mevcut `APP_ACCESS_TOKEN` kimlik doğrulaması, hız sınırı, istek boyutu ve aynı endpoint/response sözleşmesi.
+8. Gerçek ağ çağrısı yapmayan mock tabanlı testler: model sırası, 429→yedek, 503→yedek, timeout→yedek, 400/403'te durma, tüm modeller tükenince doğru hata, health/auth ve endpoint sözleşmesi.
+9. İstemci yönlendirmesi ayrı değişiklik ve ayrı test aşaması olacak; yeni servise geçiş ancak paralel servis doğrulandıktan sonra.
+
+## Aşamalar ve kapılar
+
+- P0 — Stage252 kaynak arşivini/gerçek kaynak ağacını bul, SHA-256 + ZIP CRC + manifest + güvenli yol denetimi yap.
+- P1 — Stage198 ve Stage252 istemci API sözleşmelerini karşılaştır; endpoint ve response uyumluluk matrisi çıkar.
+- P2 — Yeni backend'i `backend-stage253/` altında yaz; legacy dosyaları değiştirme.
+- P3 — Mock tabanlı otomatik testler, syntax ve yerel smoke testlerini çalıştır.
+- P4 — Ayrı Render servisi oluşturma ve secret'ları güvenli tanımlama: kullanıcıdan ayrıca açık onay bekle.
+- P5 — Yeni serviste gerçek Gemini smoke testleri ve kontrollü test trafiği: kullanıcıdan ayrıca açık onay bekle.
+- P6 — Yeni servise istemci geçişi, eski servise rollback yolu korunarak: kullanıcıdan ayrıca açık onay bekle.
+- P7 — Eski servisi kapatma/silme: ancak uzun süreli başarılı doğrulama ve açık kullanıcı onayıyla.
+
+## İlk teknik görev
+
+Stage252'nin gerçek kaynak ZIP'ini veya doğrulanmış kaynak ağacını edin. Kaynak eksikliği giderilmeden backend/istemci davranışını varsayarak yeniden yazma.
