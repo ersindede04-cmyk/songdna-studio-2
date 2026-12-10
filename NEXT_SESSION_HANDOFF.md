@@ -35,3 +35,16 @@
 1. APK'dan yapılan statik incelemede başarısız sadakat denetimi/onarım yolunun cycle ve memory commit satırlarından önce hata verdiği görüldü; bu henüz dinamik test değildir. Bozuk JSON, çelişki, boş/uygunsuz onarım ve ikinci audit başarısızlığı senaryolarında state'in değişmediğini izole test harness'iyle doğrula.
 2. Stage252 dalındaki APK workflow'unu Phase3 kaynak dosya adı ve beklenen SHA-256 ile hizala; kaynak SHA karşılaştırmasını ve BUILD_INFO kaydını zorunlu kıl. Yeniden derleme öncesinde versionCode benzersizliğini doğrula.
 3. Gerçek Gemini/Render kullanıcı testi yalnızca açık servis testi onayı alındığında yapılır. Canlı servis testi olmadan gerçek model davranışı PASS sayılmaz.
+
+
+## 2026-12-10 — Render sorunu için oturum devri
+
+- Stage252 istemci referansı; Stage198 backend/API referansı korunacak.
+- Stage198 ve Stage249 ZIP'leri doğrulandı; Stage249 backend/server.js, backend/package.json, render.yaml, kök server.js ve backend/DEPLOY_TR.md dosyaları Stage198 ile byte-identical.
+- Yerel Stage198 kontrolleri: syntax PASS; /health PASS; auth 401 PASS; key yokken authenticated lyrics 503 MAIN_GEMINI_KEY_MISSING PASS. Gerçek Gemini/Render çağrısı yapılmadı.
+- Render ekranında servis Live, branch main, görünen commit 94f0ff0, Auto-Deploy disabled.
+- Main dalında Stage198 ZIP mevcut; doğrudan backend dosyaları 5.2.0 ve root render.yaml yok. Gerçek servis özel ZIP komutları kullanıyor olabilir; panelde teyit edilmeli.
+- Ayrıntılı kayıt: STAGE252_RENDER_REBUILD_AUDIT_TR.md.
+
+### Sonraki ilk görev
+Render bağlantısı etkinleştirildikten sonra yalnızca salt-okunur şekilde service deploy commit, Root Directory, Build/Start komutları, deploy/runtime logları ve env değişkenlerinin isim/varlık durumunu incele. API anahtarının değerini açma. İlk üretim denemesinin HTTP/upstream hata kodunu belirle. Kök neden kanıtlanmadan kaynak/secret değiştirme veya deploy yapma. Eski servisi silme.
