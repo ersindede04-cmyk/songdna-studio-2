@@ -83,6 +83,16 @@ test('429 on primary model falls back to the next configured model', async () =>
   assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\n'), ['gemini-3.5-flash-lite', 'gemini-3.5-flash']);
 });
 
+test('network failure on primary model falls back to the next configured model', async () => {
+  writeFileSync(logFile, '');
+  const response = await post('TEST_NETWORK_FIRST');
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.model, 'gemini-3.5-flash');
+  assert.equal(body.fallbackUsed, true);
+  assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\\n'), ['gemini-3.5-flash-lite', 'gemini-3.5-flash']);
+});
+
 test('permanent 400 error stops without fallback attempts', async () => {
   writeFileSync(logFile, '');
   const response = await post('TEST_400_STOP');
