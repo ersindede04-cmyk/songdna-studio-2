@@ -1,0 +1,25 @@
+name: MelodiDNA Parallel Backend CI
+
+on:
+  push:
+    branches: [stage253-parallel-backend]
+    paths:
+      - "backend-stage253/**"
+      - ".github/workflows/backend-stage253-ci.yml"
+  pull_request:
+    paths:
+      - "backend-stage253/**"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-stage253
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+      - run: npm test
