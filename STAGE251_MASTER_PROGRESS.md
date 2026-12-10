@@ -587,3 +587,5 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - GitHub Actions run `48622589596` (run 37) bu kayıt hazırlanırken `in_progress`; test sonucu alınmadan PASS denmeyecek.
 - Yeni prompt sürümü henüz paralel Render'a dağıtılmadı. Mevcut paralel servis canlı commit `2641a03843baed4dda8c12dc70deee3c53711e9b` üzerinde; autoDeploy kapalı. Eski `songdna-ai-api` ve uygulama trafik yönlendirmesi değiştirilmedi.
 - Canlı Gemini değerlendirmesi henüz yapılmadı. Sabit test seti hazır; gizli anahtarlar sohbet içine istenmeyecek.
+
+- CI düzeltme kaydı: run 37 (`48622589596`) yeni prompt kodunda STORY_PLAN dizisindeki eksik virgül nedeniyle `npm run check` aşamasında başarısız oldu; `npm test` bu nedenle çalıştırılmadı. Sözdizimi commit `b2ccba90e0503c41e4046b7945258ff6c84433fc` ile düzeltildi. Bu commit için run 39 (`48622766827`) SUCCESS; `npm run check` PASS ve `npm test` 14/14 PASS, 0 FAIL. Sonraki ek regresyon assertion commit'i `5712e82ad463ecb8067cd8411137ccdc5bd4918b` için run 40 (`48622828130`) bu kayıt anında `in_progress`; son test sonucu ayrıca doğrulanacak.
