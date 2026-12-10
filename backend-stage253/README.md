@@ -1,28 +1,35 @@
-# MelodiDNA Parallel Backend (Stage253)
+# MelodiDNA Parallel Backend — Stage253
 
-Independent backend candidate. It does not modify or replace the existing `songdna-ai-api` Render service.
+Independent backend for the MelodiDNA quality-first development track. It does not modify or replace the legacy `songdna-ai-api` Render service.
 
-## Render configuration (when separately approved)
-- Root directory: `backend-stage253`
+## Current Render service
+
+- Service: `melodidna-parallel-api`
+- URL: https://melodidna-parallel-api.onrender.com
 - Runtime: Node.js 22.x
-- Build command: `npm install`
-- Start command: `npm start`
+- Root directory: `backend-stage253`
+- Build command: `cd backend-stage253 && npm install`
+- Start command: `cd backend-stage253 && npm start`
 - Health check: `/health`
+- Auto-deploy: disabled
+
+The Render service is already running a previously deployed Stage253 baseline. The story-first quality changes in this branch have **not** been deployed to Render. Do not treat source CI success as live Gemini/Render verification.
 
 ## Environment variables
+
 Required:
 - `APP_ACCESS_TOKEN` — app token, at least 12 characters.
-- `GEMINI_API_KEY` — one Google Gemini Developer API key.
-- `GEMINI_MODELS` — ordered list: `gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite`.
+- `GEMINI_API_KEY` — Google Gemini Developer API key.
+- `GEMINI_MODELS` — ordered model list, for example `gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite`.
 
 Optional:
 - `GEMINI_MODEL`
 - `ALLOWED_ORIGIN`
-- `TRUST_PROXY=true` only when the hosting proxy configuration is trusted.
 
-Unsupported model IDs fail startup instead of being silently discarded. Secrets must only be entered in the new Render service's secret environment settings, never committed.
+Secrets belong only in the Render service's secret environment settings; never commit or paste their values into source control or chat. Unsupported model IDs fail startup instead of being silently discarded.
 
 ## HTTP contract
+
 - `GET /health` (no auth)
 - `POST /api/lyrics`
 - `POST /api/style`
@@ -32,15 +39,26 @@ Unsupported model IDs fail startup instead of being silently discarded. Secrets 
 
 POST body: `{ "prompt": "...", "model": "optional-model-id" }`; auth header: `X-App-Token`.
 
-Success responses preserve Stage198 field names: `lyrics`, `style`, `command`, `audit`, or `storyPlan`, with `provider`, `model`, `fallbackUsed` and `usage`.
+Success responses preserve the Stage198-compatible field names: `lyrics`, `style`, `command`, `audit`, or `storyPlan`, with `provider`, `model`, `fallbackUsed` and `usage`.
+
+## Story-first quality module
+
+`quality-prompts.js` centralizes task-specific instructions for:
+- Causal, original story plans with protagonist, goal, inciting event, conflict, turning point and earned ending.
+- Human-sounding, idiomatic lyrics that preserve the approved/user story and advance it across song sections.
+- Natural singability, language-specific phrasing, syllable density, stress, BPM and primary Music DNA fit.
+- Avoiding forced rhyme, filler, clichés, slogan hooks, advertising jingles and default children-song patterns.
+- Audit-only review of story fidelity, originality, natural language, singability and DNA fit.
+
+The server also validates the story plan's `themeType` as `love` or `non-love`. This pass does not yet add post-generation story-fidelity repair orchestration or prove that the Android client calls `/api/story-plan`.
 
 ## Verification and status
-- GitHub Actions run 48599749789: SUCCESS on Node.js 22.23.5 (commit `1665c6e049b89cb0f8f901016d64ab9a6ad8e106`).
-- `npm run check`: PASS; `npm test`: 11/11 PASS, 0 FAIL (local Gemini mock only).
-- The previous run 48599277209 failed only because the empty-response test mock returned an empty response for every fallback model; the mock now empties only the primary model and the fallback test passes.
-- No production deployment has been performed.
-- Tests use a local mock of Gemini; they do not contact Google.
-- The complete Stage252 client source archive still needs recovery so the actual client request/response contract can be compared before calling compatibility complete.
-- Render service creation is separately approved by the user but remains pending workspace confirmation and creation.
-- The Render MCP create-service action does not expose `rootDir`; use `cd backend-stage253 && npm install` and `cd backend-stage253 && npm start` if direct creation is selected.
-- Do not add secrets, send live Gemini requests, redirect app traffic, or change the old service without separate explicit approval. The old `songdna-ai-api` service and its environment variables remain untouched.
+
+- Latest story-first source verification: GitHub Actions run `48618480932`, SUCCESS.
+- Commit tested: `30e4fd918bc5bec8e25e86c627b05bd1e20e7f0c`.
+- Node.js 22.23.5; `npm run check`: PASS; `npm test`: 13/13 PASS, 0 FAIL.
+- Tests use a local Gemini mock and do not contact Google.
+- QA report: `../QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md`.
+- The exact Stage252 client source archive still needs recovery/inspection before end-to-end client compatibility can be claimed.
+- Updated source has not been deployed to the existing parallel Render service; no new live Gemini test or APK/device test has been performed.
+- The legacy `songdna-ai-api` service and its environment variables remain untouched. Keep its rollback path intact.
