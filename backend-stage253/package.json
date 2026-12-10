@@ -4,6 +4,6 @@
   "private": true,
   "description": "Independent parallel MelodiDNA API service",
   "main": "server.js",
-  "scripts": {"start": "node server.js", "check": "node --check server.js", "test": "node --test"},
+  "scripts": {"start": "node server.js", "check": "node --check server.js && node --check quality-prompts.js", "test": "node --test"},
   "engines": {"node": "22.x"}
 }
