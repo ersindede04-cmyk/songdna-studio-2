@@ -93,3 +93,27 @@ Bu durum, Stage198 dağıtımının ZIP tabanlı özel Build/Start komutlarına 
 ## Sonuç
 
 Şu aşamada Stage198 backend kodunda bariz bir sözdizimi veya yerel auth/health hatası görülmedi. Model listesi kaynakta tanımlı ve yerel health yanıtında doğru görünüyor. Sorunun anahtardan kaynaklandığı henüz kanıtlanmadı. Kesin teşhis için Render'ın gerçek deploy/runtime logları ve Build/Start ayarları gereklidir.
+
+## 2026-12-10 — Model allowlist uyuşmazlığı (yeni, doğrulanmış bulgu)
+
+Kullanıcının Render'da gözle okuyup doğruladığı `GEMINI_MODELS` değeri:
+
+```env
+GEMINI_MODELS=gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite
+```
+
+GitHub `main`, `stage251-localization-audit` ve `stage252-development` dallarındaki `backend/server.js` aynı blob SHA'yı (`44d2f4a50019962019f80b3e24eebfd32a5db8f5`) döndürüyor. Dosyanın model yapılandırmasında izin listesi yalnızca şu üç kimliği içeriyor:
+
+- `gemini-3.1-flash-lite`
+- `gemini-3.6-flash`
+- `gemini-3.8-flash`
+
+Yapılandırma, ortam değişkenini `ALLOWED_FLASH_MODELS.has(x)` filtresinden geçiriyor. Bu nedenle kullanıcının ayarladığı `gemini-3.5-flash-lite` ve `gemini-3.5-flash` kod tarafından sessizce eleniyor; yalnızca `gemini-3.1-flash-lite` kalıyor. Aynı filtreyi izole Node.js testiyle yeniden ürettik: PASS; beklenen kabul edilen liste yalnızca `gemini-3.1-flash-lite`.
+
+Google'ın güncel resmi model kataloğu `gemini-3.5-flash-lite` ve `gemini-3.5-flash` kimliklerini Gemini Developer API için kararlı model adları olarak listeliyor. Kaynak: https://firebase.google.com/docs/ai-logic/models (10 Aralık 2026 tarihinde erişildi).
+
+**Teşhis etkisi:** Kullanıcının üç modelli yedekleme niyeti mevcut backend allowlist'i nedeniyle fiilen tek modele düşüyor. Render logunda `gemini-3.1-flash-lite` yoğunluk hatasının görünmesiyle tutarlı ve şu ana kadarki en güçlü kök neden adayıdır. Bu bulgu, Google tarafındaki yoğunluk hatasının kendisini ortadan kaldırmaz; fakat diğer iki modelin yedek olarak kullanılmasını engelleyen somut bir kod kusurunu açıklar.
+
+**Henüz doğrulanmayan:** Gerçek dağıtımın bu blob ile aynı kaynak arşivini çalıştırdığı, fallback döngüsünün hata sınıfına göre sonraki modele geçip geçmediği ve her modelin canlı istek sonucu. Render deploy commit/komutları ve runtime logları salt-okunur incelenmeden bunlar kesinleştirilmeyecek.
+
+**Karar:** Şimdilik Render ortam değişkenleri değiştirilmedi, backend kodu değiştirilmedi, deploy yapılmadı. Bir sonraki teknik iş; model allowlist'ini resmi ve desteklenen metin modelleriyle eşleştiren, yapılandırılmış modelleri sessizce düşürmek yerine başlangıçta görünür uyarı veren ve 429/503/timeout gibi geçici upstream hatalarında fallback davranışını test eden bir düzeltme tasarlamaktır. Önce izole testler, sonra kullanıcı onayıyla canlı geçiş.
