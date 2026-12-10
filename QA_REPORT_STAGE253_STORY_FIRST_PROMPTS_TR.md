@@ -79,3 +79,14 @@ Related static client-flow inspection: `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT
 - Düzeltilmiş assertion commit'i `f9e550ac1cd69e530ebb96f587a6d4b61a4c6acb` için GitHub Actions run 41 (`48622983906`) SUCCESS: `npm run check` PASS; `npm test` PASS. Önceki run 40'ın tek başarısızlığı büyük/küçük harf duyarlı test ifadesiydi; üretim kodu değişikliği gerektirmedi.
 - Yeni prompt sürümünü paralel Render servisine dağıtmak için deploy `dep-dcdfdrfb9u1s73b97osg` başlatıldı; deploy commit'i `e5df3cd59f6ff28b52018f406c5a16a43efa7bcb`. Bu QA kaydı hazırlanırken durum `build_in_progress`; canlı çalışma ve endpoint doğrulaması henüz yapılmış sayılmaz.
 - Eski `songdna-ai-api`, mevcut istemci trafik yönlendirmesi ve Android APK değiştirilmedi.
+
+
+## Stage253 API deploy + Stage254 APK build — 2026-12-10
+
+- Stage253 prompt/continuity code CI run 41 (`48622983906`) PASS; 14/14 tests.
+- Parallel Render deploy `dep-dcdfdrfb9u1s73b97osg` LIVE at commit `e5df3cd59f6ff28b52018f406c5a16a43efa7bcb`. Startup logs confirm live URL and port 10000. External `/health` HTTP request and real Gemini calls were not verifiable from this environment; do not label them PASS.
+- APK workflow first run `48627371329` stopped at source ZIP path check only; no Gradle build attempted. Corrected filename in workflow commit `82379080deccf029394f24110c36b520563af4d6`.
+- Final Stage254 build run `48627546335` SUCCESS. Source SHA-256 `496b303547c617f32b284cc93a3f25328cb4e91384f10b3662a419be240c6954`; Gradle 8.9; package `com.songdna.studio`; versionName `8.1.1`; versionCode `98`.
+- Artifact ID `16446675360`, name `MELODYDNA-8.1.1-STAGE254-ANDROID-DEBUG`. APK SHA-256 `d753391615dba3a678784d8ee2fa57c2494b448fd61041c82dbd72b675ae4981`.
+- APK build and package identity checks PASS; physical device test and real Gemini benchmark remain pending. App should be configured to use `https://melodidna-parallel-api.onrender.com` with the user's existing APP_ACCESS_TOKEN. No secret was included in APK.
+- Old `songdna-ai-api` and Stage198 integration untouched.
