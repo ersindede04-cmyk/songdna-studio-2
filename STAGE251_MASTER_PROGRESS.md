@@ -487,3 +487,14 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - En son commit'e ait doğrulayıcı workflow run `48373305541` tamamlandı: SUCCESS. Python 3.11 compile ve 6 sentetik ZIP güvenlik testi PASS.
 - Önceki run `48373239918` de SUCCESS. Her iki çalışma da gerçek Library ZIP'lerine dokunmadı.
 - Doğrulanmış dal başı (bu kayıt öncesi): `c55bab2a21fad3026368d6167db872ab766bdf55`.
+
+## 2026-12-10 — Stage253 paralel backend çalışması için devam kaydı
+
+- Bu kayıt, `stage251-localization-audit` dalındaki tarihsel Stage251 ana ilerleme kaydını koruyarak `stage253-parallel-backend` dalına taşınan ana kayıt üzerine eklenmiştir. Stage251'deki önceki sürüm, CI, kaynak, test ve açık iş kayıtları silinmemiştir.
+- Kullanıcının paylaştığı Stage251 kaynak belgeleri (`STAGE251_MASTER_PROGRESS.md` ve `ERSIN_KALITE_VE_CALISMA_STANDARDI.md`) yeniden okundu. Kalite standardının başlangıç içeriği Stage251 dalındaki dosyayla aynı Git blob SHA'sına sahipti; yeni kalite kuralları ayrı bir ek bölüm olarak standarda işlendi.
+- `ERSIN_KALITE_VE_CALISMA_STANDARDI.md` dosyasına 9. bölüm eklendi: kaynak/sürüm bütünlüğü kabul kapıları, paralel backend ve Render güvenliği, şarkı sözü ve Music Fit kalite ölçütleri, 14 dil yerelleştirme kabul ölçütleri ve kanıta dayalı raporlama.
+- Güncellenmiş kalite standardı commit'i: `05839a07365c1e037dfa1638dc283152381d9c5a`. Dosya GitHub'dan tekrar okunarak içerik ve son bölüm doğrulandı; yeni blob SHA `f5a07355a3ea9f2f6a0f5756d11312caebd86bb3`.
+- Stage198 API sözleşmesi envanteri ve paralel backend planı korunuyor. Stage198 ZIP doğrulaması ve API sözleşmesi envanteri tamamlandı; ancak Stage252 gerçek istemci kaynak ZIP'i hâlâ bulunamadı/doğrulanmadı. Stage252 istemci çağrı noktalarıyla karşılaştırma tamamlanmış sayılmıyor.
+- Yeni backend kodu, mock testler, ikinci Render servisi, gerçek Gemini çağrısı, canlı dağıtım veya APK üretimi bu kayıt kapsamında yapılmadı. Eski `backend/` dizini ve `songdna-ai-api` Render servisine müdahale edilmedi.
+- Güncel çalışma durumu: **dokümantasyon güncellendi ve GitHub'dan geri okunarak doğrulandı**; paralel backend kodlama/test aşaması **açık**; Stage252 kaynak arşivinin edinilmesi **engelli**.
+- Sonraki teknik adım: Stage252 gerçek kaynak ZIP'ini veya eşdeğer doğrulanmış kaynak ağacını GitHub/Library üzerinden bulmak; SHA-256, ZIP bütünlüğü ve manifest kontrolünden sonra istemcinin endpoint/auth/request/response kullanımını çıkarmak. Kaynak bulunmadan istemci uyumluluğu varsayılmayacak.
