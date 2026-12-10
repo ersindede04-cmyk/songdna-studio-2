@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "project": "MelodiDNA",
+  "stage": 254,
+  "purpose": "Editorial QA calibration fixtures; not training data and not a statistical benchmark.",
+  "scoring_note": "Scores are provisional editorial judgments from the conversation and must not be treated as model ground truth.",
+  "examples": [
+    {
+      "id": "son-sansin-golgesi",
+      "title": "Son Şansın Gölgesi",
+      "genre": "not confirmed in fixture",
+      "editorial_score": 7.2,
+      "positive": [
+        "dramatic_conflict",
+        "character_change"
+      ],
+      "issues": [
+        "cliche_or_generic_phrasing",
+        "motivation_grounding",
+        "section_function"
+      ],
+      "tests": [
+        "character_arc_requires_evidence",
+        "turning_point_must_be_prepared",
+        "title_story_alignment"
+      ]
+    },
+    {
+      "id": "sahne-arkasi-guveni",
+      "title": "Sahne Arkası Güveni",
+      "genre": "Modern Trap",
+      "editorial_score": 5.8,
+      "positive": [
+        "solid_theme_of_trust_and_solidarity"
+      ],
+      "issues": [
+        "setting_jump",
+        "unclear_event_context",
+        "unmotivated_stranger",
+        "semantic_nonsense",
+        "forced_rhyme",
+        "slogan_chorus"
+      ],
+      "tests": [
+        "setting_continuity",
+        "motivation_gap",
+        "semantic_integrity",
+        "chorus_specificity"
+      ]
+    },
+    {
+      "id": "kompartiman",
+      "title": "Kompartıman",
+      "genre": "Duygusal Trap",
+      "editorial_score": 7.1,
+      "positive": [
+        "small_inciting_incident",
+        "atmosphere",
+        "symbolic_closure",
+        "emotional_tension"
+      ],
+      "issues": [
+        "relationship_history_ambiguity",
+        "missing_group_trip_context",
+        "forced_romantic_phrasing",
+        "semantic_error"
+      ],
+      "tests": [
+        "relationship_timeline",
+        "contextual_motivation",
+        "naturalness_without_literalism",
+        "opening_closing_motif"
+      ]
+    },
+    {
+      "id": "eski-eldivenler",
+      "title": "Eski Eldivenler",
+      "genre": "Melodik Rap",
+      "editorial_score": 6.7,
+      "positive": [
+        "generational_conflict",
+        "experience_transfer",
+        "symbolic_object",
+        "complementary_character_strengths"
+      ],
+      "issues": [
+        "unclear_protagonist_return",
+        "underdeveloped_collision_consequence",
+        "semantic_nonsense",
+        "broken_dialogue",
+        "slogan_chorus",
+        "weak_bridge_progression"
+      ],
+      "tests": [
+        "character_motivation",
+        "causal_chain",
+        "semantic_integrity",
+        "dialogue_naturalness",
+        "section_progression"
+      ]
+    }
+  ],
+  "cross_example_findings": [
+    "A promising premise does not guarantee coherent execution.",
+    "Turkish semantic integrity and naturalness are recurring high-priority risks.",
+    "Rhyming must never override meaning or grammar.",
+    "Character motivation and causal transitions need explicit evidence.",
+    "Setting and timeline continuity must be checked across all sections.",
+    "Choruses should express the specific story, not generic moral slogans.",
+    "Verse, pre-chorus, chorus, bridge and outro need distinct narrative functions.",
+    "Genre adaptation must vary narrative voice and structure without forcing genre stereotypes.",
+    "A strong opening image should earn its return or transformation at the ending."
+  ]
+}
