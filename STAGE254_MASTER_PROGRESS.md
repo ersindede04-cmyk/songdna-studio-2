@@ -106,3 +106,19 @@ Her tamamlanan faz ayrı GitHub commit'i olacaktır. Her oturum sonunda bu kayı
 - `STAGE254_EVALUATION_CORPUS_TR.json` eklendi: dört kullanıcı örneğinin açıklamalı QA vakaları. Bu kayıtlar eğitim verisi veya istatistiksel benchmark değildir.
 - `NEXT_SESSION_HANDOFF.md` Stage254 çalışma devrine geçirildi.
 - Runtime koduna henüz dokunulmadı; Stage252 son ZIP çalışma alanına alınamadığı için P0 kaynak doğrulaması bekliyor.
+
+
+## 11. 2026-12-10 — ilk teknik kaynak denetimi
+
+- `STAGE254_SOURCE_ACCESS_AUDIT_2026-12-10.md` oluşturuldu.
+- Stage252 Phase 3 manifesti, QA kaydı, story-coherence testi ve `backend/server.js` GitHub üzerinden statik olarak incelendi.
+- Manifestte kayıtlı arşiv boyutu, ZIP girdisi sayısı ve SHA-256 değeri okundu; arşiv dosyasının kendisi bu oturumda mevcut olmadığı için hash/CRC yeniden hesaplanmadı.
+- Library aramasında yalnızca iki `.sha256` dosyası bulundu; çalışma alanı `/mnt/data` boş. Stage252 Git tree'sinde de beklenen Phase 3 ZIP yok.
+- Bu nedenle runtime modülleri (`app.js`, `story-diversity-engine.js`, `lyrics-coherence-engine.js`, `story-dna-engine.js`, `original-story-memory-engine.js`) ve root/www/Android aynaları henüz incelenemedi.
+- Runtime kodu değiştirilmedi; test çalıştırılmadı. Önceki yanıtta belirtilen ZIP açma/CRC doğrulama sonucu bu oturumda bağımsız doğrulanamadı ve doğrulanmış kabul edilmiyor.
+- Teknik denetim raporu commit'i: `c9d2b708c06358a93bdf95500a7a7eed1da6581d`.
+- Handoff güncelleme commit'i: `d4bdff929692d61b88ed0d5a92e5046e9d9e0622`.
+
+### Güncel engel
+
+Stage254 runtime entegrasyonu için Stage252 Phase 3 SOURCE_ONLY ZIP'in kendisi gereklidir. Arşiv sohbet dosyası olarak erişilebilir hale gelmeden uygulama koduna tahmini yama yapılmayacaktır. Kaynak geldikten sonra ilk uygulama paketi doğal Türkçe/anlam denetimi, karakter motivasyonu/nedensellik ve ayrı Story Plan/Lyrics/Sadakat puanlamasının mevcut çağrı zincirine en küçük geri alınabilir entegrasyonudur.
