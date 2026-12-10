@@ -50,12 +50,12 @@ Success responses preserve the Stage198-compatible field names: `lyrics`, `style
 - Avoiding forced rhyme, filler, clichés, slogan hooks, advertising jingles and default children-song patterns.
 - Audit-only review of story fidelity, originality, natural language, singability and DNA fit.
 
-The server also validates the story plan's `themeType` as `love` or `non-love`. This pass does not yet add post-generation story-fidelity repair orchestration or prove that the Android client calls `/api/story-plan`.
+The lyrics prompt additionally rejects rhyming-prose, formulaic couplets, mechanically symmetrical lines and unrequested sections; it favours credible human point of view, emotional subtext and musical compression. The audit prompt scores dimensions independently and requires evidence for Music Fit only from musical facts actually supplied. The server also validates the story plan's `themeType` as `love` or `non-love`. The inspected Android client does not call `/api/story-plan`; it owns its 32-slot story cycle and uses `/api/lyrics` plus `/api/lyrics-audit`.
 
 ## Verification and status
 
-- Latest story-first source verification: GitHub Actions run `48619593073`, SUCCESS.
-- Commit tested: `5157fbd54e983a4e39f328d9c302be626d37658c`.
+- Latest story-first source verification: GitHub Actions run `48620750256`, SUCCESS.
+- Commit tested: `bcb58cc661002b67ef2326b987c3a6a93a6239ac`.
 - Node.js 22.23.5; `npm run check`: PASS; `npm test`: 14/14 PASS, 0 FAIL.
 - Tests use a local Gemini mock and do not contact Google.
 - QA reports: `../QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md` and `../STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`.
