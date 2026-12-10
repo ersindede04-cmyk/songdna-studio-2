@@ -1,26 +1,31 @@
-# Stage252 — Oturum Devri
+# MelodiDNA Stage254 — Oturum Devri
 
-- Sürüm: **8.1.1**.
-- Depo/dal: ersindede04-cmyk/songdna-studio-2 / stage252-development.
-- Son tamamlanan iş: **Hikâye-Üretim Faz 3 — Lyrics sadakat denetimi ve sınırlı onarım**.
-- Güncel kaynak paketi: MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip (SOURCE_ONLY).
-- Paket: 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9.
-- Yeni engine sürümü: lyrics-coherence-engine.js 1.8-stage252-story-fidelity.
-- Hedefli regresyonlar: **8/8 PASS**. JavaScript syntax: **9/9 PASS**. Aktif runtime mirrors: **9/9 PASS**.
-- Eski tests/test-stage241-editorial-gate.js, orijinal kaynakta da bulunmayan eski app sözleşmelerini aradığı için stale baseline FAIL olarak not edildi; değiştirilmedi.
-- Android Gradle hâlâ versionName 8.1.0 / versionCode 96; APK build BLOCKED_PENDING_VERSION_CODE_VERIFICATION.
-- APK, fiziksel cihaz, WebView ve canlı Render/Gemini testleri NOT TESTED.
-- Stage198 Render, API/auth, APP_ACCESS_TOKEN, tek GEMINI_API_KEY ve applicationId com.songdna.studio korundu.
-- 32-slot kategori/aşk döngüsü, 8 başarılı üretim cooldown'u ve başarılı teslimat dışındaki sayaç/bellek yazmama koşulu korunuyor.
+- Aktif aşama: **Stage254**. Stage253 ayrı oluşturulmayacak.
+- Depo/dal: `ersindede04-cmyk/songdna-studio-2` / `stage254-development`.
+- Temel kaynak: Stage252 / 8.1.1, son doğrulanmış commit `8b7128103e0fb33695f9a623d33ec38618ba1043`.
+- Stage254 başlangıç kayıtları: `STAGE254_MASTER_PROGRESS.md`, `STAGE254_STORY_QUALITY_SPEC_TR.md`, `STAGE254_EVALUATION_CORPUS_TR.json`.
+- Son oturumda dört örneğin editoryal değerlendirmesi ve ortak kusur taksonomisi oluşturuldu.
+- Henüz runtime kodu değiştirilmedi; Stage252 son kaynak ZIP'i bu çalışma alanına alınamadığı için kaynak dosyaları gerçek baytlar üzerinden incelenemedi.
+- Beklenen kaynak: `MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip`; 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 `58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9`.
+- Kaynak erişimi sağlanmadan tahmini runtime yaması yapılmayacak.
 
-## Faz 3 uygulaması
+## Korunacak Stage252 sözleşmeleri
 
-- Otomatik plan altı başlıkta denetlenir: ana olay, karakter/roller, çatışma, dönüm noktası, final ve kronoloji.
-- Kullanıcı hikâyesi varsa naturalCommand / userStoryRequest doğrudan yetkili kaynak kabul edilir.
-- Anlamı koruyan metafor/sahne anlatımı kelime eşleşmesi eksik diye reddedilmez.
-- Eksik/tekrarlı JSON kontrolleri ve doğrulanamayan alıntılar güvenli biçimde ele alınır.
-- Tek sınırlı onarım sonrası sadakat tekrar denetlenir. Başarısızsa teslimat iptal edilir; cycle ve memory yazımı gerçekleşmez.
-- QA: STAGE252_PHASE3_STORY_FIDELITY_QA_TR.md.
+- Story coherence: altı alanlı nedensel/anlamsal seed puanlama.
+- Lyrics fidelity: ana olay, karakter/roller, çatışma, dönüm noktası, final ve kronoloji kontrolü; anlam eşdeğerliği; tek sınırlı onarım.
+- Kullanıcı hikâyesi önceliği ve tek kanonik `naturalCommand` alanı.
+- 32-slot kategori/aşk döngüsü ve 8 başarılı üretim cooldown'u.
+- Başarısız/iptal/boş teslimatta sayaç ve hikâye belleği ilerlememesi.
+- Stage198 Render, API/auth, APP_ACCESS_TOKEN, tek GEMINI_API_KEY ve `com.songdna.studio` applicationId.
+- Root, www ve Android runtime aynaları.
+
+## Stage254 tamamlanan başlangıç işleri
+
+- `STAGE254_MASTER_PROGRESS.md`: ana kapsam, öncelikler, koruma koşulları ve kaynak erişim engeli.
+- `STAGE254_STORY_QUALITY_SPEC_TR.md`: Story Quality Engine sorumlulukları, kusur taksonomisi, puanlama boyutları ve kabul testleri.
+- `STAGE254_EVALUATION_CORPUS_TR.json`: dört örnek için açıklamalı editoryal QA vakaları.
+- GitHub branch: `stage254-development`.
 
 ## Sonraki ilk görev
-Gerçek kullanıcı testi ve ayrı onayla gerçek Gemini/Render çıktılarında sadakat gözlemi. Otomatik hikâye ve kullanıcı hikâyesi senaryolarında özel isim, olay sırası, çatışma, dönüm noktası ve final korunumu raporlanacak. Canlı servis testi yapılmadan bu alan PASS sayılmayacak.
+
+Stage252 son SOURCE_ONLY ZIP'i çalışma alanına getir. SHA-256, ZIP CRC, güvenli arşiv yolu ve dosya envanterini doğrula. Ardından `story-diversity-engine.js`, `lyrics-coherence-engine.js`, Story DNA ve Original Story Memory motorlarını, prompt çağrı zincirini ve aktif runtime aynalarını incele. Mevcut coherence/fidelity kodunu yeniden yazmadan Story Quality katmanını en küçük geri alınabilir değişiklikle entegre et. Önce test, sonra kod. Stage198 Render veya canlı Gemini çağrısı yapma.
