@@ -294,3 +294,21 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 
 ### Sonraki ilk görev
 Onaylı hikâye planı ile Lyrics çıktısı arasındaki sadakat denetimini incele. Önce planın ana olay, karakter rolleri, çatışma, dönüm noktası ve finalinin sözlerde korunup korunmadığını doğrulayan sentetik testler yaz. Ardından yalnızca anlamı bozan sapmalar için sınırlı onarım davranışını test et; kullanıcı hikâyesini, özel isimleri ve olay sırasını yeniden yazma. Başarılı/başarısız teslimat sayaçlarını değiştirme.
+
+
+## 2026-12-10 — Hikâye-Üretim Faz 3 tamamlandı: Lyrics sadakati
+
+- Kaynak incelemesinde approvedStoryPlan Lyrics prompt'una eklenmesine rağmen üretim sonrası denetimde planın altı ana alanla ayrı ayrı karşılaştırılmadığı doğrulandı.
+- lyrics-coherence-engine.js sürümü 1.8-stage252-story-fidelity oldu; otomatik hikâye planı için ana olay, karakter/roller, çatışma, dönüm noktası, final ve kronoloji kontrolü eklendi.
+- Kullanıcı hikâyesi varsa naturalCommand / userStoryRequest metni yetkili kaynak kabul ediliyor; yalnızca açık ayrıntılar denetleniyor.
+- Denetim literal kelime eşleşmesi istemiyor; aynı anlamı taşıyan sahne, diyalog, eylem, sonuç ve metaforu kabul ediyor.
+- Zorunlu JSON kontrol kapsamı, gerçek Lyrics alıntısı doğrulaması ve otomatik planda keyfî not_applicable kullanımını engelleyen kontroller eklendi.
+- Orta/yüksek güvenli sapmalarda tek sınırlı onarım ve ikinci denetim var. İkinci denetim başarısızsa üretim teslim edilmiyor; başarılı üretim döngüsü ve hikâye belleği ilerlemiyor.
+- Kullanıcıya hikâye sadakati doğrulama durumu gösteriliyor.
+- Hedefli regresyon 8/8 PASS; aktif JS syntax 9/9 PASS; runtime mirror 9/9 PASS.
+- Stage198 Render/backend/API/auth/APP_ACCESS_TOKEN/tek GEMINI_API_KEY ve Gradle sürüm kimliği değiştirilmedi. APK, cihaz, WebView ve canlı Gemini/Render NOT TESTED.
+- QA: STAGE252_PHASE3_STORY_FIDELITY_QA_TR.md
+- SOURCE_ONLY paket: MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip; 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 db61ad2766437d2486a93c0e03a564b1843a1c45d0cef65786b9c6546708a993.
+
+### Sonraki ilk görev
+Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından yazılmış hikâyeler üret; ana olay, özel isimler, olay sırası, dönüm noktası ve finalin gerçek Gemini çıktılarında korunup korunmadığını gözlemle. Canlı servis testi yapılmadan model performansı PASS sayılmayacak.

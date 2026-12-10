@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project": "MelodiDNA",
+  "stage": 252,
+  "release": "8.1.1",
+  "phase": 3,
+  "workstream": "story-production/story-fidelity",
+  "source_archive": "MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip",
+  "source_archive_bytes": 10454487,
+  "zip_entries": 1571,
+  "zip_crc": "PASS",
+  "source_archive_sha256": "db61ad2766437d2486a93c0e03a564b1843a1c45d0cef65786b9c6546708a993",
+  "package_status": "SOURCE_ONLY",
+  "validation": {
+    "targeted_regressions": "8/8 PASS",
+    "javascript_syntax": "9/9 PASS",
+    "runtime_mirrors": "9/9 PASS",
+    "synthetic_story_fidelity": "PASS",
+    "live_gemini_render": "NOT_TESTED",
+    "apk": "NOT_TESTED",
+    "physical_device": "NOT_TESTED",
+    "webview": "NOT_TESTED",
+    "android_build": "BLOCKED_PENDING_VERSION_CODE_VERIFICATION"
+  },
+  "protected": {
+    "stage198_render_backend": true,
+    "api_auth": true,
+    "app_access_token": true,
+    "single_gemini_api_key": true,
+    "android_application_id": "com.songdna.studio",
+    "live_deployment": false
+  }
+}
