@@ -64,3 +64,14 @@ Canlı Gemini/Render çağrısı, APK derlemesi veya dağıtım yapma.
 - Sonraki iş: Stage254 prompt/parser çıktısını mevcut Gemini çağrı zincirine bağlamadan önce gerçek `app.js` çağrı zincirini incele; çağrı başına token/maliyet, timeout ve hata davranışlarını not et. Ardından advisory-only entegrasyon planını çıkar.
 - Runtime aynaları, HTML script sırası, otomatik onarım, teslimat kapısı, bellek ve 32-slot döngüsü bu pakette değiştirilmedi.
 - Canlı Gemini/Render, APK, cihaz, WebView ve deployment testleri yapılmadı.
+
+
+## Sonraki oturum: ilk advisory-only runtime entegrasyonu
+
+- Entegrasyon tasarımı: `STAGE254_RUNTIME_INTEGRATION_DESIGN_2026-12-10.md`.
+- Gerçek `www/app.js` çağrı zinciri incelendi: Lyrics üretimi, Stage252 fidelity denetimi ve gerekirse tek sınırlı onarım, Styles, ardından LYRICMIND + bağımsız reviewer'lar; bunlardan sonra başarılı döngü/bellek kayıtları.
+- Stage254 assessment, final Lyrics üzerinde, mevcut bağımsız reviewer çağrılarıyla paralel başlatılan ayrı bir `/api/lyrics-audit` isteği olmalı. Hata/stale response mevcut audit'i etkilememeli.
+- Stage254 raporu ayrı read-only `storyQualityAssessment` nesnesinde tutulmalı; mevcut 9.0 gate, deliveryGate, deliveryEligible, qualityTargetMet, otomatik onarım, bellek ve 32-slot döngüsüne dahil edilmemeli.
+- Entegrasyon öncesi Stage252 `currentContext.storyFidelity` içine `verified` bayrağı taşınmalı; mevcut fidelity karar mantığı değişmemeli.
+- Sonraki ilk kod görevi: yalnızca bu verified flag snapshot'ını ekle ve regresyonla doğrula; sonra Stage254 module script order ve etkin runtime aynalarını güncelle. Entegrasyonu küçük ve geri alınabilir commit'lere böl.
+- Canlı Gemini/Render çağrısı, APK, fiziksel cihaz, WebView ve dağıtım yapma.
