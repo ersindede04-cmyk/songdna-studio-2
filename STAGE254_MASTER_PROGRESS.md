@@ -147,3 +147,17 @@ Stage254 runtime entegrasyonu için Stage252 Phase 3 SOURCE_ONLY ZIP'in kendisi 
 - İlgili regresyonlar 13/13 PASS; yeni Stage254 sözleşme testiyle 14/14 PASS. Yeni motor ve test syntax kontrolleri PASS.
 - Stage210 LYRICMIND legacy testi FAIL olarak kaldı: kalibrasyon modülü olmadan 8.25 yerine 7.2 uyuşmazlığı; kalibrasyon modülüyle sonraki tek-boyutlu sıfır skor beklentisinde null/0 uyuşmazlığı. Ayrı inceleme gerektirir.
 - Bu aşamada motor üretim çağrı zincirine bağlanmadı ve runtime aynalarına kopyalanmadı. Otomatik onarım, teslimat, bellek veya döngü davranışında değişiklik yok.
+
+
+## 14. 2026-12-10 — Parser hardening ve Stage210 test sözleşmesi
+
+- Parser JSON string payload'larını destekleyecek şekilde genişletildi. Bozuk JSON, eksik payload, array veya primitive payload `invalid_payload` döndürür; hiçbir alana puan uydurulmaz.
+- Kanıt alıntısı 500 karakteri aşıyorsa reddedilir. Aynı domain içinde aynı issue code + exact quote ikilisi tekrar ediyorsa yinelenen kayıt reddedilir.
+- Stage254 parser testine eksik Lyrics kaynağı, bozuk JSON, non-object payload, geçersiz domain status/score, duplicate/overlong quote ve Fidelity exact quote testleri eklendi.
+- İzole JS çalıştırmasında Stage254 parser hedefli senaryoları 8/8 PASS; test kaynağı syntax PASS.
+- Stage210 legacy test sorununun iki ayrı nedeni doğrulandı: (1) test kalibrasyon motorunu yüklemeden LYRICMIND motorunu çağırıyor; (2) tek boyutlu sıfır skor, toplam skor 0 değil, yetersiz kapsam nedeniyle null üretmeli. Rubrik en az 4 boyut ve %70 kapsam istiyor.
+- Stage210 test düzeltmesi `patches/stage254-stage210-calibration-test-fix.patch` olarak kaydedildi ve doğrulanmış yerel Stage252 kaynak ağacına uygulandı. Test PASS; bağımsız kalibrasyon testi PASS.
+- Yerel Stage252 kaynak ağacında ilgili regresyonlar + Stage210 + calibration toplam 15/15 PASS.
+- Stage210 patch'i henüz yeni dağıtılabilir kaynak ZIP'e paketlenmedi. Stage254 motoru hâlâ runtime çağrı zincirine bağlı değil; runtime aynaları değiştirilmedi.
+- Canlı Gemini/Render, APK, fiziksel cihaz, WebView ve dağıtım NOT TESTED.
+- Ayrıntılar: `STAGE254_PARSER_HARDENING_QA_2026-12-10.md`.
