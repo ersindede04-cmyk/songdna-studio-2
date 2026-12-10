@@ -74,3 +74,34 @@ Kaynak: https://aclanthology.org/2025.findings-emnlp.13/
 ## Araştırma sınırları
 
 Bu kaynakların bazıları söz ve melodi üretimini birlikte ele alır; MelodiDNA'nın mevcut ürün kapsamı Suno Styles + Lyrics prompt üretimidir. Burada alınan fikirler doğrudan model/dataset kopyalama değil, üretim mimarisi ve değerlendirme prensipleridir. Kaynaklarda gösterilen sonuçlar MelodiDNA'nın kendi Gemini yapılandırmasında otomatik olarak aynı kazanımı sağlayacağını kanıtlamaz; her değişiklik kendi benchmark'ında doğrulanmalıdır.
+
+
+## 2026-12-10 ek araştırma: anlatı tutarlılığı ve yapısal özgünlük
+
+### ConStory-Bench — uzun anlatıda süreklilik hataları
+
+ACL 2026 Findings çalışması, LLM anlatılarında karakter/olgu/zaman ve dünya kurallarının bozulabildiğini; bu hataların yalnızca akıcılık veya genel olay örgüsü puanıyla yakalanamadığını gösteriyor. ConStory-Bench 2.000 istem ve beş hata ailesi/19 alt türle anlatı tutarlılığını ayrı değerlendiriyor; ConStory-Checker kararları açık metin kanıtına dayandırıyor. MelodiDNA'ya uyarlama: şarkı planındaki karakter kimliği, ilişkiler, anlatıcının bildikleri, olay sırası, neden-sonuç, eşya/söz sahipliği ve final durumu bir “continuity canon” olarak korunmalı. Denetim soyut “tutarlı” hükmü yerine çelişen satırı göstermeli.
+
+Kaynak: https://aclanthology.org/2026.findings-acl.410/
+
+### Echoes in AI — yalnızca kelime değil, olay örgüsü benzerliği
+
+2025 tarihli “Echoes in AI: Quantifying lack of plot diversity in LLM outputs” araştırması, aynı istem etrafında üretilen hikâyelerin tekrar eden olay bileşimleri taşıyabildiğini ve yüzeysel kelime çeşitliliğinin gerçek olay örgüsü özgünlüğünü garanti etmediğini inceliyor. Önerilen Sui Generis yaklaşımı, bir olay unsurunun alternatif hikâyeler arasındaki benzersizliğine odaklanıyor. MelodiDNA'ya uyarlama: Original Story Memory karşılaştırması yalnızca mekân, nesne veya başlık eşleşmesine bakmamalı; karakter rolü + ana ikilem + dönüm noktası mekanizması + sonuç/final işlevi bileşimini de karşılaştırmalı. Aynı dramatik iskelet farklı kelimelerle tekrar edilmemeli.
+
+Kaynak: https://pmc.ncbi.nlm.nih.gov/articles/PMC12415252/
+
+### Şarkı formu ve çok seviyeli hece kontrolü
+
+Interspeech 2025 “Song Form-aware Full-Song Text-to-Lyrics Generation with Multi-Level Granularity Syllable Count Control” çalışması, hece yönetiminin yalnızca satır düzeyinde değil; kelime, ifade, satır ve paragraf/bölüm ölçeğinde düşünülmesini öneriyor. MelodiDNA tam melodi üretmediği için kesin nota-hece hizalaması iddia edemez; ancak seçili BPM/groove ve bölüm formu verildiğinde satır uzunluğu, nefes grubu, vurgu ve bölüm içi yoğunluk birlikte ele alınabilir. Hece sayısını mekanik eşitlemek yerine doğal söyleyiş ve ana DNA'ya uygun vurgu tercih edilmeli.
+
+Kaynak: https://www.isca-archive.org/interspeech_2025/chae25_interspeech.pdf
+
+### Mimariye yansıyan yeni kontroller
+
+- Hikâye üretimi öncesi verilen plan/Story DNA/Original Story Memory'den kısa bir süreklilik kanonu çıkar; sözlerin her bölümünde bunu koru.
+- Özgünlüğü dekor/mekân değişimiyle ölçme; karakterin rolü, arzusu, engeli, seçimi, bedeli ve final mekanizmasını karşılaştır.
+- Şarkının duygusal eğrisini bölüm işlevlerine dağıt; her satırda aynı yoğunluk ve her bölümde aynı dramatik hareket olmasın.
+- Denetim, yalnızca çağıranın istediği şemaya uyar; fakat şemada hikâye tutarlılığı/özgünlük alanı varsa kronoloji, bilgi, neden-sonuç ve olay örgüsü benzerliği için satır kanıtı ister.
+- Bu kontroller yeni bir otomatik tam şarkı yeniden yazma döngüsü oluşturmaz. İlk geçerli Lyrics korunur; yalnızca kullanıcı tarafından seçilen veya mevcut sadakat kapısının belirlediği dar kapsam onarılır.
+
+Bu yeni kaynaklar Stage253 prompt tasarımına girdi sağlar; kendi Gemini modelimizde kalite kazanımı kanıtı değildir. Kazanım, sabit Türkçe benchmark ve insan değerlendirmesiyle ölçülmelidir.
