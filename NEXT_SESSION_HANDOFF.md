@@ -89,3 +89,11 @@ Canlı Gemini/Render çağrısı, APK derlemesi veya dağıtım yapma.
 
 ### Next implementation task
 Integrate `stage254-story-quality-engine.js` as an advisory-only module in all active HTML mirrors, loaded before `app.js`. Then connect a separate read-only assessment to the existing final-Lyrics review flow with request-id/snapshot guards. Add tests for missing plan/short brief, malformed response, network failure, stale response discard, separate domain scores, exact evidence and unchanged delivery/cycle/memory state. Do not make it a delivery gate or repair trigger.
+
+
+## GitHub son doğrulaması
+
+- Uygulama commit'i: `585e4fd4319d01eb3b43750c21bf6d68c63f05cf`.
+- Test düzeltme commit'i: `706a330ac602820f331be43c13460c210068263c`.
+- Doğrulanmış branch HEAD: `706a330ac602820f331be43c13460c210068263c`.
+- Kaynak paket çıktısı: `MELODYDNA_8_1_1_STAGE254_VERIFIED_FIDELITY_SOURCE.zip`; yerel QA testleri PASS, canlı/cihaz testleri NOT TESTED.

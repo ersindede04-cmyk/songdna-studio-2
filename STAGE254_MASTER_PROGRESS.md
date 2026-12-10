@@ -187,3 +187,11 @@ Stage254 runtime entegrasyonu için Stage252 Phase 3 SOURCE_ONLY ZIP'in kendisi 
 - Detailed report: `STAGE254_VERIFIED_FIDELITY_CONTEXT_QA_2026-12-10.md`.
 - Change is source-only. Live Gemini/Render, APK, device, WebView and deployment remain NOT TESTED.
 - Next: add Stage254 script in every active HTML runtime mirror before `app.js`, then integrate the advisory assessment with stale-response/failure isolation tests. Keep Story Plan, Lyrics and Fidelity scores separate; do not alter delivery, repair, Story DNA, memory or cycle state.
+
+
+## 17. 2026-12-10 — GitHub doğrulaması
+
+- Verified Fidelity Context uygulama commit'i: `585e4fd4319d01eb3b43750c21bf6d68c63f05cf`.
+- Test sözleşmesindeki kaçış karakterleri ayrıca gözden geçirilip düzeltildi; test dosyası düzeltme commit'i: `706a330ac602820f331be43c13460c210068263c`.
+- Dal HEAD'i GitHub branch API üzerinden `706a330ac602820f331be43c13460c210068263c` olarak tekrar okundu.
+- Yerel kaynak ZIP'e aynı runtime değişikliği ve Stage254 test/QA dosyaları eklendi; paket SHA-256 ayrıca manifestte kaydedildi.
