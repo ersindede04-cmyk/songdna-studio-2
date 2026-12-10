@@ -1,4 +1,4 @@
-'import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -58,7 +58,7 @@ test.after(async () => {
   if (tempDir) rmSync(tempDir, { recursive: true, force: true });
 });
 
-test('health is public and exposes the configured ordered model list', async () => {
+test('health is public and exposes configured model order', async () => {
   const response = await fetch(base + '/health');
   const body = await response.json();
   assert.equal(response.status, 200);
@@ -66,13 +66,13 @@ test('health is public and exposes the configured ordered model list', async () 
   assert.equal(body.providers.gemini, true);
 });
 
-test('production endpoints reject a missing or incorrect app token', async () => {
+test('production endpoints reject an incorrect app token', async () => {
   const response = await post('hello', 'wrong-token');
   assert.equal(response.status, 401);
   assert.equal((await response.json()).code, 'UNAUTHORIZED');
 });
 
-test('429 on the primary model falls back to the next configured model', async () => {
+test('429 on primary model falls back to the next configured model', async () => {
   writeFileSync(logFile, '');
   const response = await post('TEST_429_FIRST');
   const body = await response.json();
@@ -83,7 +83,7 @@ test('429 on the primary model falls back to the next configured model', async (
   assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\n'), ['gemini-3.5-flash-lite', 'gemini-3.5-flash']);
 });
 
-test('permanent 400 error stops without trying fallback models', async () => {
+test('permanent 400 error stops without fallback attempts', async () => {
   writeFileSync(logFile, '');
   const response = await post('TEST_400_STOP');
   const body = await response.json();
