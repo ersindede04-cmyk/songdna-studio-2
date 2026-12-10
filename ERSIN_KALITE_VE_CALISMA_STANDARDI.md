@@ -77,3 +77,47 @@ MelodiDNA geliştirmesine GitHub'daki son doğrulanmış durumdan devam et. Önc
 
 ---
 Bu standart kullanıcı tarafından 2026-12-09 tarihinde talep edilmiş ve MelodiDNA'nın kalıcı kalite/çalışma standardı olarak kabul edilmiştir.
+
+## 9. Yeni geliştirme ve doğrulama kapıları (2026-12-10)
+
+Bu bölüm mevcut ERSİN standardına eklenmiştir; önceki maddeleri yürürlükten kaldırmaz.
+
+### 9.1 Sürüm ve kaynak bütünlüğü
+- Bir Stage numarası veya sürüm adı verilmiş olması, o sürümün tamamlandığı ya da güvenilir olduğu anlamına gelmez.
+- Bir aşama ancak kaynak ağacı/ZIP kimliği ve SHA-256 doğrulanmış, arşiv bütünlüğü kontrol edilmiş, manifest ve gerçek içerik incelenmiş, hedefli testler çalıştırılmış ve gerekiyorsa çalışan APK/servis kanıtı elde edilmişse **tamamlandı ve doğrulandı** olarak işaretlenebilir.
+- Yarım, karışmış, kopya veya eski kaynaklarla birleşmiş proje ağaçları temiz temel kabul edilmez. Kaynağın hangi sürüme ait olduğu belirsizse geliştirme durdurulur ve belirsizlik kayda geçirilir.
+- Stage252 yalnızca gerçek kaynak arşivi/kaynak ağacı doğrulandıktan sonra uygulama geliştirme tabanı kabul edilir. Stage253/254/255 gibi proje aşaması etiketleri tek başına yayımlanmış veya tamamlanmış ürün sürümü sayılmaz.
+- Her kabul kapısı kanıta dayanır: kaynak kimliği, commit, test komutları/sonuçları, APK veya servis doğrulaması. Yapılmamış test PASS yazılamaz.
+
+### 9.2 Paralel backend ve Render güvenliği
+- Yeni backend, eski backend dizininden ayrı ve açıkça adlandırılmış bir dizinde geliştirilir; eski kaynaklar üzerine yazılmaz ve iki kod tabanı karıştırılmaz.
+- Eski songdna-ai-api Render servisi, ayarları, secret'ları, adresi ve çalışan istemciler için API sözleşmesi korunur. Yeni backend önce bağımsız/paralel olarak hazırlanır.
+- Stage198 API sözleşmesi eski istemciler için uyumluluk tabanıdır: /health, /api/lyrics, /api/style, /api/command, /api/lyrics-audit, /api/story-plan; X-App-Token; mevcut istek ve başarılı yanıt alanları; hata sınıfları ve güvenlik sınırları korunur.
+- Stage252 istemci çağrı noktaları gerçek kaynak kodundan çıkarılmadan endpoint, body veya response alanları varsayımla değiştirilmez.
+- Model allowlist'i, yapılandırılmış model listesindeki geçerli ve desteklenen modelleri sessizce elememelidir. Desteklenmeyen kimlikler açıkça raporlanmalı; model sırası korunmalı ve fallback davranışı test edilmelidir.
+- Geçici kota/kapasite/servis hataları, ağ hatası ve zaman aşımında sınırlı, izlenebilir fallback uygulanır. Kalıcı istek veya kimlik doğrulama hatalarında gereksiz model dolaşımı yapılmaz.
+- Testler varsayılan olarak mock tabanlıdır; gerçek Gemini çağrısı, ikinci Render servisi oluşturma, secret tanımlama, canlı trafik veya üretime geçiş için kullanıcıdan ayrı ve açık onay alınır.
+- Yeni servis doğrulanıp kullanıcı geçişe onay vermeden eski servis kapatılmaz, silinmez veya değiştirilmez. Rollback yolu korunur.
+
+### 9.3 Şarkı sözü ve müzikal kalite standardı
+- Kalite denetim motorları birbirinden bağımsız puan üretir. Bir motorun puanı diğer motorun puanını yükseltmez veya düşürmez; genel sonuç, tanımlı bağımsız ölçümlerin şeffaf ortalamasıdır.
+- Puanlar gerçekçi ve kalibre edilmiş olmalıdır. Her çıktıya otomatik yüksek puan verilmez; güçlü ve zayıf taraflar somut ölçütlerle açıklanır.
+- **Music Fit** yalnızca tür etiketi eşleşmesi değildir. Seçilen ana Music DNA ve üretim alanına göre BPM/tempo, groove, hece yoğunluğu, vurgu yerleşimi, vokal akışı ve söylenebilirlik, davul/altyapı uyumu, melodik cümle uzunluğu ve seçilen müzik katmanları birlikte değerlendirilir.
+- Ana seçili Music DNA korunur. İkincil teknikler yalnızca destekleyici katman olur; geleneksel ve modern üretim kimlikleri birbirine karıştırılmaz.
+- İlk şarkı sözü üretimi, kalite puanı düşük diye engellenmez veya silinmez. Denetim sonucu üretimden ayrı çalışır; kullanıcıya puan ve gerçek sorunları gösterir.
+- Editoryal araç öncelikle puanlama, sorunlu satırları/ifadeleri işaretleme ve kullanıcının seçtiği bölüm üzerinde sınırlı düzeltme sağlar. Kullanıcı açıkça istemedikçe tüm şarkıyı otomatik yeniden yazmaz.
+- Doğal kelime/ifade düzeltmesi korunur. Daha büyük değişiklik gerekiyorsa yalnızca seçilen satır, dörtlük veya kıta; gerekli bağlam kadar içerikle yeniden yazılır. Şarkının anlatıcısı, olayları, karakterleri, zamanı, yeri ve ana hikâyesi korunur.
+- Zoraki kafiye, yapay dil, ters devrik cümle, anlamsız dolgu, klişe yığılması, sırf uyak için kullanılan kelime ve çeviri kokan ifadeler kalite kusurudur. Her dilde doğal konuşma ve şarkıda rahat söylenebilirlik aranır.
+- Hikâye çeşitliliği gerçek farklılık üretmelidir: aynı mekân, olay, karakter rolü, anlatıcı bakışı, başlık veya sahne ailesi art arda tekrar edilmez. Kullanıcının açıkça seçtiği konu ve ayrıntılar çeşitlilik mekanizması tarafından ezilmez. Seçili geleneksel/modern müzik bağlamına uygun dünya ve söz varlığı kullanılır.
+- Şarkı üretimi, denetim, düzeltme ve kalite puanlama birbirinden ayrılır. Denetim/iyileştirme hatası ana şarkı üretimini bozup üretim başarısızlığına dönüştürmemelidir.
+
+### 9.4 Arayüz ve yerelleştirme kabul ölçütleri
+- 14 arayüz dilinin her biri ayrı ayrı uçtan uca denetlenir; yalnızca menü başlıklarının çevrilmesi yeterli değildir. Butonlar, açıklamalar, hata mesajları, boş durumlar, modal/akordeon içerikleri ve üretim sonuç çevresi de hedef dilde olmalıdır.
+- Türkçe dışındaki dillerde Türkçe/İngilizce karışık metin, yanlış dil fallback'i ve başka dile ait çevirinin kopyalanması kabul edilmez.
+- Styles ve Lyrics iki ana çıktı olarak kalır; kullanıcı açıkça ürün kararı vermedikçe üçüncü bir çıktı türü eklenmez. Serbest konu/istek alanı görünür ve kolay erişilir olmalıdır.
+- Çalışan mevcut özellikler, kimlikler, olay bağlantıları ve Android paket devamlılığı regresyon testleriyle korunur.
+
+### 9.5 Raporlama
+- Her iş kalemi dört durumdan biriyle raporlanır: **tamamlandı ve doğrulandı**, **uygulandı fakat doğrulanmadı**, **açık**, **engelli**.
+- Kaynak/manifest/ZIP kontrolü, statik inceleme, mock test, gerçek servis testi ve APK cihaz testi birbirinin yerine kanıt sayılamaz; her biri ayrı belirtilir.
+- Yeni backend'in varlığı, yalnızca dokümantasyon veya branch açılmasıyla tamamlanmış sayılmaz. Kod, test, bağımsız servis doğrulaması ve kontrollü istemci geçişi ayrı kabul kapılarıdır.
