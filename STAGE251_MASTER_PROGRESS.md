@@ -557,3 +557,13 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - `STAGE253_TURKISH_LIVE_QUALITY_EVAL_SET.md` eklendi. Beş farklı anlatı ve Music DNA bağlamı için aynı istemle tekrarlanabilir kalite karşılaştırması, bağımsız puanlama ölçütleri ve düzeltme kararları tanımlandı.
 - Test seti; ilişki kararı, başarı/kıskançlık çatışması, sorumluluk ve güven, sessiz dayanışma, geçmişle hesaplaşma konularını kullanır. Klişe sahne aileleri ve çocukça/jingle anlatımı özellikle kontrol edilir.
 - Bu vakalar henüz canlı Gemini'de çalıştırılmadı; PASS sonucu yok. Canlı test ve Render deploy için ERSİN 9.2 uyarınca ayrı açık kullanıcı onayı beklenir.
+
+### Araştırma tabanlı üretim mimarisi — 2026-12-10
+
+- Kullanıcı, paralel backend üzerinde kalite promptlarını dağıtıp test etme onayını verdi ve üretim motoru araştırmasının sürdürülmesini istedi.
+- Stage253 paralel Render deploy tetiklendi: `dep-dcdfa32fngtc73ekemtg`, commit `2641a03843baed4dda8c12dc70deee3c53711e9b`. Son kontrol anında Render deploy `update_in_progress` durumundaydı; LIVE olduğu henüz doğrulanmadı. Önceki eski `songdna-ai-api` servisine dokunulmadı, uygulama trafiği taşınmadı.
+- Render env var isimleri doğrulandı: `APP_ACCESS_TOKEN`, `GEMINI_API_KEY`, `GEMINI_MODELS`, `NODE_VERSION`; secret değerleri okunmadı veya paylaşılmadı.
+- Araştırma notu `RESEARCH_STORY_QUALITY_ARCHITECTURE_TR.md` eklendi. Kaynaklar: ACL 2025 SongComposer (kelime düzeyi lyric-melody hizalaması ve çok aşamalı motif/cümle yapısı), IJCAI 2024 XAI-Lyricist (prozodi açıklamaları ve söylenebilirlik), ACL 2025 VersBand (ayrıştırılmış Lyrics/Melody görevleri ve prompt kontrolü), Self-Refine (taslak/geri bildirim/düzeltme), lyric generation evaluation (genel kalite, uygunluk ve dinlenerek müzik uyumunun ayrı değerlendirilmesi).
+- Araştırmadan alınan ürün kararı: üretim hikâye çekirdeği → bölüm işlevleri → müzikal sıkıştırma/prozodi → söz taslağı → bağımsız audit → hedefli sınırlı onarım şeklinde kademeli tasarlanmalı. LLM'nin kendi kendini eleştirmesi tek başına kalite garantisi sayılmamalı; sabit benchmark, kural kontrolleri ve insan dinleme/değerlendirmesi gereklidir.
+- Kaynaklar MelodiDNA'nın mevcut kapsamına göre yorumlandı; kendi melodi/ses üretim modelini eğitmek veya harici veri seti kopyalamak bu fazın parçası değil.
+- Sonraki işler: deploy terminal durumu ve `/health` doğrulaması; sonra mevcut Stage252 istemci uyumunu koruyan gerçek endpoint testi. Beş test senaryosunun Gemini çağrısı için gizli `APP_ACCESS_TOKEN` değerine bu ortamdan erişilemiyor; token kullanıcıdan sohbet içine istenmeyecek. Güvenli test kanalı yoksa kullanıcıya uygulama üzerinden yapılacak test adımı verilecek veya test harness'i secret'ı dışarı çıkarmadan kurmak için ayrı kod geliştirilecek.
