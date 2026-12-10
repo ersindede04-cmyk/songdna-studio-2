@@ -73,3 +73,9 @@ Related static client-flow inspection: `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT
 - İlave regresyon assertion'ları commit `5712e82ad463ecb8067cd8411137ccdc5bd4918b` ile eklendi. Bu commit için run 40 (`48622828130`) bu kayıt anında devam ediyor; sonucu alınmadan son test PASS sayılmayacak.
 
 - Ek run 40 (`48622828130`): syntax PASS; test 13/14. Tek başarısızlık, test assertion'ındaki büyük/küçük harf uyuşmazlığıydı; promptta cümle ortasındaki `treat` küçük harfle başlıyor. Üretim prompt kodu doğru; assertion commit `f9e550ac1cd69e530ebb96f587a6d4b61a4c6acb` ile düzeltildi. Sonraki Actions run'ı bekleniyor; tam CI yeşil olmadan yeni deploy yapılmayacak.
+
+### Son doğrulama ve Render dağıtım durumu
+
+- Düzeltilmiş assertion commit'i `f9e550ac1cd69e530ebb96f587a6d4b61a4c6acb` için GitHub Actions run 41 (`48622983906`) SUCCESS: `npm run check` PASS; `npm test` PASS. Önceki run 40'ın tek başarısızlığı büyük/küçük harf duyarlı test ifadesiydi; üretim kodu değişikliği gerektirmedi.
+- Yeni prompt sürümünü paralel Render servisine dağıtmak için deploy `dep-dcdfdrfb9u1s73b97osg` başlatıldı; deploy commit'i `e5df3cd59f6ff28b52018f406c5a16a43efa7bcb`. Bu QA kaydı hazırlanırken durum `build_in_progress`; canlı çalışma ve endpoint doğrulaması henüz yapılmış sayılmaz.
+- Eski `songdna-ai-api`, mevcut istemci trafik yönlendirmesi ve Android APK değiştirilmedi.
