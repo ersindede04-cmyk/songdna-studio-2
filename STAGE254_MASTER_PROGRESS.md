@@ -161,3 +161,15 @@ Stage254 runtime entegrasyonu için Stage252 Phase 3 SOURCE_ONLY ZIP'in kendisi 
 - Stage210 patch'i henüz yeni dağıtılabilir kaynak ZIP'e paketlenmedi. Stage254 motoru hâlâ runtime çağrı zincirine bağlı değil; runtime aynaları değiştirilmedi.
 - Canlı Gemini/Render, APK, fiziksel cihaz, WebView ve dağıtım NOT TESTED.
 - Ayrıntılar: `STAGE254_PARSER_HARDENING_QA_2026-12-10.md`.
+
+
+## 15. 2026-12-10 — app.js çağrı zinciri ve entegrasyon tasarımı
+
+- Gerçek Stage252 kaynak ağacındaki `www/app.js`, `www/index.html`, `www/lyrics-coherence-engine.js` ve `score-calibration-engine.js` incelendi.
+- Otomatik hikâye modunda approvedStoryPlan'ın tam düzyazı hikâyesi değil, yapılandırılmış olay planı olduğu doğrulandı.
+- Mevcut üretim sırası: Lyrics üretimi → Stage252 Story Fidelity audit / gerekirse tek sınırlı onarım → Styles → LYRICMIND ve bağımsız editoryal audit → başarılı teslimat döngüsü ve bellek kayıtları.
+- LYRICMIND denetimi üretim sonunda awaited; Stage254 çağrısı bu orkestrasyona eklenecekse mevcut bağımsız reviewer çağrılarıyla paralel başlatılması ve hata halinde audit'i etkilemeden sonuçlanması önerildi.
+- Stage254, buildEditorialGateReport / deliveryGate / qualityTargetMet içine alınmayacak; otomatik onarım, teslimat, bellek, Story DNA yazımı ve 32-slot döngüsüne dokunmayacak.
+- `currentContext.storyFidelity` snapshot'ında parser'ın `verified` alanı korunmuyor. İlk entegrasyon öncesi bu flag'in taşınması, Stage252 kararını değiştirmeden Stage254 fallback'ini güvenilir kılacak.
+- Ayrıntılı tasarım: `STAGE254_RUNTIME_INTEGRATION_DESIGN_2026-12-10.md`.
+- Bu aşamada runtime kodu değiştirilmedi; script order ve runtime aynaları değiştirilmedi; browser/device test yapılmadı.
