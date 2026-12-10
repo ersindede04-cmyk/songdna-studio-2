@@ -46,3 +46,22 @@ Related static client-flow inspection: `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT
 3. Add post-generation story-fidelity checks against the approved plan, with one limited repair for clear high-confidence deviations. A low general quality score must never delete or block the first valid lyric output.
 4. Add deterministic regression cases for causal coherence, narrator/character continuity, chronology, ending fidelity, duplicate motifs, and failed-delivery memory/cycle invariants.
 5. Only after source-level and mock verification, schedule a separately approved live Gemini/Render validation. Keep the old backend and rollback route untouched.
+
+
+## İkinci kalite iyileştirmesi — süreklilik ve yapısal özgünlük
+
+- Lyrics talimatına `approvedStoryPlan`, `lyricsAnchor`, Story DNA ve Original Story Memory girdilerini bağlayıcı bir süreklilik kanonu olarak ele alma kuralı eklendi. Karakter kimliği/ilişkisi, bilgi sınırı, kronoloji, neden-sonuç, eşya sahipliği, vaatler ve final durumu bölümler arasında korunmalı; promptta verilmeyen geçmiş kesin bilgi gibi uydurulmamalı.
+- Özgünlük denetimi kelime/mekân değişimine indirgenmedi. Karakter rolü, merkezî ikilem, dönüm noktası mekanizması ve final işlevinin önceki hikâyelerle yapısal benzerliği dikkate alınmalı.
+- Duygusal eğri bölüm işlevlerine dağıtılmalı; her bölüm aynı yoğunlukta yazılmamalı. Bölümler yeni bilgi, bakış veya anlam katmalı.
+- Lyrics audit talimatı, çağıranın şeması izin verdiğinde karakter/ilişki/anlatıcı bilgisi, kronoloji, neden-sonuç, dönüm noktası ve final tutarlılığını somut satır kanıtıyla denetleyecek şekilde genişletildi.
+- Music Fit talimatı, melodi sağlanmadığında kesin nota-hece hizalaması iddiasını açıkça yasaklıyor; doğal vurgu ve nefes grupları mekanik eşit hece sayısına tercih ediliyor.
+- Türkçe canlı değerlendirme rubriğine iki bağımsız eksen eklendi: karakter/zaman tutarlılığı ve yapısal özgünlük.
+- Araştırma notuna ACL 2026 ConStory-Bench, 2025 Echoes in AI/Sui Generis ve Interspeech 2025 çok seviyeli hece kontrolü bulguları eklendi.
+
+### Yeni kaynak kodu ve test durumu
+
+- Prompt commit: `48d3558b03054ca88539704d21e8fc68e8c2f8fd`.
+- Regresyon test commit: `a6a81484cbd662acedeaddb4bbab706af35b216e`.
+- GitHub Actions run `48622589596` (run 37): bu rapor güncellenirken `in_progress`; PASS/FAIL sonucu henüz alınmadı.
+- Bu testler yerel Gemini mock'u kullanır; canlı Gemini kalitesini kanıtlamaz.
+- Güncel prompt değişiklikleri henüz Render'a dağıtılmadı. Önce CI sonucu doğrulanacak; sonra paralel servise dağıtım ve canlı değerlendirme yapılacak. Eski `songdna-ai-api` ve istemci trafik yönlendirmesi değiştirilmedi.
