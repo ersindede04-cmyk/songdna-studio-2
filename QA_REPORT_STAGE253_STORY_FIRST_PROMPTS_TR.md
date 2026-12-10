@@ -2,7 +2,7 @@
 
 Date: 2026-12-10  
 Branch: `stage253-parallel-backend`  
-Latest verified quality source commit: `5157fbd54e983a4e39f328d9c302be626d37658c`
+Latest verified quality source commit: `bcb58cc661002b67ef2326b987c3a6a93a6239ac`
 
 ## Scope
 
@@ -14,15 +14,15 @@ The first backend quality pass prioritizes story construction and human-sounding
 - Connected the module to the existing `/api/story-plan`, `/api/lyrics`, and `/api/lyrics-audit` task paths.
 - Story planning now explicitly requires a protagonist, goal/need, inciting event, meaningful conflict, consequential turning point, and earned ending in a causal chain.
 - Story planning is instructed to maintain narrator, character, relationship, setting, time, and event-order consistency; avoid generic/recycled plot skeletons; and preserve requested theme and language.
-- Lyrics generation is instructed to preserve the approved/user story, advance the narrative by section, use idiomatic target-language phrasing, avoid forced rhyme and filler, and fit syllable density/stress/phrasing to supplied BPM and primary Music DNA.
+- Lyrics generation is instructed to preserve the approved/user story, advance the narrative by section, use idiomatic target-language phrasing, avoid forced rhyme and filler, and fit syllable density/stress/phrasing to supplied BPM and primary Music DNA. It now also avoids rhyming-prose, formulaic couplets, mechanically symmetrical lines and unnecessary song sections; it encourages a recognizable human point of view, credible motivation, emotional subtext and musical compression.
 - Children-song, advertising-jingle, slogan-hook and mechanical-repetition patterns are explicitly disallowed unless the user asks for that style.
-- Lyrics audit remains an audit-only task; its instruction now respects the exact scope/schema supplied by the caller and supports separate, evidence-based review of story fidelity, originality, natural language, singability, DNA fit, cliché and jingle/children-song risk. Lyrics output also preserves the client's exact title-plus-lyrics format.
+- Lyrics audit remains an audit-only task; its instruction respects the exact scope/schema supplied by the caller, scores each requested dimension independently, requires evidence, evaluates Music Fit only from supplied musical facts, and does not require rhyme. It supports separate review of story fidelity, originality, natural language, singability, DNA fit, cliché and jingle/children-song risk. Lyrics output preserves the client's exact title-plus-lyrics format.
 - Story-plan response validation now rejects unsupported `themeType` values rather than returning a malformed plan.
 - Existing endpoint and response contracts remain unchanged.
 
 ## Verification
 
-- GitHub Actions run: `48619593073`
+- GitHub Actions run: `48620750256`
 - Commit: `30e4fd918bc5bec8e25e86c627b05bd1e20e7f0c`
 - Node.js: 22.23.5
 - `npm run check`: PASS
