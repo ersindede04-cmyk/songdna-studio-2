@@ -122,3 +122,14 @@ Her tamamlanan faz ayrı GitHub commit'i olacaktır. Her oturum sonunda bu kayı
 ### Güncel engel
 
 Stage254 runtime entegrasyonu için Stage252 Phase 3 SOURCE_ONLY ZIP'in kendisi gereklidir. Arşiv sohbet dosyası olarak erişilebilir hale gelmeden uygulama koduna tahmini yama yapılmayacaktır. Kaynak geldikten sonra ilk uygulama paketi doğal Türkçe/anlam denetimi, karakter motivasyonu/nedensellik ve ayrı Story Plan/Lyrics/Sadakat puanlamasının mevcut çağrı zincirine en küçük geri alınabilir entegrasyonudur.
+
+## 12. 2026-12-10 — gerçek Stage252 ZIP doğrulandı ve runtime denetlendi
+
+- Kullanıcının gerçek `MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip` dosyası yüklendi; SHA-256 beklenen değerle eşleşti, ZIP CRC PASS, güvenli yol kontrolü PASS.
+- Arşiv 1.571 girdi / 1.526 dosya / 45 klasör içeriyor. Manifestteki değişmiş dosyalar 17/17, korunan kritik dosyalar 4/4 hash doğrulamasından geçti.
+- Runtime modülleri ve çağrı zinciri gerçek kaynak baytları üzerinden incelendi. Root/www/Android app ve engine aynaları karşılaştırıldı; 12 hedefli JS syntax kontrolü PASS.
+- 13 ayrı regresyon testinin 12'si PASS. Stage210 LYRICMIND testi izole test harness'inde ScoreCalibrationEngine yüklenmediği için 8.25 döndürüp 7.2 bekleyerek FAIL oldu; kalibrasyon motoru önce yüklendiğinde beklenen 7.2 elde edildi. Test bağımlılık sırası düzeltilecek; üretim modülünde değişiklik yapılmadı.
+- Ayrıntılı bulgular: `STAGE254_SOURCE_ACCESS_AUDIT_2026-12-10.md`.
+- Önemli mimari bulgu: `approvedStoryPlan` tam düzyazı hikâyesi değil, seed'den oluşturulan yapılandırılmış taslaktır. Story Plan denetimi eksik sahne ayrıntıları uydurmamalı. Kısa kullanıcı brief'lerinde yeterli kaynak yoksa puan `insufficient_source` olmalıdır.
+- Mevcut Stage252 sadakat kapısı ve LYRICMIND birbirinden ayrı kalacak. Stage254 ilk entegrasyonu tavsiye niteliğinde olacak; teslimat, bellek ve döngü davranışı değiştirilmeden önce parser/şema testleri yazılacak.
+- Runtime koduna henüz Stage254 değişikliği yapılmadı. Sonraki iş: Story Quality Engine sözleşmesi ve regresyon testleri; testler geçmeden runtime entegrasyonu yok.
