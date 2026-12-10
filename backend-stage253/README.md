@@ -34,7 +34,9 @@ POST body: `{ "prompt": "...", "model": "optional-model-id" }`; auth header: `X-
 
 Success responses preserve Stage198 field names: `lyrics`, `style`, `command`, `audit`, or `storyPlan`, with `provider`, `model`, `fallbackUsed` and `usage`.
 
-## Safety and status
+## Verification and status
+- GitHub Actions run 48596874755: SUCCESS on Node.js 22.23.5.
+- `npm run check`: PASS; `npm test`: 6/6 PASS, 0 FAIL (local Gemini mock only).
 - No production deployment has been performed.
 - Tests use a local mock of Gemini; they do not contact Google.
 - The complete Stage252 client source archive still needs recovery so the actual client request/response contract can be compared before calling compatibility complete.
