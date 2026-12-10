@@ -9,10 +9,16 @@ on:
         required: true
         type: string
       version_code:
-        description: "Android versionCode (must be greater than 96 and unused)"
+        description: "Android versionCode (must be greater than 97 and unused)"
         required: true
-        default: "97"
+        default: "98"
         type: string
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build.yml"
+      - "MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
 
 permissions:
   contents: read
@@ -29,9 +35,9 @@ jobs:
 
     env:
       RELEASE_VERSION: "8.1.1"
-      RELEASE_VERSION_CODE: ${{ inputs.version_code }}
+      RELEASE_VERSION_CODE: ${{ inputs.version_code || '98' }}
       SOURCE_ZIP: MELODYDNA_8_1_1_STAGE254_SOURCE.zip
-      EXPECTED_SOURCE_SHA256: ${{ inputs.source_sha256 }}
+      EXPECTED_SOURCE_SHA256: ${{ inputs.source_sha256 || '496b303547c617f32b284cc93a3f25328cb4e91384f10b3662a419be240c6954' }}
 
     steps:
       - name: Checkout Stage254 branch
