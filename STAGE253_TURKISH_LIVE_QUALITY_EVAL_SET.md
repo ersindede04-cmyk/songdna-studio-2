@@ -52,6 +52,8 @@ Kural: İlk geçerli Lyrics çıktısı korunur. Düşük kalite puanı üretimi
 | İnsan sesi | Slogan, öğüt, aşırı simetri | Yer yer kişilik hissi | Tanınabilir anlatıcı, alt metin, ölçülü kusur ve duygu |
 | Söylenebilirlik | Nefes/hece/vurgu sorunları | Bazı satırlar sıkışıyor | Satır uzunluğu, vurgu ve nefes doğal |
 | Music Fit | Ana DNA ile çelişki | Genel tür uyumu, müzikal yerleşim belirsiz | BPM, groove, vokal akışı ve ana DNA birlikte uyumlu |
+| Karakter/zaman tutarlılığı | Kimlik, ilişki, bilgi veya kronoloji çelişkisi | Ana tutarlılık korunmuş, küçük kopukluklar var | Her bölüm aynı karakter ve olay kanonuna bağlı |
+| Yapısal özgünlük | Önceki hikâyeyle aynı rol-ikilem-dönüm-final iskeleti | Bazı işlevler farklı, ana kalıp tanıdık | Farklı dramatik mekanizma ve karakter seçimi; yalnızca dekor değişmemiş |
 
 ## Kabul / düzeltme kararı
 
