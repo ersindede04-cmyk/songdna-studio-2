@@ -90,7 +90,7 @@ test('network failure on primary model falls back to the next configured model',
   assert.equal(response.status, 200);
   assert.equal(body.model, 'gemini-3.5-flash');
   assert.equal(body.fallbackUsed, true);
-  assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\\n'), ['gemini-3.5-flash-lite', 'gemini-3.5-flash']);
+  assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\n'), ['gemini-3.5-flash-lite', 'gemini-3.5-flash']);
 });
 
 test('permanent 400 error stops without fallback attempts', async () => {
