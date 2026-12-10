@@ -2,7 +2,7 @@
 
 Date: 2026-12-10  
 Branch: `stage253-parallel-backend`  
-Source commit under test: `30e4fd918bc5bec8e25e86c627b05bd1e20e7f0c`
+Latest verified quality source commit: `5157fbd54e983a4e39f328d9c302be626d37658c`
 
 ## Scope
 
@@ -16,18 +16,20 @@ The first backend quality pass prioritizes story construction and human-sounding
 - Story planning is instructed to maintain narrator, character, relationship, setting, time, and event-order consistency; avoid generic/recycled plot skeletons; and preserve requested theme and language.
 - Lyrics generation is instructed to preserve the approved/user story, advance the narrative by section, use idiomatic target-language phrasing, avoid forced rhyme and filler, and fit syllable density/stress/phrasing to supplied BPM and primary Music DNA.
 - Children-song, advertising-jingle, slogan-hook and mechanical-repetition patterns are explicitly disallowed unless the user asks for that style.
-- Lyrics audit remains an audit-only task; its instruction now calls for separate, evidence-based review of story fidelity, originality, natural language, singability, DNA fit, cliché and jingle/children-song risk.
+- Lyrics audit remains an audit-only task; its instruction now respects the exact scope/schema supplied by the caller and supports separate, evidence-based review of story fidelity, originality, natural language, singability, DNA fit, cliché and jingle/children-song risk. Lyrics output also preserves the client's exact title-plus-lyrics format.
 - Story-plan response validation now rejects unsupported `themeType` values rather than returning a malformed plan.
 - Existing endpoint and response contracts remain unchanged.
 
 ## Verification
 
-- GitHub Actions run: `48618480932`
+- GitHub Actions run: `48619593073`
 - Commit: `30e4fd918bc5bec8e25e86c627b05bd1e20e7f0c`
 - Node.js: 22.23.5
 - `npm run check`: PASS
-- `npm test`: 13/13 PASS, 0 FAIL
+- `npm test`: 14/14 PASS, 0 FAIL
 - Tests use a local Gemini mock. They do not validate real model output.
+
+Related static client-flow inspection: `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`. The APK confirms the client currently uses its local 32-slot story planner and calls `/api/lyrics` plus `/api/lyrics-audit`; it does not call `/api/story-plan`.
 
 ## Not tested / not changed
 
