@@ -86,3 +86,16 @@ Stage252 kaynak ZIP'ini veya eşdeğer doğrulanmış kaynak ağacını edin; SH
 2. Stage252 kaynak ZIP'ini geri edin; istemci API sözleşmesini gerçek kaynakta doğrula.
 3. Story-plan ve Lyrics response schema'sını Stage252 istemci beklentileriyle karşılaştır.
 4. Ayrı Render servisi için kullanıcıdan açık onay al; onay gelmeden provisioning/deploy yok.
+
+
+## 2026-12-10 — P3 mock doğrulama kapısı tamamlandı
+
+- Son CI run: **48596874755** — SUCCESS.
+- Doğrulanan commit: `400ffcdcae9da78583a46a92447e05ca16cd1284`.
+- Node.js: 22.23.5.
+- `npm run check`: PASS.
+- `npm test`: 6/6 PASS, 0 FAIL.
+- Testler: health/model sırası, hatalı app token 401, 429 sonrası fallback, ağ hatası sonrası fallback, kalıcı 400'de fallback'i durdurma. Testte Gemini HTTP yanıtları yerel mock ile sağlandı; Google'a gerçek istek gönderilmedi.
+- Önceki RED test denemeleri düzeltme geçmişinde korunuyor; son başarılı run gerçek son commit'i doğruluyor.
+- Sonraki engel: Stage252 gerçek istemci kaynak arşivi henüz bulunmadı. Bu nedenle API uyumluluk karşılaştırması ve Render provisioning öncesi kabul kapısı açık kalıyor.
+- Render hizmeti oluşturulmadı; secret eklenmedi; canlı Gemini/Render çağrısı veya trafik yönlendirmesi yapılmadı.
