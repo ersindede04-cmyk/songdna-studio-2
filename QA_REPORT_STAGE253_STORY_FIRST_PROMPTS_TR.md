@@ -65,3 +65,9 @@ Related static client-flow inspection: `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT
 - GitHub Actions run `48622589596` (run 37): bu rapor güncellenirken `in_progress`; PASS/FAIL sonucu henüz alınmadı.
 - Bu testler yerel Gemini mock'u kullanır; canlı Gemini kalitesini kanıtlamaz.
 - Güncel prompt değişiklikleri henüz Render'a dağıtılmadı. Önce CI sonucu doğrulanacak; sonra paralel servise dağıtım ve canlı değerlendirme yapılacak. Eski `songdna-ai-api` ve istemci trafik yönlendirmesi değiştirilmedi.
+
+### CI düzeltme ve son test
+
+- İlk run 37 (`48622589596`) sözdizimi kontrolünde STORY_PLAN dizisine eklenen iki cümle arasındaki virgül eksikliği nedeniyle başarısız oldu; bu hatayı gizlemeden kayda alındı ve düzeltildi.
+- Düzeltme commit'i `b2ccba90e0503c41e4046b7945258ff6c84433fc` için run 39 (`48622766827`) SUCCESS: `npm run check` PASS; `npm test` 14/14 PASS, 0 FAIL.
+- İlave regresyon assertion'ları commit `5712e82ad463ecb8067cd8411137ccdc5bd4918b` ile eklendi. Bu commit için run 40 (`48622828130`) bu kayıt anında devam ediyor; sonucu alınmadan son test PASS sayılmayacak.
