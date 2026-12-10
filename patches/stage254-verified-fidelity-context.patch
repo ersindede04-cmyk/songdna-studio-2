@@ -1,0 +1,5 @@
+--- a/app.js
++++ b/app.js
+@@
+-currentContext.storyFidelity={sourceType:fidelity.sourceType,score:fidelity.overallScore,faithful:fidelity.faithful,repairApplied:fidelityRepairApplied,checkedAt:new Date().toISOString()};
++currentContext.storyFidelity={sourceType:fidelity.sourceType,score:fidelity.overallScore,faithful:fidelity.faithful,verified:fidelity.verified===true,repairApplied:fidelityRepairApplied,checkedAt:new Date().toISOString()};

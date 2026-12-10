@@ -173,3 +173,17 @@ Stage254 runtime entegrasyonu için Stage252 Phase 3 SOURCE_ONLY ZIP'in kendisi 
 - `currentContext.storyFidelity` snapshot'ında parser'ın `verified` alanı korunmuyor. İlk entegrasyon öncesi bu flag'in taşınması, Stage252 kararını değiştirmeden Stage254 fallback'ini güvenilir kılacak.
 - Ayrıntılı tasarım: `STAGE254_RUNTIME_INTEGRATION_DESIGN_2026-12-10.md`.
 - Bu aşamada runtime kodu değiştirilmedi; script order ve runtime aynaları değiştirilmedi; browser/device test yapılmadı.
+
+
+## 16. 2026-12-10 — Verified Fidelity Context prerequisite completed
+
+- The user re-uploaded the exact Stage252 Phase 3 SOURCE ZIP. SHA-256 verified as `58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9`; size 10,454,487 bytes; 1,571 ZIP entries; CRC PASS; no absolute or parent-traversal paths.
+- The actual source archive was safely extracted and the five active `app.js` runtime copies were inspected.
+- The parser already returns `verified: true` for a successfully parsed fidelity report. The generation context snapshot was dropping that field.
+- Minimal change applied to all five active runtime copies: `verified:fidelity.verified===true`. This preserves only an explicit boolean true and maps false/missing/null to false.
+- Existing Stage252 fidelity decision logic, repair behavior, delivery gate, story memory and cycle writes were not changed.
+- New regression: `tests/test-stage254-verified-fidelity-context.js`.
+- QA: new Stage254 regression PASS; Stage252 story-fidelity regression PASS; JS syntax 5/5 PASS; app.js mirror equality 5/5 PASS.
+- Detailed report: `STAGE254_VERIFIED_FIDELITY_CONTEXT_QA_2026-12-10.md`.
+- Change is source-only. Live Gemini/Render, APK, device, WebView and deployment remain NOT TESTED.
+- Next: add Stage254 script in every active HTML runtime mirror before `app.js`, then integrate the advisory assessment with stale-response/failure isolation tests. Keep Story Plan, Lyrics and Fidelity scores separate; do not alter delivery, repair, Story DNA, memory or cycle state.

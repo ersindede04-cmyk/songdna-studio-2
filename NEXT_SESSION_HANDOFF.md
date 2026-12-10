@@ -75,3 +75,17 @@ Canlı Gemini/Render çağrısı, APK derlemesi veya dağıtım yapma.
 - Entegrasyon öncesi Stage252 `currentContext.storyFidelity` içine `verified` bayrağı taşınmalı; mevcut fidelity karar mantığı değişmemeli.
 - Sonraki ilk kod görevi: yalnızca bu verified flag snapshot'ını ekle ve regresyonla doğrula; sonra Stage254 module script order ve etkin runtime aynalarını güncelle. Entegrasyonu küçük ve geri alınabilir commit'lere böl.
 - Canlı Gemini/Render çağrısı, APK, fiziksel cihaz, WebView ve dağıtım yapma.
+
+
+## 2026-12-10 — Verified Fidelity Context completed
+
+- Uploaded Stage252 Phase 3 source archive verified: SHA-256 `58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9`, 10,454,487 bytes, 1,571 ZIP entries, CRC PASS.
+- Snapshot now preserves the parser's explicit state with `verified:fidelity.verified===true`.
+- Five active `app.js` runtime copies are byte-identical.
+- Tests: Stage254 verified-context regression PASS; Stage252 story-fidelity regression PASS; JS syntax 5/5 PASS; mirror equality 5/5 PASS.
+- Stage252 decision logic, bounded repair, delivery gate, memory and cycle behavior were not changed.
+- QA report: `STAGE254_VERIFIED_FIDELITY_CONTEXT_QA_2026-12-10.md`.
+- Live Gemini/Render, APK, device, WebView and deployment: NOT TESTED.
+
+### Next implementation task
+Integrate `stage254-story-quality-engine.js` as an advisory-only module in all active HTML mirrors, loaded before `app.js`. Then connect a separate read-only assessment to the existing final-Lyrics review flow with request-id/snapshot guards. Add tests for missing plan/short brief, malformed response, network failure, stale response discard, separate domain scores, exact evidence and unchanged delivery/cycle/memory state. Do not make it a delivery gate or repair trigger.
