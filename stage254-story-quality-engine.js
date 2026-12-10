@@ -11,7 +11,7 @@
   if(isObject(value))return Object.entries(value).filter(([key])=>!['id','createdAt','updatedAt'].includes(key)).map(([key,item])=>key+': '+sourceText(item)).filter(Boolean).join('\n');
   return '';
  }
- function score(value){const n=Number(value);return Number.isFinite(n)?Math.round(clamp(n)*10)/10:null;}
+ function score(value){if(value===null||value===undefined||value==='')return null;const n=Number(value);return Number.isFinite(n)?Math.round(clamp(n)*10)/10:null;}
  function dimensions(input){
   if(!isObject(input))return {};
   const result={};
@@ -33,9 +33,9 @@
   }).filter(Boolean);
   return {status:'assessed',score:rawScore,dimensions:dimensions(item.dimensions),issues,reason:''};
  }
- function fidelityDomain(raw,report){
+ function fidelityDomain(raw,report,evidenceSource){
   const item=isObject(raw)?raw:{};
-  if(item.status==='assessed')return normalizeDomain(item,'','fidelity');
+  if(item.status==='assessed')return normalizeDomain(item,evidenceSource,'fidelity');
   const source=isObject(report)?report:{};
   if(source.verified!==true||!Number.isFinite(Number(source.overallScore)))return {status:'insufficient',score:null,dimensions:{},issues:[],reason:'Stage252 fidelity report is not verified or has no score.'};
   const n=Number(source.overallScore);
@@ -49,7 +49,7 @@
   const lyrics=clean(context.lyrics);
   const storyPlan=planAvailable?normalizeDomain(data.story_plan,sourceText(plan),'story_plan'):{status:'insufficient_source',score:null,dimensions:{},issues:[],reason:'A structured approved Story Plan is required; a short brief is not a complete plan.'};
   const lyricResult=lyrics?normalizeDomain(data.lyrics,lyrics,'lyrics'):{status:'insufficient_source',score:null,dimensions:{},issues:[],reason:'Lyrics source is empty.'};
-  const fidelity=fidelityDomain(data.fidelity,context.fidelityReport);
+  const fidelity=fidelityDomain(data.fidelity,context.fidelityReport,lyrics);
   return {schemaVersion:'1.0-stage254',advisoryOnly:true,aggregation:'independent-domains-no-cross-domain-average',storyPlan,lyrics:lyricResult,fidelity,assessedDomains:[storyPlan,lyricResult,fidelity].filter(x=>x.status==='assessed').length};
  }
  function buildAssessmentPrompt(context={}){
