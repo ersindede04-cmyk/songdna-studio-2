@@ -567,3 +567,11 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - Araştırmadan alınan ürün kararı: üretim hikâye çekirdeği → bölüm işlevleri → müzikal sıkıştırma/prozodi → söz taslağı → bağımsız audit → hedefli sınırlı onarım şeklinde kademeli tasarlanmalı. LLM'nin kendi kendini eleştirmesi tek başına kalite garantisi sayılmamalı; sabit benchmark, kural kontrolleri ve insan dinleme/değerlendirmesi gereklidir.
 - Kaynaklar MelodiDNA'nın mevcut kapsamına göre yorumlandı; kendi melodi/ses üretim modelini eğitmek veya harici veri seti kopyalamak bu fazın parçası değil.
 - Sonraki işler: deploy terminal durumu ve `/health` doğrulaması; sonra mevcut Stage252 istemci uyumunu koruyan gerçek endpoint testi. Beş test senaryosunun Gemini çağrısı için gizli `APP_ACCESS_TOKEN` değerine bu ortamdan erişilemiyor; token kullanıcıdan sohbet içine istenmeyecek. Güvenli test kanalı yoksa kullanıcıya uygulama üzerinden yapılacak test adımı verilecek veya test harness'i secret'ı dışarı çıkarmadan kurmak için ayrı kod geliştirilecek.
+
+### Paralel Render dağıtımı — doğrulanmış canlı durum
+
+- Deploy `dep-dcdfa32fngtc73ekemtg` 2026-12-10 18:54:08Z itibarıyla `live`; deployed commit `2641a03843baed4dda8c12dc70deee3c53711e9b`.
+- Build başarılı; Render runtime logu `MelodiDNA parallel backend listening on 10000` ve Render `Your service is live` kayıtlarıyla doğrulandı.
+- Servis URL: `https://melodidna-parallel-api.onrender.com`; autoDeploy hâlâ `off`.
+- Bu dağıtım yalnızca `melodidna-parallel-api` paralel servisini etkiledi. Eski `songdna-ai-api` ve uygulamanın mevcut trafik yönlendirmesi değiştirilmedi.
+- Render loglarıyla process başlangıcı doğrulandı; bu ortamın HTTP dış erişim kısıtları nedeniyle `/health` endpoint'ine doğrudan istek doğrulanamadı. Ayrıca gizli `APP_ACCESS_TOKEN` bu oturumdan okunamadığı için korumalı Gemini endpoint'lerine beş gerçek test henüz gönderilmedi. Token sohbet içine istenmeyecek.
