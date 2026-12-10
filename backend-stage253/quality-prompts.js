@@ -32,7 +32,7 @@ const LYRICS = [
   'Keep the selected primary Music DNA intact. Secondary techniques may colour the arrangement but must not change the core genre or cultural identity. Do not inject traditional or modern elements that contradict the selected DNA.',
   'Use specific images and details earned by the story. Avoid repetitive scene families and familiar stock settings unless the user explicitly requests them.',
   'Do not over-explain the moral. Let action, dialogue, choices, and consequences carry the emotion. Keep narrator voice and tense consistent.',
-  'Return lyrics only, with clear section labels where useful. Do not add analysis, scores, explanations, a third output, or production notes.'
+  'Return only the requested Lyrics payload in the exact output format specified in the user prompt, including its title line and section labels when requested. Do not add analysis, scores, explanations, a third output, or production notes.'
 ].join(' ');
 
 function buildSystemInstruction(task) {
