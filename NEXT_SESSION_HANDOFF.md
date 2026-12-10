@@ -32,6 +32,6 @@
 
 ## Sonraki ilk görev
 
-1. Canlı servis çağrısı yapmadan önce başarısız sadakat denetimi/onarım senaryolarında cycle ve memory'nin değişmediğini doğrulayan mevcut testleri incele; eksik regresyonu ekle.
+1. APK'dan yapılan statik incelemede başarısız sadakat denetimi/onarım yolunun cycle ve memory commit satırlarından önce hata verdiği görüldü; bu henüz dinamik test değildir. Bozuk JSON, çelişki, boş/uygunsuz onarım ve ikinci audit başarısızlığı senaryolarında state'in değişmediğini izole test harness'iyle doğrula.
 2. Stage252 dalındaki APK workflow'unu Phase3 kaynak dosya adı ve beklenen SHA-256 ile hizala; kaynak SHA karşılaştırmasını ve BUILD_INFO kaydını zorunlu kıl. Yeniden derleme öncesinde versionCode benzersizliğini doğrula.
 3. Gerçek Gemini/Render kullanıcı testi yalnızca açık servis testi onayı alındığında yapılır. Canlı servis testi olmadan gerçek model davranışı PASS sayılmaz.

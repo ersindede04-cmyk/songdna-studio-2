@@ -332,3 +332,12 @@ Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından y
 1. Gerçek kullanıcı testi kılavuzundaki otomatik hikâye ve kullanıcı hikâyesi senaryolarında çıktı sadakatini gözlemle. Gerçek Gemini/Render çağrısı, kullanıcı talimatındaki/ERSİN standardındaki açık servis sınırı nedeniyle ayrıca açık onay olmadan yapılmayacak.
 2. Canlı servis onayı beklenirken, Phase3 başarısız denetim/onarım yollarının sayaç ve hikâye belleğini ilerletmediğini doğrulayan mevcut test kapsamını kaynak kodu üzerinden incele; eksikse küçük ve izole regresyon ekle.
 3. Stage252 dalındaki APK workflow'unu Phase3 kaynak SHA'sına bağla ve hash doğrulamasını zorunlu kıl; yeniden APK derlemeden önce versionCode benzersizliğini doğrula.
+
+
+### 2026-12-10 — Phase3 APK statik kontrol akışı incelemesi (dinamik test değildir)
+
+- APK içindeki `assets/www/app.js` çıkarıldı; `node --check` PASS.
+- Story fidelity audit ve tek onarım/ikinci audit akışı, başarılı üretim sonrası cycle/memory commit çağrılarından önce yer alıyor. Sadakat modülü eksikse, denetim/onarım başarısızsa veya ikinci denetim hâlâ sapma bulursa `throw` ile üretim hata yakalama yoluna gidiyor; bu kontrol akışında cycle/memory yazma satırlarına ulaşılmıyor.
+- `app.js` içinde tam şarkı yeniden yazım yardımcılarının çağrı noktası bulunmadı. Otomatik düzeltme ve seçilmiş bölüm Smart Rewrite çağrıları mevcut; tam şarkı rewrite fonksiyonu motor dosyasında bulunsa da uygulama akışında çağrılmıyor.
+- Bu, yalnızca APK'dan çıkarılan kodun **STATİK İNCELEMESİ**dir. Dinamik başarısız üretim/onarım testi, gerçek Gemini/Render testi veya fiziksel cihaz testi değildir.
+- Sonraki test işi: audit cevabı bozuk JSON, yüksek güvenli çelişki, onarımın boş/uygunsuz Lyrics döndürmesi ve ikinci audit'in yine başarısız olması senaryolarında cycle/memory state'in değişmediğini izole bir test harness'iyle doğrulamak.
