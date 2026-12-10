@@ -82,3 +82,14 @@ MelodiDNA geliştirmesine GitHub'daki son doğrulanmış durumdan devam et. Önc
 
 ---
 Bu standart kullanıcı tarafından 2026-12-09 tarihinde talep edilmiş, 2026-12-11 tarihinde Stage252 birincil Render altyapısı ve Stage198 alternatif backend kararıyla güncellenmiştir; MelodiDNA'nın kalıcı kalite/çalışma standardıdır.
+
+## 9. Stage252 bağımsız geliştirme ve geriye uyumluluk ilkesi
+
+- Yeni MelodiDNA geliştirmeleri Stage252 altyapısının yetenekleri esas alınarak tasarlanır; Stage198'in eski teknik sınırları yeni mimariyi gereksiz yere kısıtlamaz.
+- Stage252, Stage198'den bağımsız çalışabilecek birincil sistemdir. Stage198'e zorunlu kod, servis, dağıtım veya çalışma zamanı bağımlılığı oluşturulmaz.
+- Stage198 yalnızca ihtiyaç halinde eski istemci sürümlerini desteklemek, davranışları karşılaştırmak veya kontrollü geri dönüş sağlamak için alternatif olarak tutulur.
+- Yeni altyapıya geçişte mevcut uygulamanın doğrulanmış kullanıcı özellikleri, üretim kalitesi, Styles/Lyrics sözleşmesi, kataloglar, dil profilleri, kimlik doğrulama ve Android uygulama kimliği korunur. Bunlar yeni sistemle uyumlu hale getirilir; sırf altyapı değişiyor diye kaldırılmaz.
+- Stage198 ile Stage252 arasında veri, istek veya kullanıcı oturumu paylaşımı; otomatik yönlendirme, yedekleme ya da failover varmış gibi varsayılmaz. Gerekli görülürse ayrı tasarlanır, güvenlik ve regresyon testleriyle doğrulanır.
+- Stage252'nin üstünlüğü yalnızca sürüm numarasıyla kabul edilmez. API sağlık kontrolü, kimlik doğrulama, gerçek üretim isteği, hata davranışı, loglar ve istemci uyumluluğu kanıtlarıyla değerlendirilir. Test edilmemiş kapsam açıkça belirtilir.
+- Geliştirme hedefi eski sistemi taklit etmek değil; çalışan MelodiDNA özelliklerini koruyarak Stage252 üzerinde daha bağımsız, sürdürülebilir ve geliştirilebilir bir sistem oluşturmaktır.
+
