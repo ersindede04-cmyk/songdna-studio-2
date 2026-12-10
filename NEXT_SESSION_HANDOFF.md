@@ -1,37 +1,35 @@
 # MelodiDNA Stage254 — Oturum Devri
 
 - Aktif aşama: **Stage254**. Stage253 ayrı oluşturulmayacak.
-- Depo/dal: `ersindede04-cmyk/songdna-studio-2` / `stage254-development`.
-- Stage254 son kaynak kayıtları: `STAGE254_MASTER_PROGRESS.md`, `STAGE254_STORY_QUALITY_SPEC_TR.md`, `STAGE254_EVALUATION_CORPUS_TR.json`, `STAGE254_SOURCE_ACCESS_AUDIT_2026-12-10.md`.
-- Stage252 temel kaynak: 8.1.1, commit `8b7128103e0fb33695f9a623d33ec38618ba1043`.
-- Kullanıcının gerçek Stage252 Phase 3 SOURCE_ONLY ZIP'i bu oturumda yüklendi ve doğrulandı.
-  - Boyut: 10.454.487 bayt
-  - SHA-256: `58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9` (beklenen değerle eşleşti)
-  - ZIP CRC: PASS
-  - Girdi: 1.571 (1.526 dosya + 45 klasör)
-  - Güvenli arşiv yolu denetimi: PASS
-  - Açılmış kaynak: `/mnt/data/stage252_phase3_source`
+- Depo/dal: ersindede04-cmyk/songdna-studio-2 / stage254-development.
+- Stage252 kaynak arşivi SHA-256/CRC ile doğrulandı; ayrıntılar STAGE254_SOURCE_ACCESS_AUDIT_2026-12-10.md içinde.
+- Stage254 başlangıç dokümanları: STAGE254_MASTER_PROGRESS.md, STAGE254_STORY_QUALITY_SPEC_TR.md, STAGE254_EVALUATION_CORPUS_TR.json, STAGE254_SOURCE_ACCESS_AUDIT_2026-12-10.md.
 
-## Doğrulanmış mevcut mimari
+## Bu oturumda eklenen dosyalar
 
-- `story-diversity-engine.js`: 32-slot kategori/aşk döngüsü, 8 başarılı üretim cooldown'u, 96 seed adayı ve deterministik coherence puanı.
-- `approvedStoryPlan`: otomatik seed'den türetilen yapılandırılmış taslak; tam düzyazı hikâyesi değildir.
-- `lyrics-coherence-engine.js` 1.8-stage252-story-fidelity: ana olay, karakter/roller, çatışma, dönüm noktası, final ve kronoloji denetimi; tek sınırlı onarım ve yeniden denetim.
-- LYRICMIND: Lyrics doğal dil/anlam ve müzikal denetimi; altı ayrı skor ve kanıtı doğrulanmış issue parser'ı. 9.0 kalite hedefi tavsiye niteliğinde, teslimatı engellemiyor.
-- `story-dna-engine.js`: dal başına en fazla 40 kayıt.
-- `original-story-memory-engine.js`: en fazla 120 çapraz mod kayıt.
-- Story Fusion Engine mevcut kaynakta bulunmuyor.
-- Android WebView `MainActivity.kt` üzerinden `android-wrapper/app/src/main/assets/www/index.html` yükleniyor. Stage254 modülü etkin Android varlıklarına da eklenmeli. `assets-runtime/www` şu an kısmi staging dizini; MainActivity tarafından yüklenmiyor.
+- tests/test-stage254-story-quality-contract.js
+- stage254-story-quality-engine.js
 
-## Son doğrulama sonuçları
+Motor henüz üretim çağrı zincirine bağlı değildir ve root/www/Android etkin runtime aynalarına kopyalanmamıştır. Bu bilinçli bir ayrımdır: önce sözleşme ve parser doğrulandı.
 
-- Manifestteki değişmiş dosya hash'leri: 17/17 PASS.
-- Manifestte korunan kritik dosyalar: 4/4 PASS.
-- App ve mevcut story engine runtime aynaları: birebir eşleşti.
-- Hedefli JavaScript syntax: 12/12 PASS.
-- Hedefli regresyon: 12/13 PASS.
-- Tek FAIL: `tests/test-stage210-lyricmind-editorial.js`, ScoreCalibrationEngine testte yüklenmediği için fallback ortalaması 8.25; test 7.2 bekliyor. Kalibrasyon motoru önce yüklendiğinde 7.2 doğrulandı. Test harness bağımlılık sırası düzeltilmeli.
-- Canlı Gemini/Render, APK, fiziksel cihaz, WebView ve canlı dağıtım: NOT TESTED.
+## Doğrulanmış davranış
+
+- Story Plan, Lyrics ve Story-Lyrics Fidelity üç ayrı puan alanıdır; ortalama üretilmez.
+- Yapılandırılmış Story Plan yoksa insufficient_source; kısa brief üzerinden puan uydurulmaz.
+- Skorlar 0–10 aralığına sınırlandırılır; null/boş boyutlar skor sayılmaz.
+- Her issue, kendi kaynak metninde birebir kanıt alıntısıyla doğrulanır; kanıtsız issue atılır.
+- Prompt; doğal Türkçe/anlam, gramer, zorlanmış kafiye, motivasyon, nedensellik, mekân/zaman, klişe/slogan, bölüm işlevi ve tür uyumunu kapsar.
+- Mecaz ve bilinçli belirsizlik, sırf literal olmadığı için hata sayılmaz.
+- Motor advisoryOnly: true; mevcut Stage252 sadakat kapısı veya üretim teslimat davranışının yerine geçmez.
+
+## Test sonuçları
+
+- Stage254 sözleşme testi: PASS (önce motor yokken RED, motor eklendikten sonra GREEN).
+- İlgili Stage252/Stage179/Stage234/Stage237/Stage765/Stage768/Stage223/Stage233/Stage157/Stage198 regresyonları: 13/13 PASS.
+- Yeni sözleşme testiyle toplam: 14/14 PASS.
+- Yeni motor ve test JavaScript syntax: PASS.
+- Stage210 LYRICMIND legacy testi: FAIL. Kalibrasyon motoru yüklenmeden 8.25/7.2 uyuşmazlığı; kalibrasyon motoruyla bu aşama geçiyor fakat sonraki tek-boyutlu sıfır skor beklentisinde null !== 0 uyuşmazlığı var. Bu test/kalibrasyon sözleşmesi ayrı düzeltilmeli; Stage254 motoruna dokunulmadı.
+- Canlı Gemini/Render, APK, fiziksel cihaz, WebView ve dağıtım: NOT TESTED.
 
 ## Korunacak Stage252 sözleşmeleri
 
@@ -39,19 +37,17 @@
 - 32-slot kategori/aşk döngüsü ve 8 başarılı üretim cooldown'u.
 - Başarısız/iptal/boş teslimatta sayaç ve hikâye belleği ilerlememesi.
 - Stage252 story coherence ve Lyrics fidelity kapıları.
-- LYRICMIND'in doğrulanmış alıntı, kullanıcı vokal ifadelerini koruma ve sınırlı düzeltme davranışı.
-- Stage198 Render, API/auth, APP_ACCESS_TOKEN, tek GEMINI_API_KEY ve `com.songdna.studio` applicationId.
+- LYRICMIND'in doğrulanmış alıntı ve sınırlı düzeltme davranışı.
+- Stage198 Render, API/auth, APP_ACCESS_TOKEN, tek GEMINI_API_KEY ve com.songdna.studio applicationId.
 - Styles/Lyrics çıktı sözleşmesi, Music DNA katalog kimlikleri ve etkin Android WebView varlık yolu.
 
 ## Sonraki ilk görev
 
-1. Önce Stage254 Story Quality Engine parser/şema testlerini yaz.
-2. Story Plan puanını yalnızca yapılandırılmış ve yeterli kaynak varsa üret; kısa kullanıcı brief'i için `insufficient_source` döndür.
-3. Lyrics kalite puanını mevcut LYRICMIND raporundan al; Story-Lyrics Fidelity puanını Stage252 raporundan ayrı tut.
-4. Üç puanı tek ortalamada birleştirme. Her bulgu severity, confidence, kanıt alıntısı ve sınırlı düzeltme yönlendirmesi taşımalı.
-5. İlk fazda otomatik onarım, teslimat kapısı, bellek yazımı ve döngü davranışını değiştirme.
-6. Stage210 test harness'ine ScoreCalibrationEngine yükleme adımını ekle ve regresyonu yeniden çalıştır.
-7. Yeni modülü root, www, Android assets ve Android assets/www etkin runtime kopyalarında eşitle; ilgili script yükleme sırasını doğrula.
-8. Her tamamlanan fazı ayrı GitHub commit'i olarak kaydet; oturum sonunda bu handoff ve master progress dosyasını güncelle.
+1. Yeni parser için eksik kaynak, bozuk JSON, geçersiz alan, kanıtsız issue, duplicate/overlong quote ve fidelity quote senaryolarını genişlet.
+2. Stage210 testinin kalibrasyon bağımlılığı ve null/0 beklentisini ayrı test sözleşmesiyle düzelt; mevcut üretim kalibrasyon davranışını varsayımla değiştirme.
+3. Story Plan / Lyrics / Fidelity değerlendirme prompt çıktısını mevcut Gemini çağrı mimarisine bağlamadan önce gerçek app.js çağrı zincirini yeniden incele.
+4. Yeni modülü root, www, Android assets ve Android assets/www etkin runtime kopyalarına eşitle; HTML script sırasını test et.
+5. Entegrasyonu ilk aşamada advisory-only tut; otomatik onarım, teslimat kapısı, bellek yazımı ve 32-slot döngüsüne dokunma.
+6. Her tamamlanan fazı ayrı commit yap; handoff ve master progress güncelle; son branch HEAD'i doğrula.
 
 Canlı Gemini/Render çağrısı, APK derlemesi veya dağıtım yapma.
