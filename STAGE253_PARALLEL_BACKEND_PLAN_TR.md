@@ -52,3 +52,16 @@ Stage252 uygulamasını temel alarak yeni, bağımsız bir MelodiDNA backend ser
 ## İlk teknik görev
 
 Stage252'nin gerçek kaynak ZIP'ini veya doğrulanmış kaynak ağacını edin. Kaynak eksikliği giderilmeden backend/istemci davranışını varsayarak yeniden yazma.
+
+
+## 2026-12-10 — P0 kısmi tamamlandı: Stage198 sözleşmesi doğrulandı
+
+- Stage198 ZIP Library'den salt-okunur alındı: 3,688,787 bayt, SHA-256 `d2f89c90a0b9c81842e5605a4df8f4c31e5101e186bb9453a12f00a7ae142bee`, 947 girdi, ZIP CRC PASS.
+- Manifestte Stage198 / 7.6.8, Node 22.x, `/health`, tek `GEMINI_API_KEY`, `APP_ACCESS_TOKEN` ve beş üretim endpoint'i doğrulandı.
+- Endpoint istek/yanıt alanları, auth, rate limit, payload sınırları, hata sınıfları ve fallback davranışı `STAGE253_STAGE198_API_CONTRACT_INVENTORY_TR.md` dosyasına kaydedildi.
+- Önemli: Stage198 arşivinin kendisinde de 3.5 Flash ve 3.5 Flash-Lite allowlist'te yok; kullanıcının mevcut model listesi iki model kaybediyor. Bu yeni backend'de düzeltilmesi gereken doğrulanmış kusur.
+- Stage252 ana kaydı kaynak ZIP için `MELODYDNA_8_1_0_STAGE252_PHASE1_SOURCE.zip` ve SHA-256 `3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546` bildiriyor; ancak bu oturumda arşiv Library listelemesinde ve GitHub dosya aramasında bulunamadı. Gerçek Stage252 istemci kaynak ağacı görülmeden API sözleşmesi karşılaştırması tamamlandı denmeyecek.
+- Yeni backend kodu ve otomatik testler henüz oluşturulmadı. Eski `backend/` dizini ve Render servisi değiştirilmedi.
+
+### Güncel sonraki görev
+Stage252 kaynak ZIP'ini veya eşdeğer doğrulanmış kaynak ağacını edin; SHA/CRC/manifest kontrolü yap; Stage252 istemci çağrı noktalarını Stage198 sözleşmesiyle karşılaştır. Sonra `backend-stage253/` uygulamasını yaz ve mock testlerini ekle. İkinci Render servisi ve gerçek Gemini testi ayrıca açık onay bekler.
