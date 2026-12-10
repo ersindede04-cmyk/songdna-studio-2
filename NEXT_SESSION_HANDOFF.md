@@ -4,7 +4,7 @@
 - Depo/dal: ersindede04-cmyk/songdna-studio-2 / stage252-development.
 - Son tamamlanan iş: **Hikâye-Üretim Faz 3 — Lyrics sadakat denetimi ve sınırlı onarım**.
 - Güncel kaynak paketi: MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip (SOURCE_ONLY).
-- Paket: 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 db61ad2766437d2486a93c0e03a564b1843a1c45d0cef65786b9c6546708a993.
+- Paket: 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9.
 - Yeni engine sürümü: lyrics-coherence-engine.js 1.8-stage252-story-fidelity.
 - Hedefli regresyonlar: **8/8 PASS**. JavaScript syntax: **9/9 PASS**. Aktif runtime mirrors: **9/9 PASS**.
 - Eski tests/test-stage241-editorial-gate.js, orijinal kaynakta da bulunmayan eski app sözleşmelerini aradığı için stale baseline FAIL olarak not edildi; değiştirilmedi.

@@ -308,7 +308,7 @@ Onaylı hikâye planı ile Lyrics çıktısı arasındaki sadakat denetimini inc
 - Hedefli regresyon 8/8 PASS; aktif JS syntax 9/9 PASS; runtime mirror 9/9 PASS.
 - Stage198 Render/backend/API/auth/APP_ACCESS_TOKEN/tek GEMINI_API_KEY ve Gradle sürüm kimliği değiştirilmedi. APK, cihaz, WebView ve canlı Gemini/Render NOT TESTED.
 - QA: STAGE252_PHASE3_STORY_FIDELITY_QA_TR.md
-- SOURCE_ONLY paket: MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip; 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 db61ad2766437d2486a93c0e03a564b1843a1c45d0cef65786b9c6546708a993.
+- SOURCE_ONLY paket: MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip; 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9.
 
 ### Sonraki ilk görev
 Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından yazılmış hikâyeler üret; ana olay, özel isimler, olay sırası, dönüm noktası ve finalin gerçek Gemini çıktılarında korunup korunmadığını gözlemle. Canlı servis testi yapılmadan model performansı PASS sayılmayacak.

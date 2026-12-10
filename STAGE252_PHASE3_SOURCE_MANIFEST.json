@@ -9,7 +9,7 @@
   "source_archive_bytes": 10454487,
   "zip_entries": 1571,
   "zip_crc": "PASS",
-  "source_archive_sha256": "db61ad2766437d2486a93c0e03a564b1843a1c45d0cef65786b9c6546708a993",
+  "source_archive_sha256": "58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9",
   "package_status": "SOURCE_ONLY",
   "validation": {
     "targeted_regressions": "8/8 PASS",
