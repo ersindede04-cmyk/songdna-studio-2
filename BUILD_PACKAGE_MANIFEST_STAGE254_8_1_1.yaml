@@ -1,0 +1,177 @@
+# MelodiDNA 8.1.1 — Stage254 Full Build/Source Manifest
+# This manifest describes the verified GitHub branch contents and the recorded
+# Stage254 scope. It does not claim that an APK or a complete source ZIP exists.
+
+manifest_version: "1.0"
+product:
+  name: "MelodiDNA"
+  version: "8.1.1"
+  stage: 254
+  release_channel: "development"
+  language: "tr-TR"
+  created_at: "2026-12-10"
+  description: >-
+    Stage254 story-quality assessment and advisory runtime integration,
+    preserving the Stage252 generation and delivery contracts.
+
+repository:
+  full_name: "ersindede04-cmyk/songdna-studio-2"
+  url: "https://github.com/ersindede04-cmyk/songdna-studio-2"
+  branch: "stage254-development"
+  branch_url: "https://github.com/ersindede04-cmyk/songdna-studio-2/tree/stage254-development"
+  parent_commit: "e3ce7426a0a6ab7b7ecb89832277e52b059d1bde"
+  manifest_commit: "created_by_this_manifest_commit"
+  working_tree_snapshot: "GitHub branch tree inspected on 2026-12-10"
+
+versioning:
+  application_version: "8.1.1"
+  stage_version: 254
+  stage253_created: false
+  automatic_version_increment: false
+
+scope:
+  included:
+    - "Story Plan, Lyrics and Story-Lyrics Fidelity are assessed as separate domains."
+    - "No cross-domain average is calculated."
+    - "Insufficient source material returns insufficient_source instead of an invented score."
+    - "Issue evidence must be an exact quote from the corresponding source text."
+    - "Turkish naturalness, semantic integrity, grammar and forced-rhyme risks are assessed."
+    - "Character motivation, causality, continuity, cliché and genre fit are included in the assessment rubric."
+    - "Stage254 assessment is advisory-only and read-only."
+  excluded_or_deferred:
+    - "No automatic story repair from Stage254."
+    - "No Stage254 delivery gate or delivery eligibility decision."
+    - "No Stage254 Story DNA writes or story-memory writes."
+    - "No changes to successful-delivery counters or the 32-slot cycle."
+    - "Story Fusion Engine and persistent Story Library are not declared production-ready by this manifest."
+
+preserved_contracts:
+  base_stage: 252
+  render_backend: "Stage198 Render backend"
+  api_auth:
+    app_access_token: "preserve_existing"
+    gemini_api_key_count: 1
+    gemini_api_key_name: "GEMINI_API_KEY"
+  android:
+    application_id: "com.songdna.studio"
+  generation:
+    styles_lyrics_output_contract: "preserve"
+    music_dna_catalog_ids: "preserve"
+    canonical_user_story_field: "preserve"
+    user_story_must_not_be_overwritten_by_seed_or_fusion: true
+  story_cycle:
+    category_love_cycle_slots: 32
+    cooldown_successful_generations: 8
+    advance_only_after_successful_delivery: true
+    failed_cancelled_or_empty_delivery_advances_state: false
+  runtime_mirrors:
+    required_to_match: true
+    expected_groups:
+      - "root"
+      - "www"
+      - "android-wrapper/app/src/main/assets"
+      - "android-wrapper/app/src/main/assets/www"
+      - "android-wrapper/app/src/main/assets-runtime/www"
+
+stage254_engine:
+  file: "stage254-story-quality-engine.js"
+  version: "1.1-stage254-verified-fidelity"
+  present_in_github_branch: true
+  assessment_mode: "advisory-only"
+  score_domains:
+    - "story_plan"
+    - "lyrics"
+    - "fidelity"
+  cross_domain_average: false
+  evidence_validation: "exact_quote_required"
+  verified_fidelity_fallback:
+    requires_verified_true: true
+    accepted_score_fields:
+      - "score"
+      - "overallScore"
+  missing_structured_story_plan:
+    story_plan_status: "insufficient_source"
+    fidelity_status: "insufficient_source_unless_verified_stage252_report_exists"
+
+runtime_integration:
+  documented_behavior:
+    - "Separate non-blocking assessment on final Lyrics."
+    - "Stale request, audit request, context revision and Lyrics snapshot guards."
+    - "Assessment request failures must not fail the existing LYRICMIND audit."
+    - "Results are stored separately as storyQualityAssessment."
+    - "Assessment is rendered as a separate advisory report."
+  runtime_source_files_in_current_github_tree:
+    app_js_mirrors: "not_present_in_current_branch_tree"
+    html_entrypoints: "not_present_in_current_branch_tree"
+    engine_mirror_copies: "not_present_in_current_branch_tree"
+  evidence_note: >-
+    The Stage254 QA and handoff documents describe five app.js mirrors,
+    five HTML entrypoints and five engine mirrors in a companion source
+    archive. Those runtime files are not present in the inspected GitHub
+    branch tree. Therefore this repository branch alone is not a complete
+    application source package and the runtime integration cannot be
+    independently rebuilt from this branch alone.
+
+source_package:
+  expected_companion_archive:
+    filename: "MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
+    sha256_recorded_in_handoff: "496b303547c617f32b284cc93a3f25328cb4e91384f10b3662a419be240c6954"
+    status: "referenced_in_handoff_not_present_in_inspected_github_tree"
+    archive_bytes_independently_verified_in_this_manifest_creation: false
+  base_source_archive:
+    filename: "MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip"
+    sha256_recorded: "58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9"
+    status: "historically_recorded_as_verified_in_stage254_progress_log"
+
+repository_files:
+  present:
+    - "stage254-story-quality-engine.js"
+    - "tests/test-stage254-story-quality-contract.js"
+    - "tests/test-stage254-runtime-integration.js"
+    - "tests/test-stage254-verified-fidelity-context.js"
+    - "STAGE254_MASTER_PROGRESS.md"
+    - "NEXT_SESSION_HANDOFF.md"
+    - "STAGE254_ADVISORY_RUNTIME_INTEGRATION_MANIFEST.json"
+    - "STAGE254_ADVISORY_RUNTIME_INTEGRATION_QA_2026-12-10.md"
+    - "STAGE254_STORY_QUALITY_SPEC_TR.md"
+    - "STAGE254_EVALUATION_CORPUS_TR.json"
+    - "STAGE254_RUNTIME_INTEGRATION_DESIGN_2026-12-10.md"
+    - "STAGE254_RUNTIME_DELTA_2026-12-10.md"
+  absent_from_inspected_branch_tree:
+    - "Complete root/www/Android application runtime source mirrors"
+    - "MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
+    - "Built Android APK"
+
+qa:
+  recorded_in_stage254_documents:
+    stage254_runtime_integration: "PASS"
+    stage254_verified_context: "PASS"
+    stage252_story_fidelity: "PASS"
+    stage252_story_coherence: "PASS"
+    additional_story_regressions: "8/8 PASS"
+    javascript_syntax: "10/10 PASS"
+    runtime_mirror_equality: "15/15 PASS"
+  independent_reexecution_during_manifest_creation: false
+  live_gemini_render: "NOT_TESTED"
+  android_apk_build: "NOT_TESTED"
+  physical_android_device: "NOT_TESTED"
+  android_webview: "NOT_TESTED"
+  deployment: "NOT_TESTED"
+  sequential_real_story_generation: "NOT_TESTED"
+
+build:
+  complete_application_source_available_in_branch: false
+  apk_artifact_created: false
+  release_readiness: "development_manifest_only"
+  next_required_step: >-
+    Reattach or retrieve the exact Stage252 Phase 3 source archive and the
+    recorded Stage254 companion archive; verify their bytes and hashes,
+    reconcile the runtime mirrors with the repository, then run reproducible
+    source tests and build checks before declaring a complete package.
+
+integrity:
+  no_secrets_embedded: true
+  no_credentials_embedded: true
+  no_unverified_apk_claim: true
+  no_live_api_test_claim: true
+  preserve_existing_stage252_behavior: true
