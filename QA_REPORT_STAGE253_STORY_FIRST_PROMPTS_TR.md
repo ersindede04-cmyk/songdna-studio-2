@@ -71,3 +71,5 @@ Related static client-flow inspection: `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT
 - İlk run 37 (`48622589596`) sözdizimi kontrolünde STORY_PLAN dizisine eklenen iki cümle arasındaki virgül eksikliği nedeniyle başarısız oldu; bu hatayı gizlemeden kayda alındı ve düzeltildi.
 - Düzeltme commit'i `b2ccba90e0503c41e4046b7945258ff6c84433fc` için run 39 (`48622766827`) SUCCESS: `npm run check` PASS; `npm test` 14/14 PASS, 0 FAIL.
 - İlave regresyon assertion'ları commit `5712e82ad463ecb8067cd8411137ccdc5bd4918b` ile eklendi. Bu commit için run 40 (`48622828130`) bu kayıt anında devam ediyor; sonucu alınmadan son test PASS sayılmayacak.
+
+- Ek run 40 (`48622828130`): syntax PASS; test 13/14. Tek başarısızlık, test assertion'ındaki büyük/küçük harf uyuşmazlığıydı; promptta cümle ortasındaki `treat` küçük harfle başlıyor. Üretim prompt kodu doğru; assertion commit `f9e550ac1cd69e530ebb96f587a6d4b61a4c6acb` ile düzeltildi. Sonraki Actions run'ı bekleniyor; tam CI yeşil olmadan yeni deploy yapılmayacak.
