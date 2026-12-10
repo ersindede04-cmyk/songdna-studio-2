@@ -519,3 +519,16 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - README commit'i: `c7defd89944b366cfa25d7589bde2adb3963cbbe`.
 - README dahil son kaynak dalı commit'i için GitHub Actions run `48618765168`: SUCCESS; `npm run check` PASS; `npm test` PASS (13/13).
 - Bu kayıttaki en son doğrulanmış kaynak dalı HEAD'i: `c7defd89944b366cfa25d7589bde2adb3963cbbe`.
+
+## 2026-12-10 — Stage252 APK üzerinden gerçek istemci hikâye akışı denetimi
+
+- GitHub Actions run `48479219561` artifact `16369506979` salt-okunur inceleme için indirildi. APK SHA-256: `f074ed638d691b41e1a848cf7392ef814904272a548ff3a0d5df654381a920e7`.
+- Artifact adı Stage252 / 8.1.1 olsa da APK içindeki `BUILD_MANIFEST.json` ve `BUILD_PACKAGE_MANIFEST_STAGE251.json` sürüm 8.1.0 / Stage251 / versionCode 96 gösteriyor. Bu kimlik uyuşmazlığı nedeniyle APK yalnızca runtime asset incelemesi için kullanıldı; kanonik düzenlenebilir kaynak paketi kabul edilmedi.
+- APK içindeki `app.js`, `story-dna-engine.js`, `story-diversity-engine.js`, `original-story-memory-engine.js`, `lyrics-coherence-engine.js` ve `assets/www/` aynaları byte-byte eşit: 5/5 PASS. Bu beş JavaScript dosyasının Node syntax kontrolü 5/5 PASS.
+- Gerçek istemci akışı statik olarak doğrulandı: kullanıcı `naturalCommand` doluysa kullanıcı hikâyesi yetkili ve otomatik döngü bypass edilir; alan boşsa yerel 32-slot hikâye planı, Story DNA ve Original Story Memory kontrolleri çalışır. Onaylı plan `lyricsAnchor` ile `/api/lyrics` istemine eklenir.
+- İstemci `/api/story-plan` çağrısı yapmıyor. Kaynak içindeki açıklama, Stage198 endpoint'indeki eski beşli hikâye politikasının istemciye ait 32-slot döngüyle çelişmesi nedeniyle planlamanın yerelde tutulduğunu doğruluyor.
+- İlk Lyrics üretiminden sonra `/api/lyrics-audit` ile sıkı hikâye sadakati denetimi yapılır; anlamlı sapmada yalnızca bir sınırlı onarım ve ikinci denetim vardır. Onarım doğrulanmazsa cycle/memory yazımı öncesinde üretim durur. Başarılı teslimattan sonra döngü, Story DNA ve Original Story Memory güncellenir. Genel editoryal kalite puanı ise ilk geçerli Lyrics teslimatını engellemez.
+- Bu bulgu, Stage253 için doğru ilk entegrasyon noktasının mevcut istemci sözleşmesini bozmadan `/api/lyrics` ve `/api/lyrics-audit` talimatlarını güçlendirmek olduğunu doğruluyor. `/api/story-plan` talimatı geliştirilmiş olsa da bu APK'daki istemci tarafından kullanılmıyor; ileride entegrasyon yapılırsa 32-slot döngü, kullanıcı hikâyesi önceliği ve başarılı teslimat sonrası bellek kuralları korunmalı.
+- İlgili rapor: `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`. APK incelemesi statiktir; gerçek cihaz/WebView veya canlı Gemini testi değildir.
+- Stage253 kalite talimatları ayrıca denetim kapsamı/JSON şemasını çağıran prompt'a bırakacak ve istemcinin TITLE + Lyrics çıktı biçimini koruyacak şekilde düzeltildi. Son CI: run `48619593073`, SUCCESS; Node.js 22.23.5; `npm run check` PASS; `npm test` 14/14 PASS. Test edilen kaynak commit'i `5157fbd54e983a4e39f328d9c302be626d37658c`.
+- Güncel QA raporları: `QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md` ve `STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`. Yeni prompt kodu henüz Render'a dağıtılmadı; gerçek Gemini/Render kalitesi NOT TESTED.
