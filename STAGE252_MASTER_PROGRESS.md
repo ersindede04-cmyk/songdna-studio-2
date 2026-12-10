@@ -341,3 +341,15 @@ Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından y
 - `app.js` içinde tam şarkı yeniden yazım yardımcılarının çağrı noktası bulunmadı. Otomatik düzeltme ve seçilmiş bölüm Smart Rewrite çağrıları mevcut; tam şarkı rewrite fonksiyonu motor dosyasında bulunsa da uygulama akışında çağrılmıyor.
 - Bu, yalnızca APK'dan çıkarılan kodun **STATİK İNCELEMESİ**dir. Dinamik başarısız üretim/onarım testi, gerçek Gemini/Render testi veya fiziksel cihaz testi değildir.
 - Sonraki test işi: audit cevabı bozuk JSON, yüksek güvenli çelişki, onarımın boş/uygunsuz Lyrics döndürmesi ve ikinci audit'in yine başarısız olması senaryolarında cycle/memory state'in değişmediğini izole bir test harness'iyle doğrulamak.
+
+
+## 2026-12-10 — Render/Gemini üretim sorunu ilk teknik denetimi
+
+- Stage252, Stage198 Render backend'ini değiştirmedi; Stage252 istemci/runtime referansı, Stage198 ise korunacak backend/API referansıdır.
+- Stage198 ZIP ve Stage249 kaynak ZIP Library'den materialize edildi; ikisinin SHA-256 ve ZIP CRC doğrulandı. Stage249 içindeki `backend/server.js`, `backend/package.json`, `render.yaml`, kök `server.js` ve `backend/DEPLOY_TR.md` orijinal Stage198 arşivindeki karşılıklarıyla byte-for-byte aynı.
+- Stage198 backend yerel testleri: `npm run check` PASS; `/health` PASS; token olmadan Lyrics HTTP 401 PASS; geçerli yerel token ve prompt + Gemini key yokken HTTP 503 / `MAIN_GEMINI_KEY_MISSING` PASS. Sentetik anahtar health kontrolü yalnızca değişkenin varlığını gösterdi; gerçek Google doğrulaması değildir.
+- Render ekranı: servis Live; repo main; görünen commit 94f0ff0; Auto-Deploy disabled. Build/Start komutları ve runtime logları henüz görülmedi.
+- Main dalında Stage198 ZIP mevcut; doğrudan `backend/server.js` ve `backend/package.json` 5.2.0 içeriyor, kök `render.yaml` bulunamadı. ZIP tabanlı özel Render komutları olası; panelden doğrulanmalı.
+- Canlı Render/Gemini çağrısı, environment secret görüntüleme/değiştirme veya deploy yapılmadı.
+- Ayrıntılı rapor: `STAGE252_RENDER_REBUILD_AUDIT_TR.md`.
+- Sonraki ilk görev: Render bağlantısı ile deploy commit, Root Directory, Build/Start komutları, runtime/deploy logları ve env değişken adlarının/varlık durumunun salt-okunur denetimi. Ardından ilk gerçek hata koduna göre düzeltme planı. Eski servis silinmeyecek.
