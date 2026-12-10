@@ -1,0 +1,100 @@
+# MelodiDNA 8.5 — Stage256 Story Quality Contract
+
+Status: implementation contract for Stage256  
+Base: Stage254 source line  
+Primary objective: improve story-generation naturalness and originality.  
+Deferred: interface redesign and UI translations.
+
+## 1. Non-negotiable product goal
+
+A generated song must feel like a believable human experience expressed with artistic restraint. It must not read like a collection of unrelated poetic images, a generic AI story template, a rhyme exercise, or a catalogue of everyday objects.
+
+Naturalness and originality are the two highest-priority dimensions. More ornate language is not automatically better.
+
+## 2. Naturalness requirements
+
+- Use idiomatic, fluent language in the requested language and register.
+- Prefer clear, speakable sentences and natural word order.
+- Make character actions, reactions, motives, and consequences psychologically plausible.
+- Let emotion emerge through choices, details, dialogue, and consequences; avoid repeatedly naming the emotion.
+- Use imagery only when it sharpens the scene or feeling.
+- Reject forced rhymes, artificial inversions, translated-sounding phrases, fake proverbs, abstract filler, and decorative wording without narrative purpose.
+- Do not add random dramatic twists, mysteries, deaths, secret identities, coincidences, or extra characters merely to make a story appear original.
+- Avoid mundane object inventories and scenes that feel like a market-stall list.
+
+## 3. Originality and diversity requirements
+
+- Each new story should have its own premise, point of view, character situation, central event, and emotional movement.
+- Do not recycle the same scene family, setting, conflict, character role, reveal, or ending across successive outputs.
+- Treat recent narrative history as a soft anti-repetition signal, never as an instruction that overrides the user's current topic, explicit details, or chosen Music DNA.
+- Avoid repeatedly falling back on familiar anchors such as beaches, the sea, rain, grey skies, old houses, village streets, bridges, construction sites, projects, and similar stock scenes.
+- Do not simply replace nouns while preserving the same underlying plot.
+- Vary narrative form when it naturally fits: a decision, a missed opportunity, a quiet reconciliation, a promise kept or broken, an unexpected responsibility, a memory with present consequences, an encounter, a personal turning point, or another plausible human situation.
+- Do not force every song into a fixed beginning-conflict-twist-resolution template.
+
+## 4. Story coherence
+
+- Preserve the user's stated subject, named people, relationships, events, point of view, and intended emotional territory.
+- Establish a clear situation and a reason for the central event.
+- Keep time, place, narrator, tense, relationships, and character knowledge consistent.
+- Ensure that actions cause believable consequences.
+- The chorus should deepen, reframe, or emotionally crystallize the story rather than introduce an unrelated subject.
+- A story may remain unresolved when that is more truthful than a neat ending.
+
+## 5. Refined artistic language
+
+- Aim for elegant, memorable, emotionally resonant writing without becoming artificial or obscure.
+- Prefer a precise detail over several generic adjectives.
+- Avoid clichéd declarations and familiar AI-sounding phrases.
+- Do not use rhyme as the reason for a word or event to exist.
+- Keep the story's vocabulary and social world compatible with its language, setting, period, and selected musical tradition.
+
+## 6. Music-DNA compatibility
+
+- Preserve the selected primary Music DNA.
+- Match diction, syllable density, stress, phrasing, and emotional intensity to the selected groove and vocal delivery.
+- Traditional contexts must not be casually modernized; modern styles must not be forced into traditional diction.
+- Music fit is a constraint on delivery, not permission to distort the story.
+
+## 7. Independent quality evaluation
+
+Evaluate each dimension independently; do not let one high score inflate another:
+
+1. Naturalness of language
+2. Originality of premise and scene
+3. Causal and character coherence
+4. Emotional credibility and subtext
+5. Artistic precision and cliché control
+6. Singability and Music-DNA fit
+
+Return evidence-based scores and short issue descriptions. Do not inflate scores. A low score must not block or delete an otherwise successfully generated song. Quality review is advisory and must not become a hidden generation gate.
+
+## 8. Editing safety
+
+- Do not automatically rewrite the entire song after generation.
+- Preserve the user's story, characters, events, narrator, language, and all unselected sections.
+- Prefer a minimal, targeted repair to a specific weak line or selected passage.
+- Keep the existing manual section-selection and Gemini-assisted edit workflow.
+- If no meaningful defect is found, leave the text unchanged.
+
+## 9. Stage256 acceptance tests
+
+A Stage256 build is not considered story-quality complete until tests demonstrate:
+
+- Natural, idiomatic output without forced syntax or rhyme.
+- Distinct premises and plot structures across repeated generations with the same broad theme.
+- Recent-story guidance reduces motif reuse without overriding a newly selected user topic.
+- Character motives and event consequences remain plausible.
+- No accidental switch of narrator, relationship, tense, or story subject.
+- The chorus remains connected to the verses.
+- Selected Music DNA remains primary and compatible with diction and phrasing.
+- Low quality scores do not suppress successful lyric generation.
+- Auditing does not rewrite lyrics.
+- A targeted edit changes only the selected passage and preserves the rest.
+- Existing lyric and style generation contracts, app identity, package ID, and backend compatibility remain intact.
+
+## 10. Scope discipline
+
+Stage256 prioritizes story naturalness and originality above new features. Do not spend this stage on UI redesign or the 14-language interface translation work unless a change is strictly required to keep the existing build functioning.
+
+Preserve the working Stage254 release as the source baseline. Stage198 remains an optional compatibility reference, not the primary development dependency. Do not change production Render services or credentials as part of this story-quality work without a separately verified migration plan.
