@@ -1,0 +1,99 @@
+# MelodiDNA Stage254 — Ana Geliştirme Kaydı
+
+Tarih: 2026-12-10
+Durum: Başlatıldı; ilk iş paketi değerlendirme ve teknik kapsam sabitleme.
+Depo: `ersindede04-cmyk/songdna-studio-2`
+Dal: `stage254-development`
+Temel dal: `stage252-development`
+Temel commit: `8b7128103e0fb33695f9a623d33ec38618ba1043`
+Sürüm kimliği: Henüz belirlenmedi; mevcut 8.1.1 kimliği otomatik artırılmayacak.
+
+## 1. Kullanıcı kararı ve kapsam
+
+Stage253 ayrı bir geliştirme aşaması olarak oluşturulmayacaktır. Daha önce Stage253 için düşünülen hikâye kalite denetimi, gerçekçilik, doğal dil, edebi kalite, klişe kontrolü, karakter/olay derinliği ve Story DNA metadata çalışmaları doğrudan Stage254 kapsamındadır. Story Fusion Engine de aynı aşamanın parçasıdır.
+
+## 2. Devralınan Stage252 gerçekleri
+
+- Stage252 / 8.1.1 çalışma dalı: `stage252-development`.
+- Son doğrulanmış commit: `8b7128103e0fb33695f9a623d33ec38618ba1043`.
+- Son tamamlanan iş: Lyrics sadakat denetimi ve tek sınırlı onarım.
+- `story-diversity-engine.js` üzerinde nedensel/anlamsal seed coherence puanlaması ve 32-slot / 8 başarılı üretim cooldown sözleşmeleri mevcut Stage252 kapsamındadır.
+- `lyrics-coherence-engine.js` 1.8-stage252-story-fidelity sürümünde plan-Lyrics sadakati, altı başlıkta denetim ve tek sınırlı onarım mevcuttur.
+- Stage252 son handoff: hedefli regresyon 8/8 PASS, JS syntax 9/9 PASS, runtime mirrors 9/9 PASS olarak raporlanmıştır.
+- Android APK, fiziksel cihaz, WebView ve canlı Gemini/Render testleri NOT TESTED; Android build versionCode doğrulamasını beklemektedir.
+- Stage198 Render backend, API/auth, APP_ACCESS_TOKEN, tek GEMINI_API_KEY ve applicationId `com.songdna.studio` korunacaktır.
+- 32-slot kategori/aşk döngüsü, 8 başarılı üretim cooldown'u ve başarısız teslimatta sayaç/bellek yazmama kuralları değişmezdir.
+
+Stage252'de tamamlanmış coherence ve fidelity işleri Stage254'te yeniden yazılmayacak. Önce mevcut kaynak üzerinde doğrulanıp yeni kalite katmanına entegre edilecektir.
+
+## 3. Dört örnekten çıkan editoryal bulgular
+
+Bu dört örnek, kalite test tasarımına yönelik küçük ve sınırlı bir değerlendirme kümesidir; model eğitimi veya istatistiksel genelleme iddiası değildir.
+
+| Örnek | Önceki editoryal puan | Başlıca güçlü taraf | Başlıca kusur |
+|---|---:|---|---|
+| Son Şansın Gölgesi | 7.2/10 | Dramatik çatışma ve karakter dönüşümü | Bazı anlatım/klişe ve gerekçelendirme sorunları |
+| Sahne Arkası Güveni | 5.8/10 | Dayanışma fikri | Mekân/olay tutarsızlığı, anlamsız veya zorlanmış dizeler |
+| Kompartıman | 7.1/10 | Atmosfer ve küçük olaydan yakınlaşma | İlişkinin geçmişi ve motivasyonlarda belirsizlik |
+| Eski Eldivenler | 6.7/10 | Kuşak çatışması, tecrübe aktarımı ve sembolik nesne | Anlam bozuklukları, zayıf diyalog ve öğüt veren nakarat |
+
+Puanlar bu oturumdaki editoryal değerlendirmelerdir; otomatik sistem için altın etiket veya kesin gerçek olarak kullanılmayacaktır. Her örneğin gerekçeli kusur/başarı anotasyonları ayrı tutulacaktır.
+
+## 4. Stage254 hedef mimarisi
+
+1. Story Quality Engine: hikâye ve Lyrics kalitesini ayrı eksenlerde değerlendirme; açıklanabilir puanlar ve kanıtlı sorunlar.
+2. Turkish Naturalness & Semantic Integrity: doğal Türkçe, anlamsal bütünlük, dilbilgisi, kafiye uğruna bozulma, yapay ters dizim ve anlamsız ifade tespiti.
+3. Editorial & Narrative Depth: motivasyon, karakter yayı, olay-neden-sonuç, mekân/zaman sürekliliği, dönüm noktası ve final gerekçesi.
+4. Cliché / Repetition Intelligence: bağlama duyarlı klişe tespiti, slogan/jingle hissi, aynı mesajın bölümler arasında tekrarı ve hikâye kalıbı benzerliği.
+5. Genre Intelligence: müzik türüne uygun anlatım, bölüm işlevi, vokal/duygu yaklaşımı ve türler arasında anlatı çeşitliliği.
+6. Story DNA Metadata: tema, karakter rolleri, ilişki dinamiği, mekân/zaman, çatışma, dönüm noktası, final tipi, anlatıcı, duygu eğrisi, semboller ve özgün motifler.
+7. Story Fusion Engine: yalnızca kalite onaylı arşiv kayıtlarının soyut DNA özelliklerinden yeni hikâye tasarlama; kaynak cümleleri/ayırt edici sahneleri kopyalamama; yeni hikâyeyi bağımsız kalite ve tekrar denetiminden geçirme.
+8. Story Library: sabit hikâye sayısı sınırı olmadan sunucu tarafında ana arşiv; mobilde en fazla 100 MB önbellek. Başarılı kayıtlar silinmez. Kullanıcı verisi, gizlilik ve depolama politikası kaynak incelemesiyle doğrulanmadan uygulama yapılmaz.
+
+## 5. Öncelik sırası
+
+- P0: Stage252 son kaynak paketini ve runtime dosyalarını gerçek baytlar üzerinden edinip doğrulamak; mevcut coherence/fidelity motorlarını ve aktif aynaları incelemek.
+- P1: Dört örnek için açıklanabilir editoryal değerlendirme şeması ve Türkçe doğal dil/anlam kusuru test matrisi oluşturmak.
+- P2: Story Quality Engine'i mevcut üretim hattına küçük, geri alınabilir bir katman olarak entegre etmek; mevcut Stage252 kalite kapılarını korumak.
+- P3: Genre Intelligence ve bölüm işlevi/tekrar denetimi.
+- P4: Story DNA metadata şeması ve kalite onaylı kayıt arşivi.
+- P5: Story Fusion Engine; yalnızca onaylı arşiv girdileri, soyut özellik harmanlama, kaynak benzerliği kontrolü ve yeni çıktı kalite kapısı.
+- P6: Tam regresyon, paketleme, manifest, QA ve oturum devri.
+
+## 6. Değişmez koruma koşulları
+
+- Stage198 Render backend, API/auth, APP_ACCESS_TOKEN, render.yaml ve tek GEMINI_API_KEY.
+- Android applicationId `com.songdna.studio`.
+- Styles/Lyrics çıktı sözleşmesi, Music DNA katalog kimlikleri ve mevcut üretim akışı.
+- Tek kanonik kullanıcı hikâyesi alanı ve kullanıcı hikâyesinin otomatik seed/fusion tarafından ezilmemesi.
+- 32-slot kategori/aşk döngüsü ve 8 başarılı üretim cooldown'u.
+- Başarılı teslimat dışındaki durumlarda döngü ve hikâye belleği ilerlememesi.
+- Root, www ve Android WebView runtime aynalarının tutarlılığı.
+- Mevcut Stage252 coherence ve Lyrics fidelity kapıları.
+- Kullanıcı hikâyesinin karakterleri, olay sırası, ilişkileri ve istediği finali korunur; onarım sınırlı ve anlamı koruyucu olur.
+- Canlı Render/Gemini çağrısı ve dağıtımı ayrı açık onay olmadan yapılmaz.
+
+## 7. Kaynak erişimi ve başlangıç engeli
+
+Stage252 son SOURCE_ONLY ZIP'in adı ve SHA-256 değeri handoff/manifest kayıtlarında mevcut; ancak ZIP bu çalışma alanına veya Library'ye henüz materyalize edilmemiştir. GitHub'daki binary ZIP, metin dosyası API'siyle okunamadığı için runtime kaynak kodu henüz doğrudan incelenememiştir. Bu nedenle runtime dosyalarına tahmini yama yapılmayacaktır.
+
+Beklenen kaynak:
+- `MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip`
+- 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS
+- SHA-256: `58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9`
+
+Kaynak arşivi erişilebilir olduğunda ilk işlem SHA-256/CRC doğrulaması, güvenli açma, dosya envanteri ve runtime aynalarının karşılaştırılmasıdır. Bu doğrulama yapılmadan kod değişikliği veya test sonucu iddiası yazılmayacaktır.
+
+## 8. Test ve raporlama standardı
+
+Her kontrol `PASS`, `FAIL`, `BLOCKED` veya `NOT TESTED` olarak kaydedilir. Statik doküman kontrolü runtime testi sayılmaz. Sentetik test gerçek Gemini/Render çıktısı sayılmaz. APK veya fiziksel cihaz testi yapılmadan başarılı olarak raporlanmaz.
+
+Her tamamlanan faz ayrı GitHub commit'i olacaktır. Her oturum sonunda bu kayıt ve `NEXT_SESSION_HANDOFF.md` güncellenecek; commit sonrası dal HEAD yeniden okunarak doğrulanacaktır.
+
+## 9. İlk işlem günlüğü — 2026-12-10
+
+- Stage253'ün ayrı oluşturulmaması ve bütün hikâye kalitesi/Fusion çalışmalarının Stage254 altında yürütülmesi kararı uygulandı.
+- Dört örneğin editoryal değerlendirmesi tamamlandı.
+- GitHub `stage254-development` dalı, Stage252 son commit'i `8b7128103e0fb33695f9a623d33ec38618ba1043` üzerinden oluşturuldu.
+- İlk aşamada kaynak erişimi engeli tespit edildi; binary Stage252 ZIP bu çalışma alanında mevcut değil. Runtime koduna dokunulmadı.
+- Sonraki ilk görev: Stage252 son ZIP'i çalışma alanına alıp hash/CRC doğrulamak; ardından gerçek runtime dosyalarını inceleyerek P1/P2 uygulamasına başlamak.
