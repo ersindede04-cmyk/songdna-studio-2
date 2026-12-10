@@ -1,4 +1,4 @@
-'import fs from 'node:fs';
+import fs from 'node:fs';
 
 const nativeFetch = globalThis.fetch;
 globalThis.fetch = async (url, options = {}) => {
