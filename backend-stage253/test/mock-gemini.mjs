@@ -7,7 +7,7 @@ globalThis.fetch=async(url,options={})=>{
  if(prompt.includes('TEST_NETWORK_FIRST')&&model==='gemini-3.5-flash-lite')throw new TypeError('mock network unavailable');
  if(prompt.includes('TEST_429_FIRST')&&model==='gemini-3.5-flash-lite')return{ok:false,status:429,json:async()=>({error:{message:'mock quota'}})};
  if(prompt.includes('TEST_400_STOP'))return{ok:false,status:400,json:async()=>({error:{message:'mock invalid request'}})};
- if(prompt.includes('TEST_EMPTY_RESPONSE'))return{ok:true,status:200,json:async()=>({candidates:[],usageMetadata:{}})};
+ if(prompt.includes('TEST_EMPTY_RESPONSE')&&model==='gemini-3.5-flash-lite')return{ok:true,status:200,json:async()=>({candidates:[],usageMetadata:{}})};
  let text='Mock lyrics generated for isolated backend test.';
  if(sys.includes('STYLE prompt'))text='Modern Anatolian pop, warm lead vocal, organic percussion, 110 BPM.';
  else if(sys.includes('Return valid JSON only')&&sys.includes('genre'))text=JSON.stringify({genre:'Pop',bpm:110});
