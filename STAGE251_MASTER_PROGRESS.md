@@ -594,3 +594,21 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 
 - Son doğrulama: commit `f9e550ac1cd69e530ebb96f587a6d4b61a4c6acb` için GitHub Actions run 41 (`48622983906`) SUCCESS; `npm run check` PASS, `npm test` PASS. Önceki run 40 yalnızca büyük/küçük harf duyarlı test assertion'ı nedeniyle 13/14 kalmıştı; assertion düzeltildi. Run 37'deki eksik virgül hatası da run 39'da düzeltilip 14/14 test ile doğrulandı.
 - Paralel Render servisine yeni prompt sürümü için deploy başlatıldı: `dep-dcdfdrfb9u1s73b97osg`, commit `e5df3cd59f6ff28b52018f406c5a16a43efa7bcb`; son kayıt anında `build_in_progress`. Deploy tamamlanmadan canlı kabul edilmeyecek. Eski `songdna-ai-api` ve istemci trafiği değişmedi.
+
+
+## 2026-12-10 — Stage253 canlı dağıtım ve Stage254 APK derleme sonucu
+
+### Paralel API
+- Yeni Stage253 story-first/continuity/structural-originality prompt kodu CI run 41 (`48622983906`) ile doğrulandı: `npm run check` PASS, `npm test` PASS (14/14).
+- Render `melodidna-parallel-api` deploy `dep-dcdfdrfb9u1s73b97osg` LIVE; deploy commit `e5df3cd59f6ff28b52018f406c5a16a43efa7bcb`. Build/deploy event'leri başarıyla tamamlandı; uygulama logu `Your service is live` ve primary URL/port 10000 gösterdi.
+- Dışarıdan `/health` HTTP isteği bu ortamda doğrulanamadı; bu yüzden endpoint health ve canlı Gemini üretimi PASS olarak kaydedilmedi. APP_ACCESS_TOKEN/GEMINI_API_KEY gizli kaldı ve sohbet içinde istenmedi. Beş senaryolu canlı Gemini benchmark hâlâ kullanıcı uygulamasından gerçek üretim çıktılarıyla yapılmalı.
+- Eski `songdna-ai-api`, Android istemci yönlendirmesi ve Stage198 entegrasyonu değiştirilmedi.
+
+### Stage254 Android APK
+- Main branch `.github/workflows/build.yml` güncellendi: Stage254 kaynak ZIP adı düzeltildi, push ile doğrulanmış APK build'i tetiklenecek hale getirildi; `workflow_dispatch` korundu. Workflow commit `82379080deccf029394f24110c36b520563af4d6`.
+- İlk otomatik deneme run `48627371329` yalnızca workflow'daki ZIP dosya adı uyuşmazlığı nedeniyle kaynak doğrulama adımında durdu; Gradle/build aşamasına geçmedi. Dosya adı gerçek kaynakla eşleştirildi ve yeniden çalıştırıldı.
+- Stage254 kaynak ZIP `MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip`, SHA-256 `496b303547c617f32b284cc93a3f25328cb4e91384f10b3662a419be240c6954`; GitHub Actions SHA-256 ve ZIP bütünlük kontrolü PASS.
+- APK workflow run `48627546335` SUCCESS. Java 17, Node 22, Android SDK API 35/build-tools 35.0.0, Gradle 8.9; kaynak güvenli çıkarma, Stage254 kaynak/uygulama sözleşmesi kontrolleri, versionName/versionCode ayarı, `assembleDebug`, APK package/version doğrulaması ve artifact upload adımlarının tamamı PASS.
+- Artifact `MELODYDNA-8.1.1-STAGE254-ANDROID-DEBUG`, ID `16446675360`; APK `MELODYDNA_8_1_1_STAGE254_DEBUG.apk`; versionName `8.1.1`, versionCode `98`, applicationId `com.songdna.studio`; APK SHA-256 `d753391615dba3a678784d8ee2fa57c2494b448fd61041c82dbd72b675ae4981`.
+- Bu APK, Stage254 Advisory Runtime Android kaynak paketinden derlenmiştir. Stage253 Gemini kalite promptları sunucu tarafında paralel API'ye dağıtılmıştır; APK içine Gemini/API secret gömülmemiştir. Uygulamada paralel API adresi ve kullanıcının mevcut APP_ACCESS_TOKEN değeri tanımlanarak gerçek üretim denemesi yapılmalıdır.
+- Fiziksel Android cihaz testi ve beş senaryolu gerçek Gemini kalite kabul testi henüz yapılmadı; APK derleme PASS sonucu bunların yerine geçmez.
