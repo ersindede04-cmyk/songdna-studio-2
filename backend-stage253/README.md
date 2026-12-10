@@ -54,11 +54,11 @@ The server also validates the story plan's `themeType` as `love` or `non-love`. 
 
 ## Verification and status
 
-- Latest story-first source verification: GitHub Actions run `48618480932`, SUCCESS.
-- Commit tested: `30e4fd918bc5bec8e25e86c627b05bd1e20e7f0c`.
-- Node.js 22.23.5; `npm run check`: PASS; `npm test`: 13/13 PASS, 0 FAIL.
+- Latest story-first source verification: GitHub Actions run `48619593073`, SUCCESS.
+- Commit tested: `5157fbd54e983a4e39f328d9c302be626d37658c`.
+- Node.js 22.23.5; `npm run check`: PASS; `npm test`: 14/14 PASS, 0 FAIL.
 - Tests use a local Gemini mock and do not contact Google.
-- QA report: `../QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md`.
+- QA reports: `../QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md` and `../STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`.
 - The exact Stage252 client source archive still needs recovery/inspection before end-to-end client compatibility can be claimed.
 - Updated source has not been deployed to the existing parallel Render service; no new live Gemini test or APK/device test has been performed.
 - The legacy `songdna-ai-api` service and its environment variables remain untouched. Keep its rollback path intact.
