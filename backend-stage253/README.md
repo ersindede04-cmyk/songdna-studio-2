@@ -13,7 +13,7 @@ Independent backend for the MelodiDNA quality-first development track. It does n
 - Health check: `/health`
 - Auto-deploy: disabled
 
-The Render service is already running a previously deployed Stage253 baseline. The story-first quality changes in this branch have **not** been deployed to Render. Do not treat source CI success as live Gemini/Render verification.
+The Render service is already running a previously deployed Stage253 baseline. The deployed service is live on commit `2641a03843baed4dda8c12dc70deee3c53711e9b` (deployment `dep-dcdfa32fngtc73ekemtg`). The newer source prompt changes in this branch, including the continuity/structural-originality update, have **not** yet been deployed. Do not treat source CI success as live Gemini/Render verification.
 
 ## Environment variables
 
@@ -49,6 +49,9 @@ Success responses preserve the Stage198-compatible field names: `lyrics`, `style
 - Natural singability, language-specific phrasing, syllable density, stress, BPM and primary Music DNA fit.
 - Avoiding forced rhyme, filler, clichés, slogan hooks, advertising jingles and default children-song patterns.
 - Audit-only review of story fidelity, originality, natural language, singability and DNA fit.
+- Continuity canon across sections (character identity, relationships, narrator knowledge, chronology, causality, object ownership and ending state).
+- Structural originality checks against prior-story context (character role, central dilemma, turning-point mechanism and ending function), not just repeated words or scenery.
+- Emotional progression across sections and evidence-based continuity findings when requested by the caller's audit schema.
 
 The lyrics prompt additionally rejects rhyming-prose, formulaic couplets, mechanically symmetrical lines and unrequested sections; it favours credible human point of view, emotional subtext and musical compression. The audit prompt scores dimensions independently and requires evidence for Music Fit only from musical facts actually supplied. The server also validates the story plan's `themeType` as `love` or `non-love`. The inspected Android client does not call `/api/story-plan`; it owns its 32-slot story cycle and uses `/api/lyrics` plus `/api/lyrics-audit`.
 
