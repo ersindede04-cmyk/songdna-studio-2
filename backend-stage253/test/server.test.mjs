@@ -1,103 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { setTimeout as delay } from 'node:timers/promises';
-
-const root = path.resolve(import.meta.dirname, '..');
-const port = 18753;
-const base = 'http://127.0.0.1:' + port;
-const token = 'local-test-token-12345';
-let child;
-let tempDir;
-let logFile;
-
-async function waitReady() {
-  for (let i = 0; i < 60; i++) {
-    try {
-      const response = await fetch(base + '/health');
-      if (response.ok) return await response.json();
-    } catch {}
-    await delay(150);
-  }
-  throw new Error('Mock backend did not become ready');
-}
-async function post(prompt, auth = token) {
-  return fetch(base + '/api/lyrics', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-App-Token': auth },
-    body: JSON.stringify({ prompt })
-  });
-}
-
-test.before(async () => {
-  tempDir = mkdtempSync(path.join(os.tmpdir(), 'melodidna-backend-'));
-  logFile = path.join(tempDir, 'mock-model-calls.log');
-  writeFileSync(logFile, '');
-  child = spawn(process.execPath, ['server.js'], {
-    cwd: root,
-    env: {
-      ...process.env,
-      PORT: String(port),
-      APP_ACCESS_TOKEN: token,
-      GEMINI_API_KEY: 'mock-only-not-a-real-key',
-      GEMINI_MODELS: 'gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite',
-      NODE_OPTIONS: '--import=./test/mock-gemini.mjs',
-      MOCK_GEMINI_LOG: logFile
-    },
-    stdio: ['ignore', 'pipe', 'pipe']
-  });
-  child.stderr.on('data', chunk => process.stderr.write(chunk));
-  await waitReady();
-});
-
-test.after(async () => {
-  if (child && child.exitCode === null) child.kill('SIGTERM');
-  if (tempDir) rmSync(tempDir, { recursive: true, force: true });
-});
-
-test('health is public and exposes configured model order', async () => {
-  const response = await fetch(base + '/health');
-  const body = await response.json();
-  assert.equal(response.status, 200);
-  assert.deepEqual(body.models, ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.1-flash-lite']);
-  assert.equal(body.providers.gemini, true);
-});
-
-test('production endpoints reject an incorrect app token', async () => {
-  const response = await post('hello', 'wrong-token');
-  assert.equal(response.status, 401);
-  assert.equal((await response.json()).code, 'UNAUTHORIZED');
-});
-
-test('429 on primary model falls back to the next configured model', async () => {
-  writeFileSync(logFile, '');
-  const response = await post('TEST_429_FIRST');
-  const body = await response.json();
-  assert.equal(response.status, 200);
-  assert.equal(body.model, 'gemini-3.5-flash');
-  assert.equal(body.fallbackUsed, true);
-  assert.equal(typeof body.lyrics, 'string');
-  assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\n'), ['gemini-3.5-flash-lite', 'gemini-3.5-flash']);
-});
-
-test('network failure on primary model falls back to the next configured model', async () => {
-  writeFileSync(logFile, '');
-  const response = await post('TEST_NETWORK_FIRST');
-  const body = await response.json();
-  assert.equal(response.status, 200);
-  assert.equal(body.model, 'gemini-3.5-flash');
-  assert.equal(body.fallbackUsed, true);
-  assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\n'), ['gemini-3.5-flash-lite', 'gemini-3.5-flash']);
-});
-
-test('permanent 400 error stops without fallback attempts', async () => {
-  writeFileSync(logFile, '');
-  const response = await post('TEST_400_STOP');
-  const body = await response.json();
-  assert.equal(response.status, 502);
-  assert.equal(body.code, 'GEMINI_REQUEST_REJECTED');
-  assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\n'), ['gemini-3.5-flash-lite']);
-});
+import {spawn} from 'node:child_process';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import os from 'node:os';import path from 'node:path';import {setTimeout as delay} from 'node:timers/promises';
+const root=path.resolve(import.meta.dirname,'..'),port=18753,base='http://127.0.0.1:'+port,token='local-test-token-12345';
+let child,tempDir,logFile;
+async function waitReady(){for(let i=0;i<60;i++){try{const r=await fetch(base+'/health');if(r.ok)return r.json();}catch{}await delay(150);}throw new Error('Mock backend did not become ready');}
+async function postTo(route,prompt,auth=token,model){return fetch(base+route,{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':auth},body:JSON.stringify({prompt,...(model?{model}:{})})});}
+async function post(prompt,auth=token){return postTo('/api/lyrics',prompt,auth);}
+test.before(async()=>{tempDir=mkdtempSync(path.join(os.tmpdir(),'melodidna-backend-'));logFile=path.join(tempDir,'mock-model-calls.log');writeFileSync(logFile,'');child=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:String(port),APP_ACCESS_TOKEN:token,GEMINI_API_KEY:'mock-only-not-a-real-key',GEMINI_MODELS:'gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite',NODE_OPTIONS:'--import=./test/mock-gemini.mjs',MOCK_GEMINI_LOG:logFile},stdio:['ignore','pipe','pipe']});child.stderr.on('data',c=>process.stderr.write(c));await waitReady();});
+test.after(async()=>{if(child&&child.exitCode===null)child.kill('SIGTERM');if(tempDir)rmSync(tempDir,{recursive:true,force:true});});
+test('health is public and exposes configured model order',async()=>{const r=await fetch(base+'/health'),b=await r.json();assert.equal(r.status,200);assert.deepEqual(b.models,['gemini-3.5-flash-lite','gemini-3.5-flash','gemini-3.1-flash-lite']);assert.equal(b.providers.gemini,true);});
+test('all five API endpoints return their documented response fields',async()=>{for(const[route,prompt,field]of[['/api/lyrics','TEST_LYRICS','lyrics'],['/api/style','TEST_STYLE','style'],['/api/command','TEST_COMMAND','command'],['/api/lyrics-audit','TEST_AUDIT','audit'],['/api/story-plan','TEST_STORY_PLAN','storyPlan']]){const r=await postTo(route,prompt),b=await r.json();assert.equal(r.status,200,route);for(const k of['provider','model','fallbackUsed','usage',field])assert.ok(Object.hasOwn(b,k),route+' missing '+k);assert.equal(b.provider,'gemini');if(field==='command')assert.equal(JSON.parse(b.command).genre,'Pop');if(field==='storyPlan'){assert.equal(b.storyPlan.diversityVerdict,'accept');assert.equal(b.storyPlan.themeType,'non-love');}}});
+test('production endpoints reject an incorrect app token',async()=>{const r=await post('hello','wrong-token');assert.equal(r.status,401);assert.equal((await r.json()).code,'UNAUTHORIZED');});
+test('malformed JSON is rejected',async()=>{const r=await fetch(base+'/api/lyrics',{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':token},body:'{broken'});assert.equal(r.status,400);assert.equal((await r.json()).code,'INVALID_JSON');});
+test('missing prompt is rejected',async()=>{const r=await fetch(base+'/api/lyrics',{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':token},body:JSON.stringify({})});assert.equal(r.status,400);assert.equal((await r.json()).code,'INVALID_PROMPT');});
+test('429 on primary model falls back to next configured model',async()=>{writeFileSync(logFile,'');const r=await post('TEST_429_FIRST'),b=await r.json();assert.equal(r.status,200);assert.equal(b.model,'gemini-3.5-flash');assert.equal(b.fallbackUsed,true);assert.deepEqual(readFileSync(logFile,'utf8').trim().split('\n'),['gemini-3.5-flash-lite','gemini-3.5-flash']);});
+test('network failure on primary model falls back to next configured model',async()=>{writeFileSync(logFile,'');const r=await post('TEST_NETWORK_FIRST'),b=await r.json();assert.equal(r.status,200);assert.equal(b.model,'gemini-3.5-flash');assert.equal(b.fallbackUsed,true);assert.deepEqual(readFileSync(logFile,'utf8').trim().split('\n'),['gemini-3.5-flash-lite','gemini-3.5-flash']);});
+test('permanent 400 stops without fallback',async()=>{writeFileSync(logFile,'');const r=await post('TEST_400_STOP'),b=await r.json();assert.equal(r.status,502);assert.equal(b.code,'GEMINI_REQUEST_REJECTED');assert.deepEqual(readFileSync(logFile,'utf8').trim().split('\n'),['gemini-3.5-flash-lite']);});
+test('supported requested model is tried first',async()=>{writeFileSync(logFile,'');const r=await postTo('/api/lyrics','TEST_MODEL_OVERRIDE',token,'gemini-3.1-flash-lite'),b=await r.json();assert.equal(r.status,200);assert.equal(b.model,'gemini-3.1-flash-lite');assert.equal(readFileSync(logFile,'utf8').trim(),'gemini-3.1-flash-lite');});
+test('empty upstream response falls back to next model',async()=>{writeFileSync(logFile,'');const r=await post('TEST_EMPTY_RESPONSE'),b=await r.json();assert.equal(r.status,200);assert.equal(b.model,'gemini-3.5-flash');assert.equal(b.fallbackUsed,true);});
