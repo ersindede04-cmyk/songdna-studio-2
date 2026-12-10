@@ -74,12 +74,23 @@ function mappedError(status, message) {
   return {status:502,code:'GEMINI_REQUEST_REJECTED',message:'Gemini isteği kabul etmedi.'};
 }
 async function callModel(model, prompt, task, signal, timeoutMs) {
-  const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':API_KEY},
-    signal:AbortSignal.any([AbortSignal.timeout(timeoutMs),signal]),
-    body:JSON.stringify({systemInstruction:{parts:[{text:instruction(task)}]},contents:[{role:'user',parts:[{text:prompt}]}],
-      ...(task === 'story-plan' ? {generationConfig:{responseMimeType:'application/json',responseJsonSchema:STORY_SCHEMA}} : {})})
-  });
+  let response;
+  try {
+    response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+      method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':API_KEY},
+      signal:AbortSignal.any([AbortSignal.timeout(timeoutMs),signal]),
+      body:JSON.stringify({systemInstruction:{parts:[{text:instruction(task)}]},contents:[{role:'user',parts:[{text:prompt}]}],
+        ...(task === 'story-plan' ? {generationConfig:{responseMimeType:'application/json',responseJsonSchema:STORY_SCHEMA}} : {})})
+    });
+  } catch (error) {
+    if (signal.aborted) throw error;
+    const timedOut = error.name === 'AbortError' || error.name === 'TimeoutError';
+    throw Object.assign(new Error(timedOut ? 'Gemini isteği zaman aşımına uğradı.' : 'Gemini sunucusuna bağlanılamadı.'), {
+      status: timedOut ? 504 : 502,
+      code: timedOut ? 'GEMINI_TIMEOUT' : 'GEMINI_NETWORK_ERROR',
+      retryable: true
+    });
+  }
   let data;
   try { data=await response.json(); } catch { throw Object.assign(new Error('Gemini geçerli JSON yanıtı vermedi.'),{status:502,retryable:true}); }
   if (!response.ok) {
