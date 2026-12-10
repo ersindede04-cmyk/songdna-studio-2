@@ -56,7 +56,7 @@ Oturumun bitmesi, ücretsiz kullanım hakkının sona ermesi veya yeni sohbet a�
 
 ## 6. MelodiDNA için değişmez kalite koşulları
 
-- Stage198 Render backend, API sözleşmesi, Render yapılandırması ve tek `GEMINI_API_KEY` düzeni korunur. Canlı dağıtım ayrıca açıkça istenmedikçe yapılmaz.
+- Mevcut Stage198 tabanlı `songdna-ai-api` Render hizmeti, eski uygulama sürümleri çalışmaya devam etsin diye geçiş tamamlanana kadar olduğu gibi korunur; bu koruma yeni backend'i Stage198 mimarisine bağlı tutmaz. Yeni backend ve yeni Render hizmeti bağımsız/paralel geliştirilir. Eski hizmete müdahale, kapatma veya üretim geçişi ayrıca açık kullanıcı onayı gerektirir.
 - `applicationId: com.songdna.studio`, sürüm adı ve versionCode yalnızca doğrulanmış sürüm kararıyla değiştirilir.
 - Üretim motorları, katalog kimlikleri, 28 şarkı dili profili, Styles/Lyrics çıktı sözleşmesi, mevcut form kontrol ID/değerleri ve olay bağlantıları korunur.
 - 14 arayüz dilinde doğal, tutarlı ve karışık dil sızıntısı içermeyen yerelleştirme hedeflenir.
@@ -90,9 +90,11 @@ Bu bölüm mevcut ERSİN standardına eklenmiştir; önceki maddeleri yürürlü
 - Her kabul kapısı kanıta dayanır: kaynak kimliği, commit, test komutları/sonuçları, APK veya servis doğrulaması. Yapılmamış test PASS yazılamaz.
 
 ### 9.2 Paralel backend ve Render güvenliği
-- Yeni backend, eski backend dizininden ayrı ve açıkça adlandırılmış bir dizinde geliştirilir; eski kaynaklar üzerine yazılmaz ve iki kod tabanı karıştırılmaz.
-- Eski songdna-ai-api Render servisi, ayarları, secret'ları, adresi ve çalışan istemciler için API sözleşmesi korunur. Yeni backend önce bağımsız/paralel olarak hazırlanır.
-- Stage198 API sözleşmesi eski istemciler için uyumluluk tabanıdır: /health, /api/lyrics, /api/style, /api/command, /api/lyrics-audit, /api/story-plan; X-App-Token; mevcut istek ve başarılı yanıt alanları; hata sınıfları ve güvenlik sınırları korunur.
+
+- Yeni backend, eski backend dizininden ayrı ve açıkça adlandırılmış bir dizinde, temiz ve bağımsız bir mimariyle geliştirilir; eski kaynaklar üzerine yazılmaz ve iki kod tabanı karıştırılmaz. Yeni mimari, yalnızca geçmişteki Stage198 teknik tercihlerini sürdürmek zorunda değildir.
+- Mevcut Stage198 tabanlı `songdna-ai-api` Render hizmeti, ayarları, secret'ları, adresi ve çalışan eski istemciler için API sözleşmesi geçiş süresince dokunulmadan korunur. Bu, yeni backend'in Stage198'e bağımlı olması anlamına gelmez; eski hizmet yalnızca çalışan eski sistem ve geri dönüş güvencesi olarak tutulur.
+- İkinci Render hizmeti yeni backend için ayrı oluşturulur ve eski hizmetle paralel çalışır. Yeni hizmetin kurulması, secret tanımlanması ve gerçek servis çağrıları öncesinde kullanıcıdan gerekli açık onay alınır.
+- Stage198 API sözleşmesi eski istemciler için uyumluluk tabanıdır: /health, /api/lyrics, /api/style, /api/command, /api/lyrics-audit, /api/story-plan; X-App-Token; mevcut istek ve başarılı yanıt alanları; hata sınıfları ve güvenlik sınırları korunur. Yeni sistemin iç mimarisi bu sözleşmeye mahkûm değildir; yalnızca eski istemcilerle uyumluluk gereken arayüzlerde adaptör/uyumluluk katmanı kullanılır.
 - Stage252 istemci çağrı noktaları gerçek kaynak kodundan çıkarılmadan endpoint, body veya response alanları varsayımla değiştirilmez.
 - Model allowlist'i, yapılandırılmış model listesindeki geçerli ve desteklenen modelleri sessizce elememelidir. Desteklenmeyen kimlikler açıkça raporlanmalı; model sırası korunmalı ve fallback davranışı test edilmelidir.
 - Geçici kota/kapasite/servis hataları, ağ hatası ve zaman aşımında sınırlı, izlenebilir fallback uygulanır. Kalıcı istek veya kimlik doğrulama hatalarında gereksiz model dolaşımı yapılmaz.
