@@ -7,6 +7,9 @@ globalThis.fetch = async (url, options = {}) => {
   const prompt = payload.contents?.[0]?.parts?.[0]?.text || '';
   const model = decodeURIComponent(String(url).split('/models/')[1].split(':')[0]);
   if (process.env.MOCK_GEMINI_LOG) fs.appendFileSync(process.env.MOCK_GEMINI_LOG, model + '\n');
+  if (prompt.includes('TEST_NETWORK_FIRST') && model === 'gemini-3.5-flash-lite') {
+    throw new TypeError('mock network unavailable');
+  }
   if (prompt.includes('TEST_429_FIRST') && model === 'gemini-3.5-flash-lite') {
     return { ok: false, status: 429, json: async () => ({ error: { message: 'mock quota' } }) };
   }
