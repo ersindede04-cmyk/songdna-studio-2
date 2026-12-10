@@ -24,10 +24,14 @@
   const rawScore=score(item.overall_score??item.score);
   if(rawScore===null)return {status:'insufficient',score:null,dimensions:dimensions(item.dimensions),issues:[],reason:'A finite overall score is required.'};
   const evidenceSource=clean(source);
+  const seenIssues=new Set();
   const issues=(Array.isArray(item.issues)?item.issues:[]).slice(0,40).map(issue=>{
    if(!isObject(issue))return null;
    const quote=clean(issue.quote??issue.exact_quote);
-   if(!quote||!evidenceSource.includes(quote))return null;
+   if(!quote||quote.length>500||!evidenceSource.includes(quote))return null;
+   const fingerprint=clean(issue.code).toUpperCase()+'|'+quote;
+   if(seenIssues.has(fingerprint))return null;
+   seenIssues.add(fingerprint);
    const confidence=Number(issue.confidence);
    return {code:clean(issue.code).toUpperCase().slice(0,64)||'UNCLASSIFIED',severity:['critical','high','medium','low'].includes(issue.severity)?issue.severity:'low',confidence:Number.isFinite(confidence)?Math.max(0,Math.min(1,confidence)):0,source:domain,quote:quote.slice(0,500),finding:clean(issue.finding??issue.reason).slice(0,700),evidenceVerified:true};
   }).filter(Boolean);
@@ -43,7 +47,14 @@
   return {status:'assessed',score:score(normalized),dimensions:{},issues:[],reason:'Imported from verified Stage252 fidelity report.'};
  }
  function parseAssessment(raw,context={}){
-  const data=isObject(raw)?raw:{};
+  let data=raw;
+  if(typeof raw==='string'){
+   try{data=JSON.parse(raw);}catch(_){data=null;}
+  }
+  if(!isObject(data)){
+   const invalid={status:'invalid_payload',score:null,dimensions:{},issues:[],reason:raw===null||raw===undefined?'Assessment payload is missing.':'Assessment payload is not a valid JSON object.'};
+   return {schemaVersion:'1.0-stage254',advisoryOnly:true,aggregation:'independent-domains-no-cross-domain-average',storyPlan:invalid,lyrics:{...invalid},fidelity:{...invalid},assessedDomains:0};
+  }
   const plan=context.storyPlan;
   const planAvailable=isObject(plan)&&Object.keys(plan).some(key=>clean(plan[key]));
   const lyrics=clean(context.lyrics);
