@@ -118,3 +118,19 @@ Stage198 Render/backend, API/auth, `APP_ACCESS_TOKEN`, tek `GEMINI_API_KEY` ve `
 4. Doğal Türkçe/anlam, motivasyon/nedensellik, mekân-zaman sürekliliği, klişe/slogan ve bölüm işlevi kusurlarını kanıt alıntılarıyla raporla.
 5. İlk fazda otomatik onarım ve teslimat davranışını değiştirme. Root/www/Android etkin varlık aynalarını testlerle eşitle.
 6. Story DNA metadata ve Story Fusion Engine'i kalite motoru doğrulandıktan sonra ayrı alt fazlarda geliştir.
+
+
+## 8. 2026-12-10 — Stage254 Story Quality sözleşmesi ve test-first başlangıç
+
+- Önce tests/test-stage254-story-quality-contract.js eklendi ve eksik motor nedeniyle beklenen RED sonucu alındı.
+- Ardından stage254-story-quality-engine.js oluşturuldu. Modül şimdilik bağımsız sözleşme/parser katmanıdır; uygulama üretim çağrı zincirine henüz bağlanmadı.
+- Parser üç alanı ayrı döndürür: storyPlan, lyrics, fidelity. Puanları tek ortalamaya indirmez; advisoryOnly: true olarak işaretler.
+- Yapılandırılmış Story Plan yoksa Story Plan puanı üretmez; insufficient_source döndürür.
+- Puan ve boyut değerleri 0–10 aralığına sınırlandırılır. Boş/null değerler puan gibi yorumlanmaz.
+- Her bulgunun kaynak alanında birebir kanıt alıntısı bulunması zorunludur; doğrulanamayan alıntılar atılır. Severity, confidence, finding ve issue code normalize edilir.
+- Prompt; doğal Türkçe/anlam, zorlanmış kafiye, karakter motivasyonu, nedensellik, mekân/zaman, klişe/slogan, bölüm işlevi ve tür uyumunu kapsar. Mecaz ve bilinçli belirsizlik otomatik hata sayılmaz.
+- Yeni sözleşme testi: PASS. Test önce eksik modülle RED verdi; motor eklendikten sonra PASS oldu.
+- İlgili Stage252/Stage179/Stage234/Stage237/Stage765/Stage768/Stage223/Stage233/Stage157/Stage198 regresyonlarından 13/13 PASS; Stage254 sözleşme testiyle toplam 14/14 PASS.
+- JavaScript syntax: yeni motor ve yeni test PASS.
+- Önceki Stage210 LYRICMIND testi ayrıca tekrarlandı ve hâlâ FAIL: kalibrasyon modülü önceden yüklenmediğinde 8.25/7.2 uyuşmazlığı; önceden yüklendiğinde bu ilk uyuşmazlık geçiyor fakat sonraki tek-boyutlu sıfır skor beklentisi null !== 0 nedeniyle FAIL oluyor. Bu legacy test/kalibrasyon sözleşmesi ayrı incelenecek; Stage254 motoru bu davranışı değiştirmedi.
+- Root/www/Android runtime aynalarına henüz kopyalama yapılmadı; uygulama çağrı zinciri entegrasyonu da yapılmadı. Bu adım, sözleşme doğrulamasından sonraki ayrı iş paketidir.
