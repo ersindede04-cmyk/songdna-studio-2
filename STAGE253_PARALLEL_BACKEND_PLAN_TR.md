@@ -65,3 +65,24 @@ Stage252'nin gerçek kaynak ZIP'ini veya doğrulanmış kaynak ağacını edin. 
 
 ### Güncel sonraki görev
 Stage252 kaynak ZIP'ini veya eşdeğer doğrulanmış kaynak ağacını edin; SHA/CRC/manifest kontrolü yap; Stage252 istemci çağrı noktalarını Stage198 sözleşmesiyle karşılaştır. Sonra `backend-stage253/` uygulamasını yaz ve mock testlerini ekle. İkinci Render servisi ve gerçek Gemini testi ayrıca açık onay bekler.
+
+
+## 2026-12-10 — P2 ilk uygulama ve P3 mock doğrulama
+
+- Yeni bağımsız servis `backend-stage253/` altında oluşturuldu; mevcut `backend/` dizinine dokunulmadı.
+- Node.js 22.x, sıfır runtime bağımlılığı, ayrı Render blueprint taslağı ve health endpoint'i eklendi.
+- Stage198 HTTP endpoint adları ve başarı yanıtı alanları korundu: lyrics/style/command/audit/storyPlan; kimlik doğrulama `X-App-Token`, tek `GEMINI_API_KEY`.
+- Model allowlist'i açıkça yapılandırılan üç kimlikle sınırlandı: `gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.1-flash-lite`. Desteklenmeyen model kimliği sessizce filtrelenmek yerine servis başlangıcını durdurur.
+- 429, 404, 408, 500, 502, 503, 504, ağ hatası ve timeout için kontrollü model fallback'i; kalıcı 400/401/403 için durma davranışı eklendi.
+- Loglar model adı, görev, HTTP durum sınıfı, süre ve hata koduyla sınırlı; prompt ve API anahtarı loglanmıyor.
+- GitHub Actions CI workflow eklendi. İlk iki denemede test dosyalarının başındaki fazladan tek tırnak nedeniyle testler RED verdi; dosyalar düzeltildi. Bu başarısız denemeler gizlenmedi, nihai doğrulama ayrı commit'te çalıştırıldı.
+- İlk başarılı CI run: `48596425966`, commit `9291a316b9bd96796ccc29c2708e8cc5bbedbbd8`; `node --check` PASS ve mock testleri 5/5 PASS.
+- Ağ hatasında fallback davranışı ayrıca düzeltildi ve yeni mock senaryosu eklendi. Son doğrulama run'ı `48596640524`, head commit `6d723f6faeb592e12a36c458d4378639c029a5cb`; bu kayıt yazılırken sonuç bekleniyor.
+- Stage252 tam kaynak ZIP'i hâlâ elde değil. Dolayısıyla Stage252 gerçek istemci çağrı noktaları, timeout/abort davranışı ve response tüketimi karşılaştırılmadı; tam istemci uyumluluğu henüz doğrulanmış değildir.
+- Yeni Render servisi oluşturulmadı; secret eklenmedi; gerçek Gemini isteği, deploy, uygulama trafiği yönlendirmesi veya eski Render üzerinde değişiklik yapılmadı.
+
+### Kalan kapılar
+1. Son CI run sonucunu al ve gerekiyorsa düzelt.
+2. Stage252 kaynak ZIP'ini geri edin; istemci API sözleşmesini gerçek kaynakta doğrula.
+3. Story-plan ve Lyrics response schema'sını Stage252 istemci beklentileriyle karşılaştır.
+4. Ayrı Render servisi için kullanıcıdan açık onay al; onay gelmeden provisioning/deploy yok.
