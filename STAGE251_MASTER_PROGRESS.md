@@ -575,3 +575,15 @@ Kullanıcı talebiyle veri analizi/Python erişimi dışında güvenle hazırlan
 - Servis URL: `https://melodidna-parallel-api.onrender.com`; autoDeploy hâlâ `off`.
 - Bu dağıtım yalnızca `melodidna-parallel-api` paralel servisini etkiledi. Eski `songdna-ai-api` ve uygulamanın mevcut trafik yönlendirmesi değiştirilmedi.
 - Render loglarıyla process başlangıcı doğrulandı; bu ortamın HTTP dış erişim kısıtları nedeniyle `/health` endpoint'ine doğrudan istek doğrulanamadı. Ayrıca gizli `APP_ACCESS_TOKEN` bu oturumdan okunamadığı için korumalı Gemini endpoint'lerine beş gerçek test henüz gönderilmedi. Token sohbet içine istenmeyecek.
+
+
+## 2026-12-10 — Stage253 süreklilik ve yapısal özgünlük ikinci iyileştirmesi
+
+- Yeni araştırma: ACL 2026 ConStory-Bench anlatı sürekliliği hatalarını; 2025 Echoes in AI/Sui Generis ise LLM hikâyelerindeki tekrar eden olay örgüsü bileşimlerini ölçüyor. Interspeech 2025 çalışması hece kontrolünün kelime/ifade/satır/bölüm ölçeğinde ele alınmasını destekliyor. Araştırma ayrıntıları `RESEARCH_STORY_QUALITY_ARCHITECTURE_TR.md` içine işlendi.
+- `backend-stage253/quality-prompts.js` güncellendi: sağlanan plan/lyricsAnchor/Story DNA/Original Story Memory süreklilik kanonu olarak korunmalı; karakter, ilişki, bilgi, kronoloji, neden-sonuç, nesne sahipliği ve final durumu bölümler arasında değişmemeli. Önceki hikâyelerle özgünlük karşılaştırması yalnızca mekân/kelime değil, karakter rolü + ikilem + dönüm noktası + final işlevi üzerinden yapılmalı. Duygusal eğri bölüm işlevlerine dağıtılmalı. Melodi verilmediğinde kesin nota-hece hizalaması iddiası yasaklandı.
+- `lyrics-audit` talimatı, çağıran JSON şeması izin verdiğinde tutarlılık kararlarını somut satır kanıtıyla destekleyecek şekilde genişletildi; audit-only ve bağımsız puanlama korunuyor.
+- `STAGE253_TURKISH_LIVE_QUALITY_EVAL_SET.md` rubriğine karakter/zaman tutarlılığı ve yapısal özgünlük bağımsız eksenleri eklendi.
+- Prompt commit: `48d3558b03054ca88539704d21e8fc68e8c2f8fd`; test commit: `a6a81484cbd662acedeaddb4bbab706af35b216e`; araştırma commit: `bfbc47557fa1ba9cbcb2b0d1d9f85e469077ffeb`; benchmark commit: `db0a8a715c34c9d4a5cf2276a3b33699de65cbbb`.
+- GitHub Actions run `48622589596` (run 37) bu kayıt hazırlanırken `in_progress`; test sonucu alınmadan PASS denmeyecek.
+- Yeni prompt sürümü henüz paralel Render'a dağıtılmadı. Mevcut paralel servis canlı commit `2641a03843baed4dda8c12dc70deee3c53711e9b` üzerinde; autoDeploy kapalı. Eski `songdna-ai-api` ve uygulama trafik yönlendirmesi değiştirilmedi.
+- Canlı Gemini değerlendirmesi henüz yapılmadı. Sabit test seti hazır; gizli anahtarlar sohbet içine istenmeyecek.
