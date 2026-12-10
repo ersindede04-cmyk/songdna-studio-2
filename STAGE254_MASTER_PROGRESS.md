@@ -97,3 +97,12 @@ Her tamamlanan faz ayrı GitHub commit'i olacaktır. Her oturum sonunda bu kayı
 - GitHub `stage254-development` dalı, Stage252 son commit'i `8b7128103e0fb33695f9a623d33ec38618ba1043` üzerinden oluşturuldu.
 - İlk aşamada kaynak erişimi engeli tespit edildi; binary Stage252 ZIP bu çalışma alanında mevcut değil. Runtime koduna dokunulmadı.
 - Sonraki ilk görev: Stage252 son ZIP'i çalışma alanına alıp hash/CRC doğrulamak; ardından gerçek runtime dosyalarını inceleyerek P1/P2 uygulamasına başlamak.
+
+
+## 10. Stage254 başlangıç kayıtları
+
+- GitHub dalı `stage254-development` oluşturuldu; Stage252 son doğrulanmış commit'i temel alındı.
+- `STAGE254_STORY_QUALITY_SPEC_TR.md` eklendi: ayrı Story Plan/Lyrics/Sadakat değerlendirmesi, kusur taksonomisi, düzeltme sınırları ve kabul testleri.
+- `STAGE254_EVALUATION_CORPUS_TR.json` eklendi: dört kullanıcı örneğinin açıklamalı QA vakaları. Bu kayıtlar eğitim verisi veya istatistiksel benchmark değildir.
+- `NEXT_SESSION_HANDOFF.md` Stage254 çalışma devrine geçirildi.
+- Runtime koduna henüz dokunulmadı; Stage252 son ZIP çalışma alanına alınamadığı için P0 kaynak doğrulaması bekliyor.
