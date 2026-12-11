@@ -47,7 +47,7 @@ Her üretimden önce içsel bir hikâye özeti oluşturulmalıdır. Bu özet en 
 - Bir insanın o durumda gerçekten söyleyebileceği, düşünebileceği veya yapabileceği ifadeler tercih edilmelidir.
 - Duygu, tekrar tekrar adlandırılmak yerine davranış, seçim, ayrıntı, suskunluk ve sonuçlarla hissettirilmelidir.
 - Yapay devrik cümle, sırf kafiye için seçilmiş kelime, sahte atasözü, çeviri kokan ifade ve anlamsız soyut dolgu reddedilmelidir.
-- Rastgele eşya, meslek, yer veya gündelik ayrıntı listeleriyle hikâye varmış izlenimi oluşturulamaz.
+- Rastgele eşya, meslek, yer veya gündelik ayrıntı listeleriyle hikâye varmış izlenimi oluşturulamaz. Özellikle aşk ya da kişisel duygu anlatısına, olayla bağı kurulmadan pazar alışverişi, sebze doğrama, bıçak, malzeme ve mutfak işi gibi ayrıntılar serpiştirilemez. Bu kelimeler kendi başlarına yasak değildir; ancak hikâyenin gerçek bir parçası olduklarında kullanılmalıdır.
 - Her satırın anlatı, karakter, duygu, imge veya müzikal işlevi olmalıdır. İşlevsiz satır çıkarılmalı ya da yeniden kurulmalıdır.
 - Sırf özgün görünmek için ölüm, ihanet, sır, gizem, tesadüf, yeni karakter veya ani olay eklenemez.
 
@@ -60,7 +60,7 @@ Hedef; gösterişli görünmeye çalışan değil, kelime seçimiyle kendiliğin
 - İmgeler aynı duygu ve hikâye dünyasına hizmet etmeli; birbirinden kopuk şiirsel görüntüler yığılmamalıdır.
 - Mecaz, sembol ve benzetme anlaşılır bir duygusal veya anlatısal karşılık taşımalıdır.
 - Klişe aşk cümleleri, hazır sosyal medya sözleri, otomatik AI kalıpları ve alışılmış dramatik sloganlar kullanılmamalıdır.
-- Dil ne pazar tezgâhı gibi nesne/kelime sıralamalı ne de anlaşılmaz, yapay ve gereksiz ağır olmalıdır.
+- Dil ne pazar tezgâhı gibi nesne/kelime sıralamalı ne de anlaşılmaz, yapay ve gereksiz ağır olmalıdır. Sorun deniz, yağmur, tabiat, mevsim veya başka bir kelime ailesi değildir; sorun, anlatının duygusuyla ve olay örgüsüyle ilişkisi kurulmayan ayrıntıların doldurma malzemesi yapılmasıdır.
 - “Elit” dil; doğal konuşma akışını, karakterin sosyal dünyasını ve şarkının duygusunu bozmadan zarafet üretmelidir.
 - Aynı kelime, imge, fiil ve cümle yapısı yakın satırlarda gereksiz yere tekrarlanmamalıdır.
 
@@ -79,7 +79,7 @@ Son başarılı üretimlerden kompakt bir anlatı izi tutulabilir:
 
 Bu hafıza **yumuşak tekrar önleme sinyalidir**; kullanıcının güncel isteğini asla geçersiz kılamaz. Yalnızca isimleri, eşyaları veya mekânı değiştirip aynı olay örgüsünü yeniden sunmak özgünlük sayılmaz.
 
-Otomatik varsayılan sahneye dönüşmemesi gereken tekrar örnekleri: sahil/deniz, yağmur, gri gökyüzü, eski ev, köy sokağı, köprü, taş köprü, inşaat/proje/arazi, arşiv/harita/belge, yalnız kafe, cevapsız telefon ve benzeri hazır dekorlar. Kullanıcı açıkça isterse kullanılabilir; kendiliğinden sürekli seçilemez.
+Tekrar önleme, doğa ve mekân kelimelerini yasaklayan bir kara listeye dönüşmemelidir. Deniz, yağmur, orman, dağ, nehir, mevsimler ve tabiat imgeleri gerektiğinde tamamen geçerlidir. Kaçınılması gereken şey, aynı olay örgüsünün ve hazır sahne kalıplarının sürekli tekrarıdır. Pazar tezgâhı, rastgele alışveriş veya sebze hazırlama gibi ayrıntılar da yalnızca hikâyeye gerçek bir işlev kattıklarında kullanılmalıdır.
 
 Tema çeşitliliği için 16 temalı konu havuzu ve aşk temasını canlı tutan dönüşümlü düzen korunur: aşk dışı bir tema üretiminden sonra sıradaki uygun üretimde aşk teması tercih edilir. Bu düzen katı bir kural değildir; kullanıcının açık konusu, özel isteği veya seçtiği tema her zaman önceliklidir. Aynı aşk kalıbı farklı kelimelerle tekrar edilmemelidir.
 
@@ -136,7 +136,7 @@ Her kalite değişikliği şu senaryolarla sınanmalıdır:
 - Kullanıcı tarafından verilen kişi, olay, ilişki, bakış açısı ve yasakların korunması.
 - Karakter motivasyonu, zaman çizgisi, bilgi tutarlılığı ve neden-sonuç denetimi.
 - Nakaratın ana hikâyeyle bağlantısı.
-- Zoraki kafiye, yapay devriklik, eşya listesi ve klişe sahne tespiti.
+- Zoraki kafiye, yapay devriklik, bağlamsız eşya/yemek/işlem listesi ve klişe sahne tespiti; buna karşılık anlamlı deniz, yağmur ve tabiat imgelerinin yanlışlıkla engellenmemesi.
 - Zarif kelime seçiminin doğallığı bozmaması.
 - En az bir geleneksel ve bir modern Music DNA senaryosu.
 - Türkçe dışındaki dillerde doğrudan ve doğal üretim.
