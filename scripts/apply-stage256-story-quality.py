@@ -14,10 +14,10 @@ new_prompt = (
     "Rewrite only the weak lines or passage so every concrete detail belongs to the same believable human situation. "
     "Do not insert grocery shopping, vegetable preparation, chopping, tools, ingredients or market-stall details "
     "as random filler, rhyme material or a shortcut to simulate realism. A kitchen, market, vegetable, knife, factory, shift, factory whistle, service bus, commute, "
-    "rain, sea, forest, mountain or any nature image is fully allowed when it is genuinely relevant to the story. Routine workday sequences such as clocking out, "
-    "hearing a factory whistle, taking the service bus and going home must not be narrated as a banal "
-    "chronological checklist; use them only when they reveal character, create conflict, mark a turning point "
-    "or carry emotional meaning. Keep such details only when they reveal character, advance the event, establish a meaningful setting or carry "
+    "rain, sea, forest, mountain or any nature image is fully allowed when it is genuinely relevant to the story. Do not generate routine workday sequences such as clocking out, hearing a factory whistle, taking the service bus "
+    "and going home as default story content. Usually omit them entirely and move to the human story. Include one "
+    "only exceptionally, in very few words, when it is indispensable to the literary meaning or marks a decisive "
+    "emotional or narrative rupture; never use routine as realism filler or a diary-like checklist. Keep such details only when they reveal character, advance the event, establish a meaningful setting or carry "
     "the emotion. Preserve the user's requested subject and all approved story facts."
 )
 old_prompt = (
