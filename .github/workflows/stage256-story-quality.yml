@@ -1,4 +1,4 @@
-name: MelodiDNA Stage256 Story Engine Discovery
+name: MelodiDNA Stage256 Story Quality Verification
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/stage256-story-quality.yml"
       - "scripts/stage256-source-discovery.py"
+      - "docs/quality/**"
       - "MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
 
 permissions:
@@ -21,6 +22,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: stage256-development
+
+      - name: Verify canonical quality contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          STANDARD="docs/quality/MELODYDNA-8.5-CURRENT-QUALITY-STANDARD.md"
+          test -s "$STANDARD"
+          for required in "İnsan hikâyesi ve tutarlılık" "Elit ve sanatsal kelime işçiligi" "Özgünlük ve tekrar önleme" "Bağımsız kalite denetimi" "Düzenleme güvenliği" "Zorunlu test ve kabul ölçütleri"; do
+            grep -Fq "$required" "$STANDARD"
+          done
+          echo "Canonical MelodiDNA quality standard is present and contains its required sections."
 
       - name: Verify and safely extract Stage254 baseline
         shell: bash
