@@ -74,7 +74,7 @@ app_changed = 0
 for path in app_files:
     text = path.read_text(encoding="utf-8")
     updated = text.replace(old_prompt, new_prompt)
-    updated = updated.replace(old_runtime_prompt, new_prompt)
+    updated = updated.replace(old_runtime_prompt, new_prompt.replace("'", "\\'"))
     prompt_anchor = "SILENT SONGWRITER EDITING PASS — BEFORE RETURNING THE LYRICS:"
     if prompt_anchor in updated and "HUMAN STORY RESTRAINT — EVERYDAY DETAIL MUST EARN ITS PLACE:" not in updated:
         updated = updated.replace(prompt_anchor, story_quality_insert + "\n" + prompt_anchor, 1)
