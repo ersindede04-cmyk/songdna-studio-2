@@ -7,6 +7,12 @@ on:
     paths:
       - ".github/workflows/build-stage265.yml"
       - "scripts/apply-stage265-evidence-based-songwriter.py"
+  pull_request:
+    branches:
+      - stage264-evidence-based-songwriter
+    paths:
+      - ".github/workflows/build-stage265.yml"
+      - "scripts/apply-stage265-adaptive-songwriter.py"
   workflow_dispatch:
 
 permissions:
