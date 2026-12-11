@@ -32,7 +32,7 @@ intent = r'''function buildStage265HumanIntentArchitecture(c,automaticStoryMode)
   'IMAGE WORLD: Use details and metaphors from a coherent world when they clarify the human experience. Choose a few meaningful details, or none when direct language is stronger. Never add sensory or poetic images to meet a quota; do not mix unrelated metaphor systems.',
   'SECTION PURPOSE: Give each section a distinct job appropriate to the chosen form. A later verse may add a fact, consequence, memory, response or perspective; a non-narrative song may instead deepen the feeling, vary the energy or sharpen the central statement. Repetition is welcome when it gains musical or emotional force.',
   'Do this reasoning silently within the existing lyrics request. Do not output a plan, extra section, score or explanation. Language: '+language+'.'
- ].join('\\n');
+ ].join('\n');
 }'''
 
 writer = r'''function buildStage265AdaptiveWriterProtocol(c,automaticStoryMode){
