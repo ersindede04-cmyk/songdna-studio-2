@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 120
     env:
       SOURCE_RUN_ID: "48791163815"
-      SOURCE_ARTIFACT: "MELODYDNA-8.5-STAGE257-PATCHED-SOURCE"
+      SOURCE_ARTIFACT: "MELODYDNA-8.5-STAGE257-GEMINI-STORY-SOURCE"
       VERSION_NAME: "8.5.2"
       VERSION_CODE: "101"
     steps:
@@ -199,7 +199,8 @@ jobs:
           node tests/test-stage252-story-coherence.js
           node tests/test-stage252-story-fidelity.js
           node tests/test-stage254-verified-fidelity-context.js
-          node tests/test-stage257-human-story-defaults.js
+          node tests/test-stage256-human-story-defaults.js
+          node tests/test-stage257-gemini-creative-writer.js
           node tests/test-stage237-story-architecture.js
           node tests/test-stage233-story-request-and-output-contract.js
           node tests/test-stage234-original-story-memory.js
@@ -251,12 +252,12 @@ jobs:
           grep -Fq "package: name='com.songdna.studio' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/melodydna-stage257-apk"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_1_STAGE257_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_2_STAGE257_DEBUG.apk"
           (cd "$OUT" && sha256sum MELODYDNA_8_5_1_STAGE257_DEBUG.apk > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
             echo "Version: $VERSION_NAME"
-            echo "Stage: 256"
+            echo "Stage: 257"
             echo "Version Code: $VERSION_CODE"
             echo "Application ID: com.songdna.studio"
             echo "Build: Debug"
