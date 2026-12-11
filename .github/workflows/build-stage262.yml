@@ -5,7 +5,7 @@ on:
   # A workflow-file commit on this branch starts the Stage262 quality-governance APK build.
   push:
     branches:
-      - stage262-quality-governance
+      - stage262-story-progression
     paths:
       - ".github/workflows/build-stage262.yml"
 
@@ -32,7 +32,7 @@ jobs:
       - name: Checkout Stage262 build workflow
         uses: actions/checkout@v4
         with:
-          ref: stage262-quality-governance
+          ref: stage262-story-progression
           fetch-depth: 1
 
       - name: Download verified Stage258 source artifact
@@ -387,10 +387,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python "$GITHUB_WORKSPACE/scripts/apply-stage262-ui-governance.py" "$PROJECT_DIR" "$VERSION_NAME" "$VERSION_CODE" "$STAGE_NUMBER"
+          python "$GITHUB_WORKSPACE/scripts/apply-stage261-ui-governance.py" "$PROJECT_DIR" "$VERSION_NAME" "$VERSION_CODE" "$STAGE_NUMBER"
           mkdir -p "$PROJECT_DIR/docs/quality" "$PROJECT_DIR/scripts"
           cp "$GITHUB_WORKSPACE/docs/quality/Stage262-Story-Progression-and-Lyric-Craft.md" "$PROJECT_DIR/docs/quality/"
-          cp "$GITHUB_WORKSPACE/scripts/apply-stage262-ui-governance.py" "$PROJECT_DIR/scripts/"
+          cp "$GITHUB_WORKSPACE/scripts/apply-stage261-ui-governance.py" "$PROJECT_DIR/scripts/"
           for file in \
             "$PROJECT_DIR/app.js" \
             "$PROJECT_DIR/www/app.js" \
@@ -462,8 +462,8 @@ jobs:
           OUT="$RUNNER_TEMP/melodydna-stage262-apk"
           mkdir -p "$OUT"
           cd "$PROJECT_DIR"
-          zip -qr "$OUT/MELODYDNA_8_5_5_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip" . -x 'android-wrapper/.gradle/*' 'android-wrapper/app/build/*'
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_5_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip > SOURCE_SHA256SUMS.txt)
+          zip -qr "$OUT/MELODYDNA_8_5_6_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip" . -x 'android-wrapper/.gradle/*' 'android-wrapper/app/build/*'
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_6_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip > SOURCE_SHA256SUMS.txt)
 
       - name: Verify APK package and create checksums
         shell: bash
@@ -476,8 +476,8 @@ jobs:
           grep -Fq "package: name='com.songdna.studio' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/melodydna-stage262-apk"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_5_STAGE262_DEBUG.apk"
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_5_STAGE262_DEBUG.apk > SHA256SUMS.txt)
+          cp "$APK" "$OUT/MELODYDNA_8_5_6_STAGE262_DEBUG.apk"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_6_STAGE262_DEBUG.apk > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
             echo "Version: $VERSION_NAME"
@@ -496,10 +496,10 @@ jobs:
         with:
           name: MELODYDNA-8.5.6-STAGE262-QUALITY-GOVERNANCE-ANDROID-DEBUG
           path: |
-            ${{ runner.temp }}/melodydna-stage262-apk/MELODYDNA_8_5_5_STAGE262_DEBUG.apk
+            ${{ runner.temp }}/melodydna-stage262-apk/MELODYDNA_8_5_6_STAGE262_DEBUG.apk
             ${{ runner.temp }}/melodydna-stage262-apk/SHA256SUMS.txt
             ${{ runner.temp }}/melodydna-stage262-apk/BUILD_INFO.txt
-            ${{ runner.temp }}/melodydna-stage262-apk/MELODYDNA_8_5_5_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip
+            ${{ runner.temp }}/melodydna-stage262-apk/MELODYDNA_8_5_6_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip
             ${{ runner.temp }}/melodydna-stage262-apk/SOURCE_SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
