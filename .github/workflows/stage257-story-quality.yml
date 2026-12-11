@@ -1,0 +1,150 @@
+name: MelodiDNA Stage257 Gemini Creative Writer Verification
+
+on:
+  push:
+    branches:
+      - stage257-gemini-story-authoring
+    paths:
+      - ".github/workflows/stage257-story-quality.yml"
+      - "scripts/apply-stage256-story-quality.py"
+      - "scripts/apply-stage257-creative-writer.py"
+      - "scripts/stage256-source-discovery.py"
+      - "docs/quality/**"
+      - "tests/test-stage257-gemini-creative-writer.js"
+      - "MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-stage257:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout Stage257 source branch
+        uses: actions/checkout@v4
+        with:
+          ref: stage257-gemini-story-authoring
+
+      - name: Verify canonical quality standard
+        shell: bash
+        run: |
+          set -euo pipefail
+          STANDARD="docs/quality/MELODYDNA-8.5-CURRENT-QUALITY-STANDARD.md"
+          test -s "$STANDARD"
+          grep -Fq "İnsan hikâyesi ve tutarlılık" "$STANDARD"
+          grep -Fq "Elit ve sanatsal kelime işçiligi" "$STANDARD"
+
+      - name: Verify and safely extract Stage254 baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
+          EXPECTED="496b303547c617f32b284cc93a3f25328cb4e91384f10b3662a419be240c6954"
+          test -s "$ZIP"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          test "${ACTUAL,,}" = "${EXPECTED,,}"
+          unzip -t "$ZIP"
+          mkdir -p "$RUNNER_TEMP/stage257-source"
+          python - "$ZIP" "$RUNNER_TEMP/stage257-source" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, dest = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad: raise SystemExit(f"ZIP CRC error: {bad}")
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  mode = item.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit(f"Unsafe ZIP member: {item.filename}")
+              z.extractall(dest)
+          PY
+          ANDROID_DIR="$(find "$RUNNER_TEMP/stage257-source" -type d -name android-wrapper -print -quit)"
+          test -n "$ANDROID_DIR"
+          PROJECT_ROOT="$(dirname "$ANDROID_DIR")"
+          test -s "$PROJECT_ROOT/app.js"
+          echo "PROJECT_ROOT=$PROJECT_ROOT" >> "$GITHUB_ENV"
+
+      - name: Apply verified Stage256 baseline patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/apply-stage256-story-quality.py "$PROJECT_ROOT"
+
+      - name: Apply Stage257 Gemini-led story authorship patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/apply-stage257-creative-writer.py "$PROJECT_ROOT"
+
+      - name: Verify JavaScript syntax and runtime identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          node --check app.js
+          node --check backend/server.js
+          grep -Rqs 'com.songdna.studio' android-wrapper/app
+
+      - name: Run Stage257 story and creative-writer regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          TESTS=(
+            tests/test-stage160-multilingual-songwriting-standard.js
+            tests/test-stage161-28-language-profiles.js
+            tests/test-stage197-story-component-cooldown.js
+            tests/test-stage198-story-planner-contract.js
+            tests/test-stage204-turkish-naturalness-and-domain.js
+            tests/test-stage233-story-request-and-output-contract.js
+            tests/test-stage237-story-architecture.js
+            tests/test-stage252-story-coherence.js
+            tests/test-stage252-story-fidelity.js
+            tests/test-stage254-runtime-integration.js
+            tests/test-stage254-verified-fidelity-context.js
+            tests/test-stage256-human-story-defaults.js
+            tests/test-stage768-adaptive-story-diversity.js
+            tests/test-stage257-gemini-creative-writer.js
+          )
+          for test_file in "${TESTS[@]}"; do
+            test -s "$test_file"
+            node "$test_file"
+          done
+
+      - name: Discover and export exact runtime source map
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/stage256-source-discovery.py "$PROJECT_ROOT" "$RUNNER_TEMP/STAGE257_SOURCE_MAP.md" "$RUNNER_TEMP/STAGE257_SOURCE_EXTRACT"
+
+      - name: Package Stage257 source and SHA256
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUTPUT="$RUNNER_TEMP/MELODYDNA_8_5_STAGE257_GEMINI_STORY_SOURCE.zip"
+          CHECKSUM="$RUNNER_TEMP/MELODYDNA_8_5_STAGE257_GEMINI_STORY_SOURCE.sha256"
+          cd "$PROJECT_ROOT"
+          zip -qr "$OUTPUT" . -x '*/node_modules/*' '*/.git/*' '*/.gradle/*' '*/build/*' '*/dist/*'
+          unzip -t "$OUTPUT"
+          sha256sum "$OUTPUT" | tee "$CHECKSUM"
+
+      - name: Upload verified Stage257 source
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5-STAGE257-GEMINI-STORY-SOURCE
+          path: |
+            ${{ runner.temp }}/MELODYDNA_8_5_STAGE257_GEMINI_STORY_SOURCE.zip
+            ${{ runner.temp }}/MELODYDNA_8_5_STAGE257_GEMINI_STORY_SOURCE.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Stage257 source map
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-STAGE257-SOURCE-MAP
+          path: |
+            ${{ runner.temp }}/STAGE257_SOURCE_MAP.md
+            ${{ runner.temp }}/STAGE257_SOURCE_EXTRACT/
+          if-no-files-found: error
+          retention-days: 7
