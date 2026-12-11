@@ -51,6 +51,18 @@ Her üretimden önce içsel bir hikâye özeti oluşturulmalıdır. Bu özet en 
 - Her satırın anlatı, karakter, duygu, imge veya müzikal işlevi olmalıdır. İşlevsiz satır çıkarılmalı ya da yeniden kurulmalıdır.
 - Sırf özgün görünmek için ölüm, ihanet, sır, gizem, tesadüf, yeni karakter veya ani olay eklenemez.
 
+## 3A. Gündelik hayatı rapor etmeme ve sanatsal seçicilik
+
+Gerçekçilik, gündelik rutinin adım adım dökümünü yapmak değildir. Fabrika düdüğünün çalması, vardiyanın bitmesi, servise binmek ve eve gitmek gibi olaylar tek başlarına hikâye değeri taşımaz. Bunlar sırf hayatın içinden görünsün diye art arda sıralanırsa şarkıyı banal, düz ve sanatsal açıdan zayıf hâle getirir.
+
+- İş, vardiya, fabrika, servis, ev, pazar, mutfak ve benzeri gündelik alanlar yasak değildir.
+- Bu ayrıntılar ancak karakteri tanıtıyor, bir çatışma veya karar doğuruyor, ilişkileri etkiliyor, hikâyede bir dönüm noktasına işaret ediyor ya da güçlü bir duygusal alt metin taşıyorsa kullanılmalıdır.
+- Bir iş gününün başlangıçtan bitişe kronolojik dökümü, tek başına hikâye örgüsü sayılmaz.
+- “Gerçek hayatta olabilir” ölçütü yeterli değildir; ayrıntının şarkının anlatısında neden bulunduğu açık olmalıdır.
+- Bir ayrıntı çıkarıldığında hikâyenin anlamı, karakteri veya duygusu değişmiyorsa o ayrıntı büyük olasılıkla gereksizdir.
+- Gündelik bir ses veya nesne, ancak karakterin hayatındaki özel anlamı sayesinde şiirsel bir motife dönüşür. Örneğin fabrika düdüğü yalnızca mesai bitişi değil, bir ayrılığın veya geri dönülmez kararın işaretiyse kullanılabilir.
+- Doğallık, sıradan olayları olduğu gibi listelemek değil; seçilmiş ayrıntılarla inandırıcı bir insan deneyimi kurmaktır.
+
 ## 4. Elit ve sanatsal kelime işçiligi
 
 Hedef; gösterişli görünmeye çalışan değil, kelime seçimiyle kendiliğinden güçlü duran bir anlatımdır.
