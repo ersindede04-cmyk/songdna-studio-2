@@ -120,11 +120,11 @@ jobs:
           const file = process.env.BUILD_FILE;
           const kotlin = file.endsWith(".kts");
           let source = fs.readFileSync(file, "utf8");
-          const match = source.match(/defaultConfig\\s*\\{([\\s\\S]*?)\\n\\s*\\}/);
+          const match = source.match(/defaultConfig\s*\{([\s\S]*?)\n\s*\}/);
           if (!match) throw new Error("defaultConfig block not found");
           let block = match[1];
-          const code = /versionCode\\s*(?:=\\s*)?\\d+/;
-          const name = /versionName\\s*(?:=\\s*)?["'][^"']+["']/;
+          const code = /versionCode\s*(?:=\s*)?\d+/;
+          const name = /versionName\s*(?:=\s*)?["'][^"']+["']/;
           if (!code.test(block) || !name.test(block)) throw new Error("versionCode/versionName not found");
           block = block.replace(code, kotlin ? "versionCode = " + process.env.VERSION_CODE : "versionCode " + process.env.VERSION_CODE);
           block = block.replace(name, kotlin ? 'versionName = "' + process.env.VERSION_NAME + '"' : 'versionName "' + process.env.VERSION_NAME + '"');
