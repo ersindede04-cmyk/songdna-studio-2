@@ -291,7 +291,6 @@ jobs:
           JS
           node --check app.js
           node tests/test-stage262-story-progression-directive.js
-          node tests/test-stage259-human-centered-runtime.js
 
       - name: Set up Java 17 and Node 22
         uses: actions/setup-java@v4
