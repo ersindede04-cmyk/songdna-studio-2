@@ -59,67 +59,67 @@ s=s.replace("for(const phrase of ['SIX-PASS SONGWRITING AND EDITORIAL METHOD','S
 s=s.replace("PASS Stage257: Gemini owns story authorship; paired 32-slot cycle preserved; six-pass editor and artistic title contract wired into production.","PASS Stage257 architecture: Gemini owns story authorship; paired 32-slot cycle preserved; Stage264 evidence-informed editor wired into production.")
 p.write_text(s,encoding="utf-8")
 
-(root/"tests/test-stage259-human-centered-runtime.js").write_text('''\\'use strict\\';
-const assert=require(\\'node:assert/strict\\');
-const fs=require(\\'node:fs\\');
-const path=require(\\'node:path\\');
-const root=path.resolve(__dirname,\\'..\\');
-const mirrors=[\\'app.js\\',\\'www/app.js\\',\\'android-wrapper/app/src/main/assets/app.js\\',\\'android-wrapper/app/src/main/assets/www/app.js\\',\\'android-wrapper/app/src/main/assets-runtime/www/app.js\\'];
-const app=fs.readFileSync(path.join(root,mirrors[0]),\\'utf8\\');
-for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),\\'utf8\\'),app,\\'runtime mirror mismatch: \\'+file);
+(root/"tests/test-stage259-human-centered-runtime.js").write_text(r"""'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const mirrors=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
+const app=fs.readFileSync(path.join(root,mirrors[0]),'utf8');
+for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),'utf8'),app,'runtime mirror mismatch: '+file);
 assert.doesNotMatch(app,/function buildStage259HumanCenteredSongwritingDirective/);
-assert.match(app,/function buildStage258NarrativeArchitecture\\\\(c,automaticStoryMode\\\\)/);
-assert.match(app,/function buildStage264EvidenceBasedSongwriterProtocol\\\\(c,automaticStoryMode\\\\)/);
-for(const phrase of [\\'ARTISTIC INTENTION\\',\\'SMALL MOMENT → HUMAN MEANING\\',\\'VOICE, DIRECT ADDRESS AND SUBTEXT\\',\\'LISTENER-TEST EDIT\\']) assert.ok(app.includes(phrase),\\'Human-centred principle not represented in consolidated Stage264 writer: \\'+phrase);
-assert.ok(app.includes("postGemini(\\'/api/lyrics\\',prompt)"));
-assert.ok(!app.includes("await postGemini(\\'/api/story-plan\\'"));
-console.log(\\'PASS Stage259 human-centred principles retained in the consolidated Stage264 writer; no duplicate prompt layer.\\');
-''',encoding="utf-8")
+assert.match(app,/function buildStage258NarrativeArchitecture\(c,automaticStoryMode\)/);
+assert.match(app,/function buildStage264EvidenceBasedSongwriterProtocol\(c,automaticStoryMode\)/);
+for(const phrase of ['ARTISTIC INTENTION','SMALL MOMENT → HUMAN MEANING','VOICE, DIRECT ADDRESS AND SUBTEXT','LISTENER-TEST EDIT']) assert.ok(app.includes(phrase),'Human-centred principle not represented in consolidated Stage264 writer: '+phrase);
+assert.ok(app.includes("postGemini('/api/lyrics',prompt)"));
+assert.ok(!app.includes("await postGemini('/api/story-plan'"));
+console.log('PASS Stage259 human-centred principles retained in the consolidated Stage264 writer; no duplicate prompt layer.');
+""",encoding="utf-8")
 
-(root/"tests/test-stage262-story-progression-directive.js").write_text('''\\'use strict\\';
-const assert=require(\\'node:assert/strict\\');
-const fs=require(\\'node:fs\\');
-const path=require(\\'node:path\\');
-const root=path.resolve(__dirname,\\'..\\');
-const mirrors=[\\'app.js\\',\\'www/app.js\\',\\'android-wrapper/app/src/main/assets/app.js\\',\\'android-wrapper/app/src/main/assets/www/app.js\\',\\'android-wrapper/app/src/main/assets-runtime/www/app.js\\'];
-const source=fs.readFileSync(path.join(root,mirrors[0]),\\'utf8\\');
-for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),\\'utf8\\'),source,\\'runtime mirror mismatch: \\'+file);
-assert.match(source,/function buildStage258NarrativeArchitecture\\\\(c,automaticStoryMode\\\\)/);
-assert.match(source,/function buildStage264EvidenceBasedSongwriterProtocol\\\\(c,automaticStoryMode\\\\)/);
+(root/"tests/test-stage262-story-progression-directive.js").write_text(r"""'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const mirrors=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
+const source=fs.readFileSync(path.join(root,mirrors[0]),'utf8');
+for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),'utf8'),source,'runtime mirror mismatch: '+file);
+assert.match(source,/function buildStage258NarrativeArchitecture\(c,automaticStoryMode\)/);
+assert.match(source,/function buildStage264EvidenceBasedSongwriterProtocol\(c,automaticStoryMode\)/);
 assert.doesNotMatch(source,/function buildStage259HumanCenteredSongwritingDirective/);
 assert.doesNotMatch(source,/function buildStage262StoryProgressionDirective/);
-assert.ok(source.includes(\\'buildStage258NarrativeArchitecture(c,automaticStoryMode),\\'));
-assert.ok(source.includes(\\'buildStage264EvidenceBasedSongwriterProtocol(c,automaticStoryMode)\\'));
-assert.ok(source.includes("postGemini(\\'/api/lyrics\\',prompt)"));
-assert.ok(!source.includes("await postGemini(\\'/api/story-plan\\'"));
-console.log(\\'PASS Stage262 progression requirements remain represented in the consolidated Stage264 writer; no duplicate Stage259/262 layers.\\');
-''',encoding="utf-8")
+assert.ok(source.includes('buildStage258NarrativeArchitecture(c,automaticStoryMode),'));
+assert.ok(source.includes('buildStage264EvidenceBasedSongwriterProtocol(c,automaticStoryMode)'));
+assert.ok(source.includes("postGemini('/api/lyrics',prompt)"));
+assert.ok(!source.includes("await postGemini('/api/story-plan'"));
+console.log('PASS Stage262 progression requirements remain represented in the consolidated Stage264 writer; no duplicate Stage259/262 layers.');
+""",encoding="utf-8")
 
-(root/"tests/test-stage264-evidence-based-songwriter.js").write_text('''\\'use strict\\';
-const assert=require(\\'node:assert/strict\\');
-const fs=require(\\'node:fs\\');
-const path=require(\\'node:path\\');
-const root=path.resolve(__dirname,\\'..\\');
-const mirrors=[\\'app.js\\',\\'www/app.js\\',\\'android-wrapper/app/src/main/assets/app.js\\',\\'android-wrapper/app/src/main/assets/www/app.js\\',\\'android-wrapper/app/src/main/assets-runtime/www/app.js\\'];
-const app=fs.readFileSync(path.join(root,mirrors[0]),\\'utf8\\');
-for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),\\'utf8\\'),app,\\'runtime mirror mismatch: \\'+file);
-assert.match(app,/function buildStage258NarrativeArchitecture\\\\(c,automaticStoryMode\\\\)/);
-assert.match(app,/function buildStage264EvidenceBasedSongwriterProtocol\\\\(c,automaticStoryMode\\\\)/);
+(root/"tests/test-stage264-evidence-based-songwriter.js").write_text(r"""'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const mirrors=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
+const app=fs.readFileSync(path.join(root,mirrors[0]),'utf8');
+for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),'utf8'),app,'runtime mirror mismatch: '+file);
+assert.match(app,/function buildStage258NarrativeArchitecture\(c,automaticStoryMode\)/);
+assert.match(app,/function buildStage264EvidenceBasedSongwriterProtocol\(c,automaticStoryMode\)/);
 assert.doesNotMatch(app,/function buildStage263UnifiedSongwriterProtocol/);
-const start=app.indexOf(\\'function buildStage264EvidenceBasedSongwriterProtocol\\');
-const end=app.indexOf(\\'function buildStage257CreativeWriterDirective\\',start);
+const start=app.indexOf('function buildStage264EvidenceBasedSongwriterProtocol');
+const end=app.indexOf('function buildStage257CreativeWriterDirective',start);
 const directive=app.slice(start,end);
-for(const phrase of [\\'SMALL MOMENT → HUMAN MEANING\\',\\'sensory detail is a tool, never a quota\\',\\'do not force every song into one plot arc\\',\\'DIRECT ADDRESS AND SUBTEXT\\',\\'PROSODY AND MUSIC\\',\\'natural shape and stress\\',\\'Text-only fit is a prediction\\',\\'NATIVE-LANGUAGE EDIT\\',\\'clarity and meaning outrank perfect rhyme\\',\\'LISTENER-TEST EDIT\\',\\'ORIGINALITY\\',\\'two-part product contract\\']) assert.ok(directive.toLowerCase().includes(phrase.toLowerCase()),\\'Missing Stage264 principle: \\'+phrase);
-assert.ok(directive.includes(\\'+language+\\'));
-const wrapperStart=app.indexOf(\\'function buildStage257CreativeWriterDirective\\');
+for(const phrase of ['SMALL MOMENT → HUMAN MEANING','sensory detail is a tool, never a quota','do not force every song into one plot arc','DIRECT ADDRESS AND SUBTEXT','PROSODY AND MUSIC','natural shape and stress','Text-only fit is a prediction','NATIVE-LANGUAGE EDIT','clarity and meaning outrank perfect rhyme','LISTENER-TEST EDIT','ORIGINALITY','two-part product contract']) assert.ok(directive.toLowerCase().includes(phrase.toLowerCase()),'Missing Stage264 principle: '+phrase);
+assert.ok(directive.includes('+language+'));
+const wrapperStart=app.indexOf('function buildStage257CreativeWriterDirective');
 const wrapperEnd=app.indexOf("$('aiGenerate').type='button'",wrapperStart);
 const wrapper=app.slice(wrapperStart,wrapperEnd);
-assert.ok(wrapper.includes(\\'buildStage258NarrativeArchitecture(c,automaticStoryMode)\\'));
-assert.ok(wrapper.includes(\\'buildStage264EvidenceBasedSongwriterProtocol(c,automaticStoryMode)\\'));
-assert.ok(app.includes("postGemini(\\'/api/lyrics\\',prompt)"));
-assert.ok(!app.includes("await postGemini(\\'/api/story-plan\\'"));
-console.log(\\'PASS Stage264 research-informed writer is wired into the existing lyric route; five runtime mirrors and output contract preserved.\\');
-''',encoding="utf-8")
+assert.ok(wrapper.includes('buildStage258NarrativeArchitecture(c,automaticStoryMode)'));
+assert.ok(wrapper.includes('buildStage264EvidenceBasedSongwriterProtocol(c,automaticStoryMode)'));
+assert.ok(app.includes("postGemini('/api/lyrics',prompt)"));
+assert.ok(!app.includes("await postGemini('/api/story-plan'"));
+console.log('PASS Stage264 research-informed writer is wired into the existing lyric route; five runtime mirrors and output contract preserved.');
+""",encoding="utf-8")
 
 # Method note embedded in the packaged source.
 doc='''# Stage264 — Evidence-Based Human Songwriter Method
