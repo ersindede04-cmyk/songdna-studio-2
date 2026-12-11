@@ -59,6 +59,7 @@ for p in apps:
 
     # Stage257 accidentally escaped prompt separators twice, yielding literal backslash-n text.
     # Correct only the known creative-directive join and the two prompt separators.
+    text = text.replace(r"].join('\\\\n');", r"].join('\n');", 1)
     text = text.replace(r"].join('\\n');", r"].join('\n');", 1)
     text = text.replace(
         r"makeLyricsPrompt(currentContext)+'\\n\\n'+buildStage257CreativeWriterDirective",
