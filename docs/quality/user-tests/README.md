@@ -53,3 +53,19 @@ Altı bağımsız ilk üretim testi tamamlanmış ve tek bir toplu rapor olarak 
 Rapor: [MelodiDNA 8.5.6 — Toplu Test Sonuçları](MelodiDNA-8.5.6-Test-Sonuclari.md)
 
 Bir sonraki geliştirme bu rapordaki önceliklere dayanacaktır: somut ve inandırıcı insan hikâyesi, bölümler arasında gerçek ilerleme, doğal Türkçe, özgün ayrıntıların karşılığını bulması, şarkıya özel nakarat ve müzik DNA'sına uygun söylenebilirlik.
+
+
+## Tamamlanan test döngüsü — Stage263 / MelodiDNA 8.5.7
+
+Altı bağımsız kullanıcı ilk üretim örneği tamamlandı ve ortak sekiz ölçüt/ağırlık standardıyla yeniden puanlanarak tek raporda yayımlandı:
+
+- **Standartlaştırılmış altı test ortalaması:** 5,59/10
+- **En güçlü ana ölçüt:** Music DNA uyumu 6,12/10; ardından duygusal etki 6,25/10 (duygusal etki sayısal olarak daha yüksektir; en güçlü alan budur).
+- **En zayıf alanlar:** özgünlük 5,02; Türkçe doğallığı 5,22; nakarat/hook 5,27.
+- **Tekrarlanan temel sorun:** somut başlangıç ayrıntılarının nedensel ve özgün hikâyeye dönüştürülememesi; klişe/soyut ifadeler ve doğal olmayan Türkçe.
+- **LYRICMIND sonrası sürümler:** bu döngüde paylaşılmadı; ilk taslak puanlarından ayrı sonuç üretilemedi.
+- **Stage262 karşılaştırması:** önceki 6,15 ortalaması aynı rubrikle yeniden hesaplanmadığından doğrudan sürüm karşılaştırması yapılmadı.
+
+Rapor: [MelodiDNA 8.5.7 — Altı Test Toplu Sonuçları ve Kök Neden Analizi](MelodiDNA-8.5.7-Test-Sonuclari.md)
+
+Stage264 öncelikleri: Türkçe dize/anlam bütünlüğü, neden-sonuç ve ayrıntı devamlılığı, özgünlük/klişe filtresi, şarkıya özgü nakarat kimliği ve gerçek hece-vurgu/söylenebilirlik denetimi. Ölçüm sayısı kalite kanıtı sayılmamalı; 31 kontrolün kodda gerçekten uygulanıp uygulanmadığı ayrıca doğrulanmalıdır.
