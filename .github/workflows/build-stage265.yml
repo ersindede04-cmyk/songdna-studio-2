@@ -73,11 +73,11 @@ jobs:
           ARTIFACT_DIR="$RUNNER_TEMP/stage264-artifact"
           mkdir -p "$ARTIFACT_DIR"
           gh run download "$BASE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$BASE_ARTIFACT_NAME" --dir "$ARTIFACT_DIR"
-          test -s "$ARTIFACT_DIR/MELODYDNA_8_5_8_STAGE264_EVIDENCE_BASED_SOURCE.zip"
-          unzip -t "$ARTIFACT_DIR/MELODYDNA_8_5_8_STAGE264_EVIDENCE_BASED_SOURCE.zip"
+          test -s "$ARTIFACT_DIR/MELODYDNA_8_5_9_STAGE265_ADAPTIVE_SOURCE.zip"
+          unzip -t "$ARTIFACT_DIR/MELODYDNA_8_5_9_STAGE265_ADAPTIVE_SOURCE.zip"
           PROJECT="$RUNNER_TEMP/stage265-source"
           mkdir -p "$PROJECT"
-          python - "$ARTIFACT_DIR/MELODYDNA_8_5_8_STAGE264_EVIDENCE_BASED_SOURCE.zip" "$PROJECT" <<'PY'
+          python - "$ARTIFACT_DIR/MELODYDNA_8_5_9_STAGE265_ADAPTIVE_SOURCE.zip" "$PROJECT" <<'PY'
           import pathlib, stat, sys, zipfile
           archive, destination = map(pathlib.Path, sys.argv[1:])
           with zipfile.ZipFile(archive) as z:
@@ -159,18 +159,18 @@ jobs:
           grep -Fq "package: name='com.songdna.studio' versionCode='108' versionName='8.5.9'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage265-release"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_8_STAGE264_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_9_STAGE265_ADAPTIVE_DEBUG.apk"
           cp "$RUNNER_TEMP/stage265-report/TEST-SUMMARY.txt" "$OUT/"
           cp "$RUNNER_TEMP/stage265-report/full-test-suite.log" "$OUT/"
-          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_8_STAGE264_EVIDENCE_BASED_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_8_STAGE264_DEBUG.apk MELODYDNA_8_5_8_STAGE264_EVIDENCE_BASED_SOURCE.zip > SHA256SUMS.txt)
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_9_STAGE265_ADAPTIVE_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_9_STAGE265_ADAPTIVE_DEBUG.apk MELODYDNA_8_5_9_STAGE265_ADAPTIVE_SOURCE.zip > SHA256SUMS.txt)
           cat "$OUT/SHA256SUMS.txt"
           echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
 
       - name: Upload Stage265 APK, source and verification report
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.9-STAGE264-EVIDENCE-BASED-SONGWRITER-ANDROID-DEBUG
+          name: MELODYDNA-8.5.9-STAGE265-ADAPTIVE-SONGWRITER-ANDROID-DEBUG
           path: ${{ env.OUTPUT_DIR }}/*
           if-no-files-found: error
           retention-days: 30
