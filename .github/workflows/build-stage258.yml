@@ -183,7 +183,7 @@ jobs:
             'Choose the title after the story and chorus have a clear identity. It must arise from the distinctive emotional centre or a meaningful phrase, not a random food, object, shop, time or location. Avoid childish, novelty-single and nursery-rhyme impressions.',
             'Before returning, silently ask: could a real person say and sing this naturally; does every detail serve the emotional centre; does Verse 2 move the song forward; is the chorus unique to this story; does the language sound natural aloud? Repair weak lines without blocking initial generation because of a subjective score.',
             'Preserve the existing single-call lyric-generation architecture, exact output format and two-part product contract: Suno Styles and Lyrics only. Do not add a third output, an extra story-planning Gemini call or a quality-score generation gate.'
-           ].join('\\n');
+           ].join('\n');
           }
           '''
           marker = "function buildStage257CreativeWriterDirective(c,automaticStoryMode){"
