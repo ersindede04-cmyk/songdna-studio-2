@@ -6,7 +6,7 @@ on:
       - stage265-evidence-based-songwriter
     paths:
       - ".github/workflows/build-stage265.yml"
-      - "scripts/apply-stage265-evidence-based-songwriter.py"
+      - "scripts/apply-stage265-adaptive-songwriter.py"
   pull_request:
     branches:
       - stage264-evidence-based-songwriter
@@ -91,8 +91,8 @@ jobs:
                       raise SystemExit(f"Unsafe ZIP entry: {info.filename}")
               z.extractall(destination)
           PY
-          cp scripts/apply-stage265-evidence-based-songwriter.py "$PROJECT/scripts/"
-          python "$PROJECT/scripts/apply-stage265-evidence-based-songwriter.py" "$PROJECT"
+          cp scripts/apply-stage265-adaptive-songwriter.py "$PROJECT/scripts/"
+          python "$PROJECT/scripts/apply-stage265-adaptive-songwriter.py" "$PROJECT"
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
 
       - name: Set version 8.5.9 and Android versionCode 108
