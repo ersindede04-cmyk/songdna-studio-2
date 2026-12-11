@@ -1,3 +1,5 @@
+> **Güncellik notu (2026-12-11):** Bu belge Stage256'a ait ayrıntılı uygulama sözleşmesidir. Kalite ilkelerinin tek güncel ve bağlayıcı kaynağı [MelodiDNA 8.5 Güncel Ana Kalite Standardı](./MELODYDNA-8.5-CURRENT-QUALITY-STANDARD.md) belgesidir. Bu dosya yalnızca Stage256 uygulama ayrıntılarını tamamlar; ana standartla çelişen eski bir ifade varsa ana standart geçerlidir.
+
 # MelodiDNA 8.5 — Stage256 Story Quality Contract
 
 Status: implementation contract for Stage256  
