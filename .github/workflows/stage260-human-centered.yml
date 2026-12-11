@@ -1,0 +1,32 @@
+name: Stage260 Human-Centred Lyrics
+
+on:
+  push:
+    branches:
+      - stage260-human-centered-live-backend
+    paths:
+      - "backend-stage253/**"
+      - ".github/workflows/stage260-human-centered.yml"
+  pull_request:
+    branches:
+      - stage260-human-centered-live-backend
+    paths:
+      - "backend-stage253/**"
+      - ".github/workflows/stage260-human-centered.yml"
+
+jobs:
+  lyric-prompt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate backend syntax
+        working-directory: backend-stage253
+        run: npm run check
+      - name: Run lyric prompt tests
+        working-directory: backend-stage253
+        run: npm test
