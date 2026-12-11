@@ -74,6 +74,12 @@ Gündelik hayattan bir kişi, meslek, nesne, ses veya mekân şarkıda kullanıl
 - Şehir, sokak, çiçek, eşya ve insan görüntüleri dekor olarak sıralanmamalı; aynı duygusal eksene bağlanmalı ve anlatıcının iç dünyasını yansıtmalıdır.
 - Her imgeyi zorla metafora dönüştürme. Bazı ayrıntılar yalın ve gerçek kalabilir; önemli olan anlatı içindeki yerinin doğal ve anlamlı olmasıdır.
 - Referans şarkıların sözleri, özgünlük amacıyla taklit edilmemeli veya yeniden yazılmamalıdır. Buradan alınacak ders, belirli ifadeler değil, gündelik ayrıntının duygusal işleve dönüştürülme yöntemidir.
+- **Tek bir duygusal odak korunmalıdır:** Şarkı, ana duygusunu veya insani meselesini belirlemeli; seçilen her karşılaşma, kişi, mekân ve görüntü bu odağı derinleştirmeli ya da hikâyeyi ilerletmelidir. Güçlü bir ayrıntı, ana hikâyenin yerine geçmemeli; onu daha görünür kılmalıdır.
+- **Ayrıntıdan duyguya geçiş kurulmalıdır:** Gündelik bir kişi veya karşılaşma, anlatıcının iç dünyasına açılan kısa bir kapı olabilir. Örneğin bir çiçekçinin sevilen kişiyi sorması, çiçekçilik mesleğini anlatmak için değil, yokluğu hissettirmek için kullanılabilir. Bu yaklaşım, örnekteki özgün ifadeleri veya imgeleri kopyalamak anlamına gelmez.
+- **Mekân dekor değil, anlatı bağı olmalıdır:** Bir şehir veya semt kullanılıyorsa sokak, kıyı, durak, yapı ve insan görüntüleri turistik liste gibi sıralanmamalıdır. Her görüntü aynı duygusal eksene bağlanmalı; mümkünse mekân, anlatıcının hatırası veya yaşadığı değişimle ilişki kurmalıdır.
+- **İmge zinciri tek bir hikâyeye bağlanmalıdır:** Birden fazla ayrıntı kullanılabilir; ancak bunlar bağımsız şiirsel kartpostallar gibi yan yana durmamalıdır. Bir ayrıntı diğerine duygusal, çağrışımsal veya nedensel bir köprü kurmalıdır.
+- **Duyguyu açıklamak yerine sezdir:** Dinleyiciye ne hissetmesi gerektiğini tekrar tekrar söyleme. Bir bakış, kısa bir soru, tanıdık bir yer veya küçük bir karşılaşma duyguyu taşıyabiliyorsa uzun açıklamayı azalt. Dinleyicinin kendi anlamını kurabileceği boşluk bırak.
+- **Odak testi:** Her kıta için “Bu bölüm ana hikâyenin hangi yönünü derinleştiriyor?” sorusu yanıtlanabilmelidir. Yanıt yoksa bölüm, yalnızca güzel göründüğü için korunmamalıdır.
 
 ## 4. Elit ve sanatsal kelime işçiligi
 
