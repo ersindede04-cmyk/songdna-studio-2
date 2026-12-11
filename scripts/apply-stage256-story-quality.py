@@ -7,8 +7,8 @@ import sys
 root = Path(sys.argv[1]).resolve()
 # Only the overused market-stall-as-random-decoration scene is a seed-level
 # exclusion. Nature, weather, travel and ordinary places are valid story worlds.
-blocked = r"/(?:pazar\\s+tezgâhı|pazar\\s+tezgahi|pazar\\s+tezgâhında|pazar\\s+tezgahında)/iu"
-old_pattern = re.compile(r"const\\s+BLOCKED_DEFAULT_MOTIFS=[^\\n]+")
+blocked = r"/(?:pazar\s+tezgâhı|pazar\s+tezgahi|pazar\s+tezgâhında|pazar\s+tezgahında)/iu"
+old_pattern = re.compile(r"const\s+BLOCKED_DEFAULT_MOTIFS=[^\n]+")
 new_prompt = (
     "MANDATORY HUMAN-NATURALNESS REPAIR: The draft contains disconnected everyday actions or object/food lists. "
     "Rewrite only the weak lines or passage so every concrete detail belongs to the same believable human situation. "
@@ -36,7 +36,7 @@ for path in engine_files:
     text = path.read_text(encoding="utf-8")
     updated, count = old_pattern.subn(lambda _m: "const BLOCKED_DEFAULT_MOTIFS=" + blocked + ";", text, count=1)
     if count == 0:
-        if "pazar\\\\s+tezgâhı" not in text and "pazar\\s+tezgâhı" not in text:
+        if "pazar\\s+tezgâhı" not in text and "pazar\s+tezgâhı" not in text:
             raise SystemExit(f"Could not safely locate motif filter in {path}")
     else:
         path.write_text(updated, encoding="utf-8")
