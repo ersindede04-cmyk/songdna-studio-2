@@ -24,8 +24,8 @@ jobs:
     env:
       SOURCE_RUN_ID: "48782481039"
       SOURCE_ARTIFACT: "MELODYDNA-8.5-STAGE256-PATCHED-SOURCE"
-      VERSION_NAME: "8.5.0"
-      VERSION_CODE: "99"
+      VERSION_NAME: "8.5.1"
+      VERSION_CODE: "100"
     steps:
       - name: Checkout Stage256 build workflow
         uses: actions/checkout@v4
@@ -74,6 +74,70 @@ jobs:
           echo "ANDROID_DIR=$ANDROID_DIR" >> "$GITHUB_ENV"
           echo "SOURCE_ZIP=$ZIP" >> "$GITHUB_ENV"
 
+      - name: Apply Stage256 story-fidelity JSON control-character hotfix
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" <<'PY'
+          from pathlib import Path
+          import hashlib, sys
+          root = Path(sys.argv[1])
+          targets = [
+              root / "lyrics-coherence-engine.js",
+              root / "www/lyrics-coherence-engine.js",
+              root / "android-wrapper/app/src/main/assets/lyrics-coherence-engine.js",
+              root / "android-wrapper/app/src/main/assets/www/lyrics-coherence-engine.js",
+          ]
+          helper = r''' function escapeJsonStringControlCharacters(source){
+            const input=String(source??'');let output='',inString=false,escaped=false;
+            for(let i=0;i<input.length;i++){
+             const ch=input[i],code=input.charCodeAt(i);
+             if(inString){
+              if(escaped){output+=ch;escaped=false;continue;}
+              if(ch==='\\'){output+=ch;escaped=true;continue;}
+              if(ch==='"'){output+=ch;inString=false;continue;}
+              if(code<0x20){
+               if(ch==='\n')output+='\\n';
+               else if(ch==='\r')output+='\\r';
+               else if(ch==='\t')output+='\\t';
+               else output+='\\u'+code.toString(16).padStart(4,'0');
+               continue;
+              }
+              output+=ch;continue;
+             }
+             if(ch==='"')inString=true;
+             output+=ch;
+            }
+            return output;
+           }
+           function parseJsonWithControlCharacterRecovery(source){
+            const input=String(source??'');
+            try{return JSON.parse(input);}catch(firstError){
+             const repaired=escapeJsonStringControlCharacters(input);
+             if(repaired===input)throw firstError;
+             try{return JSON.parse(repaired);}catch(_){throw firstError;}
+            }
+           }
+          '''
+          old = " function parseStoryFidelityResponse(raw,lyrics,context){"
+          old_parse = "  const data=JSON.parse(text.slice(a,b+1));"
+          new_parse = "  const data=parseJsonWithControlCharacterRecovery(text.slice(a,b+1));"
+          for path in targets:
+              if not path.is_file():
+                  raise SystemExit(f"Missing runtime mirror: {path}")
+              text = path.read_text(encoding="utf-8")
+              if "function parseJsonWithControlCharacterRecovery(source)" not in text:
+                  if old not in text or old_parse not in text:
+                      raise SystemExit(f"Unexpected story-fidelity parser layout: {path}")
+                  text = text.replace(old, helper + old, 1)
+                  text = text.replace(old_parse, new_parse, 1)
+                  path.write_text(text, encoding="utf-8")
+          digests = {hashlib.sha256(path.read_bytes()).hexdigest() for path in targets}
+          if len(digests) != 1:
+              raise SystemExit("Story-fidelity runtime mirrors are not byte-identical.")
+          print("PASS: four story-fidelity runtime copies patched and synchronized.")
+          PY
+
       - name: Set up Java 17 and Node 22
         uses: actions/setup-java@v4
         with:
@@ -107,6 +171,39 @@ jobs:
           test -s "$ANDROID_DIR/app/src/main/AndroidManifest.xml"
           grep -Rqs 'com.songdna.studio' "$ANDROID_DIR/app"
           echo "Stage256 runtime and legacy Android application identity verified."
+
+      - name: Run Stage256 story-fidelity JSON regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          mkdir -p tests
+          cat > tests/test-stage256-story-fidelity-json-control-chars.js <<'JS'
+          'use strict';
+          const assert=require('node:assert/strict');
+          const engine=require('../lyrics-coherence-engine.js');
+          const context={approvedStoryPlan:{theme:'Yolculuk',topic:'Bir karar anı',setting:'Gece treni',timeAtmosphere:'Gece',characters:'Yolcu',roles:'Yolcu',mainEvent:'Yolcu karar verir',conflict:'Tereddüt',emotionalArc:'Kararsızlıktan cesarete',narrativeForm:'Bir gecelik anlatı',turningPoint:'Kararını açıklar',ending:'Yola devam eder',storySummary:'Yolcu kararını verir',themeType:'non-love',similarityScore:0,repeatedSkeleton:'',diversityVerdict:'accept'}};
+          const lyrics='TITLE: Karar\n[Verse 1]\nGece kararımı verdim\n[Chorus]\nYoluma devam ettim';
+          const keys=['main_event','character_roles','conflict','turning_point','ending','chronology'];
+          const checks=keys.map((key,index)=>({key,status:'preserved',confidence:'high',evidence_quote:'Gece kararımı verdim',line_number:3,finding:index===0?'Olay korunmuştur.\nİkinci satır açıklaması.':'Anlam korunmuştur.'}));
+          const malformed=JSON.stringify({overall_score:92,checks}).replace('Olay korunmuştur.\\nİkinci','Olay korunmuştur.\nİkinci');
+          const parsed=engine.parseStoryFidelityResponse(malformed,lyrics,context);
+          assert.equal(parsed.overallScore,92);
+          assert.equal(parsed.verified,true);
+          assert.match(parsed.checks[0].finding,/İkinci satır açıklaması/);
+          const valid=JSON.stringify({overall_score:92,checks});
+          assert.equal(engine.parseStoryFidelityResponse(valid,lyrics,context).overallScore,92);
+          console.log('PASS Stage256 story-fidelity JSON control-character recovery');
+          JS
+          node --check lyrics-coherence-engine.js
+          node tests/test-stage252-story-coherence.js
+          node tests/test-stage252-story-fidelity.js
+          node tests/test-stage254-verified-fidelity-context.js
+          node tests/test-stage256-human-story-defaults.js
+          node tests/test-stage237-story-architecture.js
+          node tests/test-stage233-story-request-and-output-contract.js
+          node tests/test-stage234-original-story-memory.js
+          node tests/test-stage256-story-fidelity-json-control-chars.js
 
       - name: Set Android version
         shell: bash
@@ -154,7 +251,7 @@ jobs:
           grep -Fq "package: name='com.songdna.studio' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/melodydna-stage256-apk"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_STAGE256_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_1_STAGE256_DEBUG.apk"
           (cd "$OUT" && sha256sum MELODYDNA_8_5_STAGE256_DEBUG.apk > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
@@ -172,7 +269,7 @@ jobs:
       - name: Upload installable APK and build metadata
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5-STAGE256-ANDROID-DEBUG
+          name: MELODYDNA-8.5.1-STAGE256-ANDROID-DEBUG
           path: |
             ${{ runner.temp }}/melodydna-stage256-apk/MELODYDNA_8_5_STAGE256_DEBUG.apk
             ${{ runner.temp }}/melodydna-stage256-apk/SHA256SUMS.txt
