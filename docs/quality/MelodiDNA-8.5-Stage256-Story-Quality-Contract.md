@@ -20,7 +20,7 @@ Naturalness and originality are the two highest-priority dimensions. More ornate
 - Make character actions, reactions, motives, and consequences psychologically plausible.
 - Let emotion emerge through choices, details, dialogue, and consequences; avoid repeatedly naming the emotion.
 - Use imagery only when it sharpens the scene or feeling.
-- Reject forced rhymes, artificial inversions, translated-sounding phrases, fake proverbs, abstract filler, and decorative wording without narrative purpose.
+- Reject forced rhymes, artificial inversions, translated-sounding phrases, fake proverbs, abstract filler, and decorative wording without narrative purpose. Do not inject unrelated shopping, market-stall, vegetable-chopping, knife/tool or ingredient-list details into an emotional or romantic story merely to simulate realism or fill a rhyme. Food and household actions remain valid when they are genuinely part of the premise and causally connected to the characters.
 - Do not add random dramatic twists, mysteries, deaths, secret identities, coincidences, or extra characters merely to make a story appear original.
 - Avoid mundane object inventories and scenes that feel like a market-stall list.
 
@@ -29,7 +29,7 @@ Naturalness and originality are the two highest-priority dimensions. More ornate
 - Each new story should have its own premise, point of view, character situation, central event, and emotional movement.
 - Do not recycle the same scene family, setting, conflict, character role, reveal, or ending across successive outputs.
 - Treat recent narrative history as a soft anti-repetition signal, never as an instruction that overrides the user's current topic, explicit details, or chosen Music DNA.
-- Avoid repeatedly falling back on familiar anchors such as beaches, the sea, rain, grey skies, old houses, village streets, bridges, construction sites, projects, and similar stock scenes.
+- Avoid repeating the same stock scene and plot structure. Do not ban sea, rain, forests, mountains, rivers, seasons or nature imagery as word categories; use them whenever they genuinely serve the story. Flag disconnected market-shopping, ingredient and food-preparation details when they function only as filler.
 - Do not simply replace nouns while preserving the same underlying plot.
 - Vary narrative form when it naturally fits: a decision, a missed opportunity, a quiet reconciliation, a promise kept or broken, an unexpected responsibility, a memory with present consequences, an encounter, a personal turning point, or another plausible human situation.
 - Do not force every song into a fixed beginning-conflict-twist-resolution template.
