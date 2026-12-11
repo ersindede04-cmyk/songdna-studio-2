@@ -1,0 +1,116 @@
+name: MelodiDNA Stage258 Causal Story Engine Verification
+on:
+  push:
+    branches:
+      - stage258-causal-story-engine
+    paths:
+      - ".github/workflows/stage258-causal-story.yml"
+      - "scripts/apply-stage256-story-quality.py"
+      - "scripts/apply-stage257-creative-writer.py"
+      - "scripts/apply-stage258-causal-story.py"
+      - "scripts/stage256-source-discovery.py"
+      - "docs/quality/**"
+      - "tests/test-stage258-causal-story.js"
+      - "MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
+permissions:
+  contents: read
+jobs:
+  verify-stage258:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stage258-causal-story-engine
+      - name: Verify canonical standard
+        run: |
+          set -euo pipefail
+          grep -Fq "Stage258 ek kararı" docs/quality/MELODYDNA-8.5-CURRENT-QUALITY-STANDARD.md
+      - name: Verify and safely extract Stage254 baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
+          EXPECTED="496b303547c617f32b284cc93a3f25328cb4e91384f10b3662a419be240c6954"
+          test -s "$ZIP"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          test "${ACTUAL,,}" = "${EXPECTED,,}"
+          unzip -t "$ZIP"
+          mkdir -p "$RUNNER_TEMP/stage258-source"
+          python - "$ZIP" "$RUNNER_TEMP/stage258-source" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, dest = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("ZIP CRC failure")
+              for item in z.infolist():
+                  p=pathlib.PurePosixPath(item.filename); mode=item.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe ZIP entry: "+item.filename)
+              z.extractall(dest)
+          PY
+          ANDROID_DIR="$(find "$RUNNER_TEMP/stage258-source" -type d -name android-wrapper -print -quit)"
+          test -n "$ANDROID_DIR"
+          PROJECT_ROOT="$(dirname "$ANDROID_DIR")"
+          test -s "$PROJECT_ROOT/app.js"
+          echo "PROJECT_ROOT=$PROJECT_ROOT" >> "$GITHUB_ENV"
+      - name: Apply Stage256 baseline and Stage257 creative authorship
+        run: |
+          set -euo pipefail
+          python scripts/apply-stage256-story-quality.py "$PROJECT_ROOT"
+          python scripts/apply-stage257-creative-writer.py "$PROJECT_ROOT"
+      - name: Apply Stage258 causal story architecture
+        run: |
+          set -euo pipefail
+          python scripts/apply-stage258-causal-story.py "$PROJECT_ROOT"
+      - name: Verify syntax, runtime identity and mirrors
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          node --check app.js
+          node --check backend/server.js
+          node tests/test-stage258-causal-story.js
+          grep -Rqs 'com.songdna.studio' android-wrapper/app
+      - name: Run existing story and lyric regression tests
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          TESTS=(
+            tests/test-stage160-multilingual-songwriting-standard.js
+            tests/test-stage161-28-language-profiles.js
+            tests/test-stage197-story-component-cooldown.js
+            tests/test-stage198-story-planner-contract.js
+            tests/test-stage204-turkish-naturalness-and-domain.js
+            tests/test-stage233-story-request-and-output-contract.js
+            tests/test-stage237-story-architecture.js
+            tests/test-stage252-story-coherence.js
+            tests/test-stage252-story-fidelity.js
+            tests/test-stage254-runtime-integration.js
+            tests/test-stage254-verified-fidelity-context.js
+            tests/test-stage256-human-story-defaults.js
+            tests/test-stage768-adaptive-story-diversity.js
+            tests/test-stage257-gemini-creative-writer.js
+          )
+          for test_file in "${TESTS[@]}"; do
+            test -s "$test_file"
+            node "$test_file"
+          done
+      - name: Verify exact source map and package Stage258 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/stage256-source-discovery.py "$PROJECT_ROOT" "$RUNNER_TEMP/STAGE258_SOURCE_MAP.md" "$RUNNER_TEMP/STAGE258_SOURCE_EXTRACT"
+          OUTPUT="$RUNNER_TEMP/MELODYDNA_8_5_STAGE258_CAUSAL_STORY_SOURCE.zip"
+          CHECKSUM="$RUNNER_TEMP/MELODYDNA_8_5_STAGE258_CAUSAL_STORY_SOURCE.sha256"
+          cd "$PROJECT_ROOT"
+          zip -qr "$OUTPUT" . -x '*/node_modules/*' '*/.git/*' '*/.gradle/*' '*/build/*' '*/dist/*'
+          unzip -t "$OUTPUT"
+          sha256sum "$OUTPUT" | tee "$CHECKSUM"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5-STAGE258-CAUSAL-STORY-SOURCE
+          path: |
+            ${{ runner.temp }}/MELODYDNA_8_5_STAGE258_CAUSAL_STORY_SOURCE.zip
+            ${{ runner.temp }}/MELODYDNA_8_5_STAGE258_CAUSAL_STORY_SOURCE.sha256
+            ${{ runner.temp }}/STAGE258_SOURCE_MAP.md
+          if-no-files-found: error
+          retention-days: 14
