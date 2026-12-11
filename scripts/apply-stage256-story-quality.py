@@ -77,7 +77,7 @@ for path in app_files:
     updated = updated.replace(old_runtime_prompt, new_prompt)
     prompt_anchor = "SILENT SONGWRITER EDITING PASS — BEFORE RETURNING THE LYRICS:"
     if prompt_anchor in updated and "HUMAN STORY RESTRAINT — EVERYDAY DETAIL MUST EARN ITS PLACE:" not in updated:
-        updated = updated.replace(prompt_anchor, story_quality_insert + "\\n" + prompt_anchor, 1)
+        updated = updated.replace(prompt_anchor, story_quality_insert + "\n" + prompt_anchor, 1)
     updated = updated.replace(legacy_block_error, "")
     updated = updated.replace(legacy_final_error, "")
     if updated != text:
