@@ -22,8 +22,10 @@ for p in html:
     if n!=1: raise SystemExit(f"Title update failed: {p}")
     s,n=re.subn(r'<div class="footer">MelodiDNA [^<]*?</div>',f'<div class="footer">MelodiDNA {version} · Stage{stage} · © 2026 · Tüm hakları saklıdır</div>',s,count=1)
     if n!=1: raise SystemExit(f"Footer update failed: {p}")
-    s,n=re.subn(r'<p>(?:8\.0\.2 · Aşama 243|[^<]*?Build [0-9]+)</p>',f'<p id="appReleaseIdentity">{version} · Stage{stage} · Build {code}</p>',s,count=1)
-    if n!=1: raise SystemExit(f"About identity update failed: {p}")
+    old_about="<p>8.0.2 · Aşama 243</p>"
+    new_about=f"<p id=\"appReleaseIdentity\">{version} · Stage{stage} · Build {code}</p>"
+    if s.count(old_about)!=1: raise SystemExit(f"About identity update failed: {p}; found {s.count(old_about)}")
+    s=s.replace(old_about,new_about,1)
     p.write_text(s,encoding="utf-8")
 for p in paths(backup_rel):
     s=p.read_text(encoding="utf-8")
