@@ -95,7 +95,7 @@ for legacy in [
  "test-stage264-evidence-based-songwriter.js"
 ]:
  (root/"tests"/legacy).write_text(
-  "'use strict';\\nrequire('./test-stage265-adaptive-songwriter.js');\\n",
+  "'use strict';\nrequire('./test-stage265-adaptive-songwriter.js');\n",
   encoding="utf-8"
  )
 
