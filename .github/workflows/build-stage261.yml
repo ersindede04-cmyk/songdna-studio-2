@@ -48,7 +48,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ARTIFACT_DIR="${{ runner.temp }}/stage258-source-artifact"
+          ARTIFACT_DIR="${{ runner.temp }}/stage261-source-artifact"
           ZIP="$(find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.zip' -print -quit)"
           CHECKSUM="$(find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.sha256' -print -quit)"
           test -n "$ZIP"
@@ -229,7 +229,7 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Verify Stage258 runtime and app identity
+      - name: Verify Stage258/259 runtime and app identity
         shell: bash
         run: |
           set -euo pipefail
@@ -368,7 +368,7 @@ jobs:
           fi
 
 
-      - name: Package verified Stage259 source and checksum
+      - name: Package verified Stage261 source and checksum
         shell: bash
         run: |
           set -euo pipefail
@@ -387,7 +387,7 @@ jobs:
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
           echo "$BADGING"
           grep -Fq "package: name='com.songdna.studio' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$BADGING"
-          OUT="$RUNNER_TEMP/melodydna-stage259-apk"
+          OUT="$RUNNER_TEMP/melodydna-stage261-apk"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_5_STAGE261_DEBUG.apk"
           (cd "$OUT" && sha256sum MELODYDNA_8_5_5_STAGE261_DEBUG.apk > SHA256SUMS.txt)
@@ -409,10 +409,10 @@ jobs:
         with:
           name: MELODYDNA-8.5.5-STAGE261-QUALITY-GOVERNANCE-ANDROID-DEBUG
           path: |
-            ${{ runner.temp }}/melodydna-stage259-apk/MELODYDNA_8_5_5_STAGE261_DEBUG.apk
-            ${{ runner.temp }}/melodydna-stage259-apk/SHA256SUMS.txt
-            ${{ runner.temp }}/melodydna-stage259-apk/BUILD_INFO.txt
-            ${{ runner.temp }}/melodydna-stage259-apk/MELODYDNA_8_5_5_STAGE261_QUALITY_GOVERNANCE_SOURCE.zip
-            ${{ runner.temp }}/melodydna-stage259-apk/SOURCE_SHA256SUMS.txt
+            ${{ runner.temp }}/melodydna-stage261-apk/MELODYDNA_8_5_5_STAGE261_DEBUG.apk
+            ${{ runner.temp }}/melodydna-stage261-apk/SHA256SUMS.txt
+            ${{ runner.temp }}/melodydna-stage261-apk/BUILD_INFO.txt
+            ${{ runner.temp }}/melodydna-stage261-apk/MELODYDNA_8_5_5_STAGE261_QUALITY_GOVERNANCE_SOURCE.zip
+            ${{ runner.temp }}/melodydna-stage261-apk/SOURCE_SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
