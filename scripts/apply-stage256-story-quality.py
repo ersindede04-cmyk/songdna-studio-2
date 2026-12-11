@@ -35,6 +35,18 @@ engine_changed = 0
 for path in engine_files:
     text = path.read_text(encoding="utf-8")
     updated, count = old_pattern.subn(lambda _m: "const BLOCKED_DEFAULT_MOTIFS=" + blocked + ";", text, count=1)
+    updated = updated.replace(
+        "Do not use construction, land/plot, project, bridge, grey-cloud or similar stock imagery as defaults; do not replace a blocked word with a synonym while retaining the same scene.",
+        "Do not insert unrelated grocery shopping, market-stall, vegetable-preparation, chopping, tool or ingredient details as filler. Sea, rain, forests, mountains, rivers, seasons and all nature imagery are valid when relevant to the human story. Every concrete detail must connect to character, event, meaningful setting or emotion; omit disconnected decorative actions."
+    )
+    updated = updated.replace(
+        "ANTI-CLICHÉ SCENE ROTATION: do not default to beaches, coast roads, seaside towns, grey skies, rain-soaked streets or construction sites, land plots, building projects, urban development, bridges, concrete, grey clouds or near-synonym scenes as settings, symbols or metaphors. Do not evade this by replacing one blocked noun with a synonym. Explicit user requests override this exclusion.",
+        "HUMAN-RELEVANCE RULE: do not use grocery shopping, market-stall, vegetable-preparation, chopping, tool or ingredient details as random filler, rhyme material or a shortcut to simulate realism. Sea, rain, forests, mountains, rivers, seasons and nature imagery are welcome when they genuinely serve the story. Every detail must reveal character, advance events, establish a meaningful setting or carry emotion."
+    )
+    updated = updated.replace(
+        "AUTOMATIC STORY DEFAULT EXCLUSIONS: construction, land/plot, project, bridge, concrete and grey-cloud scene families are excluded from automatic stories unless the user explicitly asks for them.",
+        "AUTOMATIC STORY QUALITY CHECK: flag disconnected shopping, market-stall, ingredient and food-preparation details when they have no causal or emotional function. Do not ban nature, weather, sea, rain or ordinary settings."
+    )
     if count == 0:
         if "pazar\\s+tezgâhı" not in text and "pazar\s+tezgâhı" not in text:
             raise SystemExit(f"Could not safely locate motif filter in {path}")
@@ -84,7 +96,7 @@ for(let i=0;i<64;i++){
  generated.push(seed);
  engine.remember(seed.topic,'synthetic successful lyrics '+i,seed);
 }
-assert.equal(generated.length,64);
+assert.equal(generated.length,64);\nassert.match(generated[0].storyBrief,/Sea, rain, forests, mountains|deniz|yağmur/i,'story brief must not ban nature imagery');
 assert.deepEqual(generated.slice(0,32).map((x,i)=>x.isLove?i+1:null).filter(Boolean),Array.from({length:16},(_,i)=>(i+1)*2));
 assert.deepEqual(generated.slice(32).map((x,i)=>x.isLove?i+1:null).filter(Boolean),Array.from({length:16},(_,i)=>(i+1)*2));
 assert.equal(engine.readCycleCount(),64,'successful-only 32-slot cycle remains intact');
