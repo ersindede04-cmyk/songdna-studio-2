@@ -49,10 +49,9 @@ for path in engine_files:
         "AUTOMATIC STORY DEFAULT EXCLUSIONS: construction, land/plot, project, bridge, concrete and grey-cloud scene families are excluded from automatic stories unless the user explicitly asks for them.",
         "AUTOMATIC STORY QUALITY CHECK: flag disconnected shopping, market-stall, ingredient and food-preparation details when they have no causal or emotional function. Do not ban nature, weather, sea, rain or ordinary settings."
     )
-    if count == 0:
-        if "pazar\s+tezgâhı" not in text and "pazar\s+tezgâhı" not in text:
-            raise SystemExit(f"Could not safely locate motif filter in {path}")
-    else:
+    if count == 0 and "const BLOCKED_DEFAULT_MOTIFS=" not in text:
+        raise SystemExit(f"Could not safely locate motif filter in {path}")
+    if updated != text:
         path.write_text(updated, encoding="utf-8")
         engine_changed += 1
 app_changed = 0
@@ -98,7 +97,8 @@ for(let i=0;i<64;i++){
  generated.push(seed);
  engine.remember(seed.topic,'synthetic successful lyrics '+i,seed);
 }
-assert.equal(generated.length,64);\nassert.match(generated[0].storyBrief,/Sea, rain, forests, mountains|deniz|yağmur/i,'story brief must not ban nature imagery');
+assert.equal(generated.length,64);
+assert.match(generated[0].storyBrief,/Sea, rain, forests, mountains|deniz|yağmur/i,'story brief must not ban nature imagery');
 assert.deepEqual(generated.slice(0,32).map((x,i)=>x.isLove?i+1:null).filter(Boolean),Array.from({length:16},(_,i)=>(i+1)*2));
 assert.deepEqual(generated.slice(32).map((x,i)=>x.isLove?i+1:null).filter(Boolean),Array.from({length:16},(_,i)=>(i+1)*2));
 assert.equal(engine.readCycleCount(),64,'successful-only 32-slot cycle remains intact');
