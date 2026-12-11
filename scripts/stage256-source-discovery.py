@@ -43,12 +43,17 @@ for p, content in sorted(files, key=lambda x: (x[0].suffix, str(x[0]))):
     lines.append("")
 out.write_text("\n".join(lines), encoding="utf-8")
 
-# Export exact runtime and test files as a separate, reviewable artifact.
-# These are copied from the verified Stage254 ZIP extraction, never edited here.
+# Export exact runtime entrypoints, shared data dependencies and tests.
+# Tests compare the four runtime app.js copies byte-for-byte; omitting any copy
+# creates false failures and makes the source artifact unsuitable for review.
 candidates = [
     "app.js",
-    "backend/server.js",
+    "www/app.js",
+    "android-wrapper/app/src/main/assets/app.js",
+    "android-wrapper/app/src/main/assets/www/app.js",
     "android-wrapper/app/src/main/assets-runtime/www/app.js",
+    "data-backup.js",
+    "backend/server.js",
     "android-wrapper/app/src/main/assets-runtime/www/stage254-story-quality-engine.js",
     "android-wrapper/app/src/main/assets/stage254-story-quality-engine.js",
     "android-wrapper/app/src/main/assets/lyrics-coherence-engine.js",
@@ -65,7 +70,7 @@ candidates = [
 ]
 export_root.mkdir(parents=True, exist_ok=True)
 exported = []
-# Also capture all browser-loaded narrative/story modules and their script loader.
+# Also capture browser-loaded narrative/story modules and their script loader.
 for src in root.rglob("*"):
     if not src.is_file() or src.suffix.lower() not in {".js", ".html"}:
         continue
@@ -83,6 +88,12 @@ for rel in dict.fromkeys(candidates):
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         exported.append(f"{rel} ({src.stat().st_size} bytes)")
+    elif rel in {"www/app.js", "android-wrapper/app/src/main/assets/app.js",
+                 "android-wrapper/app/src/main/assets/www/app.js",
+                 "android-wrapper/app/src/main/assets-runtime/www/app.js",
+                 "data-backup.js"}:
+        print(f"WARNING: expected test dependency missing from source: {rel}")
+
 (export_root / "EXPORT_MANIFEST.txt").write_text(
     "Stage256 exact source export from verified Stage254 baseline\n" +
     "\n".join(exported) + "\n",
