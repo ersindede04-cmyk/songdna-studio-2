@@ -71,3 +71,23 @@ The Stage262 workflow must:
 - package source and SHA-256 checksums.
 
 An Actions build is not a real-device test. User installation and listening tests remain necessary.
+
+
+## Stage262 CI build and artifact verification — 2026-12-11
+
+- GitHub Actions run: `48842192939` — **completed successfully**.
+- Stage258 parser hotfix, Stage259 human-centred writing layer and Stage262 progression layer all applied successfully.
+- Stage262 directive regression test: PASS.
+- Existing Stage257, Stage258, Stage252, Stage254, Stage256, Stage237, Stage233, Stage234, independent-score, specialist-parser and LYRICMIND tests: PASS in the workflow.
+- Five runtime `app.js` mirrors, five HTML mirrors and five `data-backup.js` mirrors verified identical in the packaged source.
+- Gradle: `8.9`; clean Android Debug APK build: PASS.
+- APK identity: `com.songdna.studio`; versionName `8.5.6`; versionCode `105`; Stage `262`.
+- GitHub Actions artifact ID: `16552918673`.
+- Artifact name: `MELODYDNA-8.5.6-STAGE262-QUALITY-GOVERNANCE-ANDROID-DEBUG`.
+- APK SHA-256: `540347c2cc5ec571a3567ea3a90f0cf4b7aca000281fe70f8bedcd566e5500a5`.
+- Source ZIP SHA-256: `3d7873440441a4068672a1c69222de35baf3c6a922fac289ca2878c4899834fe`.
+- Both checksum files were verified against the downloaded artifact and passed.
+- Packaged source inspection confirmed the Stage262 writing directive and regression test, the Stage262 quality document, all mirror/release-identity checks, and removal of the obsolete selected-section rewrite UI while preserving LYRICMIND and the other quality engines.
+- **Real-device testing has not been performed.** This is an installable Debug beta APK; installation and real user listening tests remain required.
+
+Build run: https://github.com/ersindede04-cmyk/songdna-studio-2/actions/runs/48842192939
