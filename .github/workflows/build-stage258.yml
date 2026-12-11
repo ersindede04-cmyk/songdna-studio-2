@@ -48,8 +48,13 @@ jobs:
           set -euo pipefail
           ARTIFACT_DIR="${{ runner.temp }}/stage258-source-artifact"
           ZIP="$(find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.zip' -print -quit)"
+          CHECKSUM="$(find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.sha256' -print -quit)"
           test -n "$ZIP"
+          test -n "$CHECKSUM"
           test -s "$ZIP"
+          EXPECTED="$(awk '{print $1}' "$CHECKSUM")"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          test "${ACTUAL,,}" = "${EXPECTED,,}"
           unzip -t "$ZIP"
           PROJECT="$RUNNER_TEMP/melodydna-stage258"
           mkdir -p "$PROJECT"
