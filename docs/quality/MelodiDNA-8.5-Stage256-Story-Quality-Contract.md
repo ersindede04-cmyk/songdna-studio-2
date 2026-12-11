@@ -26,14 +26,15 @@ Naturalness and originality are the two highest-priority dimensions. More ornate
 
 ## 2A. Everyday routine is not a story by itself
 
-Realism does not mean narrating an ordinary day as a chronological checklist. A factory whistle, the end of a shift, boarding a service bus and going home are valid details, but listing them without a meaningful narrative function creates banal, flat lyrics rather than artistic storytelling.
+The default is to omit routine daily activity and enter the heart of the story: its human conflict, emotional truth, decisive event or distinctive point of view. A song is not a diary recording a character's day. A factory whistle, shift ending, service bus and trip home should usually not appear at all. Including them merely to make a lyric sound realistic or natural produces banal, flat, diary-like writing. Such details may appear only exceptionally, in very small measure, when they carry indispensable literary meaning, symbolic weight or mark a genuine narrative rupture.
 
-- Workplaces, factories, shifts, commutes, homes, markets and kitchens are not banned settings.
-- Use them only when they reveal character, create or deepen conflict, affect a relationship, mark a turning point, or carry emotional subtext.
-- A routine sequence is not a plot merely because it is plausible.
-- Every concrete detail must earn its place. If removing it changes neither the story nor the character nor the emotion, omit it.
-- An ordinary sound or object can become a strong motif when it gains a specific meaning in the character's life; it must not remain background inventory.
-- Naturalness means selecting meaningful details to create a believable human experience, not transcribing mundane activity.
+- Everyday settings are allowed, but the generator is not required to include them. Prefer moving directly to the inner conflict, relationship fracture, decision, loss, desire or distinctive event.
+- Do not generate factories, shifts, whistles, commutes, service buses, trips home, shopping or household chores as default scenes or event sequences.
+- Use such details only when indispensable to the story's artistic meaning, and then with the fewest words possible. They may function as a symbol, quiet contrast or turning point, never as realism filler.
+- A chronological account of a workday is not a plot and must not be converted into lyrics.
+- Plausibility or conversational naturalness alone does not justify a detail; it must make a clear artistic and emotional contribution.
+- If removing a detail does not change the story, character, tension or emotion, remove it.
+- Naturalness means selecting necessary, meaningful details, not transcribing mundane activity.
 
 ## 3. Originality and diversity requirements
 
