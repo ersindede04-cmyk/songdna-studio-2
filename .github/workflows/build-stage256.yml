@@ -252,7 +252,7 @@ jobs:
           OUT="$RUNNER_TEMP/melodydna-stage256-apk"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_1_STAGE256_DEBUG.apk"
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_STAGE256_DEBUG.apk > SHA256SUMS.txt)
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_1_STAGE256_DEBUG.apk > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
             echo "Version: $VERSION_NAME"
