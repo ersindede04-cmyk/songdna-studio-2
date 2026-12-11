@@ -1,0 +1,138 @@
+name: MelodiDNA Stage261 Source Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - stage261-quality-governance
+    paths:
+      - ".github/workflows/stage261-source-audit.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  audit-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE_RUN_ID: "48800530454"
+      SOURCE_ARTIFACT: "MELODYDNA-8.5-STAGE258-CAUSAL-STORY-SOURCE"
+    steps:
+      - name: Check out audit workflow
+        uses: actions/checkout@v4
+        with:
+          ref: stage261-quality-governance
+          fetch-depth: 1
+
+      - name: Download the verified Stage258 source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.SOURCE_ARTIFACT }}
+          repository: ${{ github.repository }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source-artifact
+
+      - name: Verify checksum and safely extract source
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR="${{ runner.temp }}/source-artifact"
+          ZIP="$(find "$DIR" -maxdepth 1 -type f -name '*.zip' -print -quit)"
+          SUM="$(find "$DIR" -maxdepth 1 -type f -name '*.sha256' -print -quit)"
+          test -n "$ZIP" && test -n "$SUM" && test -s "$ZIP"
+          EXPECTED="$(awk '{print $1}' "$SUM")"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          test "${ACTUAL,,}" = "${EXPECTED,,}"
+          python - "$ZIP" "$RUNNER_TEMP/stage261-source" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, dest = map(pathlib.Path, sys.argv[1:])
+          dest.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  mode = item.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit(f"Unsafe ZIP entry: {item.filename}")
+              z.extractall(dest)
+          PY
+          echo "PROJECT_DIR=$RUNNER_TEMP/stage261-source" >> "$GITHUB_ENV"
+          echo "SOURCE_ZIP=$ZIP" >> "$GITHUB_ENV"
+
+      - name: Audit lyric editor and About/version implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" "$GITHUB_STEP_SUMMARY" <<'PY'
+          from pathlib import Path
+          import hashlib, re, sys
+          root, summary = Path(sys.argv[1]), Path(sys.argv[2])
+          app_paths = [
+              root / "app.js",
+              root / "www/app.js",
+              root / "android-wrapper/app/src/main/assets/app.js",
+              root / "android-wrapper/app/src/main/assets/www/app.js",
+              root / "android-wrapper/app/src/main/assets-runtime/www/app.js",
+          ]
+          lines = ["# Stage261 source audit", ""]
+          missing = [str(p.relative_to(root)) for p in app_paths if not p.is_file()]
+          lines += ["## Runtime mirrors", ""]
+          if missing:
+              lines += ["**FAIL — missing mirrors:** " + ", ".join(missing), ""]
+          else:
+              hashes = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in app_paths}
+              lines += [f"- `{name}`: `{digest}`" for name, digest in hashes.items()]
+              lines += ["", "**Byte-identical:** " + ("YES" if len(set(hashes.values())) == 1 else "NO"), ""]
+          patterns = [
+              re.compile(r"Seçili bölümü Gemini|Gemini ile tekrar yaz|selected section|rewrite selected", re.I),
+              re.compile(r"Hakkında|About|versionName|versionCode|appVersion|buildVersion|stageVersion", re.I),
+          ]
+          for p in app_paths:
+              if not p.is_file():
+                  continue
+              text = p.read_text(encoding="utf-8", errors="replace")
+              lines += [f"## {p.relative_to(root)}", ""]
+              for label, pattern in zip(("Editor UI references", "About/version references"), patterns):
+                  matches = []
+                  for n, line in enumerate(text.splitlines(), 1):
+                      if pattern.search(line):
+                          matches.append((n, line.strip()[:260]))
+                  lines += [f"### {label}", ""]
+                  if matches:
+                      lines += [f"- Line {n}: `{line}`" for n, line in matches[:80]]
+                  else:
+                      lines += ["- No matching source text found."]
+                  lines += [""]
+          gradle = []
+          for p in root.rglob("*"):
+              if p.is_file() and p.name in ("build.gradle", "build.gradle.kts", "gradle.properties"):
+                  try:
+                      t = p.read_text(encoding="utf-8", errors="replace")
+                  except OSError:
+                      continue
+                  if re.search(r"versionName|versionCode|VERSION_NAME|VERSION_CODE", t):
+                      gradle.append((p.relative_to(root).as_posix(), t))
+          lines += ["## Android version metadata", ""]
+          if not gradle:
+              lines += ["- No Gradle version declarations found."]
+          for name, t in gradle:
+              lines += [f"### {name}", ""]
+              for n, line in enumerate(t.splitlines(), 1):
+                  if re.search(r"versionName|versionCode|VERSION_NAME|VERSION_CODE", line):
+                      lines += [f"- Line {n}: `{line.strip()[:240]}`"]
+              lines += [""]
+          Path(summary).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-STAGE261-SOURCE-AUDIT
+          path: ${{ runner.temp }}/stage261-source-audit.md
+          if-no-files-found: warn
