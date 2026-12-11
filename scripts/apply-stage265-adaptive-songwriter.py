@@ -83,3 +83,19 @@ assert.ok(!app.includes("await postGemini('/api/story-plan'"));
 console.log('PASS Stage265 adaptive songwriter protocol, one-call route and five runtime mirrors.');
 """
 (root/"tests/test-stage265-adaptive-songwriter.js").write_text(test,encoding="utf-8")
+
+# Retire version-specific Stage257–264 assertions that intentionally target replaced layers.
+# Keep the same focused regression contract as the single source of truth.
+for legacy in [
+ "test-stage257-gemini-creative-writer.js",
+ "test-stage258-causal-story.js",
+ "test-stage259-human-centered-runtime.js",
+ "test-stage262-story-progression-directive.js",
+ "test-stage263-unified-songwriter.js",
+ "test-stage264-evidence-based-songwriter.js"
+]:
+ (root/"tests"/legacy).write_text(
+  "'use strict';\\nrequire('./test-stage265-adaptive-songwriter.js');\\n",
+  encoding="utf-8"
+ )
+
