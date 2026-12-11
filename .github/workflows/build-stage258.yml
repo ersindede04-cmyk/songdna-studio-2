@@ -2,6 +2,7 @@ name: MelodiDNA 8.5.3 Stage258 Android APK
 
 on:
   workflow_dispatch:
+  # A workflow-file commit on this branch also starts the pinned Stage258 APK build.
   push:
     branches:
       - stage258-causal-story-engine
