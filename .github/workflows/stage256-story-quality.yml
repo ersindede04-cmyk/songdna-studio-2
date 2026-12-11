@@ -75,8 +75,24 @@ jobs:
           if [ -f tests/test-stage254-story-quality-contract.js ]; then
             node --test tests/test-stage254-story-quality-contract.js
           fi
-          if [ -f tests/test-stage254-runtime-integration.js ]; then
-            node --test tests/test-stage254-runtime-integration.js
+          STORY_TESTS=(
+            tests/test-stage197-story-component-cooldown.js
+            tests/test-stage198-story-planner-contract.js
+            tests/test-stage204-turkish-naturalness-and-domain.js
+            tests/test-stage233-story-request-and-output-contract.js
+            tests/test-stage237-story-architecture.js
+            tests/test-stage252-story-coherence.js
+            tests/test-stage252-story-fidelity.js
+            tests/test-stage254-runtime-integration.js
+            tests/test-stage254-verified-fidelity-context.js
+            tests/test-stage768-adaptive-story-diversity.js
+          )
+          EXISTING_TESTS=()
+          for test_file in "${STORY_TESTS[@]}"; do
+            if [ -f "$test_file" ]; then EXISTING_TESTS+=("$test_file"); fi
+          done
+          if [ "${#EXISTING_TESTS[@]}" -gt 0 ]; then
+            node --test "${EXISTING_TESTS[@]}"
           fi
 
       - name: Upload source map for Stage256 implementation
