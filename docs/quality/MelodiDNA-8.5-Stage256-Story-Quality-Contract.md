@@ -36,6 +36,18 @@ The default is to omit routine daily activity and enter the heart of the story: 
 - If removing a detail does not change the story, character, tension or emotion, remove it.
 - Naturalness means selecting necessary, meaningful details, not transcribing mundane activity.
 
+## 2B. Turning an everyday detail into a literary device
+
+A person, profession, object, sound or place from ordinary life may appear in a song, but the lyric does not need to narrate that thing's routine operation. The detail earns its place when it becomes emotionally or narratively connected to the central story.
+
+- A florist may briefly appear as an encounter that makes a loved one's absence felt; there is no need to describe the shop, the florist's work, customers or morning routine.
+- An object, place or chance encounter may carry an association with longing, loss, hope, regret, devotion or the narrator's inner conflict.
+- The value of the detail lies not in its everyday realism but in the new meaning it gives the central emotion.
+- Prefer a concise evocative detail over lengthy explanation. Leave room for the listener to infer rather than explaining everything.
+- Streets, flowers, city images and passing people should not be listed as scenery; connect them to one emotional thread and the narrator's inner world.
+- Do not force every detail into a metaphor. Some details may remain plain and literal; what matters is their natural, meaningful function in the song.
+- Learn the technique, not the wording, from reference songs. Do not imitate or rewrite their distinctive lyrics.
+
 ## 3. Originality and diversity requirements
 
 - Each new story should have its own premise, point of view, character situation, central event, and emotional movement.
