@@ -48,7 +48,7 @@ for path in engine_files:
         "AUTOMATIC STORY QUALITY CHECK: flag disconnected shopping, market-stall, ingredient and food-preparation details when they have no causal or emotional function. Do not ban nature, weather, sea, rain or ordinary settings."
     )
     if count == 0:
-        if "pazar\\s+tezgâhı" not in text and "pazar\s+tezgâhı" not in text:
+        if "pazar\s+tezgâhı" not in text and "pazar\s+tezgâhı" not in text:
             raise SystemExit(f"Could not safely locate motif filter in {path}")
     else:
         path.write_text(updated, encoding="utf-8")
@@ -107,8 +107,8 @@ legacy_test = root / "tests/test-stage237-story-architecture.js"
 if legacy_test.is_file():
     legacy = legacy_test.read_text(encoding="utf-8")
     legacy = legacy.replace(
-        r"/(inşaat|şantiye|arsa|arazi|proje|gri\\s+bulut|köprü|beton|mimari|imar planı)/iu",
-        r"/pazar\\s+tezgâhı/iu"
+        r"/(inşaat|şantiye|arsa|arazi|proje|gri\s+bulut|köprü|beton|mimari|imar planı)/iu",
+        r"/pazar\s+tezgâhı/iu"
     )
     legacy = legacy.replace(
         "assert.equal(engine.hasBlockedDefaultMotif('Gri bulutlar altında köprüde bekliyorum'),true);",
