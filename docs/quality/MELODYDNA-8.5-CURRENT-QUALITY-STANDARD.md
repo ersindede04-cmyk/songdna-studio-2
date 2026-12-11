@@ -63,6 +63,18 @@ MelodiDNA'nın varsayılan tercihi gündelik rutini anlatmamak, doğrudan hikây
 - Bir ayrıntı çıkarıldığında hikâyenin anlamı, karakteri, gerilimi veya duygusu değişmiyorsa çıkarılmalıdır.
 - Doğallık, sıradan olayları olduğu gibi listelemek değil; seçilmiş, gerekli ve anlam yüklü ayrıntılarla inandırıcı bir insan deneyimi kurmaktır.
 
+## 3B. Gündelik ayrıntıyı edebî işleve dönüştürme
+
+Gündelik hayattan bir kişi, meslek, nesne, ses veya mekân şarkıda kullanılabilir; ancak şarkı o unsurun gündelik işleyişini anlatmak zorunda değildir. Ayrıntı, ana duyguya veya hikâyeye bağlandığında edebî bir işleve kavuşur.
+
+- Bir çiçekçi, sevilen kişinin yokluğunu hatırlatan kısa bir karşılaşma olabilir; çiçekçinin dükkânı, işi, müşterileri veya sabah rutini anlatılmak zorunda değildir.
+- Bir nesne, mekân veya rastlantısal karşılaşma; özlem, kayıp, umut, pişmanlık, bağlılık ya da karakterin iç çatışması için bir çağrışım taşıyabilir.
+- Ayrıntının değeri gündelik hayatta bulunmasından değil, ana duyguya kazandırdığı yeni anlamdan gelir.
+- Ayrıntıyı uzun uzun açıklamak yerine, az sözcükle güçlü bir çağrışım kurmak tercih edilir. Dinleyiciye her şeyi anlatmak yerine, anlamı sezebileceği bir alan bırakılmalıdır.
+- Şehir, sokak, çiçek, eşya ve insan görüntüleri dekor olarak sıralanmamalı; aynı duygusal eksene bağlanmalı ve anlatıcının iç dünyasını yansıtmalıdır.
+- Her imgeyi zorla metafora dönüştürme. Bazı ayrıntılar yalın ve gerçek kalabilir; önemli olan anlatı içindeki yerinin doğal ve anlamlı olmasıdır.
+- Referans şarkıların sözleri, özgünlük amacıyla taklit edilmemeli veya yeniden yazılmamalıdır. Buradan alınacak ders, belirli ifadeler değil, gündelik ayrıntının duygusal işleve dönüştürülme yöntemidir.
+
 ## 4. Elit ve sanatsal kelime işçiligi
 
 Hedef; gösterişli görünmeye çalışan değil, kelime seçimiyle kendiliğinden güçlü duran bir anlatımdır.
