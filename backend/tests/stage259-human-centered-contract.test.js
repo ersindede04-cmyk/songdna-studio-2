@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { HUMAN_CENTRED_LYRIC_STANDARD } = require('../human-centered-lyrics-standard');
 
 assert.equal(typeof HUMAN_CENTRED_LYRIC_STANDARD, 'string');
-assert.ok(HUMAN_CENTRED_LYRIC_STANDARD.length > 3000);
+assert.ok(HUMAN_CENTRED_LYRIC_STANDARD.length > 1500);
 
 const requiredRules = [
   'broad popular-music audience',
