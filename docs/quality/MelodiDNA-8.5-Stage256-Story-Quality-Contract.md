@@ -24,6 +24,17 @@ Naturalness and originality are the two highest-priority dimensions. More ornate
 - Do not add random dramatic twists, mysteries, deaths, secret identities, coincidences, or extra characters merely to make a story appear original.
 - Avoid mundane object inventories and scenes that feel like a market-stall list.
 
+## 2A. Everyday routine is not a story by itself
+
+Realism does not mean narrating an ordinary day as a chronological checklist. A factory whistle, the end of a shift, boarding a service bus and going home are valid details, but listing them without a meaningful narrative function creates banal, flat lyrics rather than artistic storytelling.
+
+- Workplaces, factories, shifts, commutes, homes, markets and kitchens are not banned settings.
+- Use them only when they reveal character, create or deepen conflict, affect a relationship, mark a turning point, or carry emotional subtext.
+- A routine sequence is not a plot merely because it is plausible.
+- Every concrete detail must earn its place. If removing it changes neither the story nor the character nor the emotion, omit it.
+- An ordinary sound or object can become a strong motif when it gains a specific meaning in the character's life; it must not remain background inventory.
+- Naturalness means selecting meaningful details to create a believable human experience, not transcribing mundane activity.
+
 ## 3. Originality and diversity requirements
 
 - Each new story should have its own premise, point of view, character situation, central event, and emotional movement.
