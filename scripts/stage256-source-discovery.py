@@ -3,7 +3,7 @@ import pathlib, re, sys
 
 root = pathlib.Path(sys.argv[1]).resolve()
 out = pathlib.Path(sys.argv[2])
-skip = {".git", "node_modules", "build", "dist", ".gradle", "android-wrapper"}
+skip = {".git", "node_modules", "build", "dist", ".gradle"}
 extensions = {".js", ".mjs", ".cjs", ".ts", ".json", ".py"}
 terms = re.compile(r"STAGE159|STAGE160|STAGE254|story.?blend|story.?plan|lyrics.?generation|generateLyrics|lyric.?prompt|songwriter|Gemini", re.I)
 files = []
