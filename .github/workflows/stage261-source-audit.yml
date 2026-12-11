@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python - "$PROJECT_DIR" "$GITHUB_STEP_SUMMARY" <<'PY'
+          python - "$PROJECT_DIR" "$RUNNER_TEMP/stage261-source-audit.md" <<'PY'
           from pathlib import Path
           import hashlib, re, sys
           root, summary = Path(sys.argv[1]), Path(sys.argv[2])
@@ -127,6 +127,8 @@ jobs:
                       lines += [f"- Line {n}: `{line.strip()[:240]}`"]
               lines += [""]
           Path(summary).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
           print("\n".join(lines))
           PY
 
