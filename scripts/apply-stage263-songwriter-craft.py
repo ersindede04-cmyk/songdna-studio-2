@@ -32,7 +32,7 @@ helper = r'''function buildStage263UnifiedSongwriterProtocol(c,automaticStoryMod
   'SIX-PASS SONGWRITING AND EDITORIAL METHOD: emotional core and Music-DNA fit; natural language and restraint; SHOW, DO NOT EXPLAIN; remove repetition and forced rhyme; check rhythm, stress and singability; verify section-to-section development.',
   'FINAL INTERNAL EDIT: Read the complete song aloud as one work. Repair unclear syntax, false collocations, continuity gaps, abandoned signature details, repeated ideas, generic hooks and unearned endings. Remove any beautiful-sounding line that contributes nothing to the story, character, emotion, image or musical movement. Preserve strong lines and all user-supplied anchors. Do not print this review or a score.',
   'OUTPUT CONTRACT: keep the existing two-part product contract and exact app format: TITLE: on the first line, then complete original lyrics with English square-bracket Suno section/performance tags. Return no prose, analysis, checklist, alternate draft or third output.'
- ].join('\\n');
+ ].join('\n');
 }'''
 for path in targets:
     if not path.is_file():
@@ -51,7 +51,7 @@ for path in targets:
  return [
   buildStage258NarrativeArchitecture(c,automaticStoryMode),
   buildStage263UnifiedSongwriterProtocol(c,automaticStoryMode)
- ].join('\\n\\n');
+ ].join('\n\n');
 }
 
 '''
