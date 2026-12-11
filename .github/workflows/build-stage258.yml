@@ -167,6 +167,7 @@ jobs:
             : 'The user’s explicit story brief, facts, relationships, requested events, point of view and exclusions are authoritative. Do not replace them with a different or more dramatic premise.';
            return [
             'STAGE259 — HUMAN-CENTRED, LISTENER-RESONANT SONGWRITING STANDARD',
+            'STORY SUBJECT AUTHORITY: '+authority,
             'Write for a broad popular-music audience. The emotional centre is a recognisable human feeling, relationship, memory, choice, joy, loss, inner state, everyday experience or shared social reality.',
             'Use a wide and open subject range: love and relationships, family, friendship, belonging, separation, reconciliation, growing up, regret, courage, self-respect, hope, disappointment, ordinary happiness, difficult choices and social realities experienced by real people. Do not let non-love themes collapse into a narrow set of occupations or technical subjects.',
             'Do not default to a profession, workplace, industry, hobby, institution, technical process, unusual object or location as the song subject. An occupation or object may appear as an incidental supporting detail only when it reveals a human feeling, relationship, memory or change. Never turn it into a job description, procedural explanation or specialist vocabulary lesson.',
@@ -355,7 +356,7 @@ jobs:
           OUT="$RUNNER_TEMP/melodydna-stage259-apk"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_4_STAGE259_DEBUG.apk"
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_3_STAGE258_DEBUG.apk > SHA256SUMS.txt)
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_4_STAGE259_DEBUG.apk > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
             echo "Version: $VERSION_NAME"
@@ -374,8 +375,8 @@ jobs:
         with:
           name: MELODYDNA-8.5.4-STAGE259-HUMAN-CENTRED-ANDROID-DEBUG
           path: |
-            ${{ runner.temp }}/melodydna-stage259-apk/MELODYDNA_8_5_3_STAGE258_DEBUG.apk
-            ${{ runner.temp }}/melodydna-stage258-apk/SHA256SUMS.txt
+            ${{ runner.temp }}/melodydna-stage259-apk/MELODYDNA_8_5_4_STAGE259_DEBUG.apk
+            ${{ runner.temp }}/melodydna-stage259-apk/SHA256SUMS.txt
             ${{ runner.temp }}/melodydna-stage258-apk/BUILD_INFO.txt
           if-no-files-found: error
           retention-days: 30
