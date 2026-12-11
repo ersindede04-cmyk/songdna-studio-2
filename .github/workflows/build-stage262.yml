@@ -1,4 +1,5 @@
 name: MelodiDNA 8.5.6 Stage262 Quality Governance Android APK
+# Stage262 keeps the verified Stage261 packaging path and adds only a songwriting prompt layer.
 
 on:
   workflow_dispatch:
