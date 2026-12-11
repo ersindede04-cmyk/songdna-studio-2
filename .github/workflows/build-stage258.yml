@@ -377,6 +377,6 @@ jobs:
           path: |
             ${{ runner.temp }}/melodydna-stage259-apk/MELODYDNA_8_5_4_STAGE259_DEBUG.apk
             ${{ runner.temp }}/melodydna-stage259-apk/SHA256SUMS.txt
-            ${{ runner.temp }}/melodydna-stage258-apk/BUILD_INFO.txt
+            ${{ runner.temp }}/melodydna-stage259-apk/BUILD_INFO.txt
           if-no-files-found: error
           retention-days: 30
