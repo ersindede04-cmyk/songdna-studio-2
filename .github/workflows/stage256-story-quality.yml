@@ -1,0 +1,84 @@
+name: MelodiDNA Stage256 Story Engine Discovery
+
+on:
+  push:
+    branches:
+      - stage256-development
+    paths:
+      - ".github/workflows/stage256-story-quality.yml"
+      - "scripts/stage256-source-discovery.py"
+      - "MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-stage254-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Stage256 development branch
+        uses: actions/checkout@v4
+        with:
+          ref: stage256-development
+
+      - name: Verify and safely extract Stage254 baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="MELODYDNA_8_1_1_STAGE254_ADVISORY_RUNTIME_SOURCE.zip"
+          EXPECTED="496b303547c617f32b284cc93a3f25328cb4e91384f10b3662a419be240c6954"
+          test -s "$ZIP"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          echo "Expected: $EXPECTED"
+          echo "Actual:   $ACTUAL"
+          test "${ACTUAL,,}" = "${EXPECTED,,}"
+          unzip -t "$ZIP"
+          mkdir -p "$RUNNER_TEMP/stage256-source"
+          python - "$ZIP" "$RUNNER_TEMP/stage256-source" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, dest = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC error: {bad}")
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  mode = item.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit(f"Unsafe ZIP member: {item.filename}")
+              z.extractall(dest)
+          PY
+          PROJECT="$(find "$RUNNER_TEMP/stage256-source" -type f -name app.js -printf '%h\n' | head -1)"
+          test -n "$PROJECT"
+          echo "PROJECT_ROOT=$PROJECT" >> "$GITHUB_ENV"
+          echo "Extracted project: $PROJECT"
+
+      - name: Discover real story and lyric generation implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/stage256-source-discovery.py "$PROJECT_ROOT" "$RUNNER_TEMP/STAGE256_SOURCE_MAP.md"
+          cat "$RUNNER_TEMP/STAGE256_SOURCE_MAP.md"
+
+      - name: Verify baseline syntax and existing Stage254 tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_ROOT"
+          node --check app.js
+          if [ -f backend/server.js ]; then node --check backend/server.js; fi
+          if [ -f tests/test-stage254-story-quality-contract.js ]; then
+            node --test tests/test-stage254-story-quality-contract.js
+          fi
+          if [ -f tests/test-stage254-runtime-integration.js ]; then
+            node --test tests/test-stage254-runtime-integration.js
+          fi
+
+      - name: Upload source map for Stage256 implementation
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-STAGE256-SOURCE-MAP
+          path: ${{ runner.temp }}/STAGE256_SOURCE_MAP.md
+          if-no-files-found: error
+          retention-days: 7
