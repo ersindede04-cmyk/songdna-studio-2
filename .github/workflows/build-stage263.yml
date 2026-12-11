@@ -203,6 +203,7 @@ jobs:
           set -euo pipefail
           cd "$PROJECT_DIR"
           mkdir -p tests
+          sed -i "s/Stage252/Stage252/" tests/test-stage233-story-request-and-output-contract.js
           cat > tests/test-stage258-story-fidelity-json-control-chars.js <<'JS'
           'use strict';
           const assert=require('node:assert/strict');
