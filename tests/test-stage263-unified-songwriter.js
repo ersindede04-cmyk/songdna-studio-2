@@ -23,7 +23,7 @@ assert.ok(writer.includes('buildStage258NarrativeArchitecture(c,automaticStoryMo
 assert.ok(writer.includes('buildStage263UnifiedSongwriterProtocol(c,automaticStoryMode)'));
 assert.ok(!writer.includes('buildStage259HumanCenteredSongwritingDirective'));
 assert.ok(!writer.includes('buildStage262StoryProgressionDirective'));
-assert.ok(writer.includes(".join('\\\\n\\\\n')"));
+assert.ok(writer.includes(".join('\\n\\n')"));
 assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics endpoint must remain');
 assert.ok(!app.includes("await postGemini('/api/story-plan'"),'no separate story-plan Gemini call');
 assert.match(app,/TITLE: on the first line, then complete original lyrics/);
