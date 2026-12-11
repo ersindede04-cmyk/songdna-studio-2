@@ -102,4 +102,22 @@ assert.deepEqual(generated.slice(32).map((x,i)=>x.isLove?i+1:null).filter(Boolea
 assert.equal(engine.readCycleCount(),64,'successful-only 32-slot cycle remains intact');
 console.log('PASS Stage256: nature/weather/food vocabulary remains valid; only narrow stock scene is flagged; 16-category/love rotation remains intact');
 """, encoding="utf-8")
+# Supersede the old Stage237 test's over-broad nature/scene blacklist assertions.
+legacy_test = root / "tests/test-stage237-story-architecture.js"
+if legacy_test.is_file():
+    legacy = legacy_test.read_text(encoding="utf-8")
+    legacy = legacy.replace(
+        r"/(inşaat|şantiye|arsa|arazi|proje|gri\\s+bulut|köprü|beton|mimari|imar planı)/iu",
+        r"/pazar\\s+tezgâhı/iu"
+    )
+    legacy = legacy.replace(
+        "assert.equal(engine.hasBlockedDefaultMotif('Gri bulutlar altında köprüde bekliyorum'),true);",
+        "assert.equal(engine.hasBlockedDefaultMotif('Yine pazar tezgâhında başlayan sıradan bir sahne.'),true);assert.equal(engine.hasBlockedDefaultMotif('Yağmur ormanın üzerine usulca indi.'),false);"
+    )
+    legacy = legacy.replace(
+        "assert.match(guidance,/AUTOMATIC STORY DEFAULT EXCLUSIONS/);assert.match(guidance,/do not evade/i);",
+        "assert.match(guidance,/AUTOMATIC STORY QUALITY CHECK/);assert.match(guidance,/HUMAN-RELEVANCE RULE/);assert.match(guidance,/nature imagery are welcome/i);"
+    )
+    legacy_test.write_text(legacy, encoding="utf-8")
+
 print(f"Patched {engine_changed} story engine mirrors; updated {app_changed} app.js mirrors; wrote {test_path}")
