@@ -1,0 +1,167 @@
+# MelodiDNA 8.5 — Güncel Ana Kalite Standardı
+**Sürüm:** 2026-12-11  
+**Uygulama hattı:** Stage256 geliştirme  
+**Kaynak önceliği:** Bu belge, MelodiDNA'nın hikâye ve şarkı sözü kalitesi için tek güncel ana standarttır. Eski kalite notları bu belgeyle çelişirse bu belge geçerlidir.  
+**Öncelik:** Hikâye doğruluğu, doğallık, özgünlük ve sanatsal şarkı sözü kalitesi. Arayüz ve çeviriler ikincil önceliktedir.
+
+---
+
+## 1. Ürünün temel hedefi
+
+MelodiDNA, yalnızca kafiyeli satırlar sıralayan bir araç değil; kullanıcının fikrini, seçtiği müzik DNA'sını ve istediği dili koruyarak inandırıcı bir insan hikâyesini şarkı sözüne dönüştüren yaratıcı bir üretim sistemidir.
+
+Başarı ölçütü süslü kelime sayısı veya yoğun kafiye değildir. Dinleyici, sözlerin arkasında yaşanmış ya da yaşanabilir bir durum, tutarlı insanlar, anlamlı seçimler ve kendine özgü bir anlatıcı sesi hissetmelidir.
+
+**Kalite öncelik sırası:**
+1. Kullanıcının niyetine ve verdiği bilgilere sadakat.
+2. İnsan doğallığı ve hikâye tutarlılığı.
+3. Özgün olay örgüsü, bakış açısı ve anlatıcı sesi.
+4. Nitelikli, zarif, yerinde ve akılda kalıcı dil.
+5. Duygusal inandırıcılık ve alt metin.
+6. Şarkı olarak söylenebilirlik ve seçilen Music DNA ile uyum.
+
+Bir alt sıradaki hedef, üst sıradaki hedefi bozarak iyileştirilemez.
+
+## 2. İnsan hikâyesi ve tutarlılık
+
+Her üretimden önce içsel bir hikâye özeti oluşturulmalıdır. Bu özet en azından şunları belirlemelidir:
+- Kullanıcının asıl konusu, amacı ve özellikle korunmasını istediği ayrıntılar.
+- Anlatıcı ve bakış açısı; kişiler arasındaki ilişki.
+- Olayın nerede ve hangi koşullarda geçtiği (yalnızca gerekiyorsa).
+- Ana olay, karakterin bunu yapma nedeni ve olayın sonucu.
+- Duygusal başlangıç, değişim ve ulaşılan son durum.
+- Kullanıcının açıkça istemediği konu, motif veya anlatım biçimleri.
+
+Şarkı sözleri bu hikâye omurgasını korumalıdır. Her kıta yeni bir nesne veya manzara eklemek yerine hikâyeyi ilerletmeli, karakteri açmalı ya da duyguyu derinleştirmelidir.
+
+- Zaman, mekân, anlatıcı, kişi zamirleri, ilişkiler ve karakterlerin bildikleri kendi içinde tutarlı kalmalıdır.
+- Eylemler anlaşılabilir bir nedene dayanmalı; sonuçlar önceki olaylardan doğmalıdır.
+- Karakterler yalnızca kafiye veya olay örgüsünü ilerletmek için anlamsız davranmamalıdır.
+- Nakarat ana hikâyeden kopmamalı; onu yoğunlaştırmalı, başka açıdan göstermeli veya duygusal özünü taşımalıdır.
+- Her hikâye mutlu sonla, kesin çözümle veya dramatik sürprizle bitmek zorunda değildir.
+- Kullanıcının verdiği gerçekler, isimler, ilişkiler ve olaylar modelin daha şiirsel görünme isteği uğruna değiştirilemez.
+
+## 3. Doğal ve insan eli değmiş anlatım
+
+- İstenen dilde doğal söz dizimi, doğru deyim, yerinde kelime birlikteliği ve uygun konuşma/yazı kaydı kullanılmalıdır.
+- Bir insanın o durumda gerçekten söyleyebileceği, düşünebileceği veya yapabileceği ifadeler tercih edilmelidir.
+- Duygu, tekrar tekrar adlandırılmak yerine davranış, seçim, ayrıntı, suskunluk ve sonuçlarla hissettirilmelidir.
+- Yapay devrik cümle, sırf kafiye için seçilmiş kelime, sahte atasözü, çeviri kokan ifade ve anlamsız soyut dolgu reddedilmelidir.
+- Rastgele eşya, meslek, yer veya gündelik ayrıntı listeleriyle hikâye varmış izlenimi oluşturulamaz.
+- Her satırın anlatı, karakter, duygu, imge veya müzikal işlevi olmalıdır. İşlevsiz satır çıkarılmalı ya da yeniden kurulmalıdır.
+- Sırf özgün görünmek için ölüm, ihanet, sır, gizem, tesadüf, yeni karakter veya ani olay eklenemez.
+
+## 4. Elit ve sanatsal kelime işçiligi
+
+Hedef; gösterişli görünmeye çalışan değil, kelime seçimiyle kendiliğinden güçlü duran bir anlatımdır.
+
+- Genel ve kolaycı ifadeler yerine bağlama tam oturan, anlamı keskinleştiren kelimeler seçilmelidir.
+- Bir güçlü ve somut ayrıntı, art arda sıralanmış sıfatlardan değerlidir.
+- İmgeler aynı duygu ve hikâye dünyasına hizmet etmeli; birbirinden kopuk şiirsel görüntüler yığılmamalıdır.
+- Mecaz, sembol ve benzetme anlaşılır bir duygusal veya anlatısal karşılık taşımalıdır.
+- Klişe aşk cümleleri, hazır sosyal medya sözleri, otomatik AI kalıpları ve alışılmış dramatik sloganlar kullanılmamalıdır.
+- Dil ne pazar tezgâhı gibi nesne/kelime sıralamalı ne de anlaşılmaz, yapay ve gereksiz ağır olmalıdır.
+- “Elit” dil; doğal konuşma akışını, karakterin sosyal dünyasını ve şarkının duygusunu bozmadan zarafet üretmelidir.
+- Aynı kelime, imge, fiil ve cümle yapısı yakın satırlarda gereksiz yere tekrarlanmamalıdır.
+
+## 5. Özgünlük ve tekrar önleme
+
+Özgünlük yalnızca kelime veya mekân değiştirmek değildir. Yeni hikâyenin temel durumu, olay sırası, ilişki biçimi, bakış açısı, çatışma kaynağı, duygusal hareketi ve bitiş biçimi de farklılaşmalıdır.
+
+Son başarılı üretimlerden kompakt bir anlatı izi tutulabilir:
+- ana insan durumu ve olay;
+- karakter/ilişki örüntüsü;
+- bakış açısı ve anlatıcı;
+- baskı veya çatışma kaynağı;
+- olayların nedensel sırası;
+- anlatı biçimi ve duygusal hareket;
+- belirgin sahne ailesi ve bitiş biçimi.
+
+Bu hafıza **yumuşak tekrar önleme sinyalidir**; kullanıcının güncel isteğini asla geçersiz kılamaz. Yalnızca isimleri, eşyaları veya mekânı değiştirip aynı olay örgüsünü yeniden sunmak özgünlük sayılmaz.
+
+Otomatik varsayılan sahneye dönüşmemesi gereken tekrar örnekleri: sahil/deniz, yağmur, gri gökyüzü, eski ev, köy sokağı, köprü, taş köprü, inşaat/proje/arazi, arşiv/harita/belge, yalnız kafe, cevapsız telefon ve benzeri hazır dekorlar. Kullanıcı açıkça isterse kullanılabilir; kendiliğinden sürekli seçilemez.
+
+Tema çeşitliliği için 16 temalı konu havuzu ve aşk temasını canlı tutan dönüşümlü düzen korunur: aşk dışı bir tema üretiminden sonra sıradaki uygun üretimde aşk teması tercih edilir. Bu düzen katı bir kural değildir; kullanıcının açık konusu, özel isteği veya seçtiği tema her zaman önceliklidir. Aynı aşk kalıbı farklı kelimelerle tekrar edilmemelidir.
+
+## 6. Şarkı sözü zanaatı ve söylenebilirlik
+
+- Sözler şiir olarak okunmanın yanında seçilen ritim ve vokal içinde doğal biçimde söylenebilmelidir.
+- Hece yoğunluğu, vurgu, kelime uzunluğu, nefes aralığı, ünlü/ünsüz akışı ve cümle melodisi birlikte değerlendirilmelidir.
+- Kafiye yardımcı araçtır; anlamı, doğal sözdizimini veya hikâyeyi yönetemez.
+- Her satırın ritmik yapısı aynı olmak zorunda değildir; kontrollü çeşitlilik ve müzikal akış gözetilmelidir.
+- Nakarat güçlü, hatırlanabilir ve şarkının ana fikrine bağlı olmalıdır; yalnızca tekrar edilen genel bir slogan olmamalıdır.
+- Kıta, ön nakarat ve nakarat işlevleri birbirinden ayrılmalı; bölüm etiketleri hikâyenin yerine geçmemelidir.
+- Müzikal uyum gerekçesiyle karakter, olay, zaman veya kullanıcı niyeti değiştirilemez.
+
+## 7. Çok dilli üretim
+
+Şarkı doğrudan istenen dilde yazılmalıdır; önce Türkçe/İngilizce düşünüp sonra çevrilmiş gibi üretilmemelidir. Her dil için doğal söz dizimi, deyimler, kültürel bağlam, vurgu, hece ritmi, kafiye alışkanlığı ve vokal akışı o dile özgü değerlendirilmelidir. Türkçe hece/kafiye şablonu diğer dillere dayatılamaz. Kullanıcı lehçe veya ağız belirtirse saygıyla uygulanmalı; yapay karikatüre dönüştürülmemelidir.
+
+## 8. Music DNA ile ilişki
+
+- Kullanıcının seçtiği ana Music DNA birincil ve bağlayıcıdır.
+- İkincil tarzlar ve prodüksiyon teknikleri yalnızca katman olabilir; ana DNA'yı başka türe çeviremez.
+- Geleneksel müzik dünyası modern pop/trap klişelerine; modern DNA da gerekçesiz folklorik dile zorlanamaz.
+- Diction, hece yoğunluğu, vurgu, cümle uzunluğu ve enerji seçilen groove/vokal sunumuna uymalıdır.
+- Music Fit puanı gerçekçi ve bağımsız olmalıdır; diğer kalite alanlarındaki yüksek puan onu yükseltmemelidir.
+
+## 9. Bağımsız kalite denetimi
+
+Aşağıdaki alanlar birbirinden bağımsız puanlanmalıdır:
+1. Kullanıcı niyetine ve hikâye gerçeklerine sadakat.
+2. Dil doğallığı ve ana dil akıcılığı.
+3. Olay örgüsü, nedensellik ve iç tutarlılık.
+4. Özgünlük ve yapısal çeşitlilik.
+5. Karakter inandırıcılığı ve duygusal derinlik.
+6. Sanatsal kelime seçimi, imge disiplini ve klişe kontrolü.
+7. Söylenebilirlik ve Music DNA uyumu.
+
+Her olumsuz değerlendirme mümkünse somut satır, ifade veya olay kanıtına bağlanmalıdır. Tek bir genel puan, alan puanlarının yerine geçemez; yüksek bir alan diğerini yapay biçimde yükseltemez. Otomatik metrikler tek başına sanatsal kalite kararı veremez. LLM denetimi insan değerlendirmesinin yerine geçen kesin hakem olarak sunulamaz.
+
+**Denetim tavsiye niteliğindedir.** Düşük puan üretimi durduramaz, başarılı sözleri silemez veya otomatik tam şarkı yeniden yazımını başlatamaz.
+
+## 10. Düzenleme güvenliği
+
+- Varsayılan akış: üret → denetle → kullanıcıya bulguyu göster.
+- Otomatik tam şarkı yeniden yazımı yapılmaz.
+- Kullanıcı seçerse yalnızca seçilen satır/bölüm ve dilbilgisi için gereken en küçük bağlam düzenlenir.
+- Düzenleme, seçilmeyen bölümlerin tamamını, hikâyeyi, karakterleri, olayları, anlatıcıyı ve dili korur.
+- Somut bir kusur yoksa metne dokunulmaz.
+- Önce doğal kelime/ifade düzeltmesi; daha kapsamlı yeniden kurma yalnızca kullanıcının seçtiği bölümde ve gerektiğinde yapılır.
+
+## 11. Zorunlu test ve kabul ölçütleri
+
+Her kalite değişikliği şu senaryolarla sınanmalıdır:
+- Aynı geniş tema için tekrarlı üretimde yapısal olarak farklı hikâyeler.
+- Kullanıcı tarafından verilen kişi, olay, ilişki, bakış açısı ve yasakların korunması.
+- Karakter motivasyonu, zaman çizgisi, bilgi tutarlılığı ve neden-sonuç denetimi.
+- Nakaratın ana hikâyeyle bağlantısı.
+- Zoraki kafiye, yapay devriklik, eşya listesi ve klişe sahne tespiti.
+- Zarif kelime seçiminin doğallığı bozmaması.
+- En az bir geleneksel ve bir modern Music DNA senaryosu.
+- Türkçe dışındaki dillerde doğrudan ve doğal üretim.
+- Düşük kalite puanında dahi başarılı üretimin engellenmemesi.
+- Denetimin metni değiştirmemesi; hedefli düzenlemenin yalnızca seçilen bölümü değiştirmesi.
+- Styles ve Lyrics çıktılarının mevcut sözleşmesinin korunması.
+- Android paket kimliği, uygulama kimliği, çalışan API ve Render üretim akışının korunması.
+
+Testler yalnızca tek örnekle değil, farklı istemlerle tekrarlı çalıştırılmalı; mümkün olduğunda çiftli insan tercihi ve uzman değerlendirmesiyle kalibre edilmelidir. Başarısız test, kod veya sözleşme düzeyinde açıkça raporlanmalıdır.
+
+## 12. Sürüm ve kapsam yönetimi
+
+- Stage256 aktif geliştirme hattıdır; Stage254 çalışan kaynak tabanıdır.
+- Stage198 yalnızca gerektiğinde geriye dönük uyumluluk referansıdır; ana geliştirme bağımlılığı değildir.
+- Render servisleri, API anahtarları, Android paket kimliği ve çalışan üretim akışı doğrulanmadan değiştirilmez.
+- Hikâye ve söz kalitesi birinci önceliktir. UI yenileme ve 14 arayüz dilinin tamamlanması sonraki aşamadır.
+- Yeni özellik eklemek, mevcut çalışan üretimi bozma pahasına yapılamaz.
+- Bir geliştirme “tamamlandı” sayılmadan önce kaynak entegrasyonu, ilgili testler ve mümkünse Android derleme doğrulanmalıdır. Yalnızca dokümantasyon veya test planı, motor geliştirmesi olarak raporlanamaz.
+
+## 13. Araştırma dayanağı ve yöntem
+
+Güncel araştırmalar, uzun anlatıda olay/karakter tutarlılığı, kullanıcı niyetine sadakat, yapısal özgünlük ve değerlendirme protokolünün şeffaflığının ayrı ayrı ele alınması gerektiğini gösteriyor. Bu nedenle MelodiDNA; ayrıntılı hikâye omurgası, nedensel kontrol, kanıta dayalı bağımsız puanlama ve tekrarlı test yaklaşımını benimser.
+
+- EACL 2026, *Text-to-Text Automatic Story Generation: A Survey*: https://aclanthology.org/2026.eacl-srw.39/
+- ACL 2026 Findings, *Lost in Stories: Consistency Bugs in Long Story Generation by LLMs*: https://aclanthology.org/2026.findings-acl.410/
+- ACL 2023, *DOC: Improving Long Story Coherence With Detailed Outline Control*: https://nlp.cs.berkeley.edu/pubs/Yang-Klein-Peng-Tian_2023_DOC_paper.pdf
+
+Bu kaynaklar doğrudan ürün kodu veya hazır kalite garantisi değildir; tasarım ve test yaklaşımını bilgilendiren araştırmalardır.
