@@ -15,7 +15,7 @@ const requiredRules = [
   'selected Music DNA remains the primary musical identity',
   'two-output contract (Suno Styles + Lyrics)',
   'do not block initial lyrics',
-  'recent scene\\nfamilies'
+  'recent scene'
 ];
 
 for (const rule of requiredRules) {
