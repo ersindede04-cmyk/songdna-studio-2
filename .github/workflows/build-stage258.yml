@@ -378,5 +378,7 @@ jobs:
             ${{ runner.temp }}/melodydna-stage259-apk/MELODYDNA_8_5_4_STAGE259_DEBUG.apk
             ${{ runner.temp }}/melodydna-stage259-apk/SHA256SUMS.txt
             ${{ runner.temp }}/melodydna-stage259-apk/BUILD_INFO.txt
+            ${{ runner.temp }}/melodydna-stage259-apk/MELODYDNA_8_5_4_STAGE259_HUMAN_CENTRED_SOURCE.zip
+            ${{ runner.temp }}/melodydna-stage259-apk/SOURCE_SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
