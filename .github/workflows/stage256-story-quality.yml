@@ -62,7 +62,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python scripts/stage256-source-discovery.py "$PROJECT_ROOT" "$RUNNER_TEMP/STAGE256_SOURCE_MAP.md"
+          python scripts/stage256-source-discovery.py "$PROJECT_ROOT" "$RUNNER_TEMP/STAGE256_SOURCE_MAP.md" "$RUNNER_TEMP/STAGE256_SOURCE_EXTRACT"
           cat "$RUNNER_TEMP/STAGE256_SOURCE_MAP.md"
 
       - name: Verify baseline syntax and existing Stage254 tests
@@ -83,6 +83,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-STAGE256-SOURCE-MAP
-          path: ${{ runner.temp }}/STAGE256_SOURCE_MAP.md
+          path: |
+            ${{ runner.temp }}/STAGE256_SOURCE_MAP.md
+            ${{ runner.temp }}/STAGE256_SOURCE_EXTRACT/
           if-no-files-found: error
           retention-days: 7
