@@ -1,0 +1,505 @@
+name: MelodiDNA 8.5.6 Stage262 Quality Governance Android APK
+
+on:
+  workflow_dispatch:
+  # A workflow-file commit on this branch starts the Stage262 quality-governance APK build.
+  push:
+    branches:
+      - stage262-quality-governance
+    paths:
+      - ".github/workflows/build-stage262.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: melodydna-stage262-apk
+  cancel-in-progress: false
+
+jobs:
+  build-stage262:
+    name: Build and verify MelodiDNA 8.5.6 Stage262 APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SOURCE_RUN_ID: "48800530454"
+      SOURCE_ARTIFACT: "MELODYDNA-8.5-STAGE258-CAUSAL-STORY-SOURCE"
+      VERSION_NAME: "8.5.6"
+      VERSION_CODE: "105"
+      STAGE_NUMBER: "262"
+    steps:
+      - name: Checkout Stage262 build workflow
+        uses: actions/checkout@v4
+        with:
+          ref: stage262-quality-governance
+          fetch-depth: 1
+
+      - name: Download verified Stage258 source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.SOURCE_ARTIFACT }}
+          repository: ${{ github.repository }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/stage262-source-artifact
+
+      - name: Validate and extract source ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARTIFACT_DIR="${{ runner.temp }}/stage262-source-artifact"
+          ZIP="$(find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.zip' -print -quit)"
+          CHECKSUM="$(find "$ARTIFACT_DIR" -maxdepth 1 -type f -name '*.sha256' -print -quit)"
+          test -n "$ZIP"
+          test -n "$CHECKSUM"
+          test -s "$ZIP"
+          EXPECTED="$(awk '{print $1}' "$CHECKSUM")"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          test "${ACTUAL,,}" = "${EXPECTED,,}"
+          unzip -t "$ZIP"
+          PROJECT="$RUNNER_TEMP/melodydna-stage262"
+          mkdir -p "$PROJECT"
+          python - "$ZIP" "$PROJECT" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, destination = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              for info in z.infolist():
+                  p = pathlib.PurePosixPath(info.filename)
+                  mode = info.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit(f"Unsafe ZIP entry: {info.filename}")
+              z.extractall(destination)
+          PY
+          ANDROID_DIR="$(find "$PROJECT" -type d -name android-wrapper -print -quit)"
+          test -n "$ANDROID_DIR"
+          test -d "$ANDROID_DIR/app"
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+          echo "ANDROID_DIR=$ANDROID_DIR" >> "$GITHUB_ENV"
+          echo "SOURCE_ZIP=$ZIP" >> "$GITHUB_ENV"
+
+      - name: Apply Stage258 story-fidelity JSON control-character hotfix
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" <<'PY'
+          from pathlib import Path
+          import hashlib, sys
+          root = Path(sys.argv[1])
+          targets = [
+              root / "lyrics-coherence-engine.js",
+              root / "www/lyrics-coherence-engine.js",
+              root / "android-wrapper/app/src/main/assets/lyrics-coherence-engine.js",
+              root / "android-wrapper/app/src/main/assets/www/lyrics-coherence-engine.js",
+          ]
+          helper = r''' function escapeJsonStringControlCharacters(source){
+            const input=String(source??'');let output='',inString=false,escaped=false;
+            for(let i=0;i<input.length;i++){
+             const ch=input[i],code=input.charCodeAt(i);
+             if(inString){
+              if(escaped){output+=ch;escaped=false;continue;}
+              if(ch==='\\'){output+=ch;escaped=true;continue;}
+              if(ch==='"'){output+=ch;inString=false;continue;}
+              if(code<0x20){
+               if(ch==='\n')output+='\\n';
+               else if(ch==='\r')output+='\\r';
+               else if(ch==='\t')output+='\\t';
+               else output+='\\u'+code.toString(16).padStart(4,'0');
+               continue;
+              }
+              output+=ch;continue;
+             }
+             if(ch==='"')inString=true;
+             output+=ch;
+            }
+            return output;
+           }
+           function parseJsonWithControlCharacterRecovery(source){
+            const input=String(source??'');
+            try{return JSON.parse(input);}catch(firstError){
+             const repaired=escapeJsonStringControlCharacters(input);
+             if(repaired===input)throw firstError;
+             try{return JSON.parse(repaired);}catch(_){throw firstError;}
+            }
+           }
+          '''
+          old = " function parseStoryFidelityResponse(raw,lyrics,context){"
+          old_parse = "  const data=JSON.parse(text.slice(a,b+1));"
+          new_parse = "  const data=parseJsonWithControlCharacterRecovery(text.slice(a,b+1));"
+          for path in targets:
+              if not path.is_file():
+                  raise SystemExit(f"Missing runtime mirror: {path}")
+              text = path.read_text(encoding="utf-8")
+              if "function parseJsonWithControlCharacterRecovery(source)" not in text:
+                  if old not in text or old_parse not in text:
+                      raise SystemExit(f"Unexpected story-fidelity parser layout: {path}")
+                  text = text.replace(old, helper + old, 1)
+                  text = text.replace(old_parse, new_parse, 1)
+                  path.write_text(text, encoding="utf-8")
+          digests = {hashlib.sha256(path.read_bytes()).hexdigest() for path in targets}
+          if len(digests) != 1:
+              raise SystemExit("Story-fidelity runtime mirrors are not byte-identical.")
+          print("PASS: four story-fidelity runtime copies patched and synchronized.")
+          PY
+
+
+      - name: Apply Stage259 human-centred songwriting layer to all runtime mirrors
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" <<'PY'
+          from pathlib import Path
+          import hashlib, sys
+          root = Path(sys.argv[1])
+          targets = [
+              root / "app.js",
+              root / "www/app.js",
+              root / "android-wrapper/app/src/main/assets/app.js",
+              root / "android-wrapper/app/src/main/assets/www/app.js",
+              root / "android-wrapper/app/src/main/assets-runtime/www/app.js",
+          ]
+          helper = r'''function buildStage259HumanCenteredSongwritingDirective(c,automaticStoryMode){
+           const language=String(c.language||'the selected language');
+           const authority=automaticStoryMode
+            ? 'Automatic topic categories are broad creative territories, never prewritten plots. Choose the human experience that naturally belongs to the category; do not force an occupation, hobby, object, location or technical subject.'
+            : 'The user’s explicit story brief, facts, relationships, requested events, point of view and exclusions are authoritative. Do not replace them with a different or more dramatic premise.';
+           return [
+            'STAGE259 — HUMAN-CENTRED, LISTENER-RESONANT SONGWRITING STANDARD',
+            'STORY SUBJECT AUTHORITY: '+authority,
+            'Write for a broad popular-music audience. The emotional centre is a recognisable human feeling, relationship, memory, choice, joy, loss, inner state, everyday experience or shared social reality.',
+            'Use a wide and open subject range: love and relationships, family, friendship, belonging, separation, reconciliation, growing up, regret, courage, self-respect, hope, disappointment, ordinary happiness, difficult choices and social realities experienced by real people. Do not let non-love themes collapse into a narrow set of occupations or technical subjects.',
+            'Do not default to a profession, workplace, industry, hobby, institution, technical process, unusual object or location as the song subject. An occupation or object may appear as an incidental supporting detail only when it reveals a human feeling, relationship, memory or change. Never turn it into a job description, procedural explanation or specialist vocabulary lesson.',
+            'Find the emotional truth before choosing props. A small lived moment, a familiar habit, a brief exchange, a gesture, an unanswered question, an apology not yet spoken or an ordinary action can carry a complete song when its emotional meaning is clear. Every detail must earn its place; do not use decorative scenery or random object lists as realism.',
+            'Do not force every song into a dramatic plot, major conflict, twist, confrontation or neat resolution. Choose the form that serves the material: scene-led storytelling, confession, direct address, memory, dialogue, portrait, vignette, parallel perspectives, a sequence of small moments or a fuller causal narrative. Vary forms naturally.',
+            'Verse 1 establishes the voice, moment, relationship or emotional question. Verse 2 must add a new fact, reaction, consequence, memory, perspective or deeper layer; it must not merely restate Verse 1 with different images. Use a bridge only when it adds a real admission, decision or changed perspective.',
+            'The chorus expresses the one emotional truth the listener should carry away. Its hook must belong to this particular song: specific, memorable, adult, plainspoken and naturally singable. Reject interchangeable slogans, advertising-like hooks, nursery-rhyme patterns, childish phrasing and mechanical repetition.',
+            'For social themes, show a human consequence, relationship or lived experience. Do not turn the lyric into a lecture, campaign slogan or generic moral summary. Preserve empathy and the dignity and complexity of the people involved.',
+            'Write natively and idiomatically in '+language+'. Use believable words for the narrator, natural syntax, precise verbs and singable stress. Never distort grammar, word order, meaning, pronunciation or emotional truth for rhyme. Avoid translated syntax, forced inversions, fake proverbs, filler, stock metaphors, technical jargon and generic AI-sounding phrases.',
+            'Keep the selected primary Music DNA as the musical identity. Genre shapes phrasing, energy and vocal delivery; it must not force a stereotyped subject or override the human meaning. Secondary techniques remain layers only.',
+            'Avoid repeating recent scene families, character dynamics, emotional resolutions, titles and signature props. Do not automatically fall back on beaches, seas, rain, grey skies, stone bridges, construction, projects, old houses, villages, maps, roots, soil, shadows, traces or time unless explicitly requested and genuinely relevant.',
+            'Preserve every explicit user-provided fact, requested phrase, relationship, event, point of view, theme and exclusion. Originality is not permission to overwrite the user’s premise.',
+            'Choose the title after the story and chorus have a clear identity. It must arise from the distinctive emotional centre or a meaningful phrase, not a random food, object, shop, time or location. Avoid childish, novelty-single and nursery-rhyme impressions.',
+            'Before returning, silently ask: could a real person say and sing this naturally; does every detail serve the emotional centre; does Verse 2 move the song forward; is the chorus unique to this story; does the language sound natural aloud? Repair weak lines without blocking initial generation because of a subjective score.',
+            'Preserve the existing single-call lyric-generation architecture, exact output format and two-part product contract: Suno Styles and Lyrics only. Do not add a third output, an extra story-planning Gemini call or a quality-score generation gate.'
+           ].join('\n');
+          }
+          '''
+          marker = "function buildStage257CreativeWriterDirective(c,automaticStoryMode){"
+          insertion = "  buildStage259HumanCenteredSongwritingDirective(c,automaticStoryMode),\n"
+          for path in targets:
+              if not path.is_file():
+                  raise SystemExit(f"Missing runtime mirror: {path}")
+              text = path.read_text(encoding="utf-8")
+              if "function buildStage259HumanCenteredSongwritingDirective(c,automaticStoryMode)" not in text:
+                  if text.count(marker) != 1:
+                      raise SystemExit(f"Unexpected Stage257 writer location: {path}")
+                  text = text.replace(marker, helper + marker, 1)
+                  anchor = "  buildStage258NarrativeArchitecture(c,automaticStoryMode),\n"
+                  if text.count(anchor) != 1:
+                      raise SystemExit(f"Unexpected Stage258 directive wiring: {path}")
+                  text = text.replace(anchor, anchor + insertion, 1)
+                  path.write_text(text, encoding="utf-8")
+          digests = {hashlib.sha256(path.read_bytes()).hexdigest() for path in targets}
+          if len(digests) != 1:
+              raise SystemExit("Stage259 app.js runtime mirrors are not byte-identical.")
+          print("PASS: Stage259 human-centred directive integrated into all five runtime mirrors.")
+          PY
+
+
+      - name: Apply Stage262 story progression and lyrical originality layer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" <<'PY'
+          from pathlib import Path
+          import hashlib, sys
+          root=Path(sys.argv[1])
+          targets=[
+            root/"app.js",
+            root/"www/app.js",
+            root/"android-wrapper/app/src/main/assets/app.js",
+            root/"android-wrapper/app/src/main/assets/www/app.js",
+            root/"android-wrapper/app/src/main/assets-runtime/www/app.js",
+          ]
+          helper=r'''function buildStage262StoryProgressionDirective(c,automaticStoryMode){
+           const language=String(c.language||'the selected language');
+           return [
+            'STAGE262 — STORY PROGRESSION, DISTINCTIVE DETAIL AND ORIGINAL LYRIC CRAFT',
+            'PURPOSE: Turn the selected human experience into a complete, memorable song. Do not confuse emotional description with storytelling. When the material calls for a narrative, let the listener understand what happens, why it matters, what changes and what remains afterward.',
+            'NARRATIVE CAUSALITY: If the song is scene-led or story-led, establish a believable starting situation, then let a choice, action, encounter, discovery, omission or consequence move it forward. Events must connect naturally; do not insert a random dramatic incident merely to satisfy a plot formula. A quiet song may develop through a small gesture, changed response, remembered fact or new understanding.',
+            'SECTION PROGRESSION: Verse 1 establishes the specific moment, relationship, voice or emotional question. Verse 2 must contribute genuinely new information or movement: a consequence, response, revealing memory, changed behaviour, new perspective, decision or meaningful escalation. It must not simply rename the same feeling with fresh metaphors. If the chosen form is a portrait, confession or vignette rather than a linear plot, Verse 2 must still deepen or turn the perspective rather than paraphrase Verse 1.',
+            'DETAIL CONTINUITY: Identify the few concrete details that make this song belong to this particular person and situation. Reuse a detail only when its meaning develops, changes, or pays off; do not repeat it as decoration. A strong opening object, habit, phrase, gesture or setting should either matter later or be deliberately left behind for a meaningful reason. Do not add random props to simulate realism.',
+            'HUMAN MOTIVE AND CONSEQUENCE: Characters should act for understandable reasons. Show emotion through what a person notices, says, avoids, chooses, remembers or does. Avoid explaining every feeling after already showing it. Preserve ambiguity when it is truthful; do not force a neat lesson or happy ending.',
+            'CHORUS IDENTITY: Build the hook around the most distinctive emotional truth or phrase generated by this song’s own situation. It should be concise, naturally stressed, easy to sing and recognisable without relying on generic declarations. Avoid interchangeable slogans, moral summaries, greeting-card language and a chorus that merely repeats the theme. A hook may be subtle rather than loud, but it must have a clear verbal and melodic centre.',
+            'ORIGINALITY FILTER: Before finalising, challenge any line that could be dropped unchanged into dozens of unrelated songs. Reconsider familiar expressions such as time stopping, invisible bonds, ashes rising, grey roads gaining colour, hidden harbours, traces remaining and fire inside unless the exact context gives them a fresh, necessary meaning. Do not replace every familiar phrase with an obscure metaphor; prefer a precise, lived-in expression.',
+            'NATIVE LANGUAGE EDITING: Write idiomatically in '+language+'. Read each line as spoken language and as sung language. Repair unnatural collocations, forced word order, vague pronouns, broken logic, filler syllables and rhyme-driven grammar. Prefer precise verbs and concrete phrasing. Never sacrifice meaning, natural stress or emotional credibility to rhyme.',
+            'ARTISTIC RESTRAINT: Do not over-explain the story, stack metaphors, turn every line into a maxim, or make every section equally dramatic. Let some lines breathe. Use images only when they sharpen the scene, character or feeling. Avoid abstract statements where a small action can carry the meaning.',
+            'FORM FREEDOM: Do not force every song into a conflict-turn-resolution template. Choose the most truthful form for the brief: narrative, intimate scene, dialogue, memory, confession, character portrait, sequence of moments or reflective address. Progression means meaningful development, not compulsory plot twists.',
+            'TITLE AND FINAL PAYOFF: Choose a title that belongs to this song alone. Avoid generic self-help titles and novelty/childish phrasing. The final section should deepen, resolve, complicate or deliberately echo the opening with changed meaning; do not simply announce that everything has changed unless the lyric has shown how.',
+            'MUSIC FIT: Keep the user-selected primary Music DNA and requested groove, tempo, vocal roles and production identity intact. Let rhythm and melodic phrasing support natural language; never inject production terminology into the lyric itself.',
+            'PRESERVATION: Respect the user’s requested theme, story facts, relationships, point of view, exclusions and language. Do not invent contradictory biography or replace the premise. Secondary styles remain layers only.',
+            'ARCHITECTURE: Integrate this as a writing directive inside the existing single lyrics-generation call. Do not add a separate Gemini story-planning request, another full-song generation, a third output, or a score-based generation block. Existing LYRICMIND and independent quality engines remain available after generation.',
+            'SILENT FINAL REVIEW: Can the listener follow the human situation? Does the song move or deepen between sections? Do details have purpose and continuity? Is the hook specific to this song? Does every line sound natural aloud? Revise weak lines before returning the one requested lyric.'
+           ].join('\\n');
+          }
+          '''
+          marker="function buildStage257CreativeWriterDirective(c,automaticStoryMode){"
+          anchor="  buildStage259HumanCenteredSongwritingDirective(c,automaticStoryMode),\\n"
+          for p in targets:
+            if not p.is_file(): raise SystemExit("Missing runtime mirror: "+str(p))
+            text=p.read_text(encoding="utf-8")
+            if "function buildStage262StoryProgressionDirective(c,automaticStoryMode)" not in text:
+              if text.count(marker)!=1 or text.count(anchor)!=1:
+                raise SystemExit("Unexpected creative-writer insertion anchors: "+str(p))
+              text=text.replace(marker,helper+marker,1)
+              text=text.replace(anchor,anchor+"  buildStage262StoryProgressionDirective(c,automaticStoryMode),\\n",1)
+              p.write_text(text,encoding="utf-8")
+          digests={hashlib.sha256(p.read_bytes()).hexdigest() for p in targets}
+          if len(digests)!=1: raise SystemExit("Stage262 app.js mirrors diverged")
+          print("PASS Stage262 progression/originality directive integrated into five identical runtime mirrors.")
+          PY
+
+      - name: Run Stage262 story progression directive regression test
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          cat > tests/test-stage262-story-progression-directive.js <<'JS'
+          'use strict';
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const root=path.resolve(__dirname,'..');
+          const mirrors=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
+          const source=fs.readFileSync(path.join(root,mirrors[0]),'utf8');
+          for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),'utf8'),source,'runtime mirror mismatch: '+file);
+          assert.match(source,/function buildStage262StoryProgressionDirective\\(c,automaticStoryMode\\)/);
+          assert.ok(source.includes('buildStage262StoryProgressionDirective(c,automaticStoryMode),'),'Stage262 directive not wired into live writer');
+          const start=source.indexOf('function buildStage262StoryProgressionDirective');
+          const end=source.indexOf('function buildStage257CreativeWriterDirective',start);
+          const rules=source.slice(start,end);
+          for(const phrase of ['NARRATIVE CAUSALITY','SECTION PROGRESSION','DETAIL CONTINUITY','HUMAN MOTIVE AND CONSEQUENCE','CHORUS IDENTITY','ORIGINALITY FILTER','NATIVE LANGUAGE EDITING','FORM FREEDOM','TITLE AND FINAL PAYOFF','single lyrics-generation call']) assert.ok(rules.includes(phrase),'Missing Stage262 rule: '+phrase);
+          assert.ok(source.includes('buildStage258NarrativeArchitecture(c,automaticStoryMode),'),'Stage258 architecture missing');
+          assert.ok(source.includes('buildStage259HumanCenteredSongwritingDirective(c,automaticStoryMode),'),'Stage259 human-centred layer missing');
+          assert.ok(source.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics API route changed');
+          assert.ok(!source.includes("await postGemini('/api/story-plan'"),'separate story-planning Gemini call added');
+          console.log('PASS Stage262 story progression, originality, native language, one-call architecture and Stage258/259 preservation.');
+          JS
+          node --check app.js
+          node tests/test-stage262-story-progression-directive.js
+          node tests/test-stage259-human-centered-runtime.js
+
+      - name: Set up Java 17 and Node 22
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Android SDK and Gradle 8.9
+        uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Verify Stage258/259 runtime and app identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          test -s app.js
+          test -s backend/server.js
+          node --check app.js
+          node --check backend/server.js
+          test -s "$ANDROID_DIR/app/src/main/AndroidManifest.xml"
+          grep -Rqs 'com.songdna.studio' "$ANDROID_DIR/app"
+          echo "Stage259 runtime, synchronized mirrors and legacy Android identity verified."
+
+      - name: Run Stage258 story-fidelity JSON regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          mkdir -p tests
+          cat > tests/test-stage258-story-fidelity-json-control-chars.js <<'JS'
+          'use strict';
+          const assert=require('node:assert/strict');
+          const engine=require('../lyrics-coherence-engine.js');
+          const context={approvedStoryPlan:{theme:'Yolculuk',topic:'Bir karar anı',setting:'Gece treni',timeAtmosphere:'Gece',characters:'Yolcu',roles:'Yolcu',mainEvent:'Yolcu karar verir',conflict:'Tereddüt',emotionalArc:'Kararsızlıktan cesarete',narrativeForm:'Bir gecelik anlatı',turningPoint:'Kararını açıklar',ending:'Yola devam eder',storySummary:'Yolcu kararını verir',themeType:'non-love',similarityScore:0,repeatedSkeleton:'',diversityVerdict:'accept'}};
+          const lyrics='TITLE: Karar\n[Verse 1]\nGece kararımı verdim\n[Chorus]\nYoluma devam ettim';
+          const keys=['main_event','character_roles','conflict','turning_point','ending','chronology'];
+          const checks=keys.map((key,index)=>({key,status:'preserved',confidence:'high',evidence_quote:'Gece kararımı verdim',line_number:3,finding:index===0?'Olay korunmuştur.\nİkinci satır açıklaması.':'Anlam korunmuştur.'}));
+          const malformed=JSON.stringify({overall_score:92,checks}).replace('Olay korunmuştur.\\nİkinci','Olay korunmuştur.\nİkinci');
+          const parsed=engine.parseStoryFidelityResponse(malformed,lyrics,context);
+          assert.equal(parsed.overallScore,92);
+          assert.equal(parsed.verified,true);
+          assert.match(parsed.checks[0].finding,/İkinci satır açıklaması/);
+          const valid=JSON.stringify({overall_score:92,checks});
+          assert.equal(engine.parseStoryFidelityResponse(valid,lyrics,context).overallScore,92);
+          console.log('PASS Stage258 story-fidelity JSON control-character recovery');
+          JS
+          node --check lyrics-coherence-engine.js
+          node tests/test-stage252-story-coherence.js
+          node tests/test-stage252-story-fidelity.js
+          node tests/test-stage254-verified-fidelity-context.js
+          node tests/test-stage256-human-story-defaults.js
+          node tests/test-stage257-gemini-creative-writer.js
+          node tests/test-stage258-causal-story.js
+          node tests/test-stage237-story-architecture.js
+          node tests/test-stage233-story-request-and-output-contract.js
+          node tests/test-stage234-original-story-memory.js
+          node tests/test-stage258-story-fidelity-json-control-chars.js
+          cat > tests/test-stage259-human-centered-runtime.js <<'JS'
+          'use strict';
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const root=path.resolve(__dirname,'..');
+          const mirrors=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
+          const app=fs.readFileSync(path.join(root,mirrors[0]),'utf8');
+          for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),'utf8'),app,'runtime mirror mismatch: '+file);
+          assert.match(app,/function buildStage259HumanCenteredSongwritingDirective\(c,automaticStoryMode\)/);
+          assert.ok(app.includes('buildStage259HumanCenteredSongwritingDirective(c,automaticStoryMode),'),'Stage259 directive is not wired into the live writer');
+          const start=app.indexOf('function buildStage259HumanCenteredSongwritingDirective');
+          const end=app.indexOf('function buildStage257CreativeWriterDirective',start);
+          const rule=app.slice(start,end);
+          for(const phrase of ['broad popular-music audience','incidental supporting detail','small lived moment','Verse 2 must add a new fact','human consequence','selected primary Music DNA','two-part product contract','subjective score']) assert.ok(rule.includes(phrase),'Missing Stage259 rule: '+phrase);
+          assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics API route changed');
+          assert.ok(!app.includes("await postGemini('/api/story-plan'"),'Stage259 must not add a separate story-planning Gemini call');
+          assert.ok(app.includes("buildStage258NarrativeArchitecture(c,automaticStoryMode),"),'Stage258 causal architecture was removed');
+          assert.ok(app.includes("'STAGE257 — HUMAN SONGWRITER, STORY AUTHOR AND LITERARY EDITOR"),'Stage257 writer was removed');
+          console.log('PASS Stage259 human-centred runtime wiring, Stage257/258 preservation, one-call and two-output contract.');
+          JS
+          node tests/test-stage259-human-centered-runtime.js
+
+      - name: Apply Stage262 UI governance and release identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$GITHUB_WORKSPACE/scripts/apply-stage262-ui-governance.py" "$PROJECT_DIR" "$VERSION_NAME" "$VERSION_CODE" "$STAGE_NUMBER"
+          mkdir -p "$PROJECT_DIR/docs/quality" "$PROJECT_DIR/scripts"
+          cp "$GITHUB_WORKSPACE/docs/quality/Stage262-Story-Progression-and-Lyric-Craft.md" "$PROJECT_DIR/docs/quality/"
+          cp "$GITHUB_WORKSPACE/scripts/apply-stage262-ui-governance.py" "$PROJECT_DIR/scripts/"
+          for file in \
+            "$PROJECT_DIR/app.js" \
+            "$PROJECT_DIR/www/app.js" \
+            "$PROJECT_DIR/android-wrapper/app/src/main/assets/app.js" \
+            "$PROJECT_DIR/android-wrapper/app/src/main/assets/www/app.js" \
+            "$PROJECT_DIR/android-wrapper/app/src/main/assets-runtime/www/app.js" \
+            "$PROJECT_DIR/data-backup.js" \
+            "$PROJECT_DIR/www/data-backup.js" \
+            "$PROJECT_DIR/android-wrapper/app/src/main/assets/data-backup.js" \
+            "$PROJECT_DIR/android-wrapper/app/src/main/assets/www/data-backup.js" \
+            "$PROJECT_DIR/android-wrapper/app/src/main/assets-runtime/www/data-backup.js"; do
+            node --check "$file"
+          done
+
+      - name: Set Android version
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_FILE="$ANDROID_DIR/app/build.gradle"
+          [ -s "$BUILD_FILE" ] || BUILD_FILE="$ANDROID_DIR/app/build.gradle.kts"
+          test -s "$BUILD_FILE"
+          BUILD_FILE="$BUILD_FILE" VERSION_NAME="$VERSION_NAME" VERSION_CODE="$VERSION_CODE" node <<'NODE'
+          const fs = require("node:fs");
+          const file = process.env.BUILD_FILE;
+          const kotlin = file.endsWith(".kts");
+          let source = fs.readFileSync(file, "utf8");
+          const match = source.match(/defaultConfig\s*\{([\s\S]*?)\n\s*\}/);
+          if (!match) throw new Error("defaultConfig block not found");
+          let block = match[1];
+          const code = /versionCode\s*(?:=\s*)?\d+/;
+          const name = /versionName\s*(?:=\s*)?["'][^"']+["']/;
+          if (!code.test(block) || !name.test(block)) throw new Error("versionCode/versionName not found");
+          block = block.replace(code, kotlin ? "versionCode = " + process.env.VERSION_CODE : "versionCode " + process.env.VERSION_CODE);
+          block = block.replace(name, kotlin ? 'versionName = "' + process.env.VERSION_NAME + '"' : 'versionName "' + process.env.VERSION_NAME + '"');
+          fs.writeFileSync(file, source.replace(match[0], match[0].replace(match[1], block)));
+          NODE
+
+      - name: Verify About, footer, backup and APK release identity inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_FILE="$ANDROID_DIR/app/build.gradle"
+          [ -s "$BUILD_FILE" ] || BUILD_FILE="$ANDROID_DIR/app/build.gradle.kts"
+          grep -Fq "versionCode = $VERSION_CODE" "$BUILD_FILE" || grep -Fq "versionCode $VERSION_CODE" "$BUILD_FILE"
+          grep -Fq "versionName = \"$VERSION_NAME\"" "$BUILD_FILE" || grep -Fq "versionName \"$VERSION_NAME\"" "$BUILD_FILE"
+          for file in "$PROJECT_DIR/index.html" "$PROJECT_DIR/www/index.html" "$PROJECT_DIR/android-wrapper/app/src/main/assets/index.html" "$PROJECT_DIR/android-wrapper/app/src/main/assets/www/index.html" "$PROJECT_DIR/android-wrapper/app/src/main/assets-runtime/www/index.html"; do
+            grep -Fq "$VERSION_NAME · Stage$STAGE_NUMBER · Build $VERSION_CODE" "$file"
+            ! grep -Eq "8\\.0\\.2 · Aşama 243|8\\.1\\.1 · Stage252" "$file"
+          done
+          echo "PASS: Android, About, footer, document title and local backup use the same release identity."
+
+      - name: Build clean Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$ANDROID_DIR"
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+          else
+            gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+          fi
+
+
+      - name: Package verified Stage262 source and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/melodydna-stage262-apk"
+          mkdir -p "$OUT"
+          cd "$PROJECT_DIR"
+          zip -qr "$OUT/MELODYDNA_8_5_5_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip" . -x 'android-wrapper/.gradle/*' 'android-wrapper/app/build/*'
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_5_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip > SOURCE_SHA256SUMS.txt)
+
+      - name: Verify APK package and create checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$ANDROID_DIR/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/melodydna-stage262-apk"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_5_STAGE262_DEBUG.apk"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_5_STAGE262_DEBUG.apk > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"
+            echo "Version: $VERSION_NAME"
+            echo "Stage: $STAGE_NUMBER"
+            echo "Version Code: $VERSION_CODE"
+            echo "Application ID: com.songdna.studio"
+            echo "Build: Debug"
+            echo "Source workflow run: $SOURCE_RUN_ID"
+            echo "Source artifact: $SOURCE_ARTIFACT"
+            echo "APK SHA-256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD_INFO.txt"
+
+      - name: Upload installable APK and build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.6-STAGE262-QUALITY-GOVERNANCE-ANDROID-DEBUG
+          path: |
+            ${{ runner.temp }}/melodydna-stage262-apk/MELODYDNA_8_5_5_STAGE262_DEBUG.apk
+            ${{ runner.temp }}/melodydna-stage262-apk/SHA256SUMS.txt
+            ${{ runner.temp }}/melodydna-stage262-apk/BUILD_INFO.txt
+            ${{ runner.temp }}/melodydna-stage262-apk/MELODYDNA_8_5_5_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip
+            ${{ runner.temp }}/melodydna-stage262-apk/SOURCE_SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
