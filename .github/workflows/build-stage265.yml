@@ -26,7 +26,7 @@ jobs:
       RELEASE_VERSION: "8.5.9"
       RELEASE_VERSION_CODE: "108"
       BASE_RUN_ID: "48868293109"
-      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.8-STAGE263-UNIFIED-SONGWRITER-ANDROID-DEBUG"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.8-STAGE264-EVIDENCE-BASED-SONGWRITER-ANDROID-DEBUG"
 
     steps:
       - name: Checkout Stage265 branch
@@ -58,7 +58,7 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Retrieve verified Stage263 source artifact
+      - name: Retrieve verified Stage264 source artifact
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -106,18 +106,14 @@ jobs:
           path.write_text(text, encoding="utf-8")
           PY
 
-      - name: Run Stage257–Stage265 writer regression tests
+      - name: Run Stage265 adaptive songwriter regression test
         shell: bash
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
           node --check app.js
-          node --test \
-                        tests/test-stage258-causal-story.js \
-            tests/test-stage259-human-centered-runtime.js \
-            tests/test-stage262-story-progression-directive.js \
-            tests/test-stage263-unified-songwriter.js \
-            tests/test-stage265-evidence-based-songwriter.js
+          node --check tests/test-stage265-adaptive-songwriter.js
+          node --test tests/test-stage265-adaptive-songwriter.js
 
       - name: Record complete legacy test-suite results
         shell: bash
