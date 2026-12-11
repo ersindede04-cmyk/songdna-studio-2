@@ -6,6 +6,28 @@
 
 ---
 
+
+## Stage258 ek kararı — nedensel insan hikâyesi
+
+Stage257'nin sentetik olay parçalarını kaldırması ve Gemini'ye yazarlık vermesi gerekliydi ancak yeterli olmadı. Gerçek üretim örnekleri atmosferin ve şiirsel imgelerin oluştuğunu, buna karşılık olayın, karakter motivasyonlarının ve değişimin eksik kalabildiğini gösterdi.
+
+Stage258'de üretim, mevcut tek `POST /api/lyrics` çağrısı içinde şu yaratıcı tasarım disiplinini uygular:
+- Önce şarkıya değer katan özgün insani çelişki belirlenir.
+- En az bir somut olay, anlamlı karşılaşma, açıklama, keşif veya karar anlatının hareketini sağlar.
+- Karakterlerin istekleri, tepkileri ve seçimleri birbirini nedensel olarak etkiler.
+- Açılış koşulu ile finaldeki durum arasında anlamlı bir değişim bulunur; bilinçli açık uçlulukta bile çözümsüz kalan mesele belirgin olur.
+- Nakarat, başka şarkılara kolayca taşınabilen slogan yerine o hikâyeye özgü duygusal gerçeği taşır.
+- Düetlerde ikinci bakış açısı yeni bilgi, itiraz, karar veya duygusal sonuç getirir.
+- Hikâye biçimi tek bir üç-perde şablonuna zorlanmaz; tek sahne, itiraf, karşılaşma, sonuç veya daha uzun olay zinciri kullanılabilir.
+- Gündelik ayrıntılar ve tabiat imgeleri yasaklanmaz; dekoratif liste hâline gelmemeleri beklenir.
+- Music DNA prodüksiyonu yönlendirir; sözlerin içine teknik prodüksiyon terimleri karışmaz.
+
+Bu disiplin Gemini'ye görünür bir hikâye planı yazdırmaz ve yeni bir Gemini çağrısı oluşturmaz. Başarılı üretimi engellemez; kalite denetimi ve kullanıcı kontrollü bölüm düzenleme ilkeleri korunur.
+
+## Stage258 kabul ölçütleri
+
+Kaynak testleri promptun canlı üretim çağrısına bağlı olduğunu, tek API çağrısının korunduğunu, iki çıktı sözleşmesini ve beş uygulama kopyasının eşitliğini doğrular. Bunlar edebî kalite kanıtı değildir. Kalite artışı ancak yeni canlı örnekler farklı temalarda ve Music DNA profillerinde aynı bağımsız ölçütlerle değerlendirildikten sonra kabul edilir.
+
 ## 1. Ürünün temel hedefi
 
 MelodiDNA, yalnızca kafiyeli satırlar sıralayan bir araç değil; kullanıcının fikrini, seçtiği müzik DNA'sını ve istediği dili koruyarak inandırıcı bir insan hikâyesini şarkı sözüne dönüştüren yaratıcı bir üretim sistemidir.
