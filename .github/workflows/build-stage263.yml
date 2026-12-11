@@ -195,7 +195,7 @@ jobs:
           node --check backend/server.js
           test -s "$ANDROID_DIR/app/src/main/AndroidManifest.xml"
           grep -Rqs 'com.songdna.studio' "$ANDROID_DIR/app"
-          echo "Stage259 runtime, synchronized mirrors and legacy Android identity verified."
+          echo "Stage263 runtime, synchronized mirrors and legacy Android identity verified."
 
       - name: Run Stage258 story-fidelity JSON regression tests
         shell: bash
