@@ -243,11 +243,11 @@ jobs:
             'PRESERVATION: Respect the user’s requested theme, story facts, relationships, point of view, exclusions and language. Do not invent contradictory biography or replace the premise. Secondary styles remain layers only.',
             'ARCHITECTURE: Integrate this as a writing directive inside the existing single lyrics-generation call. Do not add a separate Gemini story-planning request, another full-song generation, a third output, or a score-based generation block. Existing LYRICMIND and independent quality engines remain available after generation.',
             'SILENT FINAL REVIEW: Can the listener follow the human situation? Does the song move or deepen between sections? Do details have purpose and continuity? Is the hook specific to this song? Does every line sound natural aloud? Revise weak lines before returning the one requested lyric.'
-           ].join('\\n');
+           ].join('\n');
           }
           '''
           marker="function buildStage257CreativeWriterDirective(c,automaticStoryMode){"
-          anchor="  buildStage259HumanCenteredSongwritingDirective(c,automaticStoryMode),\\n"
+          anchor="  buildStage259HumanCenteredSongwritingDirective(c,automaticStoryMode),\n"
           for p in targets:
             if not p.is_file(): raise SystemExit("Missing runtime mirror: "+str(p))
             text=p.read_text(encoding="utf-8")
@@ -255,7 +255,7 @@ jobs:
               if text.count(marker)!=1 or text.count(anchor)!=1:
                 raise SystemExit("Unexpected creative-writer insertion anchors: "+str(p))
               text=text.replace(marker,helper+marker,1)
-              text=text.replace(anchor,anchor+"  buildStage262StoryProgressionDirective(c,automaticStoryMode),\\n",1)
+              text=text.replace(anchor,anchor+"  buildStage262StoryProgressionDirective(c,automaticStoryMode),\n",1)
               p.write_text(text,encoding="utf-8")
           digests={hashlib.sha256(p.read_bytes()).hexdigest() for p in targets}
           if len(digests)!=1: raise SystemExit("Stage262 app.js mirrors diverged")
@@ -276,7 +276,7 @@ jobs:
           const mirrors=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
           const source=fs.readFileSync(path.join(root,mirrors[0]),'utf8');
           for(const file of mirrors) assert.equal(fs.readFileSync(path.join(root,file),'utf8'),source,'runtime mirror mismatch: '+file);
-          assert.match(source,/function buildStage262StoryProgressionDirective\\(c,automaticStoryMode\\)/);
+          assert.match(source,/function buildStage262StoryProgressionDirective\(c,automaticStoryMode\)/);
           assert.ok(source.includes('buildStage262StoryProgressionDirective(c,automaticStoryMode),'),'Stage262 directive not wired into live writer');
           const start=source.indexOf('function buildStage262StoryProgressionDirective');
           const end=source.indexOf('function buildStage257CreativeWriterDirective',start);
