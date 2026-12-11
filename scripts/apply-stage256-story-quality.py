@@ -161,6 +161,13 @@ if legacy_test.is_file():
         "assert.match(guidance,/AUTOMATIC STORY DEFAULT EXCLUSIONS/);assert.match(guidance,/do not evade/i);",
         "assert.match(guidance,/AUTOMATIC STORY QUALITY CHECK/);assert.match(guidance,/HUMAN-RELEVANCE RULE/);assert.match(guidance,/nature imagery are welcome/i);"
     )
+    # The old Stage237 contract expected hard delivery blocking for broad motif flags.
+    # Stage256 intentionally makes this advisory, so update that stale assertion.
+    legacy = re.sub(
+        r"assert\\.match\\(([^,\\n]+),\\s*/yasaklı tekrar kalıplarını içerdiği için teslim edilmedi/\\s*\\);",
+        r"assert.doesNotMatch(\\1,/yasaklı tekrar kalıplarını içerdiği için teslim edilmedi/);",
+        legacy
+    )
     legacy_test.write_text(legacy, encoding="utf-8")
 
 print(f"Patched {engine_changed} story engine mirrors; updated {app_changed} app.js mirrors; wrote {test_path}")
