@@ -49,10 +49,14 @@ jobs:
                       raise SystemExit(f"Unsafe ZIP member: {item.filename}")
               z.extractall(dest)
           PY
-          PROJECT="$(find "$RUNNER_TEMP/stage256-source" -type f -name app.js -printf '%h\n' | head -1)"
-          test -n "$PROJECT"
+          ANDROID_DIR="$(find "$RUNNER_TEMP/stage256-source" -type d -name android-wrapper -print -quit)"
+          test -n "$ANDROID_DIR"
+          PROJECT="$(dirname "$ANDROID_DIR")"
+          test -d "$ANDROID_DIR/app"
           echo "PROJECT_ROOT=$PROJECT" >> "$GITHUB_ENV"
+          echo "ANDROID_DIR=$ANDROID_DIR" >> "$GITHUB_ENV"
           echo "Extracted project: $PROJECT"
+          echo "Android wrapper: $ANDROID_DIR"
 
       - name: Discover real story and lyric generation implementation
         shell: bash
