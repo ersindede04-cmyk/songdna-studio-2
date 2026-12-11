@@ -200,7 +200,8 @@ jobs:
           node tests/test-stage252-story-fidelity.js
           node tests/test-stage254-verified-fidelity-context.js
           node tests/test-stage256-human-story-defaults.js
-          node tests/test-stage258-gemini-creative-writer.js
+          node tests/test-stage257-gemini-creative-writer.js
+          node tests/test-stage258-causal-story.js
           node tests/test-stage237-story-architecture.js
           node tests/test-stage233-story-request-and-output-contract.js
           node tests/test-stage234-original-story-memory.js
@@ -257,7 +258,7 @@ jobs:
           {
             echo "Product: MelodiDNA"
             echo "Version: $VERSION_NAME"
-            echo "Stage: 257"
+            echo "Stage: 258"
             echo "Version Code: $VERSION_CODE"
             echo "Application ID: com.songdna.studio"
             echo "Build: Debug"
@@ -270,7 +271,7 @@ jobs:
       - name: Upload installable APK and build metadata
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.3-STAGE257-ANDROID-DEBUG
+          name: MELODYDNA-8.5.3-STAGE258-ANDROID-DEBUG
           path: |
             ${{ runner.temp }}/melodydna-stage258-apk/MELODYDNA_8_5_3_STAGE258_DEBUG.apk
             ${{ runner.temp }}/melodydna-stage258-apk/SHA256SUMS.txt
