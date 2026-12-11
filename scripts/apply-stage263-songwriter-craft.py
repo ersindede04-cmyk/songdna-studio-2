@@ -52,7 +52,7 @@ for path in targets:
  return [
   buildStage258NarrativeArchitecture(c,automaticStoryMode),
   buildStage263UnifiedSongwriterProtocol(c,automaticStoryMode)
- ].join('\n\n');
+ ].join('\n');
 }
 
 '''
