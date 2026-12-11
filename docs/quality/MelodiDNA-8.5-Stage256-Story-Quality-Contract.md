@@ -47,6 +47,12 @@ A person, profession, object, sound or place from ordinary life may appear in a 
 - Streets, flowers, city images and passing people should not be listed as scenery; connect them to one emotional thread and the narrator's inner world.
 - Do not force every detail into a metaphor. Some details may remain plain and literal; what matters is their natural, meaningful function in the song.
 - Learn the technique, not the wording, from reference songs. Do not imitate or rewrite their distinctive lyrics.
+- **Maintain one emotional center:** Identify the song's central feeling or human concern. Every encounter, person, place and image should deepen that center or advance the story; a striking detail must illuminate the main story, not replace it.
+- **Move from detail to emotion:** An ordinary person or encounter can briefly open a window into the narrator's inner world. A florist asking about the absent beloved, for example, can make absence tangible without turning the lyric into a description of the florist's occupation. Learn the device, never copy the reference's wording or distinctive imagery.
+- **Make place narratively connected:** If a city or neighborhood appears, streets, shores, stops, buildings and passersby must not become a tourist-style inventory. Connect each image to the same emotional thread, memory or change in the narrator.
+- **Build a coherent image chain:** Multiple details are welcome, but they must not sit beside one another as unrelated poetic postcards. Each should connect to the next through emotion, association or causality.
+- **Suggest rather than explain:** Do not repeatedly tell the listener what to feel. Let a glance, brief question, familiar place or small encounter carry the emotion when it can. Leave interpretive space for the listener.
+- **Apply a focus test:** For every verse, ask what aspect of the central story it deepens. If there is no clear answer, do not keep the passage merely because it sounds pretty.
 
 ## 3. Originality and diversity requirements
 
