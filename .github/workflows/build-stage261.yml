@@ -304,6 +304,9 @@ jobs:
         run: |
           set -euo pipefail
           python "$GITHUB_WORKSPACE/scripts/apply_stage261_ui_governance.py" "$PROJECT_DIR" "$VERSION_NAME" "$VERSION_CODE" "$STAGE_NUMBER"
+          mkdir -p "$PROJECT_DIR/docs/quality" "$PROJECT_DIR/scripts"
+          cp "$GITHUB_WORKSPACE/docs/quality/Stage261-UI-Governance-and-Release-Identity.md" "$PROJECT_DIR/docs/quality/"
+          cp "$GITHUB_WORKSPACE/scripts/apply_stage261_ui_governance.py" "$PROJECT_DIR/scripts/"
           for file in \
             "$PROJECT_DIR/app.js" \
             "$PROJECT_DIR/www/app.js" \
