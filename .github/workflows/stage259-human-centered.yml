@@ -1,0 +1,32 @@
+name: Stage259 Human-Centred Lyric Contract
+
+on:
+  push:
+    branches:
+      - stage259-human-centered-storytelling
+    paths:
+      - "backend/**"
+      - ".github/workflows/stage259-human-centered.yml"
+  pull_request:
+    branches:
+      - stage259-human-centered-storytelling
+    paths:
+      - "backend/**"
+      - ".github/workflows/stage259-human-centered.yml"
+
+jobs:
+  lyric-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate backend JavaScript syntax
+        working-directory: backend
+        run: npm run check
+      - name: Run Stage259 lyric contract tests
+        working-directory: backend
+        run: npm test
