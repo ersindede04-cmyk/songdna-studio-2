@@ -11,7 +11,7 @@ blocked = r"/(?:pazar\s+tezgâhı|pazar\s+tezgahi|pazar\s+tezgâhında|pazar\s+t
 old_pattern = re.compile(r"const\s+BLOCKED_DEFAULT_MOTIFS=[^\n]+")
 new_prompt = (
     "MANDATORY HUMAN-NATURALNESS REPAIR: The draft contains disconnected everyday actions or object/food lists. "
-    "Rewrite only the weak lines or passage so every concrete detail belongs to the same believable human situation. "
+    "Rewrite only the weak lines or passage so every concrete detail belongs to the same believable human situation. An everyday person, profession, object or place may appear briefly when it becomes an evocative carrier of the central emotion; do not narrate its routine operation. Prefer one concise emotionally resonant detail over a diary-like sequence or explanatory inventory. "
     "Do not insert grocery shopping, vegetable preparation, chopping, tools, ingredients or market-stall details "
     "as random filler, rhyme material or a shortcut to simulate realism. A kitchen, market, vegetable, knife, factory, shift, factory whistle, service bus, commute, "
     "rain, sea, forest, mountain or any nature image is fully allowed when it is genuinely relevant to the story. Do not generate routine workday sequences such as clocking out, hearing a factory whistle, taking the service bus "
