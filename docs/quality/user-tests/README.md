@@ -60,7 +60,7 @@ Bir sonraki geliştirme bu rapordaki önceliklere dayanacaktır: somut ve inand�
 Altı bağımsız kullanıcı ilk üretim örneği tamamlandı ve ortak sekiz ölçüt/ağırlık standardıyla yeniden puanlanarak tek raporda yayımlandı:
 
 - **Standartlaştırılmış altı test ortalaması:** 5,59/10
-- **En güçlü ana ölçüt:** Music DNA uyumu 6,12/10; ardından duygusal etki 6,25/10 (duygusal etki sayısal olarak daha yüksektir; en güçlü alan budur).
+- **En yüksek ölçüt ortalaması:** duygusal etki 6,25/10; Music DNA uyumu 6,12/10 ile ikinci sırada.
 - **En zayıf alanlar:** özgünlük 5,02; Türkçe doğallığı 5,22; nakarat/hook 5,27.
 - **Tekrarlanan temel sorun:** somut başlangıç ayrıntılarının nedensel ve özgün hikâyeye dönüştürülememesi; klişe/soyut ifadeler ve doğal olmayan Türkçe.
 - **LYRICMIND sonrası sürümler:** bu döngüde paylaşılmadı; ilk taslak puanlarından ayrı sonuç üretilemedi.
