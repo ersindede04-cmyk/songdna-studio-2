@@ -126,6 +126,36 @@ jobs:
                   if re.search(r"versionName|versionCode|VERSION_NAME|VERSION_CODE", line):
                       lines += [f"- Line {n}: `{line.strip()[:240]}`"]
               lines += [""]
+          search = re.compile(r"hakkında|about|sürüm|version(name|code)?|selected.?section|seçili bölümü|gemini ile tekrar yaz|yeniden yaz", re.I)
+          lines += ["## Repository-wide UI/version search", ""]
+          count = 0
+          for p in root.rglob("*"):
+              if not p.is_file() or p.suffix.lower() not in (".js", ".html", ".xml", ".kt", ".gradle", ".kts", ".json", ".properties"):
+                  continue
+              try:
+                  content = p.read_text(encoding="utf-8", errors="replace")
+              except OSError:
+                  continue
+              for n, line in enumerate(content.splitlines(), 1):
+                  if search.search(line):
+                      lines += [f"- {p.relative_to(root)}:{n}: `{line.strip()[:320]}`"]
+                      count += 1
+                      if count >= 250:
+                          lines += ["- Search output capped at 250 matches."]
+                          break
+              if count >= 250:
+                  break
+          lines += ["", f"Total matches reported: {count}", ""]
+          app = root / "app.js"
+          if app.is_file():
+              source = app.read_text(encoding="utf-8", errors="replace")
+              needle = "Gemini yalnızca seçtiğin bölümü"
+              pos = source.find(needle)
+              lines += ["## Selected-section editor context", ""]
+              if pos >= 0:
+                  lines += ["```text", source[max(0, pos-1200):pos+2200], "```", ""]
+              else:
+                  lines += ["- Exact editor host text not found.", ""]
           Path(summary).write_text("\n".join(lines) + "\n", encoding="utf-8")
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write("\n".join(lines) + "\n")
