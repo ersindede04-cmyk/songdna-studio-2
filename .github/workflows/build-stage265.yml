@@ -1,0 +1,176 @@
+name: MelodiDNA Stage265 Evidence-Based Songwriter APK
+
+on:
+  push:
+    branches:
+      - stage265-evidence-based-songwriter
+    paths:
+      - ".github/workflows/build-stage265.yml"
+      - "scripts/apply-stage265-adaptive-songwriter.py"
+  pull_request:
+    branches:
+      - stage264-evidence-based-songwriter
+    paths:
+      - ".github/workflows/build-stage265.yml"
+      - "scripts/apply-stage265-adaptive-songwriter.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodydna-stage265-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-stage265:
+    name: Verify Stage265 writer and build Android Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      RELEASE_VERSION: "8.5.9"
+      RELEASE_VERSION_CODE: "108"
+      BASE_RUN_ID: "48868293109"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.8-STAGE264-EVIDENCE-BASED-SONGWRITER-ANDROID-DEBUG"
+
+    steps:
+      - name: Checkout Stage265 branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Retrieve verified Stage264 source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARTIFACT_DIR="$RUNNER_TEMP/stage264-artifact"
+          mkdir -p "$ARTIFACT_DIR"
+          gh run download "$BASE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$BASE_ARTIFACT_NAME" --dir "$ARTIFACT_DIR"
+          test -s "$ARTIFACT_DIR/MELODYDNA_8_5_8_STAGE264_EVIDENCE_BASED_SOURCE.zip"
+          unzip -t "$ARTIFACT_DIR/MELODYDNA_8_5_8_STAGE264_EVIDENCE_BASED_SOURCE.zip"
+          PROJECT="$RUNNER_TEMP/stage265-source"
+          mkdir -p "$PROJECT"
+          python - "$ARTIFACT_DIR/MELODYDNA_8_5_8_STAGE264_EVIDENCE_BASED_SOURCE.zip" "$PROJECT" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, destination = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              for info in z.infolist():
+                  path = pathlib.PurePosixPath(info.filename)
+                  mode = info.external_attr >> 16
+                  if path.is_absolute() or ".." in path.parts or stat.S_ISLNK(mode):
+                      raise SystemExit(f"Unsafe ZIP entry: {info.filename}")
+              z.extractall(destination)
+          PY
+          cp scripts/apply-stage265-adaptive-songwriter.py "$PROJECT/scripts/"
+          python "$PROJECT/scripts/apply-stage265-adaptive-songwriter.py" "$PROJECT"
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+
+      - name: Set version 8.5.9 and Android versionCode 108
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_FILE="$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          test -s "$BUILD_FILE"
+          python - "$BUILD_FILE" "$RELEASE_VERSION" "$RELEASE_VERSION_CODE" <<'PY'
+          import pathlib, re, sys
+          path = pathlib.Path(sys.argv[1])
+          text = path.read_text(encoding="utf-8")
+          text, code_n = re.subn(r'versionCode\s*=\s*\d+', f'versionCode = {sys.argv[3]}', text, count=1)
+          text, name_n = re.subn(r'versionName\s*=\s*"[^"]+"', f'versionName = "{sys.argv[2]}"', text, count=1)
+          if code_n != 1 or name_n != 1:
+              raise SystemExit("Could not update Android version identity exactly once")
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Run Stage265 adaptive songwriter regression test
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check tests/test-stage265-adaptive-songwriter.js
+          node --test tests/test-stage265-adaptive-songwriter.js
+
+      - name: Record complete legacy test-suite results
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          mkdir -p "$RUNNER_TEMP/stage265-report"
+          node --test tests/test-stage*.js > "$RUNNER_TEMP/stage265-report/full-test-suite.log" 2>&1 || true
+          python - "$RUNNER_TEMP/stage265-report/full-test-suite.log" "$RUNNER_TEMP/stage265-report/TEST-SUMMARY.txt" <<'PY'
+          import pathlib, re, sys
+          source = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          summary = re.findall(r'^# (tests|pass|fail) (\d+)$', source, re.M)
+          failed = re.findall(r'^# Subtest: (tests/[^\n]+)\nnot ok \d+ - [^\n]+', source, re.M)
+          out = ["Full historical test suite (includes version-era legacy assertions):"]
+          out.extend(f"{k}: {v}" for k, v in summary)
+          out.append("Failing test files:")
+          out.extend(failed or ["None"])
+          pathlib.Path(sys.argv[2]).write_text("\n".join(out) + "\n", encoding="utf-8")
+          PY
+          cat "$RUNNER_TEMP/stage265-report/TEST-SUMMARY.txt"
+
+      - name: Build clean Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR/android-wrapper"
+          gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+
+      - name: Verify APK and package source with SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='108' versionName='8.5.9'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage265-release"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_9_STAGE265_ADAPTIVE_DEBUG.apk"
+          cp "$RUNNER_TEMP/stage265-report/TEST-SUMMARY.txt" "$OUT/"
+          cp "$RUNNER_TEMP/stage265-report/full-test-suite.log" "$OUT/"
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_9_STAGE265_ADAPTIVE_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_9_STAGE265_ADAPTIVE_DEBUG.apk MELODYDNA_8_5_9_STAGE265_ADAPTIVE_SOURCE.zip > SHA256SUMS.txt)
+          cat "$OUT/SHA256SUMS.txt"
+          echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
+
+      - name: Upload Stage265 APK, source and verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.9-STAGE265-ADAPTIVE-SONGWRITER-ANDROID-DEBUG
+          path: ${{ env.OUTPUT_DIR }}/*
+          if-no-files-found: error
+          retention-days: 30
