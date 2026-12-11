@@ -28,7 +28,7 @@ jobs:
       SOURCE_ARTIFACT: "MELODYDNA-8.5.6-STAGE262-QUALITY-GOVERNANCE-ANDROID-DEBUG"
       VERSION_NAME: "8.5.7"
       VERSION_CODE: "106"
-      STAGE_NUMBER: "262"
+      STAGE_NUMBER: "263"
     steps:
       - name: Checkout Stage263 build workflow
         uses: actions/checkout@v4
@@ -36,7 +36,7 @@ jobs:
           ref: stage263-songwriter-craft
           fetch-depth: 1
 
-      - name: Download verified Stage258 source artifact
+      - name: Download verified Stage262 build artifact
         uses: actions/download-artifact@v4
         with:
           name: ${{ env.SOURCE_ARTIFACT }}
@@ -184,7 +184,7 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Verify Stage258/259 runtime and app identity
+      - name: Verify Stage258/263 runtime and app identity
         shell: bash
         run: |
           set -euo pipefail
@@ -314,8 +314,8 @@ jobs:
           OUT="$RUNNER_TEMP/melodydna-stage263-apk"
           mkdir -p "$OUT"
           cd "$PROJECT_DIR"
-          zip -qr "$OUT/MELODYDNA_8_5_7_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip" . -x 'android-wrapper/.gradle/*' 'android-wrapper/app/build/*'
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_7_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip > SOURCE_SHA256SUMS.txt)
+          zip -qr "$OUT/MELODYDNA_8_5_7_STAGE263_UNIFIED_SONGWRITER_SOURCE.zip" . -x 'android-wrapper/.gradle/*' 'android-wrapper/app/build/*'
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_7_STAGE263_UNIFIED_SONGWRITER_SOURCE.zip > SOURCE_SHA256SUMS.txt)
 
       - name: Verify APK package and create checksums
         shell: bash
@@ -328,8 +328,8 @@ jobs:
           grep -Fq "package: name='com.songdna.studio' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/melodydna-stage263-apk"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_7_STAGE262_DEBUG.apk"
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_7_STAGE262_DEBUG.apk > SHA256SUMS.txt)
+          cp "$APK" "$OUT/MELODYDNA_8_5_7_STAGE263_DEBUG.apk"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_7_STAGE263_DEBUG.apk > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
             echo "Version: $VERSION_NAME"
@@ -346,12 +346,12 @@ jobs:
       - name: Upload installable APK and build metadata
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.7-STAGE262-QUALITY-GOVERNANCE-ANDROID-DEBUG
+          name: MELODYDNA-8.5.7-STAGE263-UNIFIED-SONGWRITER-ANDROID-DEBUG
           path: |
-            ${{ runner.temp }}/melodydna-stage263-apk/MELODYDNA_8_5_7_STAGE262_DEBUG.apk
+            ${{ runner.temp }}/melodydna-stage263-apk/MELODYDNA_8_5_7_STAGE263_DEBUG.apk
             ${{ runner.temp }}/melodydna-stage263-apk/SHA256SUMS.txt
             ${{ runner.temp }}/melodydna-stage263-apk/BUILD_INFO.txt
-            ${{ runner.temp }}/melodydna-stage263-apk/MELODYDNA_8_5_7_STAGE262_QUALITY_GOVERNANCE_SOURCE.zip
+            ${{ runner.temp }}/melodydna-stage263-apk/MELODYDNA_8_5_7_STAGE263_UNIFIED_SONGWRITER_SOURCE.zip
             ${{ runner.temp }}/melodydna-stage263-apk/SOURCE_SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
