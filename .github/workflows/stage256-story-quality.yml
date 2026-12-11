@@ -115,6 +115,28 @@ jobs:
             node --test "${EXISTING_TESTS[@]}"
           fi
 
+      - name: Package verified Stage256 patched runtime source
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUTPUT="$RUNNER_TEMP/MELODYDNA_8_5_STAGE256_STORY_PATCHED_SOURCE.zip"
+          CHECKSUM="$RUNNER_TEMP/MELODYDNA_8_5_STAGE256_STORY_PATCHED_SOURCE.sha256"
+          cd "$PROJECT_ROOT"
+          zip -qr "$OUTPUT" . -x '*/node_modules/*' '*/.git/*' '*/.gradle/*' '*/build/*' '*/dist/*'
+          unzip -t "$OUTPUT"
+          sha256sum "$OUTPUT" | tee "$CHECKSUM"
+          echo "Verified patched source archive: $OUTPUT"
+
+      - name: Upload patched Stage256 runtime source
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5-STAGE256-PATCHED-SOURCE
+          path: |
+            ${{ runner.temp }}/MELODYDNA_8_5_STAGE256_STORY_PATCHED_SOURCE.zip
+            ${{ runner.temp }}/MELODYDNA_8_5_STAGE256_STORY_PATCHED_SOURCE.sha256
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload source map for Stage256 implementation
         uses: actions/upload-artifact@v4
         with:
