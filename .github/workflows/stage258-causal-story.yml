@@ -62,6 +62,8 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/apply-stage258-causal-story.py "$PROJECT_ROOT"
+          mkdir -p "$PROJECT_ROOT/tests"
+          cp tests/test-stage258-causal-story.js "$PROJECT_ROOT/tests/"
       - name: Verify syntax, runtime identity and mirrors
         run: |
           set -euo pipefail
