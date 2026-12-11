@@ -28,6 +28,7 @@ Her sürüm raporu şunları içermelidir:
 - Aynı ölçütler sürümler arasında korunur: hikâye/tutarlılık, duygu, özgünlük, dil doğallığı, sanatsal anlatım, akış/söylenebilirlik ve nakaratın ayırt ediciliği.
 - Altı test tamamlanmadan sürüm geneli başarı veya başarısızlık hükmü verilmez.
 - Test sayısı veya kapsamı kullanıcı tarafından değiştirilirse raporda açıkça belirtilir.
+- Altı test tamamlandıktan sonra gelen ek örnekler ayrı bölümde raporlanabilir; ana altı test ortalamasına kullanıcı açıkça dahil edilmesini istemedikçe katılmaz.
 
 ## Geçmiş değerlendirme notları — Stage259
 
@@ -40,6 +41,15 @@ Her sürüm raporu şunları içermelidir:
 
 Bu geçmiş kayıtlar tam şarkı metinleri ve tüm puan dökümleriyle birlikte mevcut olmadığından, Stage259 için kesin bir altı testlik rapor veya güvenilir genel ortalama üretilmiş sayılmaz. Geçmiş puanlar yalnızca sınırlı tarihsel referanstır.
 
-## Aktif test döngüsü
+## Tamamlanan test döngüsü — Stage262 / MelodiDNA 8.5.6
 
-Stage262 (MelodiDNA 8.5.6) için ilk test değerlendirilmiştir: baba ve kuşaklar arası miras temalı Organic Afro House üretimi, ilk Gemini çıktısı **6.5/10**. Bu puan ve ayrıntılı değerlendirme altı test tamamlandığında Stage262 toplu raporuna aktarılacaktır. Şu an Stage262 için yalnızca 1/6 test tamamlanmıştır.
+Altı bağımsız ilk üretim testi tamamlanmış ve tek bir toplu rapor olarak yayımlanmıştır:
+
+- **Ana altı test ortalaması:** 6,15/10
+- **En güçlü ölçüt:** Duygu aktarımı 6,83/10
+- **Öncelikli geliştirme alanları:** özgünlük 5,75; nakarat/hook 5,80; Türkçenin doğallığı 5,82.
+- **Ek örnek:** “Başarıyı Tatmak” 6,4/10 olarak ayrıca değerlendirilmiştir; ana ortalamaya dahil değildir.
+
+Rapor: [MelodiDNA 8.5.6 — Toplu Test Sonuçları](MelodiDNA-8.5.6-Test-Sonuclari.md)
+
+Bir sonraki geliştirme bu rapordaki önceliklere dayanacaktır: somut ve inandırıcı insan hikâyesi, bölümler arasında gerçek ilerleme, doğal Türkçe, özgün ayrıntıların karşılığını bulması, şarkıya özel nakarat ve müzik DNA'sına uygun söylenebilirlik.
