@@ -1,5 +1,5 @@
 name: MelodiDNA 8.5.7 Stage263 Quality Governance Android APK
-# Stage263 keeps the verified Stage261 packaging path and adds only a songwriting prompt layer.
+# Stage263 builds from verified Stage262 source and applies a unified songwriter protocol.
 
 on:
   workflow_dispatch:
@@ -238,10 +238,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python "$GITHUB_WORKSPACE/scripts/apply-stage261-ui-governance.py" "$PROJECT_DIR" "$VERSION_NAME" "$VERSION_CODE" "$STAGE_NUMBER"
+          python "$GITHUB_WORKSPACE/scripts/apply-stage263-release-identity.py" "$PROJECT_DIR" "$VERSION_NAME" "$VERSION_CODE" "$STAGE_NUMBER"
           mkdir -p "$PROJECT_DIR/docs/quality" "$PROJECT_DIR/scripts"
           cp "$GITHUB_WORKSPACE/docs/quality/Stage263-Unified-Songwriter-and-Natural-Language.md" "$PROJECT_DIR/docs/quality/"
-          cp "$GITHUB_WORKSPACE/scripts/apply-stage261-ui-governance.py" "$PROJECT_DIR/scripts/"
+          cp "$GITHUB_WORKSPACE/scripts/apply-stage263-release-identity.py" "$PROJECT_DIR/scripts/"
           cp "$GITHUB_WORKSPACE/scripts/apply-stage263-songwriter-craft.py" "$PROJECT_DIR/scripts/"
           cp "$GITHUB_WORKSPACE/tests/test-stage263-unified-songwriter.js" "$PROJECT_DIR/tests/"
           for file in \
