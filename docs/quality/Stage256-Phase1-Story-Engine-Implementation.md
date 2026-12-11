@@ -1,3 +1,5 @@
+> **Güncellik notu (2026-12-11):** Bu belge Stage256 Faz 1 için yardımcı teknik uygulama planıdır; ayrı bir kalite standardı değildir. Güncel ve bağlayıcı kalite ilkeleri [MelodiDNA 8.5 Güncel Ana Kalite Standardı](./MELODYDNA-8.5-CURRENT-QUALITY-STANDARD.md) içinde birleştirilmiştir. Buradaki test senaryoları ve uygulama sırası, ana standardı tamamladığı ölçüde korunur.
+
 # MelodiDNA 8.5 — Stage256 Phase 1: Story Naturalness & Originality
 
 Status: implementation specification and acceptance baseline  
