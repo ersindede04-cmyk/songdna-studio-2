@@ -65,7 +65,18 @@ candidates = [
 ]
 export_root.mkdir(parents=True, exist_ok=True)
 exported = []
-for rel in candidates:
+# Also capture all browser-loaded narrative/story modules and their script loader.
+for src in root.rglob("*"):
+    if not src.is_file() or src.suffix.lower() not in {".js", ".html"}:
+        continue
+    rel = src.relative_to(root).as_posix()
+    name = src.name.lower()
+    if src.suffix.lower() == ".html" and name == "index.html":
+        candidates.append(rel)
+    elif re.search(r"(story|narrative|original|memory|creative|lyric)", name):
+        candidates.append(rel)
+
+for rel in dict.fromkeys(candidates):
     src = root / rel
     if src.is_file():
         dst = export_root / rel
