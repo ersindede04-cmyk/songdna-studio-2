@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-import pathlib, re, sys
+import pathlib, re, shutil, sys
 
 root = pathlib.Path(sys.argv[1]).resolve()
 out = pathlib.Path(sys.argv[2])
+export_root = pathlib.Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else out.parent / "STAGE256_SOURCE_EXTRACT"
 skip = {".git", "node_modules", "build", "dist", ".gradle"}
 extensions = {".js", ".mjs", ".cjs", ".ts", ".json", ".py"}
 terms = re.compile(r"STAGE159|STAGE160|STAGE254|story.?blend|story.?plan|lyrics.?generation|generateLyrics|lyric.?prompt|songwriter|Gemini", re.I)
@@ -13,11 +14,11 @@ for p in root.rglob("*"):
     if any(part in skip for part in p.parts) or p.name.startswith(".env"):
         continue
     try:
-        text = p.read_text(encoding="utf-8")
+        content = p.read_text(encoding="utf-8")
     except (UnicodeDecodeError, OSError):
         continue
-    if terms.search(text):
-        files.append((p, text))
+    if terms.search(content):
+        files.append((p, content))
 
 lines = [
     "# Stage256 source discovery report",
@@ -41,4 +42,40 @@ for p, content in sorted(files, key=lambda x: (x[0].suffix, str(x[0]))):
         lines.append(f"{i + 1}: {excerpt}")
     lines.append("")
 out.write_text("\n".join(lines), encoding="utf-8")
+
+# Export exact runtime and test files as a separate, reviewable artifact.
+# These are copied from the verified Stage254 ZIP extraction, never edited here.
+candidates = [
+    "app.js",
+    "backend/server.js",
+    "android-wrapper/app/src/main/assets-runtime/www/app.js",
+    "android-wrapper/app/src/main/assets-runtime/www/stage254-story-quality-engine.js",
+    "android-wrapper/app/src/main/assets/stage254-story-quality-engine.js",
+    "android-wrapper/app/src/main/assets/lyrics-coherence-engine.js",
+    "android-wrapper/app/src/main/assets/unified-creative-intelligence.js",
+    "android-wrapper/app/src/main/assets/three-layer-production-orchestrator.js",
+    "tests/test-stage195-narrative-engine.js",
+    "tests/test-stage198-story-planner-contract.js",
+    "tests/test-stage204-turkish-naturalness-and-domain.js",
+    "tests/test-stage233-story-request-and-output-contract.js",
+    "tests/test-stage237-story-architecture.js",
+    "tests/test-stage252-story-fidelity.js",
+    "tests/test-stage254-runtime-integration.js",
+    "tests/test-stage254-verified-fidelity-context.js",
+]
+export_root.mkdir(parents=True, exist_ok=True)
+exported = []
+for rel in candidates:
+    src = root / rel
+    if src.is_file():
+        dst = export_root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        exported.append(f"{rel} ({src.stat().st_size} bytes)")
+(export_root / "EXPORT_MANIFEST.txt").write_text(
+    "Stage256 exact source export from verified Stage254 baseline\n" +
+    "\n".join(exported) + "\n",
+    encoding="utf-8",
+)
 print(f"Wrote {out} ({len(files)} matching files)")
+print(f"Exported {len(exported)} exact runtime/test files to {export_root}")
