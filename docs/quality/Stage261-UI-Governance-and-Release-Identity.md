@@ -67,3 +67,20 @@ The separate Stage259 backend contract workflow (`48815067294`) failed at `node 
 - Verify the build report and uploaded source artifact.
 - Do not claim real-device testing until the user installs and tests the APK.
 
+
+## Stage261 CI build and artifact verification — 2026-12-11
+
+- GitHub Actions run: `48838348091` — **completed successfully**.
+- Gradle: `8.9`; clean Android Debug APK build succeeded.
+- APK package identity: `com.songdna.studio`.
+- APK version: `8.5.5`; Android `versionCode=104`; Stage `261`.
+- GitHub Actions artifact ID: `16551833838`.
+- Artifact name: `MELODYDNA-8.5.5-STAGE261-QUALITY-GOVERNANCE-ANDROID-DEBUG`.
+- APK SHA-256: `642640261a982287a96e050b0292ba42cd8863f47662514865b73a336d08fce0`.
+- Source ZIP SHA-256: `5131fa59d8a94028b3e75d110d8e0b0bc66d6a187ae3f78576e4587478e5c8dd`.
+- Both checksums were independently checked against the downloaded artifact and passed.
+- The packaged source ZIP contains this Stage261 governance document and the Stage261 patch script.
+- Post-package inspection confirmed all five HTML, app.js and data-backup.js mirrors are identical; About/title/footer, backup metadata, Android version and application ID match; obsolete rewrite UI/controller is absent; all existing quality controls remain.
+- **Real-device testing has not yet been performed.** This is an installable Debug beta APK; user installation and hands-on testing remain the next validation step.
+
+Build run: https://github.com/ersindede04-cmyk/songdna-studio-2/actions/runs/48838348091
