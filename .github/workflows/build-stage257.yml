@@ -272,7 +272,7 @@ jobs:
         with:
           name: MELODYDNA-8.5.2-STAGE257-ANDROID-DEBUG
           path: |
-            ${{ runner.temp }}/melodydna-stage257-apk/MELODYDNA_8_5_1_STAGE257_DEBUG.apk
+            ${{ runner.temp }}/melodydna-stage257-apk/MELODYDNA_8_5_2_STAGE257_DEBUG.apk
             ${{ runner.temp }}/melodydna-stage257-apk/SHA256SUMS.txt
             ${{ runner.temp }}/melodydna-stage257-apk/BUILD_INFO.txt
           if-no-files-found: error
