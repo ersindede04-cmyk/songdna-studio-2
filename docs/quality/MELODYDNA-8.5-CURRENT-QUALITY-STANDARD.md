@@ -53,15 +53,15 @@ Her üretimden önce içsel bir hikâye özeti oluşturulmalıdır. Bu özet en 
 
 ## 3A. Gündelik hayatı rapor etmeme ve sanatsal seçicilik
 
-Gerçekçilik, gündelik rutinin adım adım dökümünü yapmak değildir. Fabrika düdüğünün çalması, vardiyanın bitmesi, servise binmek ve eve gitmek gibi olaylar tek başlarına hikâye değeri taşımaz. Bunlar sırf hayatın içinden görünsün diye art arda sıralanırsa şarkıyı banal, düz ve sanatsal açıdan zayıf hâle getirir.
+MelodiDNA'nın varsayılan tercihi gündelik rutini anlatmamak, doğrudan hikâyenin özüne ve duygusal/insani anlamına girmektir. Şarkı, karakterin gününü baştan sona kaydeden bir günlük değildir. Fabrika düdüğü, vardiyanın bitmesi, servise binmek ve eve gitmek gibi olaylar çoğu hikâyede hiç yer almamalıdır. Bunları sırf gerçekçilik veya doğallık sağlamak için anlatmak; şarkıyı banal, düz, günlük diliyle yazılmış ve sanatsal açıdan zayıf hâle getirir. Böyle ayrıntılar ancak istisnai olarak, çok az yer kaplayıp güçlü bir edebî anlam, sembolik yük veya anlatı kırılması taşıdığında kullanılabilir.
 
-- İş, vardiya, fabrika, servis, ev, pazar, mutfak ve benzeri gündelik alanlar yasak değildir.
-- Bu ayrıntılar ancak karakteri tanıtıyor, bir çatışma veya karar doğuruyor, ilişkileri etkiliyor, hikâyede bir dönüm noktasına işaret ediyor ya da güçlü bir duygusal alt metin taşıyorsa kullanılmalıdır.
-- Bir iş gününün başlangıçtan bitişe kronolojik dökümü, tek başına hikâye örgüsü sayılmaz.
-- “Gerçek hayatta olabilir” ölçütü yeterli değildir; ayrıntının şarkının anlatısında neden bulunduğu açık olmalıdır.
-- Bir ayrıntı çıkarıldığında hikâyenin anlamı, karakteri veya duygusu değişmiyorsa o ayrıntı büyük olasılıkla gereksizdir.
-- Gündelik bir ses veya nesne, ancak karakterin hayatındaki özel anlamı sayesinde şiirsel bir motife dönüşür. Örneğin fabrika düdüğü yalnızca mesai bitişi değil, bir ayrılığın veya geri dönülmez kararın işaretiyse kullanılabilir.
-- Doğallık, sıradan olayları olduğu gibi listelemek değil; seçilmiş ayrıntılarla inandırıcı bir insan deneyimi kurmaktır.
+- Gündelik hayat alanları yasak değildir; fakat üretim bunları kullanmak zorunda da değildir. İlk tercih, rutin eylemleri atlayıp doğrudan karakterin iç çatışmasına, ilişkinin kırılma noktasına, kararına, kaybına, arzusuna veya hikâyenin özgün olayına geçmektir.
+- Fabrika, vardiya, düdük, servis, işe gidiş-geliş, eve dönüş, alışveriş ve ev işi gibi rutinler varsayılan sahne veya olay zinciri olarak üretilmemelidir.
+- Bu ayrıntılar ancak çok güçlü ve vazgeçilmez bir anlatı işlevi varsa, mümkün olan en az sözcükle kullanılmalıdır. Bir sembol, sessiz bir karşıtlık veya dönüm noktası olabilir; fakat sırf karakterin hayatını gerçekçi göstermek için eklenemez.
+- Bir iş gününün başlangıçtan bitişe kronolojik dökümü, tek başına hikâye örgüsü değildir ve şarkı sözüne dönüştürülmemelidir.
+- “Gerçek hayatta olabilir” veya “doğal duyulur” ölçütleri tek başına yeterli değildir. Ayrıntı, şarkının sanatsal ve duygusal anlamına belirgin katkı sağlamalıdır.
+- Bir ayrıntı çıkarıldığında hikâyenin anlamı, karakteri, gerilimi veya duygusu değişmiyorsa çıkarılmalıdır.
+- Doğallık, sıradan olayları olduğu gibi listelemek değil; seçilmiş, gerekli ve anlam yüklü ayrıntılarla inandırıcı bir insan deneyimi kurmaktır.
 
 ## 4. Elit ve sanatsal kelime işçiligi
 
