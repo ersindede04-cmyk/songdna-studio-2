@@ -53,12 +53,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: stage269a-semantic-integrity-hook-memory
-          path: ${{ runner.temp }}/stage271-source
+          path: stage271-source
           persist-credentials: false
       - name: Apply Stage270 foundation to Stage269 A source
         run: |
           set -euo pipefail
-          PROJECT="$RUNNER_TEMP/stage271-source"
+          PROJECT="$GITHUB_WORKSPACE/stage271-source"
           install -D scripts/apply-stage270-natural-songwriting-craft.py "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py"
           install -D tests/test-stage270-natural-songwriting-craft.js "$PROJECT/tests/test-stage270-natural-songwriting-craft.js"
           python "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py" "$PROJECT"
