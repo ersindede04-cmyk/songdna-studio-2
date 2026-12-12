@@ -26,30 +26,30 @@ helper = r'''function buildStage283HybridGenreGuidance(c,automaticStoryMode){
   selected=[
    'STAGE283 SOURCE: STAGE277 + STAGE278 — ORGANIC AFRO HOUSE. Keep the concise, cyclical vocal-writing approach: one or two emotionally grounded motifs, breathable phrases and repetition that gains meaning, energy or a fresh response. Call-and-response is optional and must fit the chosen vocal roles. Do not force long pop verses, dense rap bars or a conventional plot into a groove-led piece.',
    'Build from a believable human moment when the brief supports one; use only details that belong to this song. Let the motif evolve through subtle wording, response or emotional emphasis rather than adding unrelated scenes. Preserve the Stage270 natural-language and selective-editing quality core. Never invent African-language words, dialect, ritual phrases or cultural claims.'
-  ].join('\\n');
+  ].join('\n');
  }else if(/melodic trap|emotional trap|cloud rap/.test(key)){
   selected=[
    'STAGE283 SOURCE: STAGE270 — MELODIC / EMOTIONAL TRAP. Preserve the emotionally specific, melody-led writing identity. Verses should sound like a real person thinking or speaking, with controlled rhythmic phrasing; the refrain should open into a clear, memorable melodic thought. Let emotional intensity come from a precise human contradiction, memory, boundary or decision—not generic heartbreak slogans.',
    'Keep the emotional line coherent without forcing a cinematic plot. Use natural language before rhyme, vary line density for breath and melody, and retain strong plainspoken phrases. Do not import Drill aggression, street persona, dense punchline writing or unrelated production choices.'
-  ].join('\\n');
- }else if(/modern trap|\\bdrill\\b|dark trap/.test(key)){
+  ].join('\n');
+ }else if(/modern trap|\bdrill\b|dark trap/.test(key)){
   selected=[
    'STAGE283 SOURCE: STAGE270 — MODERN TRAP / DRILL. Keep the direct, rhythmically decisive voice, but let cadence grow from a believable spoken thought. Vary sentence length, stress, pauses, breath and rhythmic density. A punchline is optional; impact must come from a precise observation, contradiction, consequence or credible turn of phrase.',
    'The hook must belong to this narrator and brief, not a generic slogan about winning, loyalty, pain or dominance. Do not manufacture criminal identity, weapons, rivalries or street details. Preserve the selected primary DNA and do not let secondary tags change the genre.'
-  ].join('\\n');
+  ].join('\n');
  }else if(/melodic rap|hip.?hop|r&b/.test(key)){
   selected=[
    'STAGE283 SOURCE: STAGE282 — MELODIC RAP / HIP-HOP / R&B. Let the verse carry an individual conversational voice with varied cadence and meaningful internal rhythm. Give the melodic refrain a clearer, more open vowel flow and a memorable phrase that expresses this song’s specific human truth.',
    'Make the rap-to-melody contrast arise from phrase length, stress, breath and vocal contour—not rigid syllable counts. Verse 2 should add a changed understanding, new detail or consequence when the brief is narrative. Do not borrow Drill aggression, force punchlines into every bar, reduce characters to occupations or overfill the groove.'
-  ].join('\\n');
+  ].join('\n');
  }else if(/turkish pop|türkçe pop|turkce pop|turkish slow|slow pop/.test(key)){
   selected=[
    'STAGE283 SOURCE: STAGE274 — TURKISH POP. Preserve a clear, accessible melodic sentence and a refrain that can be understood and remembered on first hearing without becoming generic. Build the song around a specific human situation and a natural emotional turn; let the title and hook emerge from that song’s own central thought.',
    'Keep verses expressive but economical, with natural contemporary Turkish, idiomatic word pairings and spoken stress. Use a satisfying pop-section progression only when the brief supports it. Do not add rap density, forced folk diction, ornamental inversions or stock heartbreak imagery. The pop identity shapes delivery, not the story topic.'
-  ].join('\\n');
+  ].join('\n');
  }
  if(!selected)return base;
- return base+'\\n\\n'+selected+'\\n\\nSTAGE283 ISOLATION: Apply this profile only when it is the selected primary Music DNA. Secondary tags may add compatible layers but cannot trigger or replace this profile. Keep the user’s language, brief, BPM, groove, instruments, arrangement, energy, lead/backing vocal roles, ad-lib choices and Styles unchanged. This is lyric-guidance selection only: retain one existing lyrics request, Styles + Lyrics, current validation and API flow. No extra planner/API call, score gate, blocking, automatic full-song rewrite or third output.';
+ return base+'\n\n'+selected+'\n\nSTAGE283 ISOLATION: Apply this profile only when it is the selected primary Music DNA. Secondary tags may add compatible layers but cannot trigger or replace this profile. Keep the user’s language, brief, BPM, groove, instruments, arrangement, energy, lead/backing vocal roles, ad-lib choices and Styles unchanged. This is lyric-guidance selection only: retain one existing lyrics request, Styles + Lyrics, current validation and API flow. No extra planner/API call, score gate, blocking, automatic full-song rewrite or third output.';
 }'''
 
 for p in apps:
