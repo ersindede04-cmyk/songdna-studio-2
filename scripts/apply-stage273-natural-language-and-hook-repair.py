@@ -33,7 +33,7 @@ protocol = """function buildStage273NaturalLanguageAndHookRepairProtocol(c,autom
   'GENRE-ADAPTIVE VOCAL FLOW: Preserve '+dna+', BPM/groove, vocal role and intended energy. Shape stress, breath, phrase length, density, repetition and call-and-response around that identity. Do not impose a fixed syllable count or make every genre use the same chorus/verse pattern. Secondary influences remain layers only.',
   'SMALLEST EFFECTIVE REPAIR: Prioritise (1) broken meaning/reference, (2) unnatural native-language expression, (3) generic or unearned lines, (4) weak chorus/title identity, (5) vocal-flow friction. Change only the smallest passage needed; retain strong lines, facts, point of view, character voice and the user’s intent. One selective editorial pass only.',
   'PRODUCT AND ARCHITECTURE GUARDRAILS: Keep the current single /api/lyrics request, validation/retry/audit flow, Styles + Lyrics outputs and Android package continuity. Preserve user brief, selected language, topic, narrator, characters, events, exclusions, requested form, primary Music DNA, BPM and vocal roles. No new planner/API, no score gate, no generation blocking, no automatic full-song rewrite, no extra generation call and no third output.'
- ].join('\n');
+ ].join('\\n');
 }"""
 for p in apps:
     if not p.is_file():
