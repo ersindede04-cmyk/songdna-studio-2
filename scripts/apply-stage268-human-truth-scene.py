@@ -40,7 +40,7 @@ for rel in apps:
  i=s.index('function buildStage267HumanTruthDirective(');s=s[:i]+arch+'\n'+editor+'\n'+s[i:]
  for mode in ('true','false'):
   old=f'buildStage267HumanTruthDirective(currentContext,{mode})'
-  new=f"buildStage268HumanTruthSceneArchitecture(currentContext,{mode})+'\\\\n\\\\n'+buildStage268SelectiveEditorialStandard(currentContext,{mode})"
+  new=f"buildStage268HumanTruthSceneArchitecture(currentContext,{mode})+'\\n\\n'+buildStage268SelectiveEditorialStandard(currentContext,{mode})"
   if s.count(old)!=1: raise SystemExit('Missing/duplicate route '+old)
   s=s.replace(old,new)
  p.write_text(s,encoding='utf-8')
