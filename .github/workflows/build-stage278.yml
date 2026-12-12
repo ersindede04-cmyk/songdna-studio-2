@@ -106,7 +106,49 @@ jobs:
           python - "$RUNNER_TEMP/report/full-test-suite.log" "$RUNNER_TEMP/report/TEST-SUMMARY.txt" <<'PY'
           import pathlib,re,sys
           s=pathlib.Path(sys.argv[1]).read_text(errors="replace")
-          rows=re.findall(r'^# (tests|pass|fail) (\\d+)$',s,re.M)
+          rows=re.findall(r'^# (tests|pass|fail) (\d+),s,re.M)
+          pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\n"+chr(10).join(f"{k}: {v}" for k,v in rows)+"\n")
+          PY
+          cat "$RUNNER_TEMP/report/TEST-SUMMARY.txt"
+
+      - name: Build clean Android Debug APK with Gradle 8.9
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR/android-wrapper"
+          gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+
+      - name: Verify package, version and SHA256
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='122' versionName='8.5.22'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage278-release"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_22_STAGE278_HUMAN_STORY_QUALITY_CORE_DEBUG.apk"
+          cp "$RUNNER_TEMP/report/"* "$OUT/"
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_22_STAGE278_HUMAN_STORY_QUALITY_CORE_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
+          {
+            echo "Stage: 278"
+            echo "Version: 8.5.22"
+            echo "Version Code: 122"
+            echo "Application ID: com.songdna.studio"
+            echo "Gradle: 8.9"
+            echo "APK and source ZIP SHA256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+          echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.22-STAGE278-HUMAN-STORY-QUALITY-CORE-ANDROID-DEBUG
+          path: ${{ env.OUTPUT_DIR }}/*
+          if-no-files-found: error
+          retention-days: 30
+,s,re.M)
           pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\n"+chr(10).join(f"{k}: {v}" for k,v in rows)+"\n")
           PY
           cat "$RUNNER_TEMP/report/TEST-SUMMARY.txt"
