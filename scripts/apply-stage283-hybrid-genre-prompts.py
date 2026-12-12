@@ -44,7 +44,7 @@ helper = r'''function buildStage283HybridGenreGuidance(c,automaticStoryMode){
   ].join('\n');
  }else if(/turkish pop|türkçe pop|turkce pop|turkish slow|slow pop/.test(key)){
   selected=[
-   "STAGE283 ADAPTATION OF STAGE274'S 8+ CREATIVE PRODUCTION STANDARD — TURKISH POP. Preserve a clear, accessible melodic sentence and a refrain that can be understood and remembered on first hearing without becoming generic. Build the song around a specific human situation and a natural emotional turn; let the title and hook emerge from that song’s own central thought.",
+   "STAGE274 — TURKISH POP. Stage283 adaptation of the 8+ creative production standard: preserve a clear, accessible melodic sentence and a refrain that can be understood and remembered on first hearing without becoming generic. Build the song around a specific human situation and a natural emotional turn; let the title and hook emerge from that song’s own central thought.",
    'Keep verses expressive but economical, with natural contemporary Turkish, idiomatic word pairings and spoken stress. Use a satisfying pop-section progression only when the brief supports it. Do not add rap density, forced folk diction, ornamental inversions or stock heartbreak imagery. The pop identity shapes delivery, not the story topic.'
   ].join('\n');
  }
