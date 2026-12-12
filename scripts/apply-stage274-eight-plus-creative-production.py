@@ -27,7 +27,7 @@ protocol = """function buildStage274EightPlusCreativeProductionProtocol(c,automa
   'SELECTIVE EDITORIAL PASS: Inspect meaning, idiom, character truth, continuity, section purpose, hook identity and genre-appropriate singability. Repair only the smallest weak passage. Preserve distinctive successful lines, user facts and emotional intention. One selective pass only.',
   'QUALITY GOVERNANCE: The 8.0+ target is an editorial development goal, not a generation gate or inflated score. Evaluate technical/semantic accuracy, natural language, artistic originality, musical singability and listener impact independently. Explain low scores with line-level evidence. Never block delivery because of a score or claim audio quality without an audio sample.',
   'PRODUCT AND ARCHITECTURE GUARDRAILS: Keep the existing single /api/lyrics request, validation/retry/audit flow, Styles + Lyrics outputs and Android identity. Preserve user brief, language, theme, exclusions, requested form, primary Music DNA, BPM and vocal roles. No new planner/API, extra generation call, score gate, generation blocking, automatic full-song rewrite or third output.'
- ].join('\\n');
+ ].join('\n');
 }"""
 for p in apps:
     if not p.is_file(): raise SystemExit('Missing runtime app mirror: '+str(p))
