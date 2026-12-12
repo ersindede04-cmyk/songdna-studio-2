@@ -16,6 +16,8 @@ on:
       - "scripts/apply-stage274-eight-plus-creative-production.py"
       - "tests/test-stage274-eight-plus-creative-production.js"
       - "docs/quality-reports/STAGE274-8-PLUS-CREATIVE-PRODUCTION-TR.md"
+  pull_request:
+    branches: [stage273-natural-language-and-hook-repair]
   workflow_dispatch:
 permissions:
   contents: read
