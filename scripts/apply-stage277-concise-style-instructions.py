@@ -27,16 +27,6 @@ helper = r'''function buildStage277LyricWritingGuidance(c,automaticStoryMode){
    'STAGE277 — ORGANIC AFRO HOUSE LYRIC BRIEF: Write for the selected cyclical, organic dance groove. Use a few clear, emotionally grounded vocal ideas and breathable phrases; let repetition become hypnotic through meaningful variation, intensification or a related response. Call-and-response is optional, must answer the lead meaningfully and must fit the selected vocal roles. Do not force a long narrative or a conventional pop verse/chorus structure when the brief does not need one.',
    'Keep the user’s actual subject, people, relationships and events at the centre. Use the selected lyric language naturally. Do not invent African-language words, dialect, ritual phrases or cultural claims. The existing Music DNA already defines the sound; do not alter BPM, groove, instruments, arrangement, vocal roles or Styles.'
   ].join(' ');
- }else if(/modern trap|\bdrill\b|dark trap/.test(key) && !/melodic trap/.test(key)){
-  concise=[
-   'STAGE277 — MODERN TRAP / DRILL LYRIC BRIEF: Give the narrator a distinct voice, a believable motive and a specific human situation. Let the selected groove shape concise phrases, pauses, stress and flow variation; do not make every bar the same length. Build a memorable hook from this song’s own central thought.',
-   'Avoid default threats, weapons, crime, luxury clichés, generic street slogans and borrowed slang. Pressure, loyalty, ambition, loss, conflict, resilience or ordinary life are all valid when they genuinely belong to the brief. Keep the selected language idiomatic. Preserve the selected Music DNA, BPM, production and vocal roles exactly.'
-  ].join(' ');
- }else if(/melodic rap/.test(key) && /hip.?hop|r&b|rhythm and blues/.test(key) && !/emotional trap|melodic trap|cloud rap/.test(key)){
-  concise=[
-   'STAGE277 — MELODIC RAP / HIP-HOP / R&B LYRIC BRIEF: Let the verses sound like a real person speaking rhythmically, with varied flow and natural phrasing. Let the hook open into a more melodic, memorable thought. Keep the character larger than a job or label: show a desire, contradiction, relationship or choice through one believable human moment.',
-   'Use rhyme only when it arrives naturally; never bend grammar or meaning to complete a bar. Keep the hook specific to this story, and make later sections add a new perspective or consequence when the song form calls for it. Preserve the selected Music DNA, BPM, sound and vocal roles.'
-  ].join(' ');
  }
  if(concise) return [
   concise,
