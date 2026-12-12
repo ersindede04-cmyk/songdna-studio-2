@@ -3,14 +3,14 @@ name: MelodiDNA Stage282 Natural Turkish Hook and Genre Consistency Android APK
 on:
   push:
     branches:
-      - stage282-language-hook-genre-consistency
+      - stage282-native-speech-hook-coherence
     paths:
       - .github/workflows/build-stage282.yml
-      - scripts/apply-stage282-language-hook-genre-consistency.py
+      - scripts/apply-stage282-native-speech-hook-coherence.py
       - tests/test-stage278-human-story-quality-core.js
       - tests/test-stage279-hybrid-songwriting-core.js
       - tests/test-stage280-genre-prompt-experiments.js
-      - tests/test-stage282-language-hook-genre-consistency.js
+      - tests/test-stage282-native-speech-hook-coherence.js
       - docs/quality-reports/STAGE282-NATIVE-SPEECH-HOOK-COHERENCE-TR.md
   workflow_dispatch:
 
@@ -54,7 +54,7 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Download verified Stage280 source artifact
+      - name: Download verified Stage281 source artifact
         uses: actions/download-artifact@v4
         with:
           name: MELODYDNA-8.5.25-STAGE281-NATURAL-TURKISH-HOOK-GENRE-CONSISTENCY-ANDROID-DEBUG
@@ -63,7 +63,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/stage280-artifact
 
-      - name: Extract Stage280 source
+      - name: Extract Stage281 source
         run: |
           set -euo pipefail
           SOURCE_ZIP="$RUNNER_TEMP/stage280-artifact/MELODYDNA_8_5_25_STAGE281_LANGUAGE_HOOK_GENRE_CONSISTENCY_SOURCE.zip"
@@ -81,7 +81,7 @@ jobs:
           install -D tests/test-stage279-hybrid-songwriting-core.js "$PROJECT_DIR/tests/test-stage279-hybrid-songwriting-core.js"
           install -D tests/test-stage280-genre-prompt-experiments.js "$PROJECT_DIR/tests/test-stage280-genre-prompt-experiments.js"
           install -D tests/test-stage282-language-hook-genre-consistency.js "$PROJECT_DIR/tests/test-stage282-language-hook-genre-consistency.js"
-          install -D docs/quality-reports/STAGE281-NATURAL-TURKISH-HOOK-GENRE-CONSISTENCY-TR.md "$PROJECT_DIR/docs/quality-reports/STAGE281-NATURAL-TURKISH-HOOK-GENRE-CONSISTENCY-TR.md"
+          install -D docs/quality-reports/STAGE282-NATIVE-SPEECH-HOOK-COHERENCE-TR.md "$PROJECT_DIR/docs/quality-reports/STAGE281-NATURAL-TURKISH-HOOK-GENRE-CONSISTENCY-TR.md"
           python "$PROJECT_DIR/scripts/apply-stage282-language-hook-genre-consistency.py" "$PROJECT_DIR"
 
       - name: Verify Stage282 implementation and compatibility
@@ -126,13 +126,13 @@ jobs:
           grep -Fq "package: name='com.songdna.studio' versionCode='126' versionName='8.5.26'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage282-release"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_26_STAGE281_LANGUAGE_HOOK_GENRE_CONSISTENCY_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_26_STAGE282_NATIVE_SPEECH_HOOK_COHERENCE_DEBUG.apk"
           cp "$RUNNER_TEMP/report/"* "$OUT/"
-          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_26_STAGE281_LANGUAGE_HOOK_GENRE_CONSISTENCY_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_26_STAGE282_NATIVE_SPEECH_HOOK_COHERENCE_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
           (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
-            echo "Stage: 281"
+            echo "Stage: 282"
             echo "Version: $RELEASE_VERSION"
             echo "Version Code: $RELEASE_VERSION_CODE"
             echo "Application ID: com.songdna.studio"
@@ -146,7 +146,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.26-STAGE281-NATURAL-TURKISH-HOOK-GENRE-CONSISTENCY-ANDROID-DEBUG
+          name: MELODYDNA-8.5.26-STAGE282-NATIVE-SPEECH-HOOK-COHERENCE-ANDROID-DEBUG
           path: ${{ env.OUTPUT_DIR }}/*
           if-no-files-found: error
           retention-days: 30
