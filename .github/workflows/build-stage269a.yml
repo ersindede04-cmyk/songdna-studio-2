@@ -1,0 +1,154 @@
+name: MelodiDNA Stage269 A Semantic Integrity Android APK
+
+on:
+  push:
+    branches: [stage269a-semantic-integrity-hook-memory]
+    paths:
+      - ".github/workflows/build-stage269a.yml"
+      - "scripts/apply-stage269a-semantic-integrity.py"
+      - "tests/test-stage269a-semantic-integrity.js"
+  pull_request:
+    branches: [stage269-natural-language-originality-progression]
+    paths:
+      - ".github/workflows/build-stage269a.yml"
+      - "scripts/apply-stage269a-semantic-integrity.py"
+      - "tests/test-stage269a-semantic-integrity.js"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodydna-stage269a-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-stage269a:
+    name: Verify Stage269 A and build Android Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      RELEASE_VERSION: "8.5.13"
+      RELEASE_VERSION_CODE: "113"
+      BASE_RUN_ID: "48962921231"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.13-STAGE269-NATURAL-LANGUAGE-ORIGINALITY-ANDROID-DEBUG"
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Retrieve verified Stage269 source artifact and apply Stage269 A
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DIR="$RUNNER_TEMP/stage269"
+          mkdir -p "$DIR"
+          gh run download "$BASE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$BASE_ARTIFACT_NAME" --dir "$DIR"
+          ARCHIVE="$DIR/MELODYDNA_8_5_13_STAGE269_NATURAL_LANGUAGE_ORIGINALITY_SOURCE.zip"
+          test -s "$ARCHIVE"
+          unzip -t "$ARCHIVE"
+          PROJECT="$RUNNER_TEMP/stage269a-source"
+          mkdir -p "$PROJECT"
+          python - "$ARCHIVE" "$PROJECT" <<'PY'
+          import pathlib,stat,sys,zipfile
+          archive,dest=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("ZIP CRC failure")
+              for item in z.infolist():
+                  p=pathlib.PurePosixPath(item.filename); mode=item.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode): raise SystemExit("Unsafe ZIP entry: "+item.filename)
+              z.extractall(dest)
+          PY
+          install -D scripts/apply-stage269a-semantic-integrity.py "$PROJECT/scripts/apply-stage269a-semantic-integrity.py"
+          install -D tests/test-stage269a-semantic-integrity.js "$PROJECT/tests/test-stage269a-semantic-integrity.js"
+          python "$PROJECT/scripts/apply-stage269a-semantic-integrity.py" "$PROJECT"
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+
+      - name: Set Android version 8.5.13 / code 113
+        run: |
+          set -euo pipefail
+          FILE="$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          python - "$FILE" "$RELEASE_VERSION" "$RELEASE_VERSION_CODE" <<'PY'
+          import pathlib,re,sys
+          p=pathlib.Path(sys.argv[1]); s=p.read_text()
+          s,a=re.subn(r'versionCode\s*=\s*\d+',f'versionCode = {sys.argv[3]}',s,count=1)
+          s,b=re.subn(r'versionName\s*=\s*"[^"]+"',f'versionName = "{sys.argv[2]}"',s,count=1)
+          if a!=1 or b!=1: raise SystemExit("Android version identity update failed")
+          p.write_text(s)
+          PY
+
+      - name: Run Stage269 A and backward compatibility tests
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check tests/test-stage269a-semantic-integrity.js
+          node --test tests/test-stage269a-semantic-integrity.js
+          node --test tests/test-stage269-natural-language-originality.js
+          node --test tests/test-stage268-human-truth-scene.js
+          node --test tests/test-stage267-human-truth.js
+          cmp app.js www/app.js
+          cmp app.js android-wrapper/app/src/main/assets/app.js
+          cmp app.js android-wrapper/app/src/main/assets/www/app.js
+          cmp app.js android-wrapper/app/src/main/assets-runtime/www/app.js
+
+      - name: Record historical test-suite results without hiding failures
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          mkdir -p "$RUNNER_TEMP/report"
+          node --test tests/test-stage*.js > "$RUNNER_TEMP/report/full-test-suite.log" 2>&1 || true
+          python - "$RUNNER_TEMP/report/full-test-suite.log" "$RUNNER_TEMP/report/TEST-SUMMARY.txt" <<'PY'
+          import pathlib,re,sys
+          s=pathlib.Path(sys.argv[1]).read_text(errors="replace")
+          rows=re.findall(r'^# (tests|pass|fail) (\d+)$',s,re.M)
+          pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\n"+"\n".join(f"{k}: {v}" for k,v in rows)+"\n")
+          PY
+          cat "$RUNNER_TEMP/report/TEST-SUMMARY.txt"
+
+      - name: Build clean Android Debug APK
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR/android-wrapper"
+          gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+
+      - name: Verify package and calculate SHA256
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='113' versionName='8.5.13'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage269a-release"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_13_STAGE269A_SEMANTIC_INTEGRITY_DEBUG.apk"
+          cp "$RUNNER_TEMP/report/"* "$OUT/"
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_13_STAGE269A_SEMANTIC_INTEGRITY_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
+          cat "$OUT/SHA256SUMS.txt"
+          echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.13-STAGE269A-SEMANTIC-INTEGRITY-ANDROID-DEBUG
+          path: ${{ env.OUTPUT_DIR }}/*
+          if-no-files-found: error
+          retention-days: 30
