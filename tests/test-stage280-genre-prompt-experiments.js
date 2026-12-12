@@ -57,13 +57,13 @@ test('non-target successful profiles preserve Stage279 guidance unchanged', () =
   }
 });
 
-test('both production routes use Stage280 B and preserve one-call lyric flow', () => {
-  assert.equal((app.match(/buildStage280GenreExperimentGuidance\(currentContext,/g) || []).length, 2);
-  assert.equal((app.match(/buildStage280GenreExperimentGuidance\(currentContext,true,'B'\)/g) || []).length, 1);
-  assert.equal((app.match(/buildStage280GenreExperimentGuidance\(currentContext,false,'B'\)/g) || []).length, 1);
+test('Stage281 wraps Stage280 B on both production routes', () => {
+  assert.equal((app.match(/buildStage281LanguageHookGenreConsistencyGuidance\(currentContext,/g) || []).length, 2);
+  assert.equal((app.match(/buildStage281LanguageHookGenreConsistencyGuidance\(currentContext,true\)/g) || []).length, 1);
+  assert.equal((app.match(/buildStage281LanguageHookGenreConsistencyGuidance\(currentContext,false\)/g) || []).length, 1);
 });
 
-test('all app runtime mirrors are byte-identical and Android identity is Stage280', () => {
+test('all app runtime mirrors are byte-identical and Android identity is Stage281', () => {
   for (const file of [
     'www/app.js',
     'android-wrapper/app/src/main/assets/app.js',
@@ -71,12 +71,12 @@ test('all app runtime mirrors are byte-identical and Android identity is Stage28
     'android-wrapper/app/src/main/assets-runtime/www/app.js'
   ]) assert.equal(fs.readFileSync(path.join(root, file), 'utf8'), app, file);
   const gradle = fs.readFileSync(path.join(root, 'android-wrapper/app/build.gradle.kts'), 'utf8');
-  assert.match(gradle, /versionCode = 124/);
-  assert.match(gradle, /versionName = "8.5.24"/);
+  assert.match(gradle, /versionCode = 125/);
+  assert.match(gradle, /versionName = "8.5.25"/);
   for (const file of ['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html']) {
     const html=fs.readFileSync(path.join(root,file),'utf8');
-    assert.match(html,/8\.5\.24/);
-    assert.match(html,/Stage280/);
-    assert.match(html,/Build 124/);
+    assert.match(html,/8\.5\.25/);
+    assert.match(html,/Stage281/);
+    assert.match(html,/Build 125/);
   }
 });
