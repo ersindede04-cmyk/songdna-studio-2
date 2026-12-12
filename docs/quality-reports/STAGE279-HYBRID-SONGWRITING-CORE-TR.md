@@ -12,6 +12,11 @@ Stage279 is built directly on Stage278 (8.5.22 / code 122). It preserves the Sta
 ## Product guardrails
 No production DNA, Styles, BPM, instruments, groove, arrangement, energy, vocal roles or user selections are changed. The app keeps its existing single /api/lyrics request, validation/retry/audit flow, Styles + Lyrics contract, and no extra planner/API call, score gate, automatic full-song rewrite or third output.
 
+## Backend and deployment decision
+- Stage252 (`stage252-development`) is the primary backend reference for ongoing development; Stage279 must not treat Render Stage198 as the required or primary backend.
+- The existing Render Stage198 service is legacy fallback only. Keep it available as an optional rollback path for older clients until Stage252 production behavior is verified; it is not a dependency of the Stage279 lyric-writing changes.
+- No Render service deletion, deployment, branch switch or configuration change is performed by this Stage279 work.
+
 ## Validation interpretation
 Focused tests verify routing, profile preservation, mirror identity and Android version identity. These are implementation tests, not proof of improved lyric quality. The quality claim must be assessed with matched prompts and blind editorial scoring; prior sample averages are not controlled comparisons.
 
