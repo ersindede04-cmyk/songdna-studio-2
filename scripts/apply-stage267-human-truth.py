@@ -39,7 +39,7 @@ writer="""function buildStage267HumanTruthWriterProtocol(c,automaticStoryMode){
  'Image test: keep only images that clarify, intensify or reveal. Remove mixed metaphors, stock scenery, clichés and repeated decorative symbols.',
  'Selective repair: remove filler and repair the smallest weak passage; preserve strong lines and do not rewrite the whole song.',
  'Musical fit: honour primary Music DNA, BPM/groove, vocal roles and natural word stress. Text alone does not validate audio performance.',
- 'ONE CALL ONLY: no separate planner/API call, no extra Gemini request, no score gate, no blocking, no automatic full-song rewrite.',
+ 'NO EXTRA PLANNER REQUEST: do not add a separate story-planner/API call or an additional upfront planning request. Preserve existing validation, retry and audit behaviour; no score gate or automatic full-song rewrite.',
  'OUTPUT: preserve Styles + Lyrics contract and Suno formatting. Return complete song only; no analysis, scores, outline or third output.'
  ].join('\\n');
 }"""
