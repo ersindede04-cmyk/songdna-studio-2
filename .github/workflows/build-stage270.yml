@@ -49,34 +49,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Download verified Stage269 A source artifact
-        uses: actions/download-artifact@v4
+      - name: Checkout verified Stage269 A source branch
+        uses: actions/checkout@v4
         with:
-          name: ${{ env.BASE_ARTIFACT_NAME }}
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ env.BASE_RUN_ID }}
-          path: ${{ runner.temp }}/stage269a
+          ref: stage269a-semantic-integrity-hook-memory
+          path: ${{ runner.temp }}/stage270-source
+          persist-credentials: false
 
-      - name: Validate and apply Stage270
+      - name: Apply Stage270 to Stage269 A source
         run: |
           set -euo pipefail
-          DIR="$RUNNER_TEMP/stage269a"
-          ARCHIVE="$DIR/MELODYDNA_8_5_13_STAGE269A_SEMANTIC_INTEGRITY_SOURCE.zip"
-          test -s "$ARCHIVE"
-          unzip -t "$ARCHIVE"
           PROJECT="$RUNNER_TEMP/stage270-source"
-          mkdir -p "$PROJECT"
-          python - "$ARCHIVE" "$PROJECT" <<'PY'
-          import pathlib,stat,sys,zipfile
-          archive,dest=map(pathlib.Path,sys.argv[1:])
-          with zipfile.ZipFile(archive) as z:
-              if z.testzip(): raise SystemExit("ZIP CRC failure")
-              for item in z.infolist():
-                  p=pathlib.PurePosixPath(item.filename); mode=item.external_attr>>16
-                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode): raise SystemExit("Unsafe ZIP entry: "+item.filename)
-              z.extractall(dest)
-          PY
           install -D scripts/apply-stage270-natural-songwriting-craft.py "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py"
           install -D tests/test-stage270-natural-songwriting-craft.js "$PROJECT/tests/test-stage270-natural-songwriting-craft.js"
           python "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py" "$PROJECT"
