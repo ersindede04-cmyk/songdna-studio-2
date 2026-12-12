@@ -1,3 +1,4 @@
+// Stage281 branch-specific regression coverage; keeps the Stage280 A/B/C controls intact.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
