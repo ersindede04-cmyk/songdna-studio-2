@@ -19,7 +19,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: melodydna-stage270-android-\${{ github.ref }}
+  group: melodydna-stage270-android-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build-stage270:
@@ -51,7 +51,7 @@ jobs:
           gradle-version: "8.9"
       - name: Retrieve verified Stage269 A source and apply Stage270
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           DIR="$RUNNER_TEMP/stage269a"
@@ -140,6 +140,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.14-STAGE270-NATURAL-SONGWRITING-CRAFT-ANDROID-DEBUG
-          path: \${{ env.OUTPUT_DIR }}/*
+          path: ${{ env.OUTPUT_DIR }}/*
           if-no-files-found: error
           retention-days: 30
