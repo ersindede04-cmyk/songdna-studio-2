@@ -21,7 +21,7 @@ Yalnızca birincil Music DNA'sı Modern Trap, Drill veya Dark Trap olan üretiml
 Önceki Stage279 Modern Trap/Drill komutu olduğu gibi çağrılır. Bu varyant karşılaştırma kontrolüdür.
 
 ### B — Konuşma sesi ve kadans yöntemi
-Android sürümünde varsayılan deney budur. Önce anlatıcının gerçek düşüncesi doğal konuşma cümlesi olarak kurulur; sonra cümle uzunluğu, vurgu, duraklama ve nefes üzerinden ritmik satırlara dönüştürülür. Her satırın punchline olması veya son kafiyeye zorlanması istenmez. Hook, genel bir zafer/acı/sadakat sloganı değil, anlatıcıya ve brief'e özgü kısa bir ifade olur. Stage279'un eski Modern Trap/Drill ek katmanı bu varyantta üstüne yığılmaz; ortak Stage278 çekirdeğiyle değiştirilir.
+Android sürümünde varsayılan deney budur. Önce anlatıcının gerçek düşüncesi doğal konuşma cümlesi olarak kurulur; sonra cümle uzunluğu, vurgu, duraklama ve nefes üzerinden ritmik satırlara dönüştürülür. Her satırın punchline olması veya son kafiyeye zorlanması istenmez. Hook, genel bir zafer/acı/sadakat sloganı değil, anlatıcıya ve brief'e özgü kısa bir ifade olur. Stage279'un eski Modern Trap/Drill ek katmanı bu varyantta üstüne yığılmaz; ortak Stage270 kalite çekirdeğiyle değiştirilir.
 
 ### C — Baskı ve seçim yöntemi
 Alternatif test varyantıdır. Brief uygunsa temel baskı/çelişki/karar, gözlem ve sonuç üzerinden geliştirilir. Bu bir zorunlu olay örgüsü değildir. Nakarat, anlatıcının neyi kaybetme veya seçme riski taşıdığını kısa ve açık biçimde taşır. Punchline ve agresif ton anlamın yerine geçmez.
