@@ -20,7 +20,7 @@ protocol="""function buildStage270NaturalSongwritingCraftProtocol(c,automaticSto
   'IMAGE DISCIPLINE: Use metaphor only when it clarifies, intensifies or makes the emotion memorable. Keep images in a coherent world. Do not stack unrelated metaphors or replace a familiar cliché with bizarre novelty. Ordinary images remain allowed when genuinely earned by the story.',
   'ONE SILENT EDITORIAL PASS: Before returning the song, inspect every line for plain meaning, idiomatic language, motivated detail, continuity, section purpose, hook strength, title fit and singability. Repair the smallest weak phrase or passage, preserve distinctive strong lines, and do not rewrite the whole song merely to demonstrate editing.',
   'HARD GUARDRAILS: Follow the user brief, selected language, topic, characters, events, point of view, exclusions, requested form, primary Music DNA, BPM/groove and vocal roles. Secondary musical layers must never replace the primary genre. Preserve Styles + Lyrics only, the existing lyrics endpoint and existing validation/retry/audit flow. No new planner/API call, no quality score gate, no new automatic full-song rewrite, and no third output.'
- ].join('\n');
+ ].join('\\n');
 }"""
 for p in apps:
  if not p.is_file(): raise SystemExit('Missing runtime app mirror: '+str(p))
