@@ -19,8 +19,8 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: melodydna-stage270-android-${{ github.ref }}
-  cancel-in-progress: true
+  group: melodydna-stage270-android-${{ github.run_id }}
+  cancel-in-progress: false
 jobs:
   build-stage270:
     name: Verify Stage270 and build Android Debug APK
