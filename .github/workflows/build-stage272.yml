@@ -96,6 +96,8 @@ jobs:
           install -D scripts/apply-stage271-language-hook-precision.py "$PROJECT_DIR/scripts/apply-stage271-language-hook-precision.py"
           install -D tests/test-stage271-language-hook-precision.js "$PROJECT_DIR/tests/test-stage271-language-hook-precision.js"
           python "$PROJECT_DIR/scripts/apply-stage271-language-hook-precision.py" "$PROJECT_DIR"
+          FILE="$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          sed -i -E 's/versionCode = [0-9]+/versionCode = 115/; s/versionName = "[^"]+"/versionName = "8.5.15"/' "$FILE"
           cd "$PROJECT_DIR"
           node --check app.js
           node --test tests/test-stage271-language-hook-precision.js
