@@ -12,7 +12,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: melodydna-stage285-android-\${{ github.run_id }}
+  group: melodydna-stage285-android-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   build:
@@ -41,10 +41,10 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: MELODYDNA-8.5.28-STAGE284-LYRICMIND-REPAIR-ANDROID-DEBUG
-          repository: \${{ github.repository }}
+          repository: ${{ github.repository }}
           run-id: 49037857330
-          github-token: \${{ github.token }}
-          path: \${{ runner.temp }}/stage284-artifact
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/stage284-artifact
       - name: Extract and apply Stage285 genre selection
         run: |
           set -euo pipefail
@@ -118,6 +118,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.29-STAGE285-BEST-GENRE-APPROACHES-ANDROID-DEBUG
-          path: \${{ env.OUTPUT_DIR }}/*
+          path: ${{ env.OUTPUT_DIR }}/*
           if-no-files-found: error
           retention-days: 30
