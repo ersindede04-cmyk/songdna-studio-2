@@ -76,13 +76,13 @@ jobs:
       - name: Apply Stage282 implementation, regression tests and report
         run: |
           set -euo pipefail
-          install -D scripts/apply-stage282-language-hook-genre-consistency.py "$PROJECT_DIR/scripts/apply-stage282-language-hook-genre-consistency.py"
+          install -D scripts/apply-stage282-native-speech-hook-coherence.py "$PROJECT_DIR/scripts/apply-stage282-native-speech-hook-coherence.py"
           install -D tests/test-stage278-human-story-quality-core.js "$PROJECT_DIR/tests/test-stage278-human-story-quality-core.js"
           install -D tests/test-stage279-hybrid-songwriting-core.js "$PROJECT_DIR/tests/test-stage279-hybrid-songwriting-core.js"
           install -D tests/test-stage280-genre-prompt-experiments.js "$PROJECT_DIR/tests/test-stage280-genre-prompt-experiments.js"
-          install -D tests/test-stage282-language-hook-genre-consistency.js "$PROJECT_DIR/tests/test-stage282-language-hook-genre-consistency.js"
-          install -D docs/quality-reports/STAGE282-NATIVE-SPEECH-HOOK-COHERENCE-TR.md "$PROJECT_DIR/docs/quality-reports/STAGE281-NATURAL-TURKISH-HOOK-GENRE-CONSISTENCY-TR.md"
-          python "$PROJECT_DIR/scripts/apply-stage282-language-hook-genre-consistency.py" "$PROJECT_DIR"
+          install -D tests/test-stage282-native-speech-hook-coherence.js "$PROJECT_DIR/tests/test-stage282-native-speech-hook-coherence.js"
+          install -D docs/quality-reports/STAGE282-NATIVE-SPEECH-HOOK-COHERENCE-TR.md "$PROJECT_DIR/docs/quality-reports/STAGE282-NATIVE-SPEECH-HOOK-COHERENCE-TR.md"
+          python "$PROJECT_DIR/scripts/apply-stage282-native-speech-hook-coherence.py" "$PROJECT_DIR"
 
       - name: Verify Stage282 implementation and compatibility
         run: |
@@ -91,7 +91,7 @@ jobs:
           node --check app.js
           node --check backend/server.js
           npm --prefix backend run check
-          node --test tests/test-stage278-human-story-quality-core.js tests/test-stage279-hybrid-songwriting-core.js tests/test-stage280-genre-prompt-experiments.js tests/test-stage282-language-hook-genre-consistency.js
+          node --test tests/test-stage278-human-story-quality-core.js tests/test-stage279-hybrid-songwriting-core.js tests/test-stage280-genre-prompt-experiments.js tests/test-stage282-native-speech-hook-coherence.js
           cmp app.js www/app.js
           cmp app.js android-wrapper/app/src/main/assets/app.js
           cmp app.js android-wrapper/app/src/main/assets/www/app.js
