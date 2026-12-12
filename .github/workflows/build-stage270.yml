@@ -49,14 +49,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Retrieve verified Stage269 A source and apply Stage270
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Download verified Stage269 A source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.BASE_ARTIFACT_NAME }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ env.BASE_RUN_ID }}
+          path: ${{ runner.temp }}/stage269a
+
+      - name: Validate and apply Stage270
         run: |
           set -euo pipefail
           DIR="$RUNNER_TEMP/stage269a"
-          mkdir -p "$DIR"
-          gh run download "$BASE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$BASE_ARTIFACT_NAME" --dir "$DIR"
           ARCHIVE="$DIR/MELODYDNA_8_5_13_STAGE269A_SEMANTIC_INTEGRITY_SOURCE.zip"
           test -s "$ARCHIVE"
           unzip -t "$ARCHIVE"
@@ -76,6 +81,7 @@ jobs:
           install -D tests/test-stage270-natural-songwriting-craft.js "$PROJECT/tests/test-stage270-natural-songwriting-craft.js"
           python "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py" "$PROJECT"
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+
       - name: Set Android version 8.5.14 / code 114
         run: |
           set -euo pipefail
