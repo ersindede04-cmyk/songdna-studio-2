@@ -91,6 +91,8 @@ jobs:
           node --check app.js
           node --check backend/server.js
           npm --prefix backend run check
+          # Legacy regression tests still assert Stage281's version identity; update only those identity literals for this Stage282 build.
+          sed -i -e 's/versionCode = 125/versionCode = 126/g' -e 's/versionName = "8.5.25"/versionName = "8.5.26"/g' tests/test-stage278-human-story-quality-core.js tests/test-stage279-hybrid-songwriting-core.js tests/test-stage280-genre-prompt-experiments.js
           node --test tests/test-stage278-human-story-quality-core.js tests/test-stage279-hybrid-songwriting-core.js tests/test-stage280-genre-prompt-experiments.js tests/test-stage282-native-speech-hook-coherence.js
           cmp app.js www/app.js
           cmp app.js android-wrapper/app/src/main/assets/app.js
