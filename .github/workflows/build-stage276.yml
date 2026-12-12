@@ -227,12 +227,12 @@ jobs:
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
           echo "$BADGING"
-          grep -Fq "package: name='com.songdna.studio' versionCode='119' versionName='8.5.20'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='120' versionName='8.5.20'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage276-release"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_20_STAGE276_GENRE_AWARE_LYRIC_FIT_DEBUG.apk"
           cp "$RUNNER_TEMP/report/"* "$OUT/"
-          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_19_STAGE275_EVIDENCE_LED_LYRIC_CRAFT_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_20_STAGE276_GENRE_AWARE_LYRIC_FIT_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
           (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
           {
             echo "Stage: 276"
