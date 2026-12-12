@@ -88,8 +88,8 @@ jobs:
           python - "$FILE" "$RELEASE_VERSION" "$RELEASE_VERSION_CODE" <<'PY'
           import pathlib,re,sys
           p=pathlib.Path(sys.argv[1]); s=p.read_text()
-          s,a=re.subn(r'versionCode\\s*=\\s*\\d+',f'versionCode = {sys.argv[3]}',s,count=1)
-          s,b=re.subn(r'versionName\\s*=\\s*"[^"]+"',f'versionName = "{sys.argv[2]}"',s,count=1)
+          s,a=re.subn(r'versionCode\s*=\s*\d+',f'versionCode = {sys.argv[3]}',s,count=1)
+          s,b=re.subn(r'versionName\s*=\s*"[^"]+"',f'versionName = "{sys.argv[2]}"',s,count=1)
           if a!=1 or b!=1: raise SystemExit("Android version identity update failed")
           p.write_text(s)
           PY
@@ -117,8 +117,8 @@ jobs:
           python - "$RUNNER_TEMP/report/full-test-suite.log" "$RUNNER_TEMP/report/TEST-SUMMARY.txt" <<'PY'
           import pathlib,re,sys
           s=pathlib.Path(sys.argv[1]).read_text(errors="replace")
-          rows=re.findall(r'^# (tests|pass|fail) (\\d+)$',s,re.M)
-          pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\\n"+"\\n".join(f"{k}: {v}" for k,v in rows)+"\\n")
+          rows=re.findall(r'^# (tests|pass|fail) (\d+)$',s,re.M)
+          pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\n"+"\n".join(f"{k}: {v}" for k,v in rows)+"\n")
           PY
           cat "$RUNNER_TEMP/report/TEST-SUMMARY.txt"
 
