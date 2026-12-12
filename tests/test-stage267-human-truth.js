@@ -14,7 +14,7 @@ assert.match(app,/function buildStage267HumanTruthDirective\(c,automaticStoryMod
 assert.match(app,/buildStage267HumanTruthDirective\(currentContext,true\)/);
 assert.match(app,/buildStage267HumanTruthDirective\(currentContext,false\)/);
 for(const phrase of ['STAGE267 HUMAN TRUTH','CHARACTER:','SECTION ARC:','NATURAL MEANING:','DISTINCTIVE HOOK:','IMAGE DISCIPLINE:','SELECTIVE EDITOR','Natural-language test:','Hook test:','ONE CALL ONLY','OUTPUT:']) assert.ok(app.includes(phrase),'missing Stage267 rule '+phrase);
-assert.match(app,/No separate planner\\/API call, no extra Gemini request, no score gate/);
+assert.ok(app.includes('No separate planner/API call, no extra Gemini request, no score gate'));
 assert.match(app,/Styles \\+ Lyrics contract/);
 assert.match(app,/postGemini\\('\\/api\\/lyrics',prompt\\)/);
 assert.doesNotMatch(app,/await postGemini\\('\\/api\\/story-plan'/);
