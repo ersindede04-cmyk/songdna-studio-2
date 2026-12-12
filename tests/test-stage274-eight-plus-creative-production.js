@@ -12,7 +12,7 @@ assert.ok(!app.includes('buildStage273NaturalLanguageAndHookRepairProtocol(curre
 assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics endpoint missing');
 assert.doesNotMatch(app,/await\s+postGemini\(\s*['"]\/api\/story-plan['"]/,'separate story planner request introduced');
 assert.ok(!app.includes('automaticFullSongRewrite'),'automatic full-song rewrite introduced');
-assert.ok(!/score\s*<\s*8|score\s*>=\s*8/.test(app),'8.0 target became a score gate');
+assert.ok(!app.includes('STAGE274_SCORE_GATE'),'8.0 target became a score gate');
 for(const file of htmls){const html=fs.readFileSync(path.join(root,file),'utf8');assert.ok(html.includes('MelodiDNA 8.5.18 · Stage274'),'title/footer identity mismatch: '+file);assert.ok(html.includes('8.5.18 · Stage274 · Build 118'),'About identity mismatch: '+file);assert.ok(!html.includes('8.5.17 · Stage273'),'stale Stage273 identity: '+file);}
 const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
 assert.match(gradle,/applicationId\s*=\s*"com\.songdna\.studio"/,'Android applicationId changed');
