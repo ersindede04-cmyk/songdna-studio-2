@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const apps=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
+const htmls=['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html'];
+const app=fs.readFileSync(path.join(root,apps[0]),'utf8');
+for(const file of apps)assert.equal(fs.readFileSync(path.join(root,file),'utf8'),app,'runtime mirror mismatch: '+file);
+for(const symbol of ['function buildStage274EightPlusCreativeProductionProtocol(c,automaticStoryMode)','function buildStage270NaturalSongwritingCraftProtocol(c,automaticStoryMode)','function buildStage269ASemanticIntegrityProtocol(c,automaticStoryMode)','function buildStage269NaturalLanguageOriginalityProtocol(c,automaticStoryMode)'])assert.ok(app.includes(symbol),'missing '+symbol);
+for(const phrase of ['PRIORITY ORDER:','CREATIVE BRIEF — UNDERSTAND BEFORE WRITING:','HUMAN TRUTH AND CHARACTER:','ORIGINALITY WITHOUT TOPIC RESTRICTION:','NATURAL LANGUAGE AND SEMANTIC INTEGRITY:','STORY AND SECTION LOGIC — FORM AWARE:','CHORUS AND TITLE IDENTITY:','GENRE-ADAPTIVE MUSICAL WRITING:','SINGABILITY AND PROSODY:','DUET AND CONTINUITY CONTROL:','SELECTIVE EDITORIAL PASS:','QUALITY GOVERNANCE:','PRODUCT AND ARCHITECTURE GUARDRAILS:'])assert.ok(app.includes(phrase),'missing Stage274 control '+phrase);
+for(const mode of ['true','false'])assert.ok(app.includes('buildStage274EightPlusCreativeProductionProtocol(currentContext,'+mode+')'),'Stage274 not active for '+mode+' generation route');
+assert.ok(!app.includes('buildStage273NaturalLanguageAndHookRepairProtocol(currentContext,'),'Stage273 route still active');
+assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics endpoint missing');
+assert.doesNotMatch(app,/await\s+postGemini\(\s*['"]\/api\/story-plan['"]/,'separate story planner request introduced');
+assert.ok(!app.includes('automaticFullSongRewrite'),'automatic full-song rewrite introduced');
+assert.ok(!app.includes('STAGE274_SCORE_GATE'),'8.0 target became a score gate');
+for(const file of htmls){const html=fs.readFileSync(path.join(root,file),'utf8');assert.ok(html.includes('MelodiDNA 8.5.18 · Stage274'),'title/footer identity mismatch: '+file);assert.ok(html.includes('8.5.18 · Stage274 · Build 118'),'About identity mismatch: '+file);assert.ok(!html.includes('8.5.17 · Stage273'),'stale Stage273 identity: '+file);}
+const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+assert.match(gradle,/applicationId\s*=\s*"com\.songdna\.studio"/,'Android applicationId changed');
+assert.match(gradle,/versionCode\s*=\s*118/,'versionCode mismatch');
+assert.match(gradle,/versionName\s*=\s*"8\.5\.18"/,'versionName mismatch');
+console.log('Stage274 creative brief, topic-open genre policy, human truth, semantic integrity, form-aware progression, hook identity, selective edit, single endpoint, runtime mirrors and Android identity passed.');
