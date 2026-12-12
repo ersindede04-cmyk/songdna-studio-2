@@ -59,6 +59,10 @@ jobs:
           install -D tests/test-stage284-lyricmind-repair.js "$PROJECT/tests/test-stage284-lyricmind-repair.js"
           install -D docs/quality-reports/STAGE284-LYRICMIND-REPAIR-TR.md "$PROJECT/docs/quality-reports/STAGE284-LYRICMIND-REPAIR-TR.md"
           python scripts/apply-stage284-lyricmind-repair.py "$PROJECT"
+          # Re-sync canonical runtime files after patch application to eliminate stale ZIP mirrors.
+          for target in www/app.js android-wrapper/app/src/main/assets/app.js android-wrapper/app/src/main/assets/www/app.js android-wrapper/app/src/main/assets-runtime/www/app.js; do install -D "$PROJECT/app.js" "$PROJECT/$target"; done
+          for target in www/index.html android-wrapper/app/src/main/assets/index.html android-wrapper/app/src/main/assets/www/index.html android-wrapper/app/src/main/assets-runtime/www/index.html; do install -D "$PROJECT/index.html" "$PROJECT/$target"; done
+          for target in www/interface-localization.js android-wrapper/app/src/main/assets/interface-localization.js android-wrapper/app/src/main/assets/www/interface-localization.js; do install -D "$PROJECT/interface-localization.js" "$PROJECT/$target"; done
           echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
       - name: Validate Stage284 source and focused tests
         run: |
