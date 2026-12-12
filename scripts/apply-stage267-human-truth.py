@@ -66,3 +66,17 @@ for p in targets:
     if "buildStage267HumanTruthDirective(currentContext,true)" not in src or "buildStage267HumanTruthDirective(currentContext,false)" not in src:
         raise SystemExit("Stage267 route was not activated: "+str(p))
     p.write_text(src,encoding="utf-8")
+
+# Keep the visible app identity in sync with the Android package metadata.
+html_targets=[root/"index.html",root/"www/index.html",root/"android-wrapper/app/src/main/assets/index.html",root/"android-wrapper/app/src/main/assets/www/index.html",root/"android-wrapper/app/src/main/assets-runtime/www/index.html"]
+for p in html_targets:
+    if not p.is_file(): raise SystemExit("Missing HTML runtime mirror "+str(p))
+    html=p.read_text(encoding="utf-8")
+    replacements=[
+        ("MelodiDNA 8.5.7 · Stage263", "MelodiDNA 8.5.11 · Stage267"),
+        ("8.5.7 · Stage263 · Build 106", "8.5.11 · Stage267 · Build 110"),
+    ]
+    for old,new in replacements:
+        if old not in html: raise SystemExit("Missing expected old app identity "+old+" in "+str(p))
+        html=html.replace(old,new)
+    p.write_text(html,encoding="utf-8")
