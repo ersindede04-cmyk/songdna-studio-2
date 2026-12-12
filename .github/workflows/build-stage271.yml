@@ -134,7 +134,7 @@ jobs:
           import pathlib,re,sys
           s=pathlib.Path(sys.argv[1]).read_text(errors="replace")
           rows=re.findall(r'^# (tests|pass|fail) (\d+)$',s,re.M)
-          pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\\n"+"\\n".join(f"{k}: {v}" for k,v in rows)+"\\n")
+          pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\n"+"\n".join(f"{k}: {v}" for k,v in rows)+"\n")
           PY
           cat "$RUNNER_TEMP/report/TEST-SUMMARY.txt"
       - name: Build clean Android Debug APK
