@@ -20,7 +20,7 @@ htmls = [
 helper = r'''function buildStage283HybridGenreGuidance(c,automaticStoryMode){
  const primary=String(c.primaryMusicDna||c.musicDNA||c.dna||c.style||'').trim();
  const key=primary.toLowerCase();
- const base=buildStage282NativeSpeechHookCoherenceGuidance(c,automaticStoryMode);
+ const base=buildStage281LanguageHookGenreConsistencyGuidance(c,automaticStoryMode);
  let selected='';
  if(/organic afro|afro house|afro-house|african dance|vocal afro/.test(key)){
   selected=[
@@ -59,7 +59,7 @@ for p in apps:
     marker='\nfunction buildStage276GenreAwareLyricFitProtocol(c,automaticStoryMode){'
     if s.count(marker)!=1: raise SystemExit('Stage276 insertion point mismatch: '+str(p))
     s=s.replace(marker,'\n'+helper+marker,1)
-    old='buildStage282NativeSpeechHookCoherenceGuidance(currentContext,'
+    old='buildStage281LanguageHookGenreConsistencyGuidance(currentContext,'
     if s.count(old)!=2: raise SystemExit('Expected exactly two Stage282 route calls in '+str(p)+', found '+str(s.count(old)))
     s=s.replace(old,'buildStage283HybridGenreGuidance(currentContext,')
     p.write_text(s,encoding='utf-8')
