@@ -23,13 +23,13 @@ for(const mode of ['true','false']){
  assert.ok(app.includes("buildStage275EvidenceLedLyricCraftProtocol(currentContext,"+mode+")+'\\n\\n'+buildStage276GenreAwareLyricFitProtocol(currentContext,"+mode+")"),'Stage276 not appended to '+mode+' route');
 }
 assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing single lyrics endpoint missing');
-assert.doesNotMatch(app,/await\\s+postGemini\\(\\s*['"]\\/api\\/story-plan['"]/,'new story planner request introduced');
-assert.doesNotMatch(app,/buildGeminiInstructionEnvelope\\(['"]styles['"],currentContext/,'separate Styles generation route unexpectedly introduced');
+assert.doesNotMatch(app,/await\s+postGemini\(\s*['"]\/api\/story-plan['"]/,'new story planner request introduced');
+assert.doesNotMatch(app,/buildGeminiInstructionEnvelope\(['"]styles['"],currentContext/,'separate Styles generation route unexpectedly introduced');
 assert.ok(!app.includes('STAGE276_SCORE_GATE'),'score gate introduced');
 assert.ok(!app.includes('automaticFullSongRewrite'),'automatic full-song rewrite introduced');
 for(const file of htmls){const html=fs.readFileSync(path.join(root,file),'utf8');assert.ok(html.includes('MelodiDNA 8.5.20 · Stage276'),'title identity mismatch: '+file);assert.ok(html.includes('8.5.20 · Stage276 · Build 120'),'About identity mismatch: '+file);}
 const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
-assert.match(gradle,/applicationId\\s*=\\s*"com\\.songdna\\.studio"/);
-assert.match(gradle,/versionCode\\s*=\\s*120/);
-assert.match(gradle,/versionName\\s*=\\s*"8\\.5\\.20"/);
+assert.match(gradle,/applicationId\s*=\s*"com\.songdna\.studio"/);
+assert.match(gradle,/versionCode\s*=\s*120/);
+assert.match(gradle,/versionName\s*=\s*"8\.5\.20"/);
 console.log('Stage276 genre-specific lyric adaptation, Turkish prosody, existing production preservation, one-request guardrails, runtime mirrors and Android identity checks passed.');
