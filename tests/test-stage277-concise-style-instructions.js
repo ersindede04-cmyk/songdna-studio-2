@@ -1,0 +1,71 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const start = app.indexOf('function buildStage277LyricWritingGuidance(');
+assert.notEqual(start, -1, 'Stage277 guidance function must exist');
+const end = app.indexOf('\nfunction ', start + 10);
+const source = app.slice(start, end < 0 ? app.length : end);
+const build = vm.runInNewContext('(' + source + ')', {
+  buildStage268HumanTruthSceneArchitecture: () => 'STAGE268 preserved',
+  buildStage268SelectiveEditorialStandard: () => 'STAGE268 editorial preserved',
+  buildStage269NaturalLanguageOriginalityProtocol: () => 'STAGE269 preserved',
+  buildStage269ASemanticIntegrityProtocol: () => 'STAGE269A preserved',
+  buildStage270NaturalSongwritingCraftProtocol: () => 'STAGE270 preserved',
+  buildStage275EvidenceLedLyricCraftProtocol: () => 'STAGE275 preserved',
+  buildStage276GenreAwareLyricFitProtocol: () => 'STAGE276 preserved'
+});
+
+test('low-scoring Organic Afro House uses concise, groove-aware lyric guidance', () => {
+  const p = build({ dna: 'Organic Afro House', style: 'African Percussion' }, true);
+  assert.match(p, /cyclical, organic dance groove/);
+  assert.match(p, /Call-and-response is optional/);
+  assert.match(p, /Do not invent African-language words/);
+  assert.ok(p.length < 1500, 'Afro House prompt should be materially shorter than the legacy stack');
+  assert.doesNotMatch(p, /STAGE270|STAGE275|STAGE276/);
+});
+
+test('later low-scoring profiles remain unchanged until the Afro House comparison is complete', () => {
+  for (const dna of [
+    'Modern Trap / Drill',
+    'Melodic Rap / Hip-Hop / R&B'
+  ]) {
+    const p = build({ dna, style: '' }, true);
+    assert.match(p, /STAGE268 preserved/);
+    assert.match(p, /STAGE270 preserved/);
+    assert.match(p, /STAGE275 preserved/);
+    assert.match(p, /STAGE276 preserved/);
+    assert.doesNotMatch(p, /STAGE277 — MODERN TRAP|STAGE277 — MELODIC RAP/);
+  }
+});
+
+test('profiles with 7+ evidence retain the prior writing guidance unchanged', () => {
+  for (const dna of [
+    'Melodic Trap',
+    'Emotional Trap / Melodic Rap / Cloud Rap',
+    'Turkish Pop / Slow 4/4'
+  ]) {
+    const p = build({ dna, style: '' }, true);
+    assert.match(p, /STAGE268/);
+    assert.match(p, /STAGE270/);
+    assert.match(p, /STAGE275/);
+    assert.match(p, /STAGE276/);
+  }
+});
+
+test('all runtime app mirrors select the same Stage277 guidance helper', () => {
+  const mirrors = [
+    'www/app.js',
+    'android-wrapper/app/src/main/assets/app.js',
+    'android-wrapper/app/src/main/assets/www/app.js',
+    'android-wrapper/app/src/main/assets-runtime/www/app.js'
+  ];
+  for (const file of mirrors) {
+    assert.equal(fs.readFileSync(path.join(root, file), 'utf8'), app, file + ' must match app.js');
+  }
+  assert.equal((app.match(/buildStage277LyricWritingGuidance\(currentContext,/g) || []).length, 2);
+});
