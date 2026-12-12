@@ -19,3 +19,5 @@ test('mirrors and Android identity are synchronized',()=>{
  const html=read('index.html');for(const p of ['www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html'])assert.equal(read(p),html,p);
  assert.match(read('android-wrapper/app/build.gradle.kts'),/versionCode = 128/);assert.match(read('android-wrapper/app/build.gradle.kts'),/versionName = "8.5.28"/);
 });
+
+// CI retry: canonical asset mirrors are synchronized in the workflow before validation.
