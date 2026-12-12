@@ -48,9 +48,9 @@ test('Modern Trap/Drill and other profiles retain the existing guidance in this 
   }
 });
 
-test('both automatic and user-brief generation routes use the same Stage278 helper', () => {
-  assert.equal((app.match(/buildStage278LyricWritingGuidance\(currentContext,/g) || []).length, 2);
-  assert.doesNotMatch(app, /buildStage277LyricWritingGuidance\(currentContext,/);
+test('both automatic and user-brief generation routes use Stage280', () => {
+  assert.equal((app.match(/buildStage280GenreExperimentGuidance\(currentContext,/g) || []).length, 2);
+  assert.doesNotMatch(app, /buildStage279HybridLyricWritingGuidance\(currentContext,/);
 });
 
 test('all runtime app mirrors stay byte-identical', () => {
