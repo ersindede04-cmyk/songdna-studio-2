@@ -59,3 +59,31 @@ Bu puan eşiği yalnızca mevcut örnekler üzerinden koruma/sadeleştirme önce
 
 ## 6. Ölçüm ilkesi
 Her üretim için gerçek brief, seçilen Music DNA, dil, BPM, vokal rolü, kullanılan talimat varyantı ve tam çıktı kaydedilir. Değerlendiriciler hangi varyantın üretildiğini görmeden boyutları puanlar. Aynı varyanttan tek çıktı nihai karar için yeterli sayılmaz; sonuçlar tekrarlı örneklerle kontrol edilir. Kod testinin başarılı olması tek başına şarkı kalitesinin arttığını göstermez.
+
+
+## 7. Stage276 çalışma zamanı talimat denetimi
+Stage276 kaynak ZIP'i açılarak gerçek uygulama kaynak kodu incelendi. Otomatik ve kullanıcı brief'iyle üretim yollarında, temel `makeLyricsPrompt` metnine aşağıdaki yedi ayrı yazarlık katmanı ekleniyordu:
+
+| Çalışma zamanı bileşeni | Örnek bağlamdaki karakter sayısı |
+|---|---:|
+| Temel `makeLyricsPrompt` | 27,538 |
+| Stage268 Human Truth Scene Architecture | 2,176 |
+| Stage268 Selective Editorial Standard | 1,430 |
+| Stage269 Natural Language Originality | 2,985 |
+| Stage269A Semantic Integrity | 2,791 |
+| Stage270 Natural Songwriting Craft | 4,546 |
+| Stage275 Evidence-led Lyric Craft | 5,119 |
+| Stage276 Genre-aware Lyric Fit | 3,751 |
+| Ayraçlarla birlikte toplam | 50,350 |
+
+Bu sayılar aynı örnek bağlamında JavaScript fonksiyonlarının ürettiği metin uzunluklarıdır; token sayısı değildir. Kullanıcı girdisine ve seçilen dile göre değişebilir. Yedi katman, temel prompt üzerine yaklaşık 22.8 bin karakter daha ekliyordu. Bu, düşük puanlı profillerde talimat yoğunluğunun ve tekrarın azaltılabileceğini gösteren teknik bir bulgudur; tek başına düşük puanların sebebini kanıtlamaz.
+
+Önemli ayrıntı: uygulamanın gerçek üretim rotasında bu yedi bileşen doğrudan birleştiriliyor. Stage271, Stage272, Stage273 ve Stage274 isimleri ayrı çağrılar olarak bu son birleştirmede yer almıyor; önceki kaynak düzenlemeleri temel ve diğer fonksiyonlara işlenmiş durumda. Bu nedenle denetim, tahmini bir prompt listesine değil, iki gerçek üretim rotasındaki son birleştirmeye dayanmaktadır.
+
+## 8. Stage277 uygulama kararı
+- 7+ kanıtlı örnekleri olan profiller için eski talimat bileşenleri aynen korunur.
+- Mevcut düşük puanlı örneklerle ilişkili üç hedefte — Organic Afro House, Modern Trap/Drill ve Melodic Rap/Hip-Hop/R&B — uzun ek katman yığını yerine kısa, türe özgü bir söz tanımı kullanılır.
+- Melodic Trap ve Emotional Trap/Melodic Rap/Cloud Rap eşleşmeleri, 7+ örnek koruma kuralı nedeniyle sadeleştirme hedefi değildir.
+- Sadeleştirme yalnızca söz üretim rehberliğini etkiler; Music DNA, Styles, BPM, groove, enstrüman, düzenleme, enerji, vokal rolleri ve kullanıcı seçimleri aynı kalır.
+- Afro House için A/B/C karşılaştırması: A mevcut yedi katmanlı yaklaşım; B kısa ve doğrudan Afro House söz tanımı; C önce insan hikâyesini kurup sonra Afro House'un cümle yoğunluğu ve tekrar anlayışına uyarlama. Üç varyant aynı brief ve üretim koşullarını kullanmalıdır.
+- Stage277'nin ilk kod doğrulaması, Gemini'den gerçek şarkı üretimi veya kör kalite artışı kanıtı olarak sunulmayacaktır. Model çıktıları aynı koşullarda üretilip puanlanmadan kalite artışı ilan edilmeyecektir.
