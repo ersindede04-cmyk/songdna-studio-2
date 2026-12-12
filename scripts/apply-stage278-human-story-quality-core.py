@@ -75,7 +75,7 @@ for p in htmls:
 
 gradle=root/'android-wrapper/app/build.gradle.kts'
 s=gradle.read_text(encoding='utf-8')
-s,a=re.subn(r'versionCode\\s*=\\s*\\d+','versionCode = 122',s,count=1)
+s,a=re.subn(r'versionCode\s*=\s*\d+','versionCode = 122',s,count=1)
 s,b=re.subn(r'versionName\\s*=\\s*"[^"]+"','versionName = "8.5.22"',s,count=1)
 if a!=1 or b!=1:
     raise SystemExit('Stage278 Android version update failed')
