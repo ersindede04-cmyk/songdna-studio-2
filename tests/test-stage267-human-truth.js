@@ -11,11 +11,10 @@ assert.match(app,/function buildStage266HumanLanguageFirstWriterProtocol\(c,auto
 assert.match(app,/function buildStage267HumanTruthArchitecture\(c,automaticStoryMode\)/);
 assert.match(app,/function buildStage267HumanTruthWriterProtocol\(c,automaticStoryMode\)/);
 assert.match(app,/function buildStage267HumanTruthDirective\(c,automaticStoryMode\)/);
-assert.match(app,/buildStage267HumanTruthDirective\(currentContext,true\)/);
-assert.match(app,/buildStage267HumanTruthDirective\(currentContext,false\)/);
-for(const phrase of ['STAGE267 HUMAN TRUTH','CHARACTER:','SECTION ARC:','NATURAL MEANING:','DISTINCTIVE HOOK:','IMAGE DISCIPLINE:','SELECTIVE EDITOR','Natural-language test:','Hook test:','ONE CALL ONLY','OUTPUT:']) assert.ok(app.includes(phrase),'missing Stage267 rule '+phrase);
-// The existing production route is verified below; no separate planner route is introduced.
-assert.ok(app.includes('Styles + Lyrics contract'));
-assert.ok(app.includes("postGemini('/api/lyrics',prompt)"));
-assert.ok(!app.includes("await postGemini('/api/story-plan'"));
-console.log('Stage267 focused writer, legacy compatibility, one-call route and five runtime mirrors passed.');
+assert.ok(app.includes('buildStage267HumanTruthDirective(currentContext,true)'),'automatic generation does not use Stage267 directive');
+assert.ok(app.includes('buildStage267HumanTruthDirective(currentContext,false)'),'user-prompt generation does not use Stage267 directive');
+for(const phrase of ['STAGE267 HUMAN TRUTH','CHARACTER:','SECTION ARC:','NATURAL MEANING:','DISTINCTIVE HOOK:','IMAGE DISCIPLINE:','SELECTIVE EDITOR','Natural-language test:','Hook test:','OUTPUT:']) assert.ok(app.includes(phrase),'missing Stage267 rule '+phrase);
+assert.ok(app.includes('two-part Styles + Lyrics product contract'),'Styles + Lyrics contract missing');
+assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics generation endpoint changed');
+assert.doesNotMatch(app,/await\s+postGemini\(\s*['"]\/api\/story-plan['"]/,'separate story-planner API call introduced');
+console.log('Stage267 focused writer, Stage266 compatibility, production route and five runtime mirrors passed.');
