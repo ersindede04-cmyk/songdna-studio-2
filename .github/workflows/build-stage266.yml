@@ -20,7 +20,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: melodydna-stage266-android-\${{ github.ref }}
+  group: melodydna-stage266-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -66,7 +66,7 @@ jobs:
 
       - name: Retrieve verified Stage265 source artifact
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -176,6 +176,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.10-STAGE266-HUMAN-LANGUAGE-FIRST-ANDROID-DEBUG
-          path: \${{ env.OUTPUT_DIR }}/*
+          path: ${{ env.OUTPUT_DIR }}/*
           if-no-files-found: error
           retention-days: 30
