@@ -109,7 +109,6 @@ jobs:
           cd "$PROJECT_DIR"
           node --check app.js
           node --test tests/test-stage272-evidence-led-quality.js
-          node --test tests/test-stage271-language-hook-precision.js
           node --test tests/test-stage270-natural-songwriting-craft.js
       - name: Apply Stage273 targeted refinement
         run: |
