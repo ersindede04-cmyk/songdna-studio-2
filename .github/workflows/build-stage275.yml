@@ -1,7 +1,7 @@
-name: MelodiDNA Stage275 8.0+ Creative Production Android APK
+name: MelodiDNA Stage275 Evidence-led Lyric Craft Android APK
 on:
   push:
-    branches: [stage275-8plus-creative-production-engine]
+    branches: [stage275-evidence-led-lyric-craft]
     paths:
       - ".github/workflows/build-stage275.yml"
       - "scripts/apply-stage270-natural-songwriting-craft.py"
@@ -13,8 +13,8 @@ on:
       - "tests/test-stage272-evidence-led-quality.js"
       - "tests/test-stage273-natural-language-and-hook-repair.js"
       - "docs/quality-reports/STAGE273-NATURAL-LANGUAGE-HOOK-REPAIR-TR.md"
-      - "scripts/apply-stage275-eight-plus-creative-production.py"
-      - "tests/test-stage275-eight-plus-creative-production.js"
+      - "scripts/apply-stage274-eight-plus-creative-production.py"
+      - "tests/test-stage274-eight-plus-creative-production.js"
       - "docs/quality-reports/STAGE274-8-PLUS-CREATIVE-PRODUCTION-TR.md"
       - "scripts/apply-stage275-evidence-led-lyric-craft.py"
       - "tests/test-stage275-evidence-led-lyric-craft.js"
@@ -144,20 +144,20 @@ jobs:
           cmp app.js android-wrapper/app/src/main/assets/app.js
           cmp app.js android-wrapper/app/src/main/assets/www/app.js
           cmp app.js android-wrapper/app/src/main/assets-runtime/www/app.js
-      - name: Apply Stage275 8.0+ creative production protocol
+      - name: Apply Stage274 8.0+ creative production protocol
         run: |
           set -euo pipefail
-          install -D scripts/apply-stage275-eight-plus-creative-production.py "$PROJECT_DIR/scripts/apply-stage275-eight-plus-creative-production.py"
-          install -D tests/test-stage275-eight-plus-creative-production.js "$PROJECT_DIR/tests/test-stage275-eight-plus-creative-production.js"
-          python "$PROJECT_DIR/scripts/apply-stage275-eight-plus-creative-production.py" "$PROJECT_DIR"
-      - name: Run Stage275 focused tests and runtime mirror checks
+          install -D scripts/apply-stage274-eight-plus-creative-production.py "$PROJECT_DIR/scripts/apply-stage274-eight-plus-creative-production.py"
+          install -D tests/test-stage274-eight-plus-creative-production.js "$PROJECT_DIR/tests/test-stage274-eight-plus-creative-production.js"
+          python "$PROJECT_DIR/scripts/apply-stage274-eight-plus-creative-production.py" "$PROJECT_DIR"
+      - name: Run Stage274 focused tests and runtime mirror checks
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
           node --check app.js
           node --check backend/server.js
           npm --prefix backend run check
-          node --test tests/test-stage275-eight-plus-creative-production.js
+          node --test tests/test-stage274-eight-plus-creative-production.js
           cmp app.js www/app.js
           cmp app.js android-wrapper/app/src/main/assets/app.js
           cmp app.js android-wrapper/app/src/main/assets/www/app.js
@@ -208,12 +208,12 @@ jobs:
           grep -Fq "package: name='com.songdna.studio' versionCode='119' versionName='8.5.19'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage275-release"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_18_STAGE274_EVIDENCE_LED_LYRIC_CRAFT_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_19_STAGE275_EVIDENCE_LED_LYRIC_CRAFT_DEBUG.apk"
           cp "$RUNNER_TEMP/report/"* "$OUT/"
-          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_18_STAGE274_EVIDENCE_LED_LYRIC_CRAFT_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_19_STAGE275_EVIDENCE_LED_LYRIC_CRAFT_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
           (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
           {
-            echo "Stage: 274"
+            echo "Stage: 275"
             echo "Version: 8.5.19"
             echo "Version Code: 119"
             echo "Application ID: com.songdna.studio"
@@ -224,7 +224,7 @@ jobs:
           echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.19-STAGE274-EVIDENCE-LED-LYRIC-CRAFT-ANDROID-DEBUG
+          name: MELODYDNA-8.5.19-STAGE275-EVIDENCE-LED-LYRIC-CRAFT-ANDROID-DEBUG
           path: ${{ env.OUTPUT_DIR }}/*
           if-no-files-found: error
           retention-days: 30
