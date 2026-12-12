@@ -50,16 +50,23 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Checkout verified Stage269 A source branch
-        uses: actions/checkout@v4
+      - name: Download verified Stage269 A source artifact
+        uses: actions/download-artifact@v4
         with:
-          ref: stage269a-semantic-integrity-hook-memory
-          path: stage271-source
-          persist-credentials: false
-      - name: Apply Stage270 foundation to Stage269 A source
+          name: MELODYDNA-8.5.13-STAGE269A-SEMANTIC-INTEGRITY-ANDROID-DEBUG
+          repository: ${{ github.repository }}
+          run-id: 48963824025
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/stage269a-artifact
+      - name: Extract source and apply Stage270 foundation
         run: |
           set -euo pipefail
+          ARTIFACT="$RUNNER_TEMP/stage269a-artifact"
           PROJECT="$GITHUB_WORKSPACE/stage271-source"
+          SOURCE_ZIP="$ARTIFACT/MELODYDNA_8_5_13_STAGE269A_SEMANTIC_INTEGRITY_SOURCE.zip"
+          test -s "$SOURCE_ZIP"
+          mkdir -p "$PROJECT"
+          unzip -q "$SOURCE_ZIP" -d "$PROJECT"
           install -D scripts/apply-stage270-natural-songwriting-craft.py "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py"
           install -D tests/test-stage270-natural-songwriting-craft.js "$PROJECT/tests/test-stage270-natural-songwriting-craft.js"
           python "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py" "$PROJECT"
