@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const apps=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
+const htmls=['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html'];
+const app=fs.readFileSync(path.join(root,apps[0]),'utf8');
+for(const file of apps)assert.equal(fs.readFileSync(path.join(root,file),'utf8'),app,'runtime mirror mismatch: '+file);
+for(const symbol of ['function buildStage273NaturalLanguageAndHookRepairProtocol(c,automaticStoryMode)','function buildStage270NaturalSongwritingCraftProtocol(c,automaticStoryMode)','function buildStage269ASemanticIntegrityProtocol(c,automaticStoryMode)','function buildStage269NaturalLanguageOriginalityProtocol(c,automaticStoryMode)'])assert.ok(app.includes(symbol),'missing '+symbol);
+for(const phrase of ['PRESERVE THE CREATIVE ENGINE:','LINE MEANING AND IDIOMATICITY FIRST:','RHYME MUST NOT DAMAGE THE SENTENCE:','ANTI-SLOGAN RAP AND DRILL:','ORGANIC AND CYCLICAL FORMS:','NARRATIVE PROGRESSION WITHOUT INVENTED FACTS:','SONG-SPECIFIC CHORUS AND TITLE:','GENRE-ADAPTIVE VOCAL FLOW:','SMALLEST EFFECTIVE REPAIR:','PRODUCT AND ARCHITECTURE GUARDRAILS:'])assert.ok(app.includes(phrase),'missing Stage273 control '+phrase);
+for(const mode of ['true','false'])assert.ok(app.includes('buildStage273NaturalLanguageAndHookRepairProtocol(currentContext,'+mode+')'),'Stage273 not active for '+mode+' generation route');
+assert.ok(!app.includes('buildStage272EvidenceLedQualityProtocol(currentContext,'),'Stage272 refinement still routed');
+assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics endpoint missing');
+assert.doesNotMatch(app,/await\s+postGemini\(\s*['"]\/api\/story-plan['"]/,'separate story planner request introduced');
+assert.ok(!app.includes('automaticFullSongRewrite'),'automatic full-song rewrite introduced');
+for(const file of htmls){const html=fs.readFileSync(path.join(root,file),'utf8');assert.ok(html.includes('MelodiDNA 8.5.17 · Stage273'),'title/footer identity mismatch: '+file);assert.ok(html.includes('8.5.17 · Stage273 · Build 117'),'About identity mismatch: '+file);assert.ok(!html.includes('8.5.16 · Stage272'),'stale Stage272 identity: '+file);}
+const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+assert.match(gradle,/applicationId\s*=\s*"com\.songdna\.studio"/,'Android applicationId changed');
+assert.match(gradle,/versionCode\s*=\s*117/,'versionCode mismatch');
+assert.match(gradle,/versionName\s*=\s*"8\.5\.17"/,'versionName mismatch');
+console.log('Stage273 focused quality controls, Stage270 foundation, both generation routes, single lyrics endpoint, runtime mirrors and Android identity passed.');
