@@ -38,7 +38,7 @@ for p in apps:
  if 'function buildStage269NaturalLanguageOriginalityProtocol(c,automaticStoryMode)' in s:
   raise SystemExit('Stage269 protocol already exists: '+str(p))
  marker='function buildStage268HumanTruthSceneArchitecture(c,automaticStoryMode){'
- s=s.replace(marker,protocol+'\\n'+marker,1)
+ s=s.replace(marker,protocol+'\n'+marker,1)
  for mode in ('true','false'):
   old=f"buildStage268HumanTruthSceneArchitecture(currentContext,{mode})+'\\n\\n'+buildStage268SelectiveEditorialStandard(currentContext,{mode})"
   new=old+f"+'\\n\\n'+buildStage269NaturalLanguageOriginalityProtocol(currentContext,{mode})"
