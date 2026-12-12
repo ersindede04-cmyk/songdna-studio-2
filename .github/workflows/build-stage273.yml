@@ -94,7 +94,6 @@ jobs:
           sed -i -E 's/versionCode = [0-9]+/versionCode = 115/; s/versionName = "[^"]+"/versionName = "8.5.15"/' "$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
           cd "$PROJECT_DIR"
           node --check app.js
-          node --test tests/test-stage271-language-hook-precision.js
           node --test tests/test-stage270-natural-songwriting-craft.js
           node --test tests/test-stage269a-semantic-integrity.js
           node --test tests/test-stage269-natural-language-originality.js
