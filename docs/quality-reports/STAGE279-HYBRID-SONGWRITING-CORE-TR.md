@@ -13,8 +13,10 @@ Stage279 is built directly on Stage278 (8.5.22 / code 122). It preserves the Sta
 No production DNA, Styles, BPM, instruments, groove, arrangement, energy, vocal roles or user selections are changed. The app keeps its existing single /api/lyrics request, validation/retry/audit flow, Styles + Lyrics contract, and no extra planner/API call, score gate, automatic full-song rewrite or third output.
 
 ## Backend and deployment decision
-- Stage252 (`stage252-development`) is the primary backend reference for ongoing development; Stage279 must not treat Render Stage198 as the required or primary backend.
-- The existing Render Stage198 service is legacy fallback only. Keep it available as an optional rollback path for older clients until Stage252 production behavior is verified; it is not a dependency of the Stage279 lyric-writing changes.
+- Stage252 (`stage252-development`) is the current and only primary backend reference for ongoing MelodiDNA development.
+- Render Stage198 is the old backend. It is **not the active backend and must not be treated as an active development target**; it is parked as a standby legacy/rollback alternative for older clients only.
+- Do not add new code, configuration, workflows or dependencies targeting Stage198. If an old Stage198 command, URL or path appears in the repository, treat it as legacy and verify its relationship to Stage252 before using it.
+- Stage279 lyric-writing changes do not depend on Stage198. No Render service deletion, deployment, branch switch or configuration change is performed by this Stage279 work.
 - No Render service deletion, deployment, branch switch or configuration change is performed by this Stage279 work.
 
 ## Validation interpretation
