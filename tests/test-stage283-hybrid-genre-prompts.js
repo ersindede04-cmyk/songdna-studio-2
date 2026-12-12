@@ -40,7 +40,8 @@ test('Stage283 selects Stage274 Turkish Pop guidance',()=>{
 });
 test('secondary tags cannot trigger a hybrid profile',()=>{
  const p=build({primaryMusicDna:'Melodic Rap / Hip-Hop / R&B',style:'Organic Afro House'},true);
- assert.equal(p,'STAGE282_BASE');
+ assert.match(p,/STAGE282 — MELODIC RAP/);
+ assert.doesNotMatch(p,/STAGE277 \\+ STAGE278/);
 });
 test('unknown primary DNA remains byte-for-byte Stage282 guidance',()=>{
  assert.equal(build({primaryMusicDna:'Zeybek'},false),'STAGE282_BASE');
