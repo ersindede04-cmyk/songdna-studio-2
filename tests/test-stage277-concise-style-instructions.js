@@ -29,18 +29,18 @@ test('low-scoring Organic Afro House uses concise, groove-aware lyric guidance',
   assert.doesNotMatch(p, /STAGE270|STAGE275|STAGE276/);
 });
 
-test('low-scoring Modern Trap / Drill gets a specific non-stereotyped definition', () => {
-  const p = build({ dna: 'Modern Trap', style: 'Drill' }, false);
-  assert.match(p, /distinct voice, a believable motive/);
-  assert.match(p, /Avoid default threats, weapons, crime/);
-  assert.ok(p.length < 1500);
-});
-
-test('low-scoring Melodic Rap / Hip-Hop / R&B gets a separate profile', () => {
-  const p = build({ dna: 'Melodic Rap', style: 'Hip-Hop / R&B' }, true);
-  assert.match(p, /verses sound like a real person speaking rhythmically/);
-  assert.match(p, /Keep the character larger than a job or label/);
-  assert.ok(p.length < 1500);
+test('later low-scoring profiles remain unchanged until the Afro House comparison is complete', () => {
+  for (const dna of [
+    'Modern Trap / Drill',
+    'Melodic Rap / Hip-Hop / R&B'
+  ]) {
+    const p = build({ dna, style: '' }, true);
+    assert.match(p, /STAGE268 preserved/);
+    assert.match(p, /STAGE270 preserved/);
+    assert.match(p, /STAGE275 preserved/);
+    assert.match(p, /STAGE276 preserved/);
+    assert.doesNotMatch(p, /STAGE277 — MODERN TRAP|STAGE277 — MELODIC RAP/);
+  }
 });
 
 test('profiles with 7+ evidence retain the prior writing guidance unchanged', () => {
