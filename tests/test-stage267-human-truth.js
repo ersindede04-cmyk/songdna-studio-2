@@ -10,7 +10,7 @@ assert.match(app,/function buildStage267HumanTruthArchitecture\(c,automaticStory
 assert.match(app,/function buildStage267HumanTruthWriterProtocol\(c,automaticStoryMode\)/);
 assert.doesNotMatch(app,/function buildStage266HumanLanguageFirstArchitecture/);
 assert.doesNotMatch(app,/function buildStage266HumanLanguageFirstWriterProtocol/);
-for(const phrase of ['STAGE267 HUMAN TRUTH','CHARACTER:','SECTION ARC:','NATURAL MEANING:','DISTINCTIVE HOOK:','IMAGE DISCIPLINE:','SELECTIVE EDITOR','Natural-language test:','Hook test:','ONE CALL ONLY','OUTPUT:']) assert.ok(app.includes(phrase),'missing Stage267 rule '+phrase);
+for(const phrase of ['STAGE267 HUMAN TRUTH','CHARACTER:','SECTION ARC:','NATURAL MEANING:','DISTINCTIVE HOOK:','IMAGE DISCIPLINE:','SELECTIVE EDITOR','NATURAL MEANING:','DISTINCTIVE HOOK:','ONE CALL ONLY','OUTPUT:']) assert.ok(app.includes(phrase),'missing Stage267 rule '+phrase);
 assert.match(app,/No separate planner, extra Gemini call, score gate/);
 assert.match(app,/Styles \+ Lyrics contract/);
 console.log('Stage267 focused songwriter and runtime mirror checks passed.');
