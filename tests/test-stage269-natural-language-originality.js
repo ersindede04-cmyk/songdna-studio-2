@@ -13,7 +13,7 @@ for(const mode of ['true','false']){
  assert.ok(app.includes('buildStage269NaturalLanguageOriginalityProtocol(currentContext,'+mode+')'),'Stage269 protocol not active for '+mode+' route');
 }
 assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics endpoint missing');
-assert.doesNotMatch(app,/await\\s+postGemini\\(\\s*['"]\\/api\\/story-plan['"]/,'separate story planner request introduced');
+assert.doesNotMatch(app,/await\s+postGemini\(\s*['"]\/api\/story-plan['"]/,'separate story planner request introduced');
 assert.ok(!app.includes('automaticFullSongRewrite'),'automatic full-song rewrite must not be introduced');
 for(const file of htmls){
  const html=fs.readFileSync(path.join(root,file),'utf8');
