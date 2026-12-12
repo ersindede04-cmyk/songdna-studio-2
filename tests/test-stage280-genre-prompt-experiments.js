@@ -12,7 +12,7 @@ const end = app.indexOf('\nfunction ', start + 10);
 const source = app.slice(start, end < 0 ? app.length : end);
 const calls = [];
 const build = vm.runInNewContext('(' + source + ')', {
-  buildStage278LyricWritingGuidance: () => { calls.push('stage278'); return 'STAGE278_SHARED_CORE'; },
+  buildStage270NaturalSongwritingCraftProtocol: () => { calls.push('stage270'); return 'STAGE270_SHARED_CORE'; },
   buildStage279HybridLyricWritingGuidance: () => { calls.push('stage279-A'); return 'STAGE279_CONTROL'; }
 });
 
@@ -25,12 +25,12 @@ test('Stage280 A control preserves the previous Modern Trap/Drill prompt exactly
 test('Stage280 B uses speech-cadence method and replaces, rather than stacks, Stage279 overlay', () => {
   calls.length = 0;
   const p = build({ primaryMusicDna: 'Modern Trap / Drill', style: 'Afro House' }, true, 'B');
-  assert.match(p, /^STAGE278_SHARED_CORE/);
+  assert.match(p, /^STAGE270_SHARED_CORE/);
   assert.match(p, /SPEECH-CADENCE METHOD/);
   assert.match(p, /sentence length, stress, pauses and breath/);
   assert.match(p, /not a generic slogan/);
   assert.doesNotMatch(p, /STAGE279_CONTROL/);
-  assert.deepEqual(calls, ['stage278']);
+  assert.deepEqual(calls, ['stage270']);
 });
 
 test('Stage280 C offers a distinct pressure-and-choice alternative', () => {
@@ -39,7 +39,7 @@ test('Stage280 C offers a distinct pressure-and-choice alternative', () => {
   assert.match(p, /PRESSURE-AND-CHOICE METHOD/);
   assert.match(p, /central pressure, contradiction or decision/);
   assert.match(p, /Verse 2 should change the listener’s understanding/);
-  assert.deepEqual(calls, ['stage278']);
+  assert.deepEqual(calls, ['stage270']);
 });
 
 test('secondary style cannot trigger a Modern Trap/Drill experiment', () => {
