@@ -56,7 +56,7 @@ protocol = r'''function buildStage276GenreAwareLyricFitProtocol(c,automaticStory
   'RHYTHM WITHOUT AUDIO CLAIMS: Use text-level syllable, stress, phrase-length and breath checks as predictions only. Do not claim the actual melody, vocal performance or mix has been validated without an audio sample.',
   'MINIMAL REPAIR: Preserve strong lines and user-authored material. Correct only the smallest weak passage; do not rewrite the whole song, add a score gate, create a new planner/API request or add a third output.',
   'ACTIVE MUSIC DNA FOR THIS REQUEST: '+dna+'. The identity is a constraint for lyric adaptation, not permission to change the production prompt.'
- ].join('\\n');
+ ].join('\n');
 }'''
 
 for p in apps:
@@ -92,8 +92,8 @@ for p in htmls:
 
 gradle=root/'android-wrapper/app/build.gradle.kts'
 s=gradle.read_text(encoding='utf-8')
-s,a=re.subn(r'versionCode\\s*=\\s*\\d+','versionCode = 120',s,count=1)
-s,b=re.subn(r'versionName\\s*=\\s*"[^"]+"','versionName = "8.5.20"',s,count=1)
+s,a=re.subn(r'versionCode\s*=\s*\d+','versionCode = 120',s,count=1)
+s,b=re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "8.5.20"',s,count=1)
 if a!=1 or b!=1: raise SystemExit('Stage276 Android version update failed')
 gradle.write_text(s,encoding='utf-8')
 print('Stage276 applied to both lyric routes, five runtime mirrors, five HTML mirrors and Android version metadata.')
