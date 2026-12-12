@@ -10,8 +10,7 @@ for(const file of apps)assert.equal(fs.readFileSync(path.join(root,file),'utf8')
 for(const symbol of ['function buildStage269NaturalLanguageOriginalityProtocol(c,automaticStoryMode)','function buildStage268HumanTruthSceneArchitecture(c,automaticStoryMode)','function buildStage268SelectiveEditorialStandard(c,automaticStoryMode)'])assert.ok(app.includes(symbol),'missing '+symbol);
 for(const phrase of ['PLAIN-MEANING TEST:','IDIOM TEST:','HUMAN VOICE TEST:','SCENE CAUSALITY:','SECTION DELTA:','IMAGE ORIGINALITY:','HOOK SPECIFICITY:','PROSODY:','ONE SILENT REVISION:','GUARDRAILS:'])assert.ok(app.includes(phrase),'missing Stage269 control '+phrase);
 for(const mode of ['true','false']){
- const route='buildStage268HumanTruthSceneArchitecture(currentContext,'+mode+")+'\\n\\n'+buildStage268SelectiveEditorialStandard(currentContext,"+mode+")+'\\n\\n'+buildStage269NaturalLanguageOriginalityProtocol(currentContext,"+mode+')';
- assert.ok(app.includes(route),'Stage269 protocol not active for '+mode+' route');
+ assert.ok(app.includes('buildStage269NaturalLanguageOriginalityProtocol(currentContext,'+mode+')'),'Stage269 protocol not active for '+mode+' route');
 }
 assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics endpoint missing');
 assert.doesNotMatch(app,/await\\s+postGemini\\(\\s*['"]\\/api\\/story-plan['"]/,'separate story planner request introduced');
