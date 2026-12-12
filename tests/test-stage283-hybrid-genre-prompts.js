@@ -8,7 +8,7 @@ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const start=app.indexOf('function buildStage283HybridGenreGuidance(');
 const end=app.indexOf('\nfunction buildStage276GenreAwareLyricFitProtocol(',start);
 const fn=app.slice(start,end);
-const build=vm.runInNewContext('('+fn+')',{buildStage282NativeSpeechHookCoherenceGuidance:()=> 'STAGE282_BASE'});
+const build=vm.runInNewContext('('+fn+')',{buildStage281LanguageHookGenreConsistencyGuidance:()=> 'STAGE282_BASE'});
 
 test('Stage283 selects the Stage277/278 Organic Afro House approach',()=>{
  const p=build({primaryMusicDna:'Organic Afro House'},true);
