@@ -1,18 +1,21 @@
-name: MelodiDNA Stage274 Natural Language and Hook Repair Android APK
+name: MelodiDNA Stage274 8.0+ Creative Production Android APK
 on:
   push:
-    branches: [stage274-eight-plus-creative-production]
+    branches: [stage274-8plus-creative-production-engine]
     paths:
       - ".github/workflows/build-stage274.yml"
       - "scripts/apply-stage270-natural-songwriting-craft.py"
       - "scripts/apply-stage271-language-hook-precision.py"
       - "scripts/apply-stage272-evidence-led-quality.py"
-      - "scripts/apply-stage274-eight-plus-creative-production.py"
+      - "scripts/apply-stage273-natural-language-and-hook-repair.py"
       - "tests/test-stage270-natural-songwriting-craft.js"
       - "tests/test-stage271-language-hook-precision.js"
       - "tests/test-stage272-evidence-led-quality.js"
-      - "tests/test-stage274-eight-plus-creative-production.js"
+      - "tests/test-stage273-natural-language-and-hook-repair.js"
       - "docs/quality-reports/STAGE273-NATURAL-LANGUAGE-HOOK-REPAIR-TR.md"
+      - "scripts/apply-stage274-eight-plus-creative-production.py"
+      - "tests/test-stage274-eight-plus-creative-production.js"
+      - "docs/quality-reports/STAGE274-8-PLUS-CREATIVE-PRODUCTION-TR.md"
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +24,7 @@ concurrency:
   group: melodydna-stage274-android-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
-  build-stage274:
+  build-stage273:
     name: Verify Stage274 and build Android Debug APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -109,21 +112,33 @@ jobs:
           cd "$PROJECT_DIR"
           node --check app.js
           node --test tests/test-stage272-evidence-led-quality.js
-      - name: Apply Stage274 targeted refinement
+      - name: Apply Stage273 targeted refinement
         run: |
           set -euo pipefail
-          install -D scripts/apply-stage274-eight-plus-creative-production.py "$PROJECT_DIR/scripts/apply-stage274-eight-plus-creative-production.py"
-          install -D tests/test-stage274-eight-plus-creative-production.js "$PROJECT_DIR/tests/test-stage274-eight-plus-creative-production.js"
-          python "$PROJECT_DIR/scripts/apply-stage274-eight-plus-creative-production.py" "$PROJECT_DIR"
+          install -D scripts/apply-stage273-natural-language-and-hook-repair.py "$PROJECT_DIR/scripts/apply-stage273-natural-language-and-hook-repair.py"
+          install -D tests/test-stage273-natural-language-and-hook-repair.js "$PROJECT_DIR/tests/test-stage273-natural-language-and-hook-repair.js"
+          python "$PROJECT_DIR/scripts/apply-stage273-natural-language-and-hook-repair.py" "$PROJECT_DIR"
           FILE="$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
           python - "$FILE" "$RELEASE_VERSION" "$RELEASE_VERSION_CODE" <<'PY'
           import pathlib,re,sys
           p=pathlib.Path(sys.argv[1]); s=p.read_text()
           s,a=re.subn(r'versionCode\s*=\s*\d+',f'versionCode = {sys.argv[3]}',s,count=1)
           s,b=re.subn(r'versionName\s*=\s*"[^"]+"',f'versionName = "{sys.argv[2]}"',s,count=1)
-          if a!=1 or b!=1: raise SystemExit("Stage274 Android identity update failed")
+          if a!=1 or b!=1: raise SystemExit("Stage273 Android identity update failed")
           p.write_text(s)
           PY
+      - name: Run Stage273 focused tests and runtime mirror checks
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check backend/server.js
+          npm --prefix backend run check
+          node --test tests/test-stage273-natural-language-and-hook-repair.js
+          cmp app.js www/app.js
+          cmp app.js android-wrapper/app/src/main/assets/app.js
+          cmp app.js android-wrapper/app/src/main/assets/www/app.js
+          cmp app.js android-wrapper/app/src/main/assets-runtime/www/app.js
       - name: Apply Stage274 8.0+ creative production protocol
         run: |
           set -euo pipefail
@@ -167,15 +182,15 @@ jobs:
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
           echo "$BADGING"
-          grep -Fq "package: name='com.songdna.studio' versionCode='118' versionName='8.5.18'" <<< "$BADGING"
-          OUT="$RUNNER_TEMP/stage274-release"
+          grep -Fq "package: name='com.songdna.studio' versionCode='117' versionName='8.5.17'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage273-release"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_17_STAGE273_EIGHT_PLUS_CREATIVE_PRODUCTION_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_18_STAGE274_EIGHT_PLUS_CREATIVE_PRODUCTION_DEBUG.apk"
           cp "$RUNNER_TEMP/report/"* "$OUT/"
-          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_17_STAGE273_EIGHT_PLUS_CREATIVE_PRODUCTION_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_18_STAGE274_EIGHT_PLUS_CREATIVE_PRODUCTION_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
           (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
           {
-            echo "Stage: 273"
+            echo "Stage: 274"
             echo "Version: 8.5.18"
             echo "Version Code: 118"
             echo "Application ID: com.songdna.studio"
@@ -186,7 +201,7 @@ jobs:
           echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.18-STAGE273-NATURAL-LANGUAGE-HOOK-REPAIR-ANDROID-DEBUG
+          name: MELODYDNA-8.5.18-STAGE274-EIGHT-PLUS-CREATIVE-PRODUCTION-ANDROID-DEBUG
           path: ${{ env.OUTPUT_DIR }}/*
           if-no-files-found: error
           retention-days: 30
