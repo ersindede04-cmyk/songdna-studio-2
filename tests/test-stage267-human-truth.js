@@ -18,3 +18,11 @@ assert.ok(app.includes('two-part Styles + Lyrics product contract'),'Styles + Ly
 assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics generation endpoint changed');
 assert.doesNotMatch(app,/await\s+postGemini\(\s*['"]\/api\/story-plan['"]/,'separate story-planner API call introduced');
 console.log('Stage267 focused writer, Stage266 compatibility, production route and five runtime mirrors passed.');
+
+const htmlFiles=['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html'];
+for(const file of htmlFiles){
+ const html=fs.readFileSync(path.join(root,file),'utf8');
+ assert.ok(html.includes('MelodiDNA 8.5.11 · Stage267'),'visible title/footer version mismatch: '+file);
+ assert.ok(html.includes('8.5.11 · Stage267 · Build 110'),'About screen version mismatch: '+file);
+ assert.ok(!html.includes('8.5.7 · Stage263'),'stale Stage263 identity remains: '+file);
+}
