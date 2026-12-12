@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const files=['app.js','www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js'];
+const app=fs.readFileSync(path.join(root,files[0]),'utf8');
+for(const file of files) assert.equal(fs.readFileSync(path.join(root,file),'utf8'),app,'runtime mirror mismatch: '+file);
+assert.match(app,/function buildStage267HumanTruthArchitecture\(c,automaticStoryMode\)/);
+assert.match(app,/function buildStage267HumanTruthWriterProtocol\(c,automaticStoryMode\)/);
+assert.doesNotMatch(app,/function buildStage266HumanLanguageFirstArchitecture/);
+assert.doesNotMatch(app,/function buildStage266HumanLanguageFirstWriterProtocol/);
+for(const phrase of ['STAGE267 HUMAN TRUTH','CHARACTER:','SECTION ARC:','NATURAL MEANING:','DISTINCTIVE HOOK:','IMAGE DISCIPLINE:','SELECTIVE EDITOR','Natural-language test:','Hook test:','ONE CALL ONLY','OUTPUT:']) assert.ok(app.includes(phrase),'missing Stage267 rule '+phrase);
+assert.match(app,/No separate planner, extra Gemini call, score gate/);
+assert.match(app,/Styles \+ Lyrics contract/);
+console.log('Stage267 focused songwriter and runtime mirror checks passed.');
