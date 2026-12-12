@@ -9,7 +9,7 @@ apps = [root/'app.js', root/'www/app.js', root/'android-wrapper/app/src/main/ass
 htmls = [root/'index.html', root/'www/index.html', root/'android-wrapper/app/src/main/assets/index.html', root/'android-wrapper/app/src/main/assets/www/index.html', root/'android-wrapper/app/src/main/assets-runtime/www/index.html']
 helper = r'''function buildStage279HybridLyricWritingGuidance(c,automaticStoryMode){
  const base=buildStage278LyricWritingGuidance(c,automaticStoryMode);
- const dna=String(c.dna||'')+' '+String(c.style||'')+' '+String(c.primaryMusicDna||'')+' '+String(c.musicDNA||'');
+ const dna=String(c.primaryMusicDna||c.musicDNA||c.dna||c.style||'');
  const key=dna.toLowerCase();
  const isAfro=/organic afro|afro house|afro-house|african dance|vocal afro/.test(key);
  if(isAfro)return base;
