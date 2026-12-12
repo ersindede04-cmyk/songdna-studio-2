@@ -16,6 +16,9 @@ Profil yalnızca birincil Music DNA alanına göre seçilir:
 
 Diğer birincil profiller Stage282 davranışını aynen korur. İkincil stil etiketleri profil seçimini tetiklemez.
 
+## Kapsam açıklığı
+İncelenen Stage270, Stage274, Stage277–278 ve Stage282 uygulama betikleri Gemini'ye giden Lyrics yazarlık rehberini değiştiriyor; Suno Styles üretim komutunu değiştirmiyor. Bu nedenle Stage283'ün bu ilk entegrasyonu profil bazlı söz yazım rehberlerini birleştirir. Styles ve üretim DNA'sı Stage282'den aynen korunur; tarihsel Styles komutlarının ayrıca taşındığı iddia edilmez.
+
 ## Korunan ürün sınırları
 - Primary Music DNA, BPM, groove, enstrümanlar, aranje, enerji, vokal rolleri, ad-lib seçimleri ve Styles değiştirilmez.
 - Yalnızca mevcut Lyrics promptuna profil bazlı rehberlik eklenir.
