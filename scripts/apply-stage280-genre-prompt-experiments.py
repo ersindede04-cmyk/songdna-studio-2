@@ -15,7 +15,7 @@ helper = r'''function buildStage280GenreExperimentGuidance(c,automaticStoryMode,
  if(!isModernTrap)return buildStage279HybridLyricWritingGuidance(c,automaticStoryMode);
  const selected=String(variant||'B').toUpperCase();
  if(selected==='A')return buildStage279HybridLyricWritingGuidance(c,automaticStoryMode);
- const base=buildStage278LyricWritingGuidance(c,automaticStoryMode);
+ const base=buildStage270NaturalSongwritingCraftProtocol(c,automaticStoryMode);
  let alternative='';
  if(selected==='B'){
   alternative=[
