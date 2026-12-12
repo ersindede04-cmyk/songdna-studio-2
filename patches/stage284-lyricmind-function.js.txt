@@ -1,0 +1,33 @@
+async function runLyricsCoherenceAudit(options={}){
+ const host=$('lyricsCoherenceResults'),lyrics=String(options.lyrics??$('lyricsResult')?.value??'').trim();
+ if(!lyrics){if(host)host.textContent=lyricMindText('Önce denetlenecek şarkı sözlerini oluştur veya yapıştır.','Create or paste lyrics to review first.');return null;}
+ const engine=globalThis.SongDnaLyricsCoherenceEngine;
+ if(!engine?.buildAuditPrompt||!engine?.parseAuditResponse){if(host)host.textContent=lyricMindText('LYRICMIND denetim modülü yüklenemedi.','LYRICMIND review module could not be loaded.');return null;}
+ const contextSnapshot=JSON.parse(JSON.stringify(options.context||currentLyricsAuditContext()));
+ const contextRevision=lyricsCoherenceContextRevision,request=++lyricsCoherenceState.request;
+ lyricsCoherenceState={source:lyrics,report:null,context:contextSnapshot,request,suggestion:null};
+ const current=()=>request===lyricsCoherenceState.request&&lyricsCoherenceContextRevision===contextRevision&&String($('lyricsResult')?.value||'').trim()===lyrics;
+ try{
+  if(host){host.replaceChildren();const status=document.createElement('p');status.className='lyricmind-help';status.textContent=lyricMindText('LYRICMIND sözleri inceliyor. Metin korunuyor; hiçbir düzeltme otomatik uygulanmayacak…','LYRICMIND is reviewing the lyrics. The text is preserved; no edits will be applied automatically…');host.append(status);}
+  // One focused, read-only audit request. Other specialist reviews are separate actions.
+  const response=await postGemini('/api/lyrics-audit',engine.buildAuditPrompt(contextSnapshot,lyrics));
+  if(!current())return null;
+  const report=engine.parseAuditResponse(response.audit||response.text||'',lyrics,contextSnapshot);
+  report.deliveryEligible=true;
+  report.deliveryDecision='read-only-editorial-review';
+  report.editorialRepair={attempted:false,applied:0,fullSongRewriteAttempted:false,fullSongRewriteApplied:false,reason:'LYRICMIND is read-only. Suggestions require explicit user action.'};
+  lastAuditedLyricsSnapshot=lyrics;
+  lastAuditedContextSnapshot=JSON.stringify(contextSnapshot);
+  lyricsCoherenceState.source=lyrics;
+  lyricsCoherenceState.report=report;
+  renderLyricsCoherenceReport(report,lyrics);
+  const note=document.createElement('p');note.className='lyricmind-help';
+  note.textContent=lyricMindText('Denetim tamamlandı. Şarkı sözleri değiştirilmedi. Turuncu/kırmızı ifadeleri inceleyip önerileri yalnızca istediğinde uygula.','Review complete. Lyrics were not changed. Inspect orange/red phrases and apply suggestions only when you choose.');
+  host?.append(note);
+  return report;
+ }catch(error){
+  if(current()&&host){host.textContent=lyricMindText('LYRICMIND denetimi tamamlanamadı. Şarkı sözlerin aynen korundu: ','LYRICMIND review failed. Your lyrics were preserved: ')+(error?.message||'Unknown error');}
+  return null;
+ }
+}
+
