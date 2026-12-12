@@ -37,22 +37,16 @@ jobs:
           yes | sdkmanager --licenses >/dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: "8.9"}
-      - name: Download Stage284 source artifact
-        uses: actions/download-artifact@v4
+      - name: Checkout verified Stage284 source
+        uses: actions/checkout@v4
         with:
-          name: MELODYDNA-8.5.28-STAGE284-LYRICMIND-REPAIR-ANDROID-DEBUG
           repository: ${{ github.repository }}
-          run-id: 49037857330
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/stage284-artifact
-      - name: Extract and apply Stage285 genre selection
+          ref: 2fc7e9feb33871f6098c29107495b2c4d5167715
+          path: stage285-source
+      - name: Apply Stage285 genre selection
         run: |
           set -euo pipefail
-          ZIP="$RUNNER_TEMP/stage284-artifact/MELODYDNA_8_5_28_STAGE284_LYRICMIND_REPAIR_SOURCE.zip"
-          test -s "$ZIP"
           PROJECT="$GITHUB_WORKSPACE/stage285-source"
-          mkdir -p "$PROJECT"
-          unzip -q "$ZIP" -d "$PROJECT"
           install -D scripts/apply-stage285-best-genre-approaches.py "$PROJECT/scripts/apply-stage285-best-genre-approaches.py"
           install -D tests/test-stage285-best-genre-approaches.js "$PROJECT/tests/test-stage285-best-genre-approaches.js"
           install -D docs/quality-reports/STAGE285-BEST-GENRE-APPROACHES-TR.md "$PROJECT/docs/quality-reports/STAGE285-BEST-GENRE-APPROACHES-TR.md"
