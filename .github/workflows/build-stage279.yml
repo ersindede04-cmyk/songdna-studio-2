@@ -23,8 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-stage278:
-    name: Verify Stage270 core and build Android Debug APK
+  build-stage279:
+    name: Verify Stage279 hybrid and build Android Debug APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -58,19 +58,19 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Download Stage277 source artifact
+      - name: Download Stage278 source artifact
         uses: actions/download-artifact@v4
         with:
-          name: MELODYDNA-8.5.23-STAGE279-HYBRID-SONGWRITING-CORE-ANDROID-DEBUG
+          name: MELODYDNA-8.5.22-STAGE278-HUMAN-STORY-QUALITY-CORE-ANDROID-DEBUG
           repository: ${{ github.repository }}
           run-id: 49009830703
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/stage278-artifact
 
-      - name: Extract Stage277 source
+      - name: Extract Stage278 source
         run: |
           set -euo pipefail
-          SOURCE_ZIP="$RUNNER_TEMP/stage278-artifact/MELODYDNA_8_5_23_STAGE279_HYBRID_SONGWRITING_CORE_SOURCE.zip"
+          SOURCE_ZIP="$RUNNER_TEMP/stage278-artifact/MELODYDNA_8_5_22_STAGE278_HUMAN_STORY_QUALITY_CORE_SOURCE.zip"
           test -s "$SOURCE_ZIP"
           PROJECT="$GITHUB_WORKSPACE/stage279-source"
           mkdir -p "$PROJECT"
