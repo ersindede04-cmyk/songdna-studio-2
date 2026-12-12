@@ -24,7 +24,7 @@ for p in apps:
  marker='function buildStage270NaturalSongwritingCraftProtocol(c,automaticStoryMode){'
  if marker not in s: raise SystemExit('Stage270 protocol missing: '+str(p))
  if 'function buildStage271LanguageHookPrecisionProtocol(c,automaticStoryMode)' in s: raise SystemExit('Stage271 already applied: '+str(p))
- s=s.replace(marker,protocol+'\\n'+marker,1)
+ s=s.replace(marker,protocol+'\n'+marker,1)
  for mode in ('true','false'):
   needle=f"buildStage270NaturalSongwritingCraftProtocol(currentContext,{mode})"
   if s.count(needle)!=1: raise SystemExit('Expected exactly one Stage270 route for '+mode+' in '+str(p))
