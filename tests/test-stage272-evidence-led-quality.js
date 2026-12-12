@@ -10,7 +10,7 @@ for(const phrase of ['PROTECT WHAT ALREADY WORKS:','MEANING GATE BEFORE POLISH:'
 for(const mode of ['true','false'])assert.ok(app.includes('buildStage272EvidenceLedQualityProtocol(currentContext,'+mode+')'),'Stage272 not active for '+mode+' generation route');
 assert.ok(!app.includes('buildStage271LanguageHookPrecisionProtocol(currentContext,'),'obsolete Stage271 protocol still routed');
 assert.ok(app.includes("postGemini('/api/lyrics',prompt)"),'existing lyrics endpoint missing');
-assert.doesNotMatch(app,/await\s+postGemini\\(\s*['"]\/api\/story-plan['"]/,'separate story planner request introduced');
+assert.doesNotMatch(app,/await\s+postGemini\(\s*['"]\/api\/story-plan['"]/,'separate story planner request introduced');
 assert.ok(!app.includes('automaticFullSongRewrite'),'automatic full-song rewrite introduced');
 for(const file of htmls){const html=fs.readFileSync(path.join(root,file),'utf8');assert.ok(html.includes('MelodiDNA 8.5.16 · Stage272'),'title/footer identity mismatch: '+file);assert.ok(html.includes('8.5.16 · Stage272 · Build 116'),'About identity mismatch: '+file);assert.ok(!html.includes('8.5.15 · Stage271'),'stale Stage271 identity: '+file);}
 const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
