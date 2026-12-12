@@ -4,6 +4,7 @@ on:
     branches: [stage271-language-hook-precision]
     paths:
       - ".github/workflows/build-stage271.yml"
+      - "docs/quality-reports/STAGE271-LANGUAGE-HOOK-PRECISION-TR.md"
       - "scripts/apply-stage270-natural-songwriting-craft.py"
       - "scripts/apply-stage271-language-hook-precision.py"
       - "tests/test-stage270-natural-songwriting-craft.js"
