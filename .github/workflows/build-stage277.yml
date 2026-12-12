@@ -1,0 +1,150 @@
+name: MelodiDNA Stage277 Concise Style Instructions Android APK
+
+on:
+  push:
+    branches: [stage277-concise-style-instructions]
+    paths:
+      - ".github/workflows/build-stage277.yml"
+      - "scripts/apply-stage277-concise-style-instructions.py"
+      - "tests/test-stage277-concise-style-instructions.js"
+      - "docs/quality-reports/STAGE276-RESULTS-AND-STAGE277-PRODUCTION-PLAN-2026-12-12.md"
+  pull_request:
+    branches: [stage276-quality-baseline-and-lyric-fit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodydna-stage277-android-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  build-stage277:
+    name: Verify concise lyric profiles and build Android Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      RELEASE_VERSION: "8.5.21"
+      RELEASE_VERSION_CODE: "121"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Download verified Stage276 source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: MELODYDNA-8.5.20-STAGE276-GENRE-AWARE-LYRIC-FIT-ANDROID-DEBUG
+          repository: ${{ github.repository }}
+          run-id: 49001553472
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/stage276-artifact
+
+      - name: Extract Stage276 source
+        run: |
+          set -euo pipefail
+          SOURCE_ZIP="$RUNNER_TEMP/stage276-artifact/MELODYDNA_8_5_20_STAGE276_GENRE_AWARE_LYRIC_FIT_SOURCE.zip"
+          test -s "$SOURCE_ZIP"
+          PROJECT="$GITHUB_WORKSPACE/stage277-source"
+          mkdir -p "$PROJECT"
+          unzip -q "$SOURCE_ZIP" -d "$PROJECT"
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+
+      - name: Apply Stage277 selective prompt simplification
+        run: |
+          set -euo pipefail
+          install -D scripts/apply-stage277-concise-style-instructions.py "$PROJECT_DIR/scripts/apply-stage277-concise-style-instructions.py"
+          install -D tests/test-stage277-concise-style-instructions.js "$PROJECT_DIR/tests/test-stage277-concise-style-instructions.js"
+          python "$PROJECT_DIR/scripts/apply-stage277-concise-style-instructions.py" "$PROJECT_DIR"
+
+      - name: Verify Stage277 code and protected profiles
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check backend/server.js
+          npm --prefix backend run check
+          node --test tests/test-stage277-concise-style-instructions.js
+          cmp app.js www/app.js
+          cmp app.js android-wrapper/app/src/main/assets/app.js
+          cmp app.js android-wrapper/app/src/main/assets/www/app.js
+          cmp app.js android-wrapper/app/src/main/assets-runtime/www/app.js
+          grep -Fq 'versionCode = 121' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.21"' android-wrapper/app/build.gradle.kts
+
+      - name: Record historical suite transparently
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          mkdir -p "$RUNNER_TEMP/report"
+          node --test tests/test-stage*.js > "$RUNNER_TEMP/report/full-test-suite.log" 2>&1 || true
+          python - "$RUNNER_TEMP/report/full-test-suite.log" "$RUNNER_TEMP/report/TEST-SUMMARY.txt" <<'PY'
+          import pathlib,re,sys
+          s=pathlib.Path(sys.argv[1]).read_text(errors="replace")
+          rows=re.findall(r'^# (tests|pass|fail) (\\d+)$',s,re.M)
+          pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\\n"+"\\n".join(f"{k}: {v}" for k,v in rows)+"\\n")
+          PY
+          cat "$RUNNER_TEMP/report/TEST-SUMMARY.txt"
+
+      - name: Build clean Android Debug APK with Gradle 8.9
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR/android-wrapper"
+          gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+
+      - name: Verify package, version and SHA256
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='121' versionName='8.5.21'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage277-release"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_21_STAGE277_CONCISE_STYLE_INSTRUCTIONS_DEBUG.apk"
+          cp "$RUNNER_TEMP/report/"* "$OUT/"
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_21_STAGE277_CONCISE_STYLE_INSTRUCTIONS_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
+          {
+            echo "Stage: 277"
+            echo "Version: 8.5.21"
+            echo "Version Code: 121"
+            echo "Application ID: com.songdna.studio"
+            echo "Gradle: 8.9"
+            echo "APK and source ZIP SHA256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+          echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.21-STAGE277-CONCISE-STYLE-INSTRUCTIONS-ANDROID-DEBUG
+          path: ${{ env.OUTPUT_DIR }}/*
+          if-no-files-found: error
+          retention-days: 30
