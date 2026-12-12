@@ -39,7 +39,7 @@ test('Melodic and Emotional Trap get a distinct emotional-specificity layer', ()
 
 test('secondary style layers cannot override the selected primary Music DNA', () => {
   const p = build({ dna: 'Melodic Rap / Hip-Hop / R&B', style: 'Modern Trap / Drill' }, true);
-  assert.equal(p, 'STAGE278_BASE\\nSTAGE270_BASE\\nSTAGE276_BASE');
+  assert.equal(p, 'STAGE278_BASE\nSTAGE270_BASE\nSTAGE276_BASE');
 });
 
 test('Unchanged profiles retain Stage278 guidance byte-for-byte', () => {
