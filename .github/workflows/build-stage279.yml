@@ -143,7 +143,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.23-STAGE278-HUMAN-STORY-QUALITY-CORE-ANDROID-DEBUG
+          name: MELODYDNA-8.5.23-STAGE279-HYBRID-SONGWRITING-CORE-ANDROID-DEBUG
           path: ${{ env.OUTPUT_DIR }}/*
           if-no-files-found: error
           retention-days: 30
