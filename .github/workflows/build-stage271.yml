@@ -1,0 +1,158 @@
+name: MelodiDNA Stage271 Language and Hook Precision Android APK
+on:
+  push:
+    branches: [stage271-language-hook-precision]
+    paths:
+      - ".github/workflows/build-stage271.yml"
+      - "scripts/apply-stage270-natural-songwriting-craft.py"
+      - "scripts/apply-stage271-language-hook-precision.py"
+      - "tests/test-stage270-natural-songwriting-craft.js"
+      - "tests/test-stage271-language-hook-precision.js"
+  pull_request:
+    branches: [stage269a-semantic-integrity-hook-memory]
+    paths:
+      - ".github/workflows/build-stage271.yml"
+      - "scripts/apply-stage270-natural-songwriting-craft.py"
+      - "scripts/apply-stage271-language-hook-precision.py"
+      - "tests/test-stage270-natural-songwriting-craft.js"
+      - "tests/test-stage271-language-hook-precision.js"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: melodydna-stage271-android-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  build-stage271:
+    name: Verify Stage271 and build Android Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      RELEASE_VERSION: "8.5.15"
+      RELEASE_VERSION_CODE: "115"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Checkout verified Stage269 A source branch
+        uses: actions/checkout@v4
+        with:
+          ref: stage269a-semantic-integrity-hook-memory
+          path: ${{ runner.temp }}/stage271-source
+          persist-credentials: false
+      - name: Apply Stage270 foundation to Stage269 A source
+        run: |
+          set -euo pipefail
+          PROJECT="$RUNNER_TEMP/stage271-source"
+          install -D scripts/apply-stage270-natural-songwriting-craft.py "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py"
+          install -D tests/test-stage270-natural-songwriting-craft.js "$PROJECT/tests/test-stage270-natural-songwriting-craft.js"
+          python "$PROJECT/scripts/apply-stage270-natural-songwriting-craft.py" "$PROJECT"
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+      - name: Set Stage270 baseline identity for its regression test
+        run: |
+          set -euo pipefail
+          FILE="$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          python - "$FILE" <<'PY'
+          import pathlib,re,sys
+          p=pathlib.Path(sys.argv[1]); s=p.read_text()
+          s,a=re.subn(r'versionCode\s*=\s*\d+','versionCode = 114',s,count=1)
+          s,b=re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "8.5.14"',s,count=1)
+          if a!=1 or b!=1: raise SystemExit("Stage270 baseline Android identity update failed")
+          p.write_text(s)
+          PY
+      - name: Verify Stage270 foundation before refinement
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --test tests/test-stage270-natural-songwriting-craft.js
+      - name: Apply Stage271 language and hook precision
+        run: |
+          set -euo pipefail
+          PROJECT="$PROJECT_DIR"
+          install -D scripts/apply-stage271-language-hook-precision.py "$PROJECT/scripts/apply-stage271-language-hook-precision.py"
+          install -D tests/test-stage271-language-hook-precision.js "$PROJECT/tests/test-stage271-language-hook-precision.js"
+          python "$PROJECT/scripts/apply-stage271-language-hook-precision.py" "$PROJECT"
+      - name: Set final Android version 8.5.15 / code 115
+        run: |
+          set -euo pipefail
+          FILE="$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          python - "$FILE" "$RELEASE_VERSION" "$RELEASE_VERSION_CODE" <<'PY'
+          import pathlib,re,sys
+          p=pathlib.Path(sys.argv[1]); s=p.read_text()
+          s,a=re.subn(r'versionCode\s*=\s*\d+',f'versionCode = {sys.argv[3]}',s,count=1)
+          s,b=re.subn(r'versionName\s*=\s*"[^"]+"',f'versionName = "{sys.argv[2]}"',s,count=1)
+          if a!=1 or b!=1: raise SystemExit("Android version identity update failed")
+          p.write_text(s)
+          PY
+      - name: Run Stage271 and backward compatibility tests
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check tests/test-stage271-language-hook-precision.js
+          node --test tests/test-stage271-language-hook-precision.js
+          node --test tests/test-stage270-natural-songwriting-craft.js
+          node --test tests/test-stage269a-semantic-integrity.js
+          node --test tests/test-stage269-natural-language-originality.js
+          node --test tests/test-stage268-human-truth-scene.js
+          node --test tests/test-stage267-human-truth.js
+          cmp app.js www/app.js
+          cmp app.js android-wrapper/app/src/main/assets/app.js
+          cmp app.js android-wrapper/app/src/main/assets/www/app.js
+          cmp app.js android-wrapper/app/src/main/assets-runtime/www/app.js
+      - name: Record full historical suite without hiding legacy failures
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          mkdir -p "$RUNNER_TEMP/report"
+          node --test tests/test-stage*.js > "$RUNNER_TEMP/report/full-test-suite.log" 2>&1 || true
+          python - "$RUNNER_TEMP/report/full-test-suite.log" "$RUNNER_TEMP/report/TEST-SUMMARY.txt" <<'PY'
+          import pathlib,re,sys
+          s=pathlib.Path(sys.argv[1]).read_text(errors="replace")
+          rows=re.findall(r'^# (tests|pass|fail) (\d+)$',s,re.M)
+          pathlib.Path(sys.argv[2]).write_text("Historical suite (legacy assertions included):\\n"+"\\n".join(f"{k}: {v}" for k,v in rows)+"\\n")
+          PY
+          cat "$RUNNER_TEMP/report/TEST-SUMMARY.txt"
+      - name: Build clean Android Debug APK
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR/android-wrapper"
+          gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+      - name: Verify package and calculate SHA256
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='115' versionName='8.5.15'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage271-release"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_15_STAGE271_LANGUAGE_HOOK_PRECISION_DEBUG.apk"
+          cp "$RUNNER_TEMP/report/"* "$OUT/"
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_15_STAGE271_LANGUAGE_HOOK_PRECISION_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*")
+          (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
+          cat "$OUT/SHA256SUMS.txt"
+          echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.15-STAGE271-LANGUAGE-HOOK-PRECISION-ANDROID-DEBUG
+          path: ${{ env.OUTPUT_DIR }}/*
+          if-no-files-found: error
+          retention-days: 30
