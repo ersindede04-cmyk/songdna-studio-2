@@ -48,9 +48,9 @@ test('Unchanged profiles retain Stage278 guidance byte-for-byte', () => {
   }
 });
 
-test('both generation routes use Stage279', () => {
-  assert.equal((app.match(/buildStage279HybridLyricWritingGuidance\(currentContext,/g) || []).length, 2);
-  assert.doesNotMatch(app, /buildStage278LyricWritingGuidance\(currentContext,/);
+test('both generation routes use Stage280', () => {
+  assert.equal((app.match(/buildStage280GenreExperimentGuidance\(currentContext,/g) || []).length, 2);
+  assert.doesNotMatch(app, /buildStage279HybridLyricWritingGuidance\(currentContext,/);
 });
 
 test('all runtime app mirrors remain byte-identical', () => {
@@ -63,6 +63,6 @@ test('all runtime app mirrors remain byte-identical', () => {
     assert.equal(fs.readFileSync(path.join(root, file), 'utf8'), app, file + ' must match app.js');
   }
   const gradle = fs.readFileSync(path.join(root, 'android-wrapper/app/build.gradle.kts'), 'utf8');
-  assert.match(gradle, /versionCode = 123/);
-  assert.match(gradle, /versionName = "8.5.23"/);
+  assert.match(gradle, /versionCode = 124/);
+  assert.match(gradle, /versionName = "8.5.24"/);
 });
