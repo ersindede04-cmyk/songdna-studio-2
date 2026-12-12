@@ -1,6 +1,6 @@
 # MelodiDNA 8.5.18 — Stage274
 
-Production target: 8.0+/10, verified by matched user evaluations.
+Production target: 8.0+/10, to be evaluated through matched user evaluations after the APK is available.
 
 - Preserve Stage270 creative strengths.
 - Improve idiomatic language, semantic continuity, distinctive hooks and human character.
