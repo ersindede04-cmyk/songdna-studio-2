@@ -10,7 +10,15 @@ const start = app.indexOf('function buildStage277LyricWritingGuidance(');
 assert.notEqual(start, -1, 'Stage277 guidance function must exist');
 const end = app.indexOf('\nfunction ', start + 10);
 const source = app.slice(start, end < 0 ? app.length : end);
-const build = vm.runInNewContext('(' + source + ')', {\n  buildStage268HumanTruthSceneArchitecture: () => 'STAGE268 preserved',\n  buildStage268SelectiveEditorialStandard: () => 'STAGE268 editorial preserved',\n  buildStage269NaturalLanguageOriginalityProtocol: () => 'STAGE269 preserved',\n  buildStage269ASemanticIntegrityProtocol: () => 'STAGE269A preserved',\n  buildStage270NaturalSongwritingCraftProtocol: () => 'STAGE270 preserved',\n  buildStage275EvidenceLedLyricCraftProtocol: () => 'STAGE275 preserved',\n  buildStage276GenreAwareLyricFitProtocol: () => 'STAGE276 preserved'\n});
+const build = vm.runInNewContext('(' + source + ')', {
+  buildStage268HumanTruthSceneArchitecture: () => 'STAGE268 preserved',
+  buildStage268SelectiveEditorialStandard: () => 'STAGE268 editorial preserved',
+  buildStage269NaturalLanguageOriginalityProtocol: () => 'STAGE269 preserved',
+  buildStage269ASemanticIntegrityProtocol: () => 'STAGE269A preserved',
+  buildStage270NaturalSongwritingCraftProtocol: () => 'STAGE270 preserved',
+  buildStage275EvidenceLedLyricCraftProtocol: () => 'STAGE275 preserved',
+  buildStage276GenreAwareLyricFitProtocol: () => 'STAGE276 preserved'
+});
 
 test('low-scoring Organic Afro House uses concise, groove-aware lyric guidance', () => {
   const p = build({ dna: 'Organic Afro House', style: 'African Percussion' }, true);
