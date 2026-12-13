@@ -105,12 +105,14 @@ test('all Android runtime HTML mirrors load Stage287 after app.js and not Stage2
   }
 });
 
-test('backend lyrics instruction is concise and non-lyrics instructions remain available', () => {
+test('Stage287 leaves backend routing and inherited multilingual standard intact', () => {
   for (const rel of ['backend/server.js', 'server.js']) {
     const s = fs.readFileSync(path.join(root, rel), 'utf8');
-    assert.match(s, /if \(task === 'lyrics'\) \{\s*systemText = `You are MelodiDNA's compact human-first songwriter/);
+    assert.ok(s.includes('STAGE160 MULTILINGUAL SONGWRITING STANDARD'), rel);
     assert.match(s, /task === 'style'/);
     assert.match(s, /task === 'command'/);
     assert.match(s, /task === 'lyrics-audit'/);
+    assert.match(s, /task === 'story-plan'/);
+    assert.ok(!s.includes("compact human-first songwriter"), rel);
   }
 });
