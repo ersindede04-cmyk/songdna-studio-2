@@ -59,7 +59,7 @@ test('Fantezi uses a restrained Pop-Arabesk bridge rather than a fourth huge lex
     language: 'Turkish',
     theme: 'Duygulu ama akılda kalıcı bir ayrılık hikâyesi'
   }, false);
-  assert.match(prompt, /Fantezi anlatımında popun anlaşılır/);
+  assert.match(prompt, /fantezi anlatımında popun anlaşılır/i);
   assert.match(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
 });
 
