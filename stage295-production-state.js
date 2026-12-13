@@ -7,7 +7,7 @@
  const ui=(tr,en)=>String(doc.documentElement?.lang||'tr').toLowerCase().startsWith('tr')?tr:en;
  const DOMAIN_STATE_PREFIX='songdna_stage295_production_domain_state_';
  const DOMAIN_FIELDS=[
-  'productionTechniqueMode','techniqueDNA','productionArrangementMode','sectionArrangementMode',
+  'productionTechniqueMode','techniqueDNA','productionArrangementMode','productionVariantQuick','sectionArrangementMode',
   'fusion','fusionSecondary','threeLayerHelper','fusionIntensity','fusionRole','fusionNotes',
   'energy','mainVoice','back','adlib','effects','vocalDelivery','adlibPlacement','vocalTexture',
   'regionalVocalMode','adlibScene','adlibArrangementMode','adlibAdaptationMode','adlibSource',
@@ -68,7 +68,7 @@
  function applyDefaultsToControls(){
   const advanced=$('sharedProductionSettings');const wasOpen=!!advanced?.open;
   const selectDefaults={
-   productionTechniqueMode:'auto',techniqueDNA:'none',productionArrangementMode:'auto',
+   productionTechniqueMode:'auto',techniqueDNA:'none',productionArrangementMode:'auto',productionVariantQuick:'balanced',
    productionVariantQuick:'balanced',sectionArrangementMode:'adaptive',fusion:'0',fusionSecondary:'',
    threeLayerHelper:'',fusionIntensity:'balanced',fusionRole:'balanced',energy:'2',mainVoice:'0',back:'0',
    adlib:'0',effects:'0',vocalDelivery:'Auto / türüne göre',adlibPlacement:'Kıta sonları ve boşluklar',
@@ -120,7 +120,7 @@
   try{
    root.localStorage.removeItem('songdna_preset_overrides_'+id);
    root.localStorage.setItem('songdna_production_variant_'+id,'balanced');
-   root.localStorage.removeItem('songdna_pure_traditional_production_v1');
+   if(domain==='traditional')root.localStorage.removeItem('songdna_pure_traditional_production_v1');
    root.localStorage.removeItem(DOMAIN_STATE_PREFIX+domain);
   }catch(_){return {ok:false,reason:'STORAGE_UNAVAILABLE'};}
   const advanced=$('sharedProductionSettings');
