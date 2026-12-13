@@ -113,6 +113,25 @@ jobs:
                       raise SystemExit("Missing source overlay: " + name)
                   shutil.copy2(source, directory / name)
 
+          # Carry the release identity forward in the inherited Stage285 regression test.
+          import re
+          legacy = root / "tests/test-stage285-best-genre-approaches.js"
+          if not legacy.is_file():
+              raise SystemExit("Missing inherited Stage285 regression test")
+          legacy_text = legacy.read_text()
+          replacements = [
+              (r"versionCode\\s*=\\s*132", r"versionCode\\s*=\\s*133"),
+              (r'versionName\\s*=\\s*"8\\.5\\.32"', r'versionName\\s*=\\s*"8.5.33"'),
+              (r"8\\.5\\.32", r"8.5.33"),
+              (r"Stage288", r"Stage290"),
+              (r"Build 132", r"Build 133")
+          ]
+          for old, new in replacements:
+              if not re.search(old, legacy_text):
+                  raise SystemExit("Inherited Stage285 assertion not found: " + old)
+              legacy_text = re.sub(old, new, legacy_text)
+          legacy.write_text(legacy_text)
+
           gradle = root / "android-wrapper/app/build.gradle.kts"
           g = gradle.read_text()
           if g.count("versionCode = 132") != 1 or g.count('versionName = "8.5.32"') != 1:
