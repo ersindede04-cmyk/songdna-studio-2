@@ -336,7 +336,7 @@
       ],
       "register": "traditional",
       "provenance": "source-attested",
-      "source": "Maja Karolewski (2025), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey; çalışma nefes teriminin özellikle Bektaşi şarkıları için kullanıldığını belirtir.",
+      "source": "Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045. The article notes that nefes is used mostly for Bektashi songs.",
       "usageGuidance": "Kullanıcı özellikle nefes/deyiş isterse tür bağlamı olarak kullan; sözcüğü yalnızca 'nefes almak' anlamıyla karıştırma."
     },
     {
@@ -358,6 +358,26 @@
       "provenance": "source-attested",
       "source": "Nilgün Çıblak Coşkun, Alevi Cemlerinde Nefesler, söz varlığı incelemesi; ayrıca Ufuk Yıldız (2023), Alevi-Bektaşi Metinlerinde Söz Varlığı: Yol Örneği.",
       "usageGuidance": "Yalnızca açıkça seçilmiş Alevi-Bektaşi bağlamında ve doğru anlamıyla kullan; sıradan konser veya buluşmayı cem diye adlandırma."
+    },
+    {
+      "id": "muhabbet-alevi",
+      "expression": "muhabbet (deyiş geleneği bağlamı)",
+      "meaning": "Alevi topluluklarında deyişlerin söylendiği, şiirlerin anlamlarının konuşulabildiği yarı-ritüel buluşma ortamı.",
+      "themes": [
+        "topluluk",
+        "sohbet",
+        "gelenek",
+        "deyiş"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045.",
+      "usageGuidance": "Yalnızca Alevi-Bektaşi deyiş bağlamında ve anlamı uygunsa kullan; günlük 'sohbet' anlamıyla karıştırma."
     }
   ]
 }
