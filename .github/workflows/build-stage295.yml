@@ -94,7 +94,7 @@ jobs:
       - name: Audit production state ownership and reset paths
         run: python "$GITHUB_WORKSPACE/overlay294/inspect-production-state.py" "$PROJECT_DIR"
       - name: Preserve production state audit report
-        run: cp "$PROJECT_DIR/STAGE295_PRODUCTION_STATE_AUDIT.txt" "$RUNNER_TEMP/stage294-output/STAGE295_PRODUCTION_STATE_AUDIT.txt"
+        run: mkdir -p "$RUNNER_TEMP/stage294-output" && cp "$PROJECT_DIR/STAGE295_PRODUCTION_STATE_AUDIT.txt" "$RUNNER_TEMP/stage294-output/STAGE295_PRODUCTION_STATE_AUDIT.txt"
       - name: Run regression, backend and mirror tests
         shell: bash
         run: |
