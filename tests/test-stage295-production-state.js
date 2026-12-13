@@ -7,3 +7,26 @@ test('Smart Production preserves explicit vocal, technique, fusion and layer ove
 test('Smart Production retains genre-driven defaults when there are no explicit overrides',()=>{const r=coordinator().build({dna:'Modern Trap',productionProfile:{preset:{family:'trap'}}},'easy'),v=r.resolvedContext;assert.equal(r.enabled,true);assert.equal(v.mainVoice,'automatic, genre-appropriate lead');assert.equal(v.technique,null);assert.equal(v.fusion,'none');assert.equal(v.threeLayerProduction.layers.length,0);});
 test('Traditional and Modern settings are isolated and reset independently',()=>{const h=uiHarness(),api=h.s.SongDnaProductionDefaults,e=h.e;e.mainVoice.value='1';e.vocalDelivery.value='Keskin ritmik rap';e.mainVoice.dispatchEvent(new h.s.Event('change'));e.vocalDelivery.dispatchEvent(new h.s.Event('change'));h.profile={id:'TRAD-1',music_domain:'traditional'};assert.equal(api.onMusicDnaChange().from,'modern');assert.equal(e.mainVoice.value,'0');e.mainVoice.value='1';e.adlibPlacement.value='Nakarat cevapları';e.mainVoice.dispatchEvent(new h.s.Event('change'));e.adlibPlacement.dispatchEvent(new h.s.Event('change'));h.profile={id:'MOD-2',music_domain:'modern'};api.onMusicDnaChange();assert.equal(e.vocalDelivery.value,'Keskin ritmik rap');assert.equal(e.mainVoice.value,'1');h.profile={id:'TRAD-2',music_domain:'traditional'};api.onMusicDnaChange();assert.equal(e.adlibPlacement.value,'Nakarat cevapları');const modern=h.data.get('songdna_stage295_production_domain_state_modern');assert.equal(api.reset('traditional').ok,true);assert.equal(h.data.get('songdna_stage295_production_domain_state_modern'),modern);assert.equal(e.mainVoice.value,'0');assert.equal(e.theme.value,'story');assert.equal(e.naturalCommand.value,'story brief');});
 test('Opening the settings accordion does not change Smart Production mode',()=>{const app=fs.readFileSync(path.join(root,'app.js'),'utf8'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.doesNotMatch(app,/advanced\.addEventListener\(['"]toggle['"],\(\)=>\{if\(advanced\.open&&mode\.value!==['"]advanced['"]\)/);assert.match(app,/SongDnaProductionManualState\?\.snapshot/);assert.match(app,/SongDnaProductionManualState\?\.onMusicDnaChange/);assert.match(html,/restoreTraditionalProductionDefaults/);assert.match(html,/restoreModernProductionDefaults/);assert.match(html,/stage295-production-state\.js/);});
+
+test('Production variant persists by category and resets without deleting the other category legacy key',()=>{
+ const h=uiHarness(),api=h.s.SongDnaProductionDefaults,e=h.e;
+ e.productionVariantQuick.value='peak';
+ e.productionVariantQuick.dispatchEvent(new h.s.Event('change'));
+ h.profile={id:'TRAD-1',music_domain:'traditional'};
+ api.onMusicDnaChange();
+ assert.equal(e.productionVariantQuick.value,'balanced');
+ e.productionVariantQuick.value='slow';
+ e.productionVariantQuick.dispatchEvent(new h.s.Event('change'));
+ h.profile={id:'MOD-1',music_domain:'modern'};
+ api.onMusicDnaChange();
+ assert.equal(e.productionVariantQuick.value,'peak');
+ h.data.set('songdna_pure_traditional_production_v1','enabled');
+ assert.equal(api.reset('modern').ok,true);
+ assert.equal(e.productionVariantQuick.value,'balanced');
+ assert.equal(h.data.get('songdna_pure_traditional_production_v1'),'enabled');
+ h.profile={id:'TRAD-1',music_domain:'traditional'};
+ api.onMusicDnaChange();
+ h.data.set('songdna_pure_traditional_production_v1','enabled');
+ assert.equal(api.reset('traditional').ok,true);
+ assert.equal(h.data.has('songdna_pure_traditional_production_v1'),false);
+});
