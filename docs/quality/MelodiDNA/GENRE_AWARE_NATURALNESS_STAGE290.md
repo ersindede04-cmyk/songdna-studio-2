@@ -88,7 +88,7 @@ Render application logs dated 10 December show Gemini `gemini-3.1-flash-lite` te
 ### Current acceptance status
 
 - Prompt-layer integration: implemented on the Stage290 branch.
-- Focused tests: pending fresh execution after the integration change.
+- Focused tests: 12/12 passed locally with Node's built-in test runner after the prompt-layer integration change.
 - Full source-package / Android asset mirror integration: not verified; the complete Stage252 source ZIP is not present in the accessible branch tree.
 - Matched A/B lyric generation and user quality review: not yet performed.
 - Production Render: untouched; no deployment.
