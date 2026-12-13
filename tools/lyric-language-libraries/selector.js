@@ -62,7 +62,7 @@ function detectThemes(requestText) {
   return themes;
 }
 
-function scoreRecord(record, themes, requestText) {
+function scoreRecord(record, themes, requestText, requestedTradition) {
   const haystack = normalize([
     record.expression,
     record.meaning,
@@ -75,6 +75,7 @@ function scoreRecord(record, themes, requestText) {
   }
   const request = normalize(requestText);
   if (request.includes(normalize(record.expression))) score += 8;
+  if (requestedTradition && (record.traditions || []).some(t => normalize(t).includes(requestedTradition))) score += 3;
   return score;
 }
 
@@ -102,7 +103,8 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
       const compatibleGeneralFolk = genre === "folk" && !specialized && tags.some(tag => tag === "folk" || tag === "ozan");
       return matchesSelected || compatibleGeneralFolk;
     })
-    .map(record => ({ record, score: scoreRecord(record, themes, requestText) }))
+    .map(record => ({ record, score: scoreRecord(record, themes, requestText, requestedTradition) }))
+    .filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score || a.record.id.localeCompare(b.record.id));
 
   const selected = candidates.slice(0, Math.max(1, Math.min(Number(limit) || 6, 8))).map(x => x.record);
