@@ -18,7 +18,7 @@ if g.count('versionCode = 135')!=1 or g.count('versionName = "8.5.35"')!=1: rais
 gradle.write_text(g.replace('versionCode = 135','versionCode = 136',1).replace('versionName = "8.5.35"','versionName = "8.5.36"',1))
 manifest=root/'BUILD_MANIFEST.json'; data=json.loads(manifest.read_text())
 data.update({'version':'8.5.36','stage':294})
-data.setdefault('android',{}).update({'application_id':'com.songdna.studio','version_code':136,'version_name':'8.5.36','target_version_name':'8.5.36','build_ready':False,'version_code_status':'CONFIGURED_NOT_YET_CI_VERIFIED'})
+data.setdefault('android',{}).update({'application_id':'com.songdna.studio','version_code':136,'version_name':'8.5.36','configured_version_name':'8.5.36','target_version_name':'8.5.36','build_ready':False,'version_code_status':'CONFIGURED_NOT_YET_CI_VERIFIED'})
 data.setdefault('changes',[]).append('Stage294: user-selected LYRICMIND passage rewrite with Gemini preview and explicit accept/reject; no automatic edits and no new API endpoint.')
 manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 for rel in ['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html']:
