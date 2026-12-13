@@ -1,5 +1,4 @@
 'use strict';
-
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -10,145 +9,114 @@ const source = fs.readFileSync(
   path.resolve(__dirname, '../../stage288-complete-prompt-synthesis.js'),
   'utf8'
 );
-
-function loadRuntime(stubs = {}) {
+function load() {
   const runtime = vm.createContext({
-    buildStage279HybridLyricWritingGuidance: stubs.stage279 || (() => 'STAGE279_CORE'),
-    buildStage278LyricWritingGuidance: stubs.stage278 || (() => 'STAGE278_CORE'),
-    buildStage283HybridGenreGuidance: stubs.stage283 || (() => 'STAGE283_PROFILE'),
-    buildStage285BestGenreGuidance: stubs.stage285 || (() => 'STAGE285_PROFILE')
+    buildStage279HybridLyricWritingGuidance: () => { throw new Error('legacy prompt stack must not run'); },
+    buildStage283HybridGenreGuidance: () => { throw new Error('legacy prompt stack must not run'); },
+    buildStage285BestGenreGuidance: () => { throw new Error('legacy prompt stack must not run'); }
   });
   vm.runInContext(source, runtime);
   return runtime;
 }
 
-test('Organic Afro House receives flowing, breathable and rhythmically clear phrasing', () => {
-  const runtime = loadRuntime();
-  const result = runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Organic Afro House'
-  });
-  assert.match(result, /flowing, breathable, rhythmically clear phrases/);
-  assert.match(result, /meaningful, memorable repetition/);
+test('one short universal core preserves natural language, meaning, story, hook and singability', () => {
+  const r = load();
+  const prompt = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Modern Trap' }, false);
+  assert.match(prompt, /idiomatic, believable language with clear meaning/);
+  assert.match(prompt, /selected primary Music DNA shape register/);
+  assert.match(prompt, /central hook specific and memorable/);
+  assert.match(prompt, /Meaning and natural speech come before rhyme/);
+  assert.match(prompt, /change only what genuinely needs fixing/);
 });
 
-test('Modern Trap / Drill stays direct and does not force literary ornament', () => {
-  const runtime = loadRuntime();
-  const result = runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Modern Trap / Drill'
-  });
-  assert.match(result, /direct, contemporary, grounded/);
-  assert.match(result, /do not add literary ornament/);
+test('Modern Trap / Drill uses direct contemporary phrasing without forced literary ornament', () => {
+  const r = load();
+  const p = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Modern Trap / Drill' }, false);
+  assert.match(p, /direct, conversational phrasing and sharp rhythmic emphasis/);
+  assert.match(p, /do not force ornate metaphors, bravado or punchlines/);
 });
 
-test('Melodic Trap balances conversational phrasing with selective melodic imagery', () => {
-  const runtime = loadRuntime();
-  const result = runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Melodic Trap'
-  });
-  assert.match(result, /conversational, believable phrasing/);
-  assert.match(result, /selective melodic imagery/);
-  assert.doesNotMatch(result, /do not add literary ornament/);
-});
-
-test('Melodic Trap keeps its melodic register even when Drill is named as a secondary descriptor', () => {
-  const runtime = loadRuntime();
-  const result = runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Melodic Trap / Drill'
-  });
-  assert.match(result, /conversational, believable phrasing/);
-  assert.match(result, /selective melodic imagery/);
-  assert.doesNotMatch(result, /do not add literary ornament/);
-});
-
-test('expressive melodic and Turkish classical profiles permit natural poetic imagery', () => {
-  const runtime = loadRuntime();
-  for (const primaryMusicDna of ['Turkish Pop', 'Arabesk', 'Fantezi', 'Turkish Classical Art Music']) {
-    const result = runtime.buildStage290GenreAwareNaturalnessGuidance({ primaryMusicDna });
-    assert.match(result, /poetic imagery, metaphor/, primaryMusicDna);
-    assert.match(result, /do not decorate every line/, primaryMusicDna);
+test('Melodic Trap / Emotional Trap retains selective melodic imagery and conversational verses', () => {
+  const r = load();
+  for (const dna of ['Melodic Trap', 'Emotional Trap', 'Cloud Rap']) {
+    const p = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: dna }, false);
+    assert.match(p, /verses conversational and rhythmically shaped/);
+    assert.match(p, /selective melodic imagery/);
   }
 });
 
-test('Melodic Rap and Emotional Trap balance conversational language and imagery', () => {
-  const runtime = loadRuntime();
-  for (const primaryMusicDna of ['Melodic Rap', 'Emotional Trap', 'Cloud Rap']) {
-    const result = runtime.buildStage290GenreAwareNaturalnessGuidance({ primaryMusicDna });
-    assert.match(result, /conversational, believable phrasing/, primaryMusicDna);
-    assert.match(result, /selective melodic imagery/, primaryMusicDna);
+test('expressive Pop and Arabesk profiles allow natural artistic language without ornament on every line', () => {
+  const r = load();
+  for (const dna of ['Turkish Pop', 'Melodic Pop', 'Turkish Emotional Pop', 'Arabesk', 'Traditional Turkish Arabesk', 'Traditional Turkish Fantazi Music']) {
+    const p = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: dna }, false);
+    assert.match(p, /imagery and metaphor are welcome|emotionally direct, expressive, melodic language/);
   }
 });
 
-test('Boom Bap / Soul Hip-Hop favors grounded storytelling', () => {
-  const runtime = loadRuntime();
-  const result = runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Boom Bap / Soul Hip-Hop'
-  });
-  assert.match(result, /grounded storytelling/);
+test('Organic Afro, Amapiano and electronic dance each keep their own groove-led vocal approach', () => {
+  const r = load();
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Organic Afro' }, false), /short, breathable, groove-led phrases/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Amapiano – Log Drum Groove' }, false), /leaves space for the log-drum groove/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Detroit Techno' }, false), /groove and repetition shape concise vocal motifs/);
 });
 
-test('unknown and traditional profiles without a verified register keep the existing prompt unchanged', () => {
-  const runtime = loadRuntime();
-  assert.equal(runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Unlisted Experimental Style'
-  }), '');
-  assert.equal(runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Zeybek / THM'
-  }), '');
-  assert.equal(runtime.classifyStage290GenreProfile('Unlisted Experimental Style'), null);
+test('Boom Bap, Melodic Rap and Arabesk Rap retain distinct writing identities', () => {
+  const r = load();
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Boom Bap / Soul Hip-Hop' }, false), /grounded observations, lived detail/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Melodic Rap' }, false), /individual conversational voice/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Turkish Arabesk Rap' }, false), /emotional expression direct and melodic/);
 });
 
-test('named fusions and conflicting secondary profile signals receive no generic override', () => {
-  const runtime = loadRuntime();
-  assert.equal(runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Turkish Pop', fusion: 'Turkish Pop + Drill'
-  }), '');
-  assert.equal(runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Turkish Pop', style: 'Modern Trap / Drill'
-  }), '');
-  assert.equal(runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Melodic Trap', style: 'Modern Trap / Drill'
-  }), '');
+test('Turkish traditional, Turkish classical and wider traditional profiles are not collapsed into pop or trap', () => {
+  const r = load();
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Aegean Zeybek – Regional Folk Character' }, false), /regional identity and natural oral phrasing/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Turkish Makam – Vocal Ornamentation' }, false), /specified makam, usûl/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Korean Pansori' }, false), /selected tradition’s documented language/);
 });
 
-test('an unknown primary DNA is never overridden by a recognized secondary style', () => {
-  const runtime = loadRuntime();
-  assert.equal(runtime.buildStage290GenreAwareNaturalnessGuidance({
-    primaryMusicDna: 'Zeybek / THM', style: 'Organic Afro House'
-  }), '');
+test('Rock, Dancehall, Indian and regional popular styles receive their own concise lenses', () => {
+  const r = load();
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Anatolian Rock' }, false), /distinct, direct voice/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Jamaican Dancehall / Reggae Groove' }, false), /syncopated conversational phrasing/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Bollywood Cinematic' }, false), /Indian film\/pop idiom/);
+  assert.match(r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Ghanaian Highlife' }, false), /selected regional groove/);
 });
 
-test('Stage290 appends one short register instruction after the unchanged historical prompt sections', () => {
-  const runtime = loadRuntime();
-  const prompt = runtime.buildStage288CompletePromptSynthesis({
-    primaryMusicDna: 'Organic Afro House',
-    style: 'Organic Afro House'
+test('the primary DNA controls the lens; secondary tags do not replace it', () => {
+  const r = load();
+  const p = r.buildStage288CompletePromptSynthesis({
+    primaryMusicDna: 'Turkish Pop',
+    style: 'Modern Trap / Drill',
+    secondaryStyles: ['Boom Bap']
   }, false);
-  assert.equal(prompt, [
-    'STAGE279_CORE',
-    'STAGE283_PROFILE',
-    'STAGE285_PROFILE',
-    'STAGE290 — GENRE-AWARE NATURALNESS\n' +
-      runtime.buildStage290GenreAwareNaturalnessGuidance({ primaryMusicDna: 'Organic Afro House' })
-  ].join('\n\n'));
+  assert.match(p, /accessible melodic phrasing/);
+  assert.doesNotMatch(p, /direct, conversational phrasing/);
 });
 
-test('unknown profiles add no Stage290 section and preserve the Stage288 prompt exactly', () => {
-  const runtime = loadRuntime();
-  const prompt = runtime.buildStage288CompletePromptSynthesis({
-    primaryMusicDna: 'Zeybek / THM',
-    style: 'Zeybek / THM'
-  }, false);
-  assert.equal(prompt, 'STAGE279_CORE\n\nSTAGE283_PROFILE\n\nSTAGE285_PROFILE');
+test('unknown and explicitly fused profiles keep the compact core without a guessed genre lens', () => {
+  const r = load();
+  const unknown = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Unlisted Experimental Sound' }, false);
+  assert.match(unknown, /MELODYDNA — COMPACT SONGWRITING CORE/);
+  assert.doesNotMatch(unknown, /PRIMARY MUSIC DNA —/);
+  const fused = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Turkish Pop', fusion: 'Turkish Pop + Drill' }, false);
+  assert.doesNotMatch(fused, /PRIMARY MUSIC DNA —/);
 });
 
-test('manual and automatic modes retain one prompt composition and do not introduce network calls', () => {
-  const runtime = loadRuntime();
+test('active prompt contains one core and at most one genre lens, not the old stacked stage layers', () => {
+  const r = load();
+  const p = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Organic Afro House' }, true);
+  assert.equal((p.match(/MELODYDNA — COMPACT SONGWRITING CORE/g) || []).length, 1);
+  assert.equal((p.match(/PRIMARY MUSIC DNA —/g) || []).length, 1);
+  for (const old of ['STAGE278', 'STAGE279', 'STAGE281', 'STAGE282', 'STAGE283', 'STAGE285', 'STAGE290']) {
+    assert.doesNotMatch(p, new RegExp(old));
+  }
+});
+
+test('the new prompt composer does not call Gemini, add endpoints or change the request flow', () => {
+  const r = load();
   for (const automatic of [false, true]) {
-    const prompt = runtime.buildStage288CompletePromptSynthesis({
-      primaryMusicDna: 'Emotional Trap',
-      style: 'Cloud Rap'
-    }, automatic);
-    assert.match(prompt, /STAGE290 — GENRE-AWARE NATURALNESS/);
+    const p = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: 'Melodic Trap' }, automatic);
+    assert.match(p, /MELODYDNA — COMPACT SONGWRITING CORE/);
   }
   assert.doesNotMatch(source, /fetch\s*\(|postGemini|\/api\//);
 });
