@@ -104,10 +104,10 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
   }));
 
   const genreInstruction = {
-    folk: "Anadolu halk şiiri ve ozanlık geleneğinin sade, yaşayan Türkçesini kullan. Yöresel ağız taklidi yapma; bölge belirtilmediyse standart ve doğal Türkçe yaz. Deyiş/nefes terminolojisini yalnızca açıkça istenen uygun bağlamda kullan.",
-    tsm: "Türk sanat müziği güfte anlayışını seçilen klasik/çağdaş dil düzeyine göre kur. Prozodi, Türkçe vurgu, anlam ve ezgiye söylenebilirlik birlikte gözetilsin; aruz her güfteye zorla uygulanmasın.",
-    arabesk: "Türk arabesk anlatımında duyguyu soyut kelime yığınıyla değil, inandırıcı insan hikâyesi ve somut hayat ayrıntılarıyla kur. Hasret, terk edilme, geçim sıkıntısı ve adaletsizlik gibi temalar ancak istenen hikâyeye uyuyorsa işlensin.",
-    fantezi: "Türk fantezi anlatımında popun anlaşılır ve akılda kalıcı nakarat yapısını, arabeskin ölçülü duygusal derinliğiyle birleştir. Güncel ve doğal Türkçe kullan; ağır eski kelimeleri, aşırı karamsarlığı ve hazır arabesk kalıplarını zorlamadan kaçın."
+    folk: "Halk dili sade ve yaşayan kalsın; yöresel ağızları karıştırma. Deyiş/nefes terimlerini yalnızca açıkça seçilmiş ve bağlama uygun Alevi-Bektaşi geleneğinde kullan.",
+    tsm: "Klasik veya çağdaş güfte dilini seçilen kayda göre ayarla; Türkçe vurgu ve güfte–beste prozodisini gözet, aruzu her güfteye zorlama.",
+    arabesk: "İstenen temayı somut bir insan hikâyesiyle anlat; soyut dert kelimelerini yığma. Yoksulluk ve adaletsizlik gibi toplumsal temaları yalnızca brief destekliyorsa işle.",
+    fantezi: "Popun anlaşılır ve akılda kalıcı nakaratını, ölçülü Arabesk duygusuyla birleştir; eski kelimeleri ve hazır kalıpları zorlamadan kaçın."
   }[genre];
 
   return {
@@ -117,7 +117,7 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
     instruction: [
       genreInstruction,
       "Aşağıdaki ifadeler yalnızca anlamları ve hikâyeye uydukları yerde kullanılabilecek seçeneklerdir; hepsini kullanmak zorunda değilsin.",
-      "Doğal, yaşayan Türkçeyi koru. Kafiye veya ölçü uğruna anlamı, dilbilgisini ve anlatıcı sesini bozma. Var olan şarkı sözlerini kopyalama.",
+      "Kaynak ifadeleri belirli bir sanatçıya mal etme; mevcut şarkı sözlerini kopyalama.",
       packet.length ? "İlgili söz varlığı: " + packet.map(x => x.expression + " — " + x.meaning).join("; ") : ""
     ].filter(Boolean).join("\n")
   };
