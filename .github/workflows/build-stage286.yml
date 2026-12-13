@@ -105,7 +105,7 @@ jobs:
           ]
           for before, after in replacements:
               legacy_source = legacy_source.replace(before, after)
-          if "versionCode\\\\s*=\\\\s*130" not in legacy_source or "Stage286" not in legacy_source:
+          if r"versionCode\s*=\s*130" not in legacy_source or "Stage286" not in legacy_source:
               raise SystemExit("Stage285 regression identity assertions could not be rebased safely")
           legacy_test.write_text(legacy_source)
 
