@@ -26,3 +26,6 @@ Bu yapı, aynı tür için birden fazla başarılı sürümün birbirini silmede
 
 ## Doğrulama sınırları
 Odak testleri prompt fonksiyonlarının aynen birleştirilmesini, otomatik ve manuel hikâye modlarında birincil DNA'nın korunmasını, HTML yükleme sırasını ve Android kimliğini doğrular. Tarihsel test paketi ayrı raporlanır. APK'nın derlenmesi Gemini'nin daha iyi şarkı yazdığını kanıtlamaz. Gerçek kalite kabulü için aynı brief, dil, BPM, vokal rolleri ve model koşullarıyla Stage270, Stage287 ve Stage288 kör karşılaştırılmalıdır; her tür için bağımsız ilk üretimler puanlanmalıdır.
+
+## CI build
+Stage288 Android Debug APK workflow: `.github/workflows/build-stage288.yml`. The build is intentionally based on the verified Stage287 artifact and remains isolated on this draft branch.
