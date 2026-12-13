@@ -13,7 +13,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: melodydna-stage286-apk-retry-2
+  group: melodydna-stage286-apk-no-checkout
   cancel-in-progress: false
 
 jobs:
@@ -29,12 +29,6 @@ jobs:
       VERSION_NAME: "8.5.30"
       VERSION_CODE: "130"
     steps:
-      - name: Checkout workflow branch
-        uses: actions/checkout@v4
-        with:
-          ref: stage286-build-workflow-pr
-          path: workflow-repo
-
       - name: Fetch isolated Stage286 overlay files
         shell: bash
         run: |
