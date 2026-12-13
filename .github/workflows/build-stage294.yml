@@ -1,0 +1,166 @@
+name: MelodiDNA 8.5.36 Stage294 Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - stage294-android-sdk-gradle-apk
+    paths:
+      - "MELODYDNA_8_5_36_STAGE294_LYRICMIND_SELECTED_REWRITE_SOURCE.zip"
+      - "SHA256SUMS.txt"
+      - ".github/workflows/build-stage294.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melodydna-stage294-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Install Android SDK and Gradle 8.9, test and build APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Stage294 source ZIP and SHA-256
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="$GITHUB_WORKSPACE/MELODYDNA_8_5_36_STAGE294_LYRICMIND_SELECTED_REWRITE_SOURCE.zip"
+          SUM="$GITHUB_WORKSPACE/SHA256SUMS.txt"
+          test -s "$ZIP"
+          test -s "$SUM"
+          EXPECTED="$(awk 'NR==1 {print $1}' "$SUM")"
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          echo "Expected: $EXPECTED"
+          echo "Actual:   $ACTUAL"
+          test "$ACTUAL" = "$EXPECTED"
+          unzip -t "$ZIP"
+          echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK Platform 35 and Build Tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager --list_installed
+
+      - name: Install Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Extract Stage294 source safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="$RUNNER_TEMP/stage294"
+          mkdir -p "$PROJECT"
+          python - "$GITHUB_WORKSPACE/MELODYDNA_8_5_36_STAGE294_LYRICMIND_SELECTED_REWRITE_SOURCE.zip" "$PROJECT" <<'PY'
+          import pathlib, sys, zipfile
+          archive, destination = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              for name in z.namelist():
+                  p = pathlib.PurePosixPath(name)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Unsafe archive path: {name}")
+              z.extractall(destination)
+          PY
+          echo "PROJECT_DIR=$PROJECT" >> "$GITHUB_ENV"
+
+      - name: Verify Stage294 project identity and runtime mirrors
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          python - <<'PY'
+          import json, pathlib
+          root = pathlib.Path(".")
+          manifest = json.loads((root / "BUILD_MANIFEST.json").read_text())
+          app = (root / "android-wrapper/app/build.gradle.kts").read_text()
+          assert manifest["stage"] == 294, manifest.get("stage")
+          assert manifest["version"] == "8.5.36", manifest.get("version")
+          assert manifest["android"]["application_id"] == "com.songdna.studio"
+          assert manifest["android"]["version_code"] == 136
+          assert 'applicationId = "com.songdna.studio"' in app
+          assert "versionCode = 136" in app
+          assert 'versionName = "8.5.36"' in app
+          print("PASS: Stage294 identity and Android application ID")
+          PY
+          node --check app.js
+          node --check backend/server.js
+          npm --prefix backend run check
+
+      - name: Run LYRICMIND selected rewrite regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --test tests/test-stage294-lyricmind-selected-rewrite.js
+
+      - name: Build clean Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR/android-wrapper"
+          gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+
+      - name: Verify APK identity and create SHA-256
+        env:
+          SOURCE_SHA256: ${{ steps.source.outputs.source_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          echo "$BADGING" | grep -Fq "name='com.songdna.studio' versionCode='136' versionName='8.5.36'"
+          OUT="$RUNNER_TEMP/stage294-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_36_STAGE294_LYRICMIND_DEBUG.apk"
+          cd "$OUT"
+          sha256sum MELODYDNA_8_5_36_STAGE294_LYRICMIND_DEBUG.apk > SHA256SUMS.txt
+          {
+            echo "Stage: 294"
+            echo "Version: 8.5.36"
+            echo "Version Code: 136"
+            echo "Application ID: com.songdna.studio"
+            echo "Source ZIP SHA-256: $SOURCE_SHA256"
+            echo "APK SHA-256:"
+            cat SHA256SUMS.txt
+          } > BUILD-INFO.txt
+
+      - name: Upload APK and build verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.36-STAGE294-ANDROID-DEBUG
+          path: |
+            ${{ runner.temp }}/stage294-output/MELODYDNA_8_5_36_STAGE294_LYRICMIND_DEBUG.apk
+            ${{ runner.temp }}/stage294-output/SHA256SUMS.txt
+            ${{ runner.temp }}/stage294-output/BUILD-INFO.txt
+          if-no-files-found: error
+          retention-days: 30
