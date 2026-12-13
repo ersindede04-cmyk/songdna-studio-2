@@ -68,7 +68,7 @@
     if (/highlife|soukou|soukous|mbalax|ra[iı]|rai/.test(p)) return 'regionalDance';
     if (/cuban son|latin pop|puerto rican|son jarocho|bomba|plena/.test(p)) return 'latin';
     if (/rock|metal|punk|alternative|indie/.test(p)) return 'rock';
-    if (/turkish pop|emotional pop|dance pop|contemporary pop|global pop|us pop|uk pop|k pop|j pop|latin pop/.test(p)) return 'pop';
+    if (/melodic pop|turkish pop|turkish slow|slow pop|emotional pop|dance pop|contemporary pop|global pop|us pop|uk pop|k pop|j pop|latin pop/.test(p)) return 'pop';
 
     return null;
   }
