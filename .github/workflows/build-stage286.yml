@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - stage286-human-songwriting-apk
+      - main
     paths:
       - ".github/workflows/build-stage286.yml"
       - "stage286-human-songwriting-core.js"
@@ -190,7 +191,8 @@ jobs:
           node --check backend/server.js
           node --check server.js
           npm --prefix backend run check
-          node --test tests/test-stage252-story-fidelity.js tests/test-stage285-best-genre-approaches.js tests/test-stage286-human-songwriting-core.js
+          node --test tests/test-stage252-story-fidelity.js tests/test-stage285-best-genre-approaches.js tests/test-stage286-human-songwriting-core.js 2>&1 | tee "$RUNNER_TEMP/stage286-test.log"
+          grep -E '# (tests|pass|fail)' "$RUNNER_TEMP/stage286-test.log" > "$RUNNER_TEMP/stage286-test-summary.txt"
           python - <<'PY'
           from pathlib import Path
           root=Path('.')
@@ -231,11 +233,17 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           mkdir -p "$RUNNER_TEMP/stage286-artifact"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          echo "$BADGING" | grep -F "package: name='com.songdna.studio'"
+          echo "$BADGING" | grep -F "versionCode='130'"
+          echo "$BADGING" | grep -F "versionName='8.5.30'"
           cp "$APK" "$RUNNER_TEMP/stage286-artifact/MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_DEBUG.apk"
-          cp "$RUNNER_TEMP/stage285-artifact/MELODYDNA_8_5_29_STAGE285_BEST_GENRE_APPROACHES_SOURCE.zip" "$RUNNER_TEMP/stage286-artifact/"
+          (cd "$PROJECT_DIR" && zip -qr "$RUNNER_TEMP/stage286-artifact/MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_SOURCE.zip" . -x 'android-wrapper/.gradle/*' 'android-wrapper/app/build/*' '**/.git/*')
           sha256sum "$RUNNER_TEMP/stage286-artifact/"*.apk "$RUNNER_TEMP/stage286-artifact/"*.zip > "$RUNNER_TEMP/stage286-artifact/SHA256SUMS.txt"
           printf "Product: MelodiDNA\nStage: 286\nVersion: 8.5.30\nVersionCode: 130\nApplicationId: com.songdna.studio\nBuild: Debug APK\nGradle: 8.9\nSource baseline: Stage285 artifact 16645427278\n" > "$RUNNER_TEMP/stage286-artifact/BUILD-INFO.txt"
-          cp "$RUNNER_TEMP/stage286-artifact/BUILD-INFO.txt" "$RUNNER_TEMP/stage286-artifact/TEST-SUMMARY.txt"
+          cp "$RUNNER_TEMP/stage286-test-summary.txt" "$RUNNER_TEMP/stage286-artifact/TEST-SUMMARY.txt"
+          cp "$RUNNER_TEMP/stage286-test.log" "$RUNNER_TEMP/stage286-artifact/full-test-suite.log"
 
       - name: Upload Stage286 APK artifact
         uses: actions/upload-artifact@v4
