@@ -23,7 +23,7 @@
     boomBap: 'Use grounded observations, lived detail and conversational rap cadence; allow narrative density when it suits the brief. Let wordplay serve meaning, not become a rhyme display.',
     arabeskRap: 'Keep the emotional expression direct and melodic while allowing contemporary rhythmic verses. Ground intensity in a specific human conflict; avoid ornate excess and generic rap bravado.',
     melodic: 'Use expressive melodic phrasing; imagery and metaphor are welcome when they clarify the feeling. Let the chorus carry one emotionally resonant, singable thought; do not decorate every line.',
-    pop: 'Use accessible melodic phrasing, a clear emotional progression and a memorable singable refrain. Keep poetic language natural and avoid generic slogans.',
+    pop: 'Use accessible melodic phrasing and a clear emotional progression. Imagery and metaphor are welcome when they deepen the feeling; keep the refrain natural, singable and specific.',
     arabesk: 'Use emotionally direct, expressive, melodic language. Ground intensity in a specific human conflict rather than stacks of pain, fate, tears or darkness clichés.',
     turkishClassical: 'Respect the specified makam, usûl, repertoire language and vocal form; use measured, dignified phrasing. Never invent archaic diction, makam or usûl, and do not drift into pop or folk.',
     turkishFolk: 'Respect the selected regional identity and natural oral phrasing; use dialect only when requested and accurate. Keep traditional diction distinct from modern pop/trap; do not invent folklore or props.',
