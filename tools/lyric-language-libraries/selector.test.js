@@ -6,7 +6,7 @@ assert.equal(detectGenre("Turkish Arabesk", "yoksulluk ve adaletsizlik"), "arabe
 assert.equal(detectGenre("Türk Halk Müziği", "anneme hasret"), "folk");
 assert.equal(detectGenre("Türk Sanat Müziği", "hicran"), "tsm");
 assert.equal(detectGenre("Türk Fantezi", "ayrılık"), "fantezi");
-assert.deepEqual(detectThemes("Gurbette anneme duyduğum özlem ve hasret"), ["hasret"]);
+assert.deepEqual(detectThemes("Gurbette anneme duyduğum özlem ve hasret"), ["hasret", "aile"]);
 const arabesk = retrieveLexicalPacket({
   musicDNA: "Turkish Arabesk",
   requestText: "Geçim sıkıntısı yüzünden ailesine yetemeyen bir insanın hikâyesi; yoksulluk ve alın teri",
