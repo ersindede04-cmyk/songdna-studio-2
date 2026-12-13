@@ -65,9 +65,33 @@ The implementation is eligible for acceptance only when:
 
 ## Stage290 implementation progress
 
-The first isolated implementation has been added:
-- `backend/genre-aware-naturalness.js`: deterministic, conservative profile classifier and short writing-register guidance.
-- `backend/tests/genre-aware-naturalness.test.js`: focused tests for the supported profiles, unknown-profile fallback, fusion fallback and conflicting profile signals.
-- Local execution of the ten focused assertions completed successfully (10/10).
+The genre-aware instruction is now integrated into `stage288-complete-prompt-synthesis.js`, the existing combined lyric-prompt builder:
 
-Important integration status: the helper is not yet connected to the live `callGemini` lyric system prompt. This is deliberate until the complete source can be safely inspected and the smallest insertion point confirmed. Therefore this commit does not yet change generated lyrics. Do not treat helper tests as proof of lyric-quality improvement.
+- Stage288's historical prompt sections are still composed in the same order and are not rewritten.
+- Stage290 appends one short register instruction only when the selected primary Music DNA maps unambiguously to a supported profile family.
+- The primary Music DNA is authoritative. An unknown primary profile never inherits a register from a recognized secondary style.
+- Named fusions, conflicting known profile signals and unknown profiles receive no additional instruction.
+- Supported mappings: Organic Afro House; Modern Trap / Drill; Melodic Trap / Melodic Rap / Emotional Trap / Cloud Rap; Boom Bap / Soul Hip-Hop; expressive melodic profiles including Turkish Pop, Arabesk, Fantezi and Turkish Classical Art Music.
+- No additional Gemini call, API route, Styles prompt, output field or request contract was added.
+- The former backend-only helper was removed; the instruction now sits in the prompt-composition layer that the app's existing lyrics flow calls.
+
+Focused Node tests now cover profile mapping, primary-DNA priority, fusion/conflict fallback, unknown/traditional fallback and prompt-section order. These tests validate deterministic prompt composition only; they do not establish improved song quality.
+
+### Read-only Render verification
+
+The user approved a read-only inspection of the Render workspace. The `songdna-ai-api` service was confirmed active and not suspended. Its deployed commit is `9f40ff0710168b244a81a42126c377e95da633a3`; automatic deployment is disabled. Its build/start commands extract and run the Stage198 archive `SONGDNA_SMART_STUDIO_7_6_8_STAGE198_KAYNAK-STABLE.zip`, not the root `backend/server.js` tracked in the development branch.
+
+The Stage198 archive's backend server file was extracted and confirmed complete (41,000 uncompressed bytes, including the Gemini request handler and server listener). Therefore the truncated root `backend/server.js` is a repository/source-consistency problem, not evidence that the live Render service is running that truncated file. No Render setting, environment variable, deployment, restart or production resource was changed.
+
+Render application logs dated 10 December show Gemini `gemini-3.1-flash-lite` temporary high-demand responses and Free Tier input-token-per-minute quota errors (reported limit 250,000). This is a provider quota/rate-limit issue, not a Stage290 code failure. No new generation request was sent during this inspection.
+
+### Current acceptance status
+
+- Prompt-layer integration: implemented on the Stage290 branch.
+- Focused tests: pending fresh execution after the integration change.
+- Full source-package / Android asset mirror integration: not verified; the complete Stage252 source ZIP is not present in the accessible branch tree.
+- Matched A/B lyric generation and user quality review: not yet performed.
+- Production Render: untouched; no deployment.
+- PR #29: remains draft and unmerged.
+
+Do not claim a lyric-quality improvement until paired A/B song generations are reviewed. Do not merge or deploy without the user's explicit approval.
