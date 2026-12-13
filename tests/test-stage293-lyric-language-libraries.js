@@ -84,5 +84,5 @@ test('non-Turkish lyrics do not receive Turkish-only lexical packets', () => {
 });
 
 test('the lexical runtime contains no network or Gemini request behavior', () => {
-  assert.doesNotMatch(librarySource, /fetch\\s*\\(|XMLHttpRequest|postGemini|\\/api\\//);
+  assert.doesNotMatch(librarySource, /fetch\s*\(|XMLHttpRequest|postGemini|\/api\//);
 });
