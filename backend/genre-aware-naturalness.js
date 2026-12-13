@@ -32,8 +32,8 @@ function classifyProfile(value) {
 
   if (/organic afro house/.test(s)) return 'afroHouse';
   if (/modern trap|drill/.test(s)) return 'modernTrap';
-  if (/melodic rap|emotional trap|cloud rap/.test(s)) return 'melodicRap';
-  if (/boom bap|soul hip hop|soul hip-hop/.test(s)) return 'boomBap';
+  if (/melodic rap|melodic trap|emotional trap|cloud rap/.test(s)) return 'melodicRap';
+  if (/boom bap|soul hip hop/.test(s)) return 'boomBap';
   if (/melodic pop|emotional pop|turkish pop|arabesk|fant(e|a)zi|t s m|classical turkish/.test(s)) return 'melodic';
 
   return null;
