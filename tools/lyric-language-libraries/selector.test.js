@@ -31,4 +31,6 @@ assert.match(fantezi.instruction, /popun anlaşılır/i);
 const noMatch = retrieveLexicalPacket({ musicDNA: "Modern Trap", requestText: "gece ve şehir" });
 assert.equal(noMatch.genre, null);
 assert.deepEqual(noMatch.records, []);
+const noTheme = retrieveLexicalPacket({ musicDNA: "Turkish Arabesk", requestText: "Arabesk üret" });
+assert.deepEqual(noTheme.records, []);
 console.log("lyric-language-libraries: all tests passed");
