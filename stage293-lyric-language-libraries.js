@@ -19,7 +19,7 @@ const THEME_TERMS = {
   hasret: ["hasret", "özlem", "ozlem", "gurbet", "ayrılık", "ayrilik", "kavuş", "kavus"],
   terkedilme: ["terk", "bırak", "birak", "vefasız", "vefasiz", "yalnız", "yalniz"],
   yoksulluk: ["yoksul", "fakir", "geçim", "gecim", "ekmek", "alın teri", "alin teri", "emek"],
-  adalet: ["adalet", "haksız", "haksiz", "hak", "eşitsiz", "esitsiz", "gariban", "zulüm", "zulum"],
+  adalet: ["adalet", "haksız", "haksiz", "hak", "hakkını", "kul hakkı", "eşitsiz", "esitsiz", "gariban", "zulüm", "zulum"],
   ask: ["aşk", "ask", "sevgi", "sevgili", "gönül", "gonul", "sevda"],
   aile: ["anne", "baba", "aile", "evlat", "çocuk", "cocuk", "yuva"],
   dostluk: ["dost", "arkadaş", "arkadas", "vefa", "dayanışma", "dayanisma"],
@@ -50,11 +50,17 @@ function detectGenre(musicDNA, requestText) {
   return null;
 }
 
+function containsTerm(text, term) {
+  const needle = normalize(term);
+  if (!needle) return false;
+  return needle.length <= 3 ? text.split(" ").includes(needle) : text.includes(needle);
+}
+
 function detectThemes(requestText) {
   const text = normalize(requestText);
   const themes = [];
   for (const [theme, terms] of Object.entries(THEME_TERMS)) {
-    if (terms.some(term => text.includes(normalize(term)))) themes.push(theme);
+    if (terms.some(term => containsTerm(text, term))) themes.push(theme);
   }
   return themes;
 }
