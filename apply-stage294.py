@@ -23,4 +23,6 @@ data.setdefault('changes',[]).append('Stage294: user-selected LYRICMIND passage 
 manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 for rel in ['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html']:
     p=root/rel; html=p.read_text().replace('8.5.35','8.5.36').replace('Stage293','Stage294').replace('Build 135','Build 136'); p.write_text(html)
+legacy=root/'tests/test-stage285-best-genre-approaches.js'; t=legacy.read_text()
+t=t.replace(r'versionCode\s*=\s*135',r'versionCode\s*=\s*136').replace(r'versionName\s*=\s*"8\.5\.35"',r'versionName\s*=\s*"8\.5\.36"').replace(r'8\.5\.35',r'8\.5\.36').replace("Stage293","Stage294").replace("Build 135","Build 136"); legacy.write_text(t)
 print('PASS: Stage294 selected-rewrite overlay applied; Android identity configured as 8.5.36 / 136.')
