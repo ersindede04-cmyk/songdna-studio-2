@@ -7,6 +7,9 @@ assert.equal(detectGenre("Türk Halk Müziği", "anneme hasret"), "folk");
 assert.equal(detectGenre("Türk Sanat Müziği", "hicran"), "tsm");
 assert.equal(detectGenre("Türk Fantezi", "ayrılık"), "fantezi");
 assert.deepEqual(detectThemes("Gurbette anneme duyduğum özlem ve hasret"), ["hasret", "aile"]);
+assert.ok(!detectThemes("Alevi-Bektaşi deyişinde ikrar ve yol erkânı").includes("hayat_mucadelesi"));
+assert.ok(detectThemes("İşsizlik ve geçim derdi").includes("hayat_mucadelesi"));
+assert.ok(detectThemes("Hak arıyorum").includes("adalet"));
 const arabesk = retrieveLexicalPacket({
   musicDNA: "Turkish Arabesk",
   requestText: "Geçim sıkıntısı yüzünden ailesine yetemeyen bir insanın hikâyesi; yoksulluk ve alın teri",
