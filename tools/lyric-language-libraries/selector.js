@@ -90,7 +90,8 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
   const themes = detectThemes(requestText);
   const collection = LIBRARIES[genre === "fantezi" ? "arabesk" : genre];
   const normalizedRegion = normalize(region);
-  const inferredTradition = /deyiş|deyis|nefes|alevi.bektasi/i.test(requestText) ? "deyiş" : "";\n  const requestedTradition = normalize(tradition || inferredTradition);
+  const inferredTradition = /deyiş|deyis|nefes|alevi.bektasi/i.test(requestText) ? "deyiş" : "";
+  const requestedTradition = normalize(tradition || inferredTradition);
   const candidates = collection.records
     .filter(record => !record.region || !normalizedRegion || normalize(record.region).includes(normalizedRegion))
     .filter(record => !requestedTradition || (record.traditions || []).some(t => normalize(t).includes(requestedTradition)))
@@ -108,7 +109,8 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
   const genreInstruction = {
     folk: "Anadolu halk şiiri ve ozanlık geleneğinin sade, yaşayan Türkçesini kullan. Yöresel ağız taklidi yapma; bölge belirtilmediyse standart ve doğal Türkçe yaz. Deyiş/nefes terminolojisini yalnızca açıkça istenen uygun bağlamda kullan.",
     tsm: "Türk sanat müziği güfte anlayışını seçilen klasik/çağdaş dil düzeyine göre kur. Prozodi, Türkçe vurgu, anlam ve ezgiye söylenebilirlik birlikte gözetilsin; aruz her güfteye zorla uygulanmasın.",
-    arabesk: "Türk arabesk anlatımında duyguyu soyut kelime yığınıyla değil, inandırıcı insan hikâyesi ve somut hayat ayrıntılarıyla kur. Hasret, terk edilme, geçim sıkıntısı ve adaletsizlik gibi temalar ancak istenen hikâyeye uyuyorsa işlensin.",\n    fantezi: "Türk fantezi anlatımında popun anlaşılır ve akılda kalıcı nakarat yapısını, arabeskin ölçülü duygusal derinliğiyle birleştir. Güncel ve doğal Türkçe kullan; ağır eski kelimeleri, aşırı karamsarlığı ve hazır arabesk kalıplarını zorlamadan kaçın."
+    arabesk: "Türk arabesk anlatımında duyguyu soyut kelime yığınıyla değil, inandırıcı insan hikâyesi ve somut hayat ayrıntılarıyla kur. Hasret, terk edilme, geçim sıkıntısı ve adaletsizlik gibi temalar ancak istenen hikâyeye uyuyorsa işlensin.",
+    fantezi: "Türk fantezi anlatımında popun anlaşılır ve akılda kalıcı nakarat yapısını, arabeskin ölçülü duygusal derinliğiyle birleştir. Güncel ve doğal Türkçe kullan; ağır eski kelimeleri, aşırı karamsarlığı ve hazır arabesk kalıplarını zorlamadan kaçın."
   }[genre];
 
   return {
