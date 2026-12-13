@@ -28,6 +28,12 @@ test('Melodic Rap balances conversational phrasing and selective imagery', () =>
   assert.match(result, /selective melodic imagery/);
 });
 
+test('Melodic Trap uses the melodic-rap register rather than the Modern Trap register', () => {
+  const result = buildGenreAwareNaturalnessGuidance({ musicDna: 'Melodic Trap' });
+  assert.match(result, /conversational, believable phrasing/);
+  assert.doesNotMatch(result, /do not add literary ornament/);
+});
+
 test('Boom Bap favors grounded storytelling', () => {
   const result = buildGenreAwareNaturalnessGuidance({ musicDna: 'Boom Bap / Soul Hip-Hop' });
   assert.match(result, /grounded storytelling/);
@@ -41,6 +47,7 @@ test('unknown profiles preserve the existing prompt unchanged', () => {
 test('fusion and conflicting profile signals do not receive a generic override', () => {
   assert.equal(buildGenreAwareNaturalnessGuidance({ musicDna: 'Turkish Pop', fusion: 'Turkish Pop + Drill' }), '');
   assert.equal(buildGenreAwareNaturalnessGuidance({ musicDna: 'Turkish Pop', musicStyle: 'Modern Trap' }), '');
+  assert.equal(buildGenreAwareNaturalnessGuidance({ musicDna: 'Melodic Trap', musicStyle: 'Modern Trap / Drill' }), '');
 });
 
 test('missing or invalid selections return no guidance', () => {
