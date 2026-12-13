@@ -1,0 +1,204 @@
+name: MelodiDNA Stage286 Android APK (isolated)
+
+on:
+  push:
+    branches:
+      - stage286-build-workflow-pr
+    paths:
+      - ".github/workflows/build-stage286.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodydna-stage286-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49041236749"
+      EXPECTED_SOURCE_SHA256: "37a922c2d99620389a32d4cd39f2bb963ff505c71da4a2961d2832f79c824540"
+      OVERLAY_BRANCH: "stage286-human-songwriting-apk"
+      VERSION_NAME: "8.5.30"
+      VERSION_CODE: "130"
+    steps:
+      - name: Checkout workflow branch
+        uses: actions/checkout@v4
+        with:
+          ref: stage286-build-workflow-pr
+          path: workflow-repo
+
+      - name: Checkout isolated Stage286 overlay
+        uses: actions/checkout@v4
+        with:
+          ref: stage286-human-songwriting-apk
+          path: stage286-overlay
+          sparse-checkout: |
+            stage286-human-songwriting-core.js
+            tests/test-stage286-human-songwriting-core.js
+            docs/engineering/KNOWN_BUILD_FAILURES.md
+
+      - name: Recover and verify the known-good Stage285 source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage285"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "MELODYDNA-8.5.29-STAGE285-BEST-GENRE-APPROACHES-ANDROID-DEBUG" --dir "$RUNNER_TEMP/stage285"
+          SOURCE="$RUNNER_TEMP/stage285/MELODYDNA_8_5_29_STAGE285_BEST_GENRE_APPROACHES_SOURCE.zip"
+          test -s "$SOURCE"
+          echo "$EXPECTED_SOURCE_SHA256  $SOURCE" | sha256sum -c -
+          unzip -t "$SOURCE"
+          mkdir -p "$RUNNER_TEMP/project"
+          python - "$SOURCE" "$RUNNER_TEMP/project" <<'PY'
+          import pathlib, stat, sys, zipfile
+          src, dst = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(src) as z:
+              if z.testzip():
+                  raise SystemExit("ZIP CRC verification failed")
+              for info in z.infolist():
+                  p = pathlib.PurePosixPath(info.filename)
+                  mode = info.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe archive entry: " + info.filename)
+              z.extractall(dst)
+          PY
+          test -s "$RUNNER_TEMP/project/app.js"
+          test -s "$RUNNER_TEMP/project/android-wrapper/app/build.gradle.kts"
+          echo "PROJECT_DIR=$RUNNER_TEMP/project" >> "$GITHUB_ENV"
+          echo "SOURCE_ZIP=$SOURCE" >> "$GITHUB_ENV"
+
+      - name: Apply Stage286 songwriting overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" "$GITHUB_WORKSPACE/stage286-overlay" <<'PY'
+          import json, pathlib, re, shutil, sys
+          root, overlay = map(pathlib.Path, sys.argv[1:])
+          helper = overlay / "stage286-human-songwriting-core.js"
+          test = overlay / "tests/test-stage286-human-songwriting-core.js"
+          if not helper.is_file() or not test.is_file():
+              raise SystemExit("Stage286 helper or focused test is missing")
+          shutil.copy2(helper, root / helper.name)
+          (root / "tests").mkdir(exist_ok=True)
+          shutil.copy2(test, root / "tests" / test.name)
+
+          htmls = [
+              "index.html", "www/index.html",
+              "android-wrapper/app/src/main/assets/index.html",
+              "android-wrapper/app/src/main/assets/www/index.html",
+              "android-wrapper/app/src/main/assets-runtime/www/index.html"
+          ]
+          for rel in htmls:
+              p = root / rel
+              if not p.is_file():
+                  raise SystemExit("Missing HTML mirror: " + rel)
+              s = p.read_text()
+              helper_tag = '<script src="stage286-human-songwriting-core.js" defer></script>'
+              if helper_tag not in s:
+                  marker = '<script src="app.js" defer></script>'
+                  if marker not in s:
+                      raise SystemExit("app.js script tag missing in " + rel)
+                  s = s.replace(marker, marker + helper_tag, 1)
+              p.write_text(s)
+
+          # Gemini instruction changes only for lyrics; preserve existing request count and other task instructions.
+          for rel in ["backend/server.js", "server.js"]:
+              p = root / rel
+              if not p.is_file():
+                  raise SystemExit("Missing backend mirror: " + rel)
+              s = p.read_text()
+              marker = "  let response;\n  try {\n    response = await fetch("
+              if marker not in s:
+                  raise SystemExit("Gemini request anchor missing: " + rel)
+              instruction = """  if (task === 'lyrics') {
+              systemText = `You are MelodiDNA's professional multilingual songwriter. Follow the user's selected language, explicit brief, primary Music DNA, traditional form, vocal roles and exclusions. Write directly in the selected language. Build believable human characters only when the song needs them; give them motives, pressures, relationships and choices revealed through action. Keep events, narrator, tense and relationships causally coherent. Let later sections add meaning or perspective without forcing one universal song template. For Turkish, verify natural phrase-level syntax, suffixes, case marking, idiomatic collocations, verb-object compatibility, pronoun references and spoken plausibility. Meaning and natural speech outrank rhyme; remove forced inversions, artificial collocations and filler. Make the hook specific to this song, not a reusable slogan. Avoid repeated story skeletons and stock imagery while allowing any image the story genuinely earns. Shape phrasing and section behavior for the selected genre and groove; secondary fusion is only a compatible layer. Preserve strong writing and make one silent editorial pass. Return only the requested title and lyrics. Do not score, block delivery, add another API task or automatically rewrite the whole song.`;
+          }
+          """
+              s = s.replace(marker, instruction + marker, 1)
+              p.write_text(s)
+
+          gradle = root / "android-wrapper/app/build.gradle.kts"
+          s = gradle.read_text()
+          s, a = re.subn(r"versionCode\\s*=\\s*129", "versionCode = 130", s, count=1)
+          s, b = re.subn(r'versionName\\s*=\\s*"8\\.5\\.29"', 'versionName = "8.5.30"', s, count=1)
+          if a != 1 or b != 1:
+              raise SystemExit("Expected Stage285 version identity was not found exactly once")
+          gradle.write_text(s)
+          print("Stage286 source overlay applied.")
+          PY
+
+      - name: Run source checks and focused tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage286-human-songwriting-core.js
+          node --check backend/server.js
+          node --check server.js
+          npm --prefix backend run check
+          node --test tests/test-stage252-story-fidelity.js tests/test-stage285-best-genre-approaches.js tests/test-stage286-human-songwriting-core.js 2>&1 | tee "$RUNNER_TEMP/stage286-tests.log"
+          grep -E '# (tests|pass|fail)' "$RUNNER_TEMP/stage286-tests.log" > "$RUNNER_TEMP/stage286-test-summary.txt"
+          cmp backend/server.js server.js
+          python - <<'PY'
+          from pathlib import Path
+          root=Path('.')
+          for rel in ['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html']:
+              s=(root/rel).read_text()
+              assert s.index('src="app.js" defer') < s.index('src="stage286-human-songwriting-core.js" defer'), rel
+          print('Runtime script mirrors verified.')
+          PY
+
+      - name: Set up Java 17, Android SDK 35 and Gradle 8.9
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+
+      - name: Install SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build, inspect and package Stage286 APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" :app:assembleDebug --no-daemon --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          echo "$BADGING" | grep -F "package: name='com.songdna.studio'"
+          echo "$BADGING" | grep -F "versionCode='130'"
+          echo "$BADGING" | grep -F "versionName='8.5.30'"
+          mkdir -p "$RUNNER_TEMP/stage286-artifact"
+          cp "$APK" "$RUNNER_TEMP/stage286-artifact/MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_DEBUG.apk"
+          (cd "$PROJECT_DIR" && zip -qr "$RUNNER_TEMP/stage286-artifact/MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_SOURCE.zip" . -x 'android-wrapper/.gradle/*' 'android-wrapper/app/build/*' '**/.git/*')
+          sha256sum "$RUNNER_TEMP/stage286-artifact/"*.apk "$RUNNER_TEMP/stage286-artifact/"*.zip > "$RUNNER_TEMP/stage286-artifact/SHA256SUMS.txt"
+          printf "Product: MelodiDNA\nStage: 286\nVersion: 8.5.30\nVersionCode: 130\nApplicationId: com.songdna.studio\nBuild: Debug APK\nGradle: 8.9\nBase source: Stage285 successful artifact; SHA256 verified\n" > "$RUNNER_TEMP/stage286-artifact/BUILD-INFO.txt"
+          cp "$RUNNER_TEMP/stage286-test-summary.txt" "$RUNNER_TEMP/stage286-artifact/TEST-SUMMARY.txt"
+          cp "$RUNNER_TEMP/stage286-tests.log" "$RUNNER_TEMP/stage286-artifact/full-test-suite.log"
+
+      - name: Upload verified Stage286 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.30-STAGE286-HUMAN-SONGWRITING-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage286-artifact/*
+          if-no-files-found: error
+          retention-days: 30
