@@ -42,7 +42,16 @@ jobs:
               if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode): raise SystemExit("Unsafe ZIP path: "+i.filename)
             z.extractall(dest)
           PY
-          echo "PROJECT_DIR=$RUNNER_TEMP/stage296" >> "$GITHUB_ENV"
+          python - "$RUNNER_TEMP/stage296" <<'PY'
+          import pathlib,sys
+          base=pathlib.Path(sys.argv[1])
+          matches=list(base.rglob("android-wrapper/app/build.gradle.kts"))
+          if len(matches)!=1: raise SystemExit("Expected one Android Gradle project; found "+str(len(matches)))
+          project=matches[0].parents[2]
+          print("Detected source root:",project)
+          with open("/tmp/stage296-project-dir","w") as f: f.write(str(project))
+          PY
+          echo "PROJECT_DIR=$(cat /tmp/stage296-project-dir)" >> "$GITHUB_ENV"
       - name: Apply Stage296 production variant persistence fix
         shell: bash
         run: |
