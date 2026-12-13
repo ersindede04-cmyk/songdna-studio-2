@@ -90,7 +90,7 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
   const themes = detectThemes(requestText);
   const collection = LIBRARIES[genre === "fantezi" ? "arabesk" : genre];
   const normalizedRegion = normalize(region);
-  const inferredTradition = /deyiş|deyis|nefes|alevi.bektasi/i.test(requestText) ? "deyiş" : "";
+  const inferredTradition = /deyiş|deyis|nefes|alevi.bektasi/i.test([musicDNA, requestText].join(" ")) ? "deyiş" : "";
   const requestedTradition = normalize(tradition || inferredTradition);
   const candidates = collection.records
     .filter(record => !record.region || !normalizedRegion || normalize(record.region).includes(normalizedRegion))
