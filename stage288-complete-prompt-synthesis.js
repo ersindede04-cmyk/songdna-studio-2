@@ -121,7 +121,8 @@
     return lexical ? base + '\n\n' + lexical : base;
   }
 
-  root.buildStage288CompletePromptSynthesis = buildStage288CompletePromptSynthesis;\n  root.buildStage293LexicalGuidance = buildStage293LexicalGuidance;
+  root.buildStage288CompletePromptSynthesis = buildStage288CompletePromptSynthesis;
+  root.buildStage293LexicalGuidance = buildStage293LexicalGuidance;
   root.buildStage285BestGenreGuidance = buildStage288CompletePromptSynthesis;
   root.buildStage292GenreAwareQualityGuidance = buildStage292GenreAwareQualityGuidance;
   root.classifyStage292PrimaryMusicDna = classifyPrimaryMusicDna;
