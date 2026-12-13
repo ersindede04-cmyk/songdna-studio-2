@@ -102,9 +102,9 @@ jobs:
           legacy_source = legacy_test.read_text()
           # Rebase only the three explicit release-identity assertions. Preserve all behavioral assertions.
           replacements = [
-              (r'assert.match(gradle,/versionCode\\s*=\\s*129/);', r'assert.match(gradle,/versionCode\\s*=\\s*130/);'),
-              (r'assert.match(gradle,/versionName\\s*=\\s*"8\\.5\\.29"/);', r'assert.match(gradle,/versionName\\s*=\\s*"8\\.5\\.30"/);'),
-              (r'assert.match(h,/8\\.5\\.29/);assert.match(h,/Stage285/);assert.match(h,/Build 129/);', r'assert.match(h,/8\\.5\\.30/);assert.match(h,/Stage286/);assert.match(h,/Build 130/);')
+              (r'assert.match(gradle,/versionCode\s*=\s*129/);', r'assert.match(gradle,/versionCode\s*=\s*130/);'),
+              (r'assert.match(gradle,/versionName\s*=\s*"8\.5\.29"/);', r'assert.match(gradle,/versionName\s*=\s*"8\.5\.30"/);'),
+              (r'assert.match(h,/8\.5\.29/);assert.match(h,/Stage285/);assert.match(h,/Build 129/);', r'assert.match(h,/8\.5\.30/);assert.match(h,/Stage286/);assert.match(h,/Build 130/);')
           ]
           for before, after in replacements:
               if legacy_source.count(before) != 1:
