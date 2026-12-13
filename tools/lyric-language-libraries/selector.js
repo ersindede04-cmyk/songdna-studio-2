@@ -14,7 +14,8 @@ const LIBRARIES = {
 const ALIASES = {
   folk: ["folk", "halk", "turk halk muzigi", "türk halk müziği", "ozan", "ozanlik", "aşık", "asik", "deyiş", "deyis", "nefes", "alevi-bektasi", "zeybek", "karadeniz", "thm", "anadolu halk"],
   tsm: ["tsm", "turk sanat muzigi", "türk sanat müziği", "gufte", "güfte", "klasik turk musikisi", "klasik türk musikisi", "turkish classical art music", "turkish makam", "makam"],
-  arabesk: ["arabesk", "turk arabesk", "türk arabesk"],\n  fantezi: ["fantezi", "fantazi"]
+  arabesk: ["arabesk", "turk arabesk", "türk arabesk"],
+  fantezi: ["fantezi", "fantazi"]
 };
 
 const THEME_TERMS = {
