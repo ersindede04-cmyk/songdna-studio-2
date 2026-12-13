@@ -1,0 +1,121 @@
+{
+  "benchmark": "MelodiDNA First Five Song Tests",
+  "version": "1.0",
+  "date": "2026-12-13",
+  "status": "reference-baseline",
+  "sample_size": 5,
+  "scope": "model-assisted editorial assessment of lyrics and prompt-to-genre fit; no audio listening",
+  "overall_scores": [
+    {
+      "title": "Kahve Lekesi",
+      "score": 8.1,
+      "genre": "Melodic Trap / Emotional Trap / R&B"
+    },
+    {
+      "title": "Gözlerdeki Bu Mesafe",
+      "score": 7,
+      "genre": "Modern Trap / Drill layer"
+    },
+    {
+      "title": "Sessiz Adımlar",
+      "score": 7.5,
+      "genre": "Emotional Trap / Melodic Rap / Cloud Rap"
+    },
+    {
+      "title": "Kapanış Saati",
+      "score": 6.8,
+      "genre": "Melodic Rap / Hip-Hop / R&B"
+    },
+    {
+      "title": "Untitled reunion song",
+      "score": 7.6,
+      "genre": "Turkish Pop / Slow 4/4 / Turkish Folk Groove"
+    }
+  ],
+  "summary_statistics": {
+    "mean": 7.4,
+    "median": 7.5,
+    "min": 6.8,
+    "max": 8.1,
+    "range": 1.3,
+    "population_variance": 0.212,
+    "population_standard_deviation": 0.4604,
+    "sample_standard_deviation": 0.5148,
+    "coefficient_of_variation_percent": 6.22
+  },
+  "dimensions": {
+    "story_and_coherence": [
+      8.2,
+      7.8,
+      7.8,
+      7.8,
+      8
+    ],
+    "turkish_naturalness": [
+      8.7,
+      7,
+      8,
+      6.2,
+      7.4
+    ],
+    "originality": [
+      8.8,
+      6.2,
+      7.2,
+      7.2,
+      7.1
+    ],
+    "emotional_impact": [
+      8.2,
+      7.8,
+      7.8,
+      7.4,
+      8.4
+    ],
+    "rhyme_and_vocal_flow": [
+      7.7,
+      6.8,
+      7.4,
+      6.5,
+      7.5
+    ],
+    "chorus_strength": [
+      7.5,
+      7.2,
+      7,
+      6.7,
+      8
+    ],
+    "memorability": [
+      7.8,
+      6.5,
+      7,
+      6.4,
+      7.7
+    ],
+    "music_dna_fit": [
+      8.4,
+      7.1,
+      8.3,
+      7.8,
+      8.5
+    ]
+  },
+  "dimension_means": {
+    "story_and_coherence": 7.92,
+    "turkish_naturalness": 7.46,
+    "originality": 7.3,
+    "emotional_impact": 7.92,
+    "rhyme_and_vocal_flow": 7.18,
+    "chorus_strength": 7.28,
+    "memorability": 7.08,
+    "music_dna_fit": 8.02
+  },
+  "limitations": [
+    "n=5, selected non-random examples",
+    "single conversational model-assisted editorial assessment",
+    "no audio, melody, vocal performance, mix, or listener testing",
+    "standard deviation describes only this five-song set; no population inference"
+  ],
+  "next_test_policy": "Preserve this set as Benchmark v1; compare future changes under matching prompts and evaluate mean, dimensions, and critical naturalness/meaning errors together."
+}
