@@ -111,7 +111,11 @@ Two former partners unexpectedly see each other in adjacent cars at a traffic si
 
 The song presents a couple in a difficult urban period, relying on each other for support. Its emotional intention is clear, but it falls back on familiar images such as grey concrete, snow, ash, smoke, burning bridges, and survival. Some lines are unnatural or unclear, and a technical-sounding word (“алгоритм”) disrupts the intimate register. Story specificity, natural Russian phrasing, originality, and chorus memorability are the main improvement areas. The naturalness score is provisional.
 
-### French — “Le temps des bacs à sable” (7.5)\n\nA childhood-to-adulthood story built from tangible memories: scraped knees, shared snacks, bicycles, whispered secrets, rusted football goals, and an old school bus ticket. The progression is emotionally coherent and the question of what was gained or lost by growing up gives the chorus a relatable center. Some expressions are unclear or non-idiomatic (including “On a troqué les rêves contre le dur”), and the chorus remains more explanatory than hook-driven. The French naturalness score is provisional and should be checked by native speakers.\n\n## 6. Cross-language findings
+### French — “Le temps des bacs à sable” (7.5)
+
+A childhood-to-adulthood story built from tangible memories: scraped knees, shared snacks, bicycles, whispered secrets, rusted football goals, and an old school bus ticket. The progression is emotionally coherent and the question of what was gained or lost by growing up gives the chorus a relatable center. Some expressions are unclear or non-idiomatic (including “On a troqué les rêves contre le dur”), and the chorus remains more explanatory than hook-driven. The French naturalness score is provisional and should be checked by native speakers.
+
+## 6. Cross-language findings
 
 1. **The shared quality framework is usable across languages, but naturalness is language-specific.** Story coherence, originality, emotional impact, chorus strength, and memorability can be reviewed with common criteria. Idiom, grammar, stress, register, and lyric conventions must be judged within each target language.
 2. **Concrete scenes tend to create more distinctive stories.** The Bengali traffic-light encounter and Spanish everyday-life narrative provide identifiable situations. Abstract journeys, silence, inner emptiness, and generalized struggle can become interchangeable if not anchored in specific events.
