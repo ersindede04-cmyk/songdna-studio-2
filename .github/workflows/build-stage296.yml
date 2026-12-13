@@ -57,7 +57,8 @@ jobs:
           dirs=[root,root/"www",root/"android-wrapper/app/src/main/assets",root/"android-wrapper/app/src/main/assets/www",root/"android-wrapper/app/src/main/assets-runtime/www"]
           for d in dirs:
             d.mkdir(parents=True,exist_ok=True)
-            src=root/"stage295-production-state.js"; dst=d/"stage295-production-state.js"\n            if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
+            src=root/"stage295-production-state.js"; dst=d/"stage295-production-state.js"
+            if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
           gp=root/"android-wrapper/app/build.gradle.kts"; g=gp.read_text()
           if g.count("versionCode = 137")!=1 or g.count('versionName = "8.5.37"')!=1: raise SystemExit("Stage295 Gradle identity mismatch")
           gp.write_text(g.replace("versionCode = 137","versionCode = 138",1).replace('versionName = "8.5.37"','versionName = "8.5.38"',1))
