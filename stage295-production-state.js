@@ -140,6 +140,7 @@
  $('dna')?.addEventListener('change',refreshButtons);
  $('traditionalMusicEnabled')?.addEventListener('change',refreshButtons);
  $('modernMusicEnabled')?.addEventListener('change',refreshButtons);
+ if(typeof doc.addEventListener==='function')doc.addEventListener('DOMContentLoaded',()=>{lastDomain=activeDomain();const saved=readDomainState(lastDomain);if(saved)applyDomainState(saved);refreshButtons();});
  DOMAIN_FIELDS.forEach(id=>{const el=$(id);el?.addEventListener('change',()=>saveDomainState(activeDomain()));el?.addEventListener('input',()=>saveDomainState(activeDomain()));});
  refreshButtons();
  root.SongDnaProductionManualState={version:'1.0',snapshot(){
