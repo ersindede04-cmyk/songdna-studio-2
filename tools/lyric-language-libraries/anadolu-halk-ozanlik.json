@@ -238,6 +238,126 @@
       "provenance": "source-attested",
       "source": "Halk şiiri üzerine AÖF ders materyalinde Karacaoğlan örneği olarak verilen yöresel söz.",
       "usageGuidance": "Yalnızca kırsal/bozkır bağlamında ve anlamı doğruysa; yöre dışı sahneye gelişigüzel taşıma."
+    },
+    {
+      "id": "alevi-ikrar-vermek",
+      "expression": "ikrar vermek (Alevi-Bektaşi terimi)",
+      "meaning": "Alevi-Bektaşi yolunda talibin yola ve yol erkânına bağlılık sözü vermesi; yalnızca gündelik bir söz verme anlamına indirgenmez.",
+      "themes": [
+        "yol",
+        "baglilik",
+        "inanc",
+        "soz"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Ali Rıza Özdemir (2022), Alevi-Bektaşi Yolunda İkrar Kavramının Kuramsal Çerçevesi, Kültür Araştırmaları Dergisi 12, DOI:10.46250/kulturder.1067909.",
+      "usageGuidance": "Yalnızca kullanıcı açıkça Alevi-Bektaşi deyiş/nefes geleneğini seçtiğinde ve bağlam uygunsa kullan. Kavramı genel aşk/ayrılık şarkısına taşıma."
+    },
+    {
+      "id": "yol-erkani",
+      "expression": "yol erkânı",
+      "meaning": "Alevi-Bektaşi geleneğinde yolun usulü, erkânı ve toplulukça benimsenen uygulama çerçevesi.",
+      "themes": [
+        "yol",
+        "gelenek",
+        "inanc",
+        "topluluk"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Ufuk Yıldız (2023), Alevi-Bektaşi Metinlerinde Söz Varlığı: Yol Örneği, Türk Kültürü ve Hacı Bektaş Veli Araştırma Dergisi 108.",
+      "usageGuidance": "Yalnızca geleneksel ve inanç bağlamı açıkça istendiğinde; genel halk türküsünde dekoratif terim olarak kullanma."
+    },
+    {
+      "id": "yol-kardasi",
+      "expression": "yol kardeşi",
+      "meaning": "Alevi-Bektaşi yol ve topluluk bağlamında aynı yola bağlılık ilişkisi içindeki kişi.",
+      "themes": [
+        "yol",
+        "kardeslik",
+        "topluluk",
+        "dayanisma"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Ufuk Yıldız (2023), Alevi-Bektaşi Metinlerinde Söz Varlığı: Yol Örneği, Türk Kültürü ve Hacı Bektaş Veli Araştırma Dergisi 108.",
+      "usageGuidance": "Topluluk ve yol bağı anlatılıyorsa kullan; sıradan arkadaşlık için otomatik eş anlamlı sayma."
+    },
+    {
+      "id": "talip",
+      "expression": "talip",
+      "meaning": "Alevi-Bektaşi yol terminolojisinde yola giren, yolun öğretisi ve erkânı içinde ilerleyen kişi.",
+      "themes": [
+        "yol",
+        "inanc",
+        "ogrenme",
+        "baglilik"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Ufuk Yıldız (2023), Alevi-Bektaşi Metinlerinde Söz Varlığı: Yol Örneği; Ali Rıza Özdemir (2022), Alevi-Bektaşi Yolunda İkrar Kavramının Kuramsal Çerçevesi.",
+      "usageGuidance": "Terimin anlamını doğru koru; sıradan bir arayış içindeki herkese gelişigüzel 'talip' deme."
+    },
+    {
+      "id": "nefes-turu",
+      "expression": "nefes (şiir ve musiki türü)",
+      "meaning": "Özellikle Bektaşi geleneğinde görülen, inanç ve tasavvufî anlam dünyası taşıyan şiir/musiki biçimi.",
+      "themes": [
+        "inanc",
+        "tasavvuf",
+        "gelenek",
+        "insanlik"
+      ],
+      "traditions": [
+        "nefes",
+        "deyiş",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Maja Karolewski (2025), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey; çalışma nefes teriminin özellikle Bektaşi şarkıları için kullanıldığını belirtir.",
+      "usageGuidance": "Kullanıcı özellikle nefes/deyiş isterse tür bağlamı olarak kullan; sözcüğü yalnızca 'nefes almak' anlamıyla karıştırma."
+    },
+    {
+      "id": "cem-meydani",
+      "expression": "cem / meydan",
+      "meaning": "Alevi topluluklarında cem erkânının yürütüldüğü ibadet ve bir araya geliş bağlamı.",
+      "themes": [
+        "inanc",
+        "topluluk",
+        "gelenek",
+        "birlik"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Nilgün Çıblak Coşkun, Alevi Cemlerinde Nefesler, söz varlığı incelemesi; ayrıca Ufuk Yıldız (2023), Alevi-Bektaşi Metinlerinde Söz Varlığı: Yol Örneği.",
+      "usageGuidance": "Yalnızca açıkça seçilmiş Alevi-Bektaşi bağlamında ve doğru anlamıyla kullan; sıradan konser veya buluşmayı cem diye adlandırma."
     }
   ]
 }
