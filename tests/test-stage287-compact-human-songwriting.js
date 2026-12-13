@@ -56,7 +56,7 @@ test('human story is invited but not forced; no formulaic plot or random details
   const p = context().makeLyricsPrompt(sample);
   assert.match(p, /Add a protagonist, plot or dramatic twist only when the idea calls for one/);
   assert.match(p, /do not decorate a generic theme with random objects/);
-  assert.match(p, /do not force one universal verse\/chorus plot structure/);
+  assert.match(p, /Do not force one universal verse\/chorus plot structure/);
 });
 
 test('hook, repetition and section progression have concrete purposes', () => {
