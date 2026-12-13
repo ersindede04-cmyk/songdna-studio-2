@@ -46,8 +46,8 @@ jobs:
               if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode): raise SystemExit("Unsafe ZIP path: "+i.filename)
             z.extractall(dest)
           PY
-          test -s "$RUNNER_TEMP/stage294/app.js"
-          echo "PROJECT_DIR=$RUNNER_TEMP/stage294" >> "$GITHUB_ENV"
+          test -s "$RUNNER_TEMP/stage295/app.js"
+          echo "PROJECT_DIR=$RUNNER_TEMP/stage295" >> "$GITHUB_ENV"
       - name: Apply Stage293 overlay
         shell: bash
         run: |
