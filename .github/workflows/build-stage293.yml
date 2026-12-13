@@ -25,6 +25,7 @@ on:
       - tests/test-stage292-compact-quality-core.js
       - tests/test-stage293-lyric-language-libraries.js
       - stage293-lyric-language-libraries.js
+      - scripts/build-stage293-lexical-runtime.py
       - tools/lyric-language-libraries/**
   workflow_dispatch:
 
