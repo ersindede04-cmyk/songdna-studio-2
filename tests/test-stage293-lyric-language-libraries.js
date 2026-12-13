@@ -52,7 +52,7 @@ test('explicit Alevi-Bektashi deyiş context filters to tradition-specific vocab
   assert.ok(packet.records.every(x => x.provenance));
   const selectedTradition = r.MelodyDNALexicalLibraries.retrieveLexicalPacket({
     musicDNA: 'Alevi-Bektaşi Deyiş',
-    requestText: 'İnsan sevgisi ve yol kardeşliği',
+    requestText: 'Bir yol kardeşiyle dayanışma ve insan sevgisi',
     limit: 5
   });
   assert.ok(selectedTradition.records.length > 0);
