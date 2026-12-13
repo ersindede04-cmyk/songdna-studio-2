@@ -1,0 +1,243 @@
+{
+  "libraryId": "anadolu-halk-ozanlik",
+  "title": "Anadolu Halk Müziği ve Ozanlık Kütüphanesi",
+  "version": "1.0.0",
+  "status": "curated-starter-lexicon",
+  "records": [
+    {
+      "id": "hal-hatir-sormak",
+      "expression": "hâl hatır sormak",
+      "meaning": "Birinin nasıl olduğunu, derdini ve gündelik hâlini içtenlikle öğrenmek.",
+      "themes": [
+        "insan ilişkileri",
+        "özlem",
+        "aile",
+        "gurbet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "living",
+      "provenance": "source-attested",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı, ANKARAD 3(6), DOI:10.53838/ankarad.1220475. Şiirlerde kullanım tespiti; deyimin mucidi olduğu iddiası değildir.",
+      "usageGuidance": "Birinin yokluğunu veya ilgisizliği anlatan sahnede gündelik konuşma gibi kullan."
+    },
+    {
+      "id": "kadir-kiymet-bilmemek",
+      "expression": "kadir kıymet bilmemek",
+      "meaning": "Bir insanın emeğini, sevgisini veya değerini takdir etmemek.",
+      "themes": [
+        "vefasızlık",
+        "kırgınlık",
+        "aşk",
+        "adalet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "source-attested",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı, ANKARAD 3(6), DOI:10.53838/ankarad.1220475. Şiirlerde kullanım tespiti; köken/icat atfı değildir.",
+      "usageGuidance": "Sitemi doğrudan ve anlaşılır kılmak için; art arda benzer sitem kalıplarıyla yığma."
+    },
+    {
+      "id": "sozunden-donmek",
+      "expression": "sözünden dönmek",
+      "meaning": "Verdiği sözü yerine getirmemek.",
+      "themes": [
+        "güven",
+        "vefasızlık",
+        "ayrılık",
+        "kırgınlık"
+      ],
+      "traditions": [
+        "folk",
+        "ozan",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "source-attested",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı, ANKARAD 3(6), DOI:10.53838/ankarad.1220475. Şiirlerde kullanım tespiti; köken/icat atfı değildir.",
+      "usageGuidance": "Hikâyede verilmiş bir söz veya gerçekleşmeyen beklenti varsa kullan."
+    },
+    {
+      "id": "iflah-olmamak",
+      "expression": "iflah olmamak",
+      "meaning": "Bir türlü düzelememek veya içinden çıkılması güç bir hâlde kalmak.",
+      "themes": [
+        "dert",
+        "aşk",
+        "çile",
+        "hayat mücadelesi"
+      ],
+      "traditions": [
+        "folk",
+        "ozan",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "source-attested",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı, ANKARAD 3(6), DOI:10.53838/ankarad.1220475.",
+      "usageGuidance": "Duygunun sürekliliğini anlatır; her kıtada tekrar etme."
+    },
+    {
+      "id": "meyil-eylemek",
+      "expression": "meyil eylemek",
+      "meaning": "Birine veya bir şeye gönül vermek, yönelmek.",
+      "themes": [
+        "aşk",
+        "gönül",
+        "tercih",
+        "özlem"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "source-attested",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı, ANKARAD 3(6), DOI:10.53838/ankarad.1220475.",
+      "usageGuidance": "Halk şiiri tadında ve ölçüye uyduğu yerde; güncel konuşma dilinde yapay durabileceğini hesaba kat."
+    },
+    {
+      "id": "seyran-etmek",
+      "expression": "seyran etmek",
+      "meaning": "Gezip dolaşmak, çevreyi seyretmek.",
+      "themes": [
+        "yolculuk",
+        "doğa",
+        "gençlik",
+        "özgürlük"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "source-attested",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı, ANKARAD 3(6), DOI:10.53838/ankarad.1220475.",
+      "usageGuidance": "Yol, yayla veya gezinti sahnesi varsa kullan; sırf eski dursun diye ekleme."
+    },
+    {
+      "id": "gönul-koymak",
+      "expression": "gönül koymak",
+      "meaning": "Bir davranıştan incinmek ve bunu içinde taşımak.",
+      "themes": [
+        "kırgınlık",
+        "aşk",
+        "aile",
+        "dostluk"
+      ],
+      "traditions": [
+        "folk",
+        "ozan",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Türkçede yaygın yaşayan deyim; belirli bir şaire atfedilmez.",
+      "usageGuidance": "İlişki içindeki küçük ama kalıcı kırgınlıkları anlatırken sade biçimde kullan."
+    },
+    {
+      "id": "yol-gozlemek",
+      "expression": "yolunu gözlemek",
+      "meaning": "Birinin gelmesini umutla ve özlemle beklemek.",
+      "themes": [
+        "hasret",
+        "gurbet",
+        "aile",
+        "aşk"
+      ],
+      "traditions": [
+        "folk",
+        "ozan",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe deyimsel kullanım; belirli bir ozana atfedilmez.",
+      "usageGuidance": "Bekleyişi somut bir sahneyle destekle; otomatik olarak kapı/pencere klişesine bağlama."
+    },
+    {
+      "id": "ocagi-tutmek",
+      "expression": "ocağı tütmek",
+      "meaning": "Bir evin, ailenin ve yaşamın sürmesi.",
+      "themes": [
+        "aile",
+        "yuva",
+        "dayanışma",
+        "yoksulluk"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "general-language",
+      "source": "Anadolu Türkçesinde yaygın kültürel deyim ve imge; tek bir şaire atfedilmez.",
+      "usageGuidance": "Aile ve ev yaşamının devamı bağlamında; mecazı anlaşılır tut."
+    },
+    {
+      "id": "bir-lokmayi-bolusmek",
+      "expression": "bir lokmayı bölüşmek",
+      "meaning": "Az olanı bile başkasıyla paylaşmak.",
+      "themes": [
+        "dayanışma",
+        "yoksulluk",
+        "dostluk",
+        "merhamet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Ortak paylaşma kültüründen türetilmiş editoryal ifade; belirli bir kaynaktan alıntı değildir.",
+      "usageGuidance": "Paylaşmayı soyut övgüyle değil, küçük ve inandırıcı bir olayla göster."
+    },
+    {
+      "id": "darda-kalmak",
+      "expression": "darda kalmak",
+      "meaning": "Zor durumda kalmak, desteğe ihtiyaç duymak.",
+      "themes": [
+        "hayat-mucadelesi",
+        "yoksulluk",
+        "dayanisma",
+        "adalet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe deyimsel kullanım; belirli bir şaire atfedilmez.",
+      "usageGuidance": "Zorluğun ne olduğunu hikâyede açıkça göster."
+    },
+    {
+      "id": "taylak",
+      "expression": "taylak",
+      "meaning": "Deve yavrusu.",
+      "themes": [
+        "hayvanlar",
+        "bozkir",
+        "göç",
+        "kırsal yaşam"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "regional",
+      "provenance": "source-attested",
+      "source": "Halk şiiri üzerine AÖF ders materyalinde Karacaoğlan örneği olarak verilen yöresel söz.",
+      "usageGuidance": "Yalnızca kırsal/bozkır bağlamında ve anlamı doğruysa; yöre dışı sahneye gelişigüzel taşıma."
+    }
+  ]
+}
