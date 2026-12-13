@@ -26,7 +26,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       BASE_RUN_ID: "49062055053"
-      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.32-STAGE288-COMPLETE-PROMPT-SYNTHESIS-ANDROID-DEBUG"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.31-STAGE287-COMPACT-HUMAN-SONGWRITING-ANDROID-DEBUG"
     steps:
       - name: Checkout Stage288 overlay
         uses: actions/checkout@v4
@@ -46,7 +46,7 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           unzip -t MELODYDNA_8_5_31_STAGE287_COMPACT_HUMAN_SONGWRITING_SOURCE.zip
           mkdir -p "$RUNNER_TEMP/stage288-project"
-          python - "$RUNNER_TEMP/stage288-artifact/MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_SOURCE.zip" "$RUNNER_TEMP/stage288-project" <<'PY'
+          python - "$RUNNER_TEMP/stage288-artifact/MELODYDNA_8_5_31_STAGE287_COMPACT_HUMAN_SONGWRITING_SOURCE.zip" "$RUNNER_TEMP/stage288-project" <<'PY'
           import pathlib, stat, sys, zipfile
           archive, destination = map(pathlib.Path, sys.argv[1:])
           with zipfile.ZipFile(archive) as z:
@@ -224,7 +224,7 @@ jobs:
       - name: Upload Stage288 APK, source and test reports
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.31-STAGE287-COMPACT-HUMAN-SONGWRITING-ANDROID-DEBUG
+          name: MELODYDNA-8.5.32-STAGE288-COMPLETE-PROMPT-SYNTHESIS-ANDROID-DEBUG
           path: ${{ runner.temp }}/stage288-artifact/*
           if-no-files-found: error
           retention-days: 30
