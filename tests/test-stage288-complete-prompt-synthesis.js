@@ -26,7 +26,8 @@ test('Stage288 concatenates historical prompt outputs verbatim in the intended o
   assert.equal(result, [
     'EXACT_STAGE279_STAGE278_CORE',
     'EXACT_STAGE283_STAGE281_STAGE282_PROFILE',
-    'EXACT_STAGE285_BEST_EVALUATED_PROFILE'
+    'EXACT_STAGE285_BEST_EVALUATED_PROFILE',
+    'STAGE290 — GENRE-AWARE NATURALNESS\n' + context.buildStage290GenreAwareNaturalnessGuidance(c)
   ].join('\n\n'));
   assert.deepEqual(calls, [
     ['279', 'Organic Afro House', true],
