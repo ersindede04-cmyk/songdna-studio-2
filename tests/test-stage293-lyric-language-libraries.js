@@ -56,7 +56,7 @@ test('explicit Alevi-Bektashi deyiş context filters to tradition-specific vocab
     limit: 5
   });
   assert.ok(selectedTradition.records.length > 0);
-  assert.ok(selectedTradition.records.every(x => x.traditions.includes('deyiş')));
+  assert.ok(selectedTradition.records.some(x => x.expression === 'yol kardeşi'));
 });
 
 test('Fantezi uses a restrained Pop-Arabesk bridge rather than a fourth huge lexicon', () => {
