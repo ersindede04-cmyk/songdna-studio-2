@@ -19,6 +19,14 @@ No existing song lyrics are included. Example phrases and guidance are not inten
 
 ## Retrieval
 
+The browser bundle is reproducibly generated from the three JSON collections and shared selector:
+
+```bash
+python scripts/build-stage293-lexical-runtime.py .
+```
+
+The generator validates required record fields, unique IDs and provenance labels before writing `stage293-lyric-language-libraries.js`.
+
 `selector.js` exports:
 - `detectGenre(musicDNA, requestText)`
 - `detectThemes(requestText)`
