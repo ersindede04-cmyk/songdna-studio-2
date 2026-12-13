@@ -94,7 +94,14 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
   const requestedTradition = normalize(tradition || inferredTradition);
   const candidates = collection.records
     .filter(record => !record.region || !normalizedRegion || normalize(record.region).includes(normalizedRegion))
-    .filter(record => !requestedTradition || (record.traditions || []).some(t => normalize(t).includes(requestedTradition)))
+    .filter(record => {
+      const tags = (record.traditions || []).map(normalize);
+      const specialized = tags.some(tag => ["deyis", "nefes", "alevi-bektasi"].includes(tag));
+      if (!requestedTradition) return !specialized;
+      const matchesSelected = tags.some(tag => tag.includes(requestedTradition));
+      const compatibleGeneralFolk = genre === "folk" && !specialized && tags.some(tag => tag === "folk" || tag === "ozan");
+      return matchesSelected || compatibleGeneralFolk;
+    })
     .map(record => ({ record, score: scoreRecord(record, themes, requestText) }))
     .sort((a, b) => b.score - a.score || a.record.id.localeCompare(b.record.id));
 
