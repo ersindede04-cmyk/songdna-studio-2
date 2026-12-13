@@ -45,7 +45,8 @@ function normalize(value) {
 }
 
 function detectGenre(musicDNA, requestText) {
-  const primary = normalize(musicDNA);\n  const text = primary || normalize(requestText);
+  const primary = normalize(musicDNA);
+  const text = primary || normalize(requestText);
   for (const genre of ["fantezi", "arabesk", "tsm", "folk"]) {
     if (ALIASES[genre].some(alias => text.includes(normalize(alias)))) return genre;
   }
