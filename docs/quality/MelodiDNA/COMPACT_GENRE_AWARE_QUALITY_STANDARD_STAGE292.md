@@ -21,7 +21,7 @@ The primary Music DNA is authoritative. Secondary tags do not replace it. The ac
 - **Melodic Rap / Hip-Hop / R&B:** individual conversational voice, varied cadence and purposeful internal rhythm.
 - **Boom Bap / Soul Hip-Hop:** grounded observations, lived detail and conversational rap cadence; wordplay serves meaning.
 - **Turkish Arabesk Rap:** emotionally direct melodic expression with contemporary rhythmic verses.
-- **Melodic Pop / Turkish Pop / Global Pop:** accessible melodic phrasing, natural expressive language and a memorable singable refrain.
+- **Melodic Pop / Turkish Pop / Turkish Slow / Global Pop:** accessible melodic phrasing, natural expressive language and a memorable singable refrain.
 - **Arabesk / Fantezi:** emotionally direct, expressive melodic language grounded in a specific human conflict, not cliché accumulation.
 - **Turkish Classical / Makam / TSM:** respect only the specified makam, usûl, repertoire language and vocal form; never invent archaic diction or musical forms.
 - **Turkish Folk / THM / Zeybek / regional folk:** natural oral phrasing and the selected regional identity; dialect only when requested and accurate.
