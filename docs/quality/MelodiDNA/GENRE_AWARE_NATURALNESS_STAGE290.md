@@ -62,3 +62,12 @@ The implementation is eligible for acceptance only when:
 3. Existing API contract and production configuration are unchanged.
 4. Matched A/B lyric outputs show a measurable improvement in naturalness without lowering story, memorability, singability or Music DNA fit.
 5. The user reviews the generated songs before any merge or deployment.
+
+## Stage290 implementation progress
+
+The first isolated implementation has been added:
+- `backend/genre-aware-naturalness.js`: deterministic, conservative profile classifier and short writing-register guidance.
+- `backend/tests/genre-aware-naturalness.test.js`: focused tests for the supported profiles, unknown-profile fallback, fusion fallback and conflicting profile signals.
+- Local execution of the ten focused assertions completed successfully (10/10).
+
+Important integration status: the helper is not yet connected to the live `callGemini` lyric system prompt. This is deliberate until the complete source can be safely inspected and the smallest insertion point confirmed. Therefore this commit does not yet change generated lyrics. Do not treat helper tests as proof of lyric-quality improvement.
