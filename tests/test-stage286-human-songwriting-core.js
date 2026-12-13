@@ -73,11 +73,11 @@ test('runtime HTML mirrors load the compact core after app.js', () => {
   }
 });
 
-test('Gemini server uses compact lyrics system instructions and explicit output budgets', () => {
+test('Gemini server overrides only lyrics instructions without changing token budgets', () => {
   for (const rel of ['backend/server.js','server.js']) {
     const s = fs.readFileSync(path.join(root, rel), 'utf8');
     assert.match(s, /if \(task === 'lyrics'\) \{\s*systemText = `You are MelodiDNA's professional multilingual songwriter/);
-    assert.match(s, /task === 'lyrics' \? \{ maxOutputTokens: 8192 \}/);
-    assert.match(s, /task === 'style' \? \{ maxOutputTokens: 512 \}/);
+    assert.match(s, /generationConfig:\s*task === 'story-plan'\s*\?/);
+    assert.doesNotMatch(s, /maxOutputTokens/);
   }
 });
