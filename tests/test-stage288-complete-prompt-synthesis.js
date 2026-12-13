@@ -85,8 +85,8 @@ test('Stage288 loads after Stage287 in every HTML mirror and keeps Android ident
   }
   const gradle = fs.readFileSync(path.join(root, 'android-wrapper/app/build.gradle.kts'), 'utf8');
   assert.match(gradle, /applicationId\s*=\s*"com\.songdna\.studio"/);
-  assert.match(gradle, /versionCode\s*=\s*132/);
-  assert.match(gradle, /versionName\s*=\s*"8\.5\.32"/);
+  assert.match(gradle, /versionCode\s*=\s*133/);
+  assert.match(gradle, /versionName\s*=\s*"8\.5\.33"/);
 });
 
 test('real historical prompt functions compose for all key Music DNA profiles under the server prompt-size limit', () => {
