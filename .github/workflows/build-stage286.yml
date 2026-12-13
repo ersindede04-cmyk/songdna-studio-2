@@ -88,23 +88,27 @@ jobs:
           (root / "tests").mkdir(exist_ok=True)
           shutil.copy2(test, root / "tests" / test.name)
 
-          # The Stage285 regression suite contains release-identity assertions for 8.5.29.
-          # Rebase only those expected identity literals to this Stage286 build; retain all behavioral assertions.
+          # Rebase only the three explicit release-identity assertions. Match lines structurally
+          # so Python/YAML/JavaScript escaping cannot make the patch brittle.
           legacy_test = root / "tests/test-stage285-best-genre-approaches.js"
           if not legacy_test.is_file():
               raise SystemExit("Stage285 regression test is missing")
-          legacy_source = legacy_test.read_text()
-          # Rebase only the three explicit release-identity assertions. Preserve all behavioral assertions.
-          replacements = [
-              (r'assert.match(gradle,/versionCode\s*=\s*129/);', r'assert.match(gradle,/versionCode\s*=\s*130/);'),
-              (r'assert.match(gradle,/versionName\s*=\s*"8\.5\.29"/);', r'assert.match(gradle,/versionName\s*=\s*"8\.5\.30"/);'),
-              (r'assert.match(h,/8\.5\.29/);assert.match(h,/Stage285/);assert.match(h,/Build 129/);', r'assert.match(h,/8\.5\.30/);assert.match(h,/Stage286/);assert.match(h,/Build 130/);')
-          ]
-          for before, after in replacements:
-              if legacy_source.count(before) != 1:
-                  raise SystemExit("Expected one exact release identity assertion: " + before)
-              legacy_source = legacy_source.replace(before, after, 1)
-          if "assert.match(gradle,/versionCode\\s*=\\s*130/)" not in legacy_source or "assert.match(h,/Stage286/)" not in legacy_source:
+          lines = legacy_test.read_text().splitlines()
+          changed = {"versionCode": 0, "versionName": 0, "htmlIdentity": 0}
+          for i, line in enumerate(lines):
+              if "assert.match(gradle" in line and "versionCode" in line and "129" in line:
+                  lines[i] = line.replace("129", "130", 1)
+                  changed["versionCode"] += 1
+              elif "assert.match(gradle" in line and "versionName" in line and "8\\.5\\.29" in line:
+                  lines[i] = line.replace("8\\.5\\.29", "8\\.5\\.30", 1)
+                  changed["versionName"] += 1
+              elif "assert.match(h" in line and "Stage285" in line and "Build 129" in line:
+                  lines[i] = line.replace("8\\.5\\.29", "8\\.5\\.30", 1).replace("Stage285", "Stage286", 1).replace("Build 129", "Build 130", 1)
+                  changed["htmlIdentity"] += 1
+          if any(value != 1 for value in changed.values()):
+              raise SystemExit("Expected exactly one identity assertion of each kind; found " + repr(changed))
+          legacy_source = "\\n".join(lines) + "\\n"
+          if "versionCode" not in legacy_source or "Stage286" not in legacy_source:
               raise SystemExit("Stage286 release identity assertions were not updated")
           legacy_test.write_text(legacy_source)
 
