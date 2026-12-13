@@ -131,8 +131,8 @@ jobs:
           legacy = root / "tests/test-stage285-best-genre-approaches.js"
           text = legacy.read_text()
           text = text.replace(r'versionCode\s*=\s*133', r'versionCode\s*=\s*135')
-          text = text.replace(r'versionName\s*=\s*"8\.5\.33"', r'versionName\s*=\s*"8\.5\.34"')
-          text = text.replace(r'8\.5\.33', r'8\.5\.34')
+          text = text.replace(r'versionName\s*=\s*"8\.5\.33"', r'versionName\s*=\s*"8\.5\.35"')
+          text = text.replace(r'8\.5\.33', r'8\.5\.35')
           text = text.replace("Stage290", "Stage293").replace("Build 133", "Build 135")
           legacy.write_text(text)
 
@@ -157,7 +157,7 @@ jobs:
           manifest = root / "BUILD_MANIFEST.json"
           if manifest.exists():
               data = json.loads(manifest.read_text())
-              data.update({"version": "8.5.35", "stage": 292})
+              data.update({"version": "8.5.35", "stage": 293})
               data.setdefault("android", {}).update({
                   "application_id": "com.songdna.studio",
                   "version_code": 135,
@@ -168,7 +168,7 @@ jobs:
               })
               data.setdefault("changes", []).append("Stage293 compact shared core plus one primary-DNA writing lens.")
               manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + chr(10))
-          print("PASS: compact prompt overlay and five runtime mirrors prepared.")
+          print("PASS: Stage293 lexical library overlay and five runtime mirrors prepared.")
           PY
 
       - name: Validate prompt, mirrors and backend
