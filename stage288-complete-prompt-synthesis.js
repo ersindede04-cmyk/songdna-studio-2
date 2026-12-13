@@ -84,15 +84,44 @@
     return lens ? LENSES[lens] || '' : '';
   }
 
+  function buildStage293LexicalGuidance(c) {
+    const library = root.MelodyDNALexicalLibraries;
+    if (!library || typeof library.retrieveLexicalPacket !== 'function') return '';
+    const language = String(c.language || '').trim().toLocaleLowerCase('tr-TR');
+    if (language && !(/turkish|türkçe|turkce|^tr$/.test(language))) return '';
+
+    const primary = ['primaryMusicDna', 'musicDNA', 'dna', 'style']
+      .map(key => c[key])
+      .find(value => typeof value === 'string' && value.trim()) || '';
+    const requestText = [
+      c.userStoryRequest, c.theme, c.songTheme, c.creativeTopic, c.storyEvent,
+      c.currentTopic, c.selectedTopicTemplate, c.broadTheme, c.localWords, c.notes
+    ].filter(value => typeof value === 'string' && value.trim()).join(' ');
+    const tradition = c.tradition || c.selectedTradition || '';
+    const region = c.region || c.selectedRegion || c.regionalIdentity || '';
+    const packet = library.retrieveLexicalPacket({
+      musicDNA: primary,
+      requestText,
+      tradition,
+      region,
+      limit: 5
+    });
+    return packet && packet.records && packet.records.length
+      ? 'GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE\n' + packet.instruction
+      : '';
+  }
+
   function buildStage288CompletePromptSynthesis(context, automaticStoryMode) {
     const c = context && typeof context === 'object' ? context : {};
     const lens = buildStage292GenreAwareQualityGuidance(c);
-    return lens
+    const base = lens
       ? 'MELODYDNA — COMPACT SONGWRITING CORE\n' + CORE + '\n\nPRIMARY MUSIC DNA — ' + lens
       : 'MELODYDNA — COMPACT SONGWRITING CORE\n' + CORE;
+    const lexical = buildStage293LexicalGuidance(c);
+    return lexical ? base + '\n\n' + lexical : base;
   }
 
-  root.buildStage288CompletePromptSynthesis = buildStage288CompletePromptSynthesis;
+  root.buildStage288CompletePromptSynthesis = buildStage288CompletePromptSynthesis;\n  root.buildStage293LexicalGuidance = buildStage293LexicalGuidance;
   root.buildStage285BestGenreGuidance = buildStage288CompletePromptSynthesis;
   root.buildStage292GenreAwareQualityGuidance = buildStage292GenreAwareQualityGuidance;
   root.classifyStage292PrimaryMusicDna = classifyPrimaryMusicDna;
