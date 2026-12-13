@@ -143,7 +143,7 @@
  DOMAIN_FIELDS.forEach(id=>{const el=$(id);el?.addEventListener('change',()=>saveDomainState(activeDomain()));el?.addEventListener('input',()=>saveDomainState(activeDomain()));});
  refreshButtons();
  root.SongDnaProductionManualState={version:'1.0',snapshot(){
-  const value=id=>$ (id)?.value??'';
+  const value=id=>$(id)?.value??'';
   const text=id=>String($(id)?.value??'').trim();
   const selected=id=>Array.from($(id)?.selectedOptions||[]).length>0;
   const checked=id=>!!$(id)?.checked;
