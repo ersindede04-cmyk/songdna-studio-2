@@ -74,7 +74,7 @@ jobs:
             for n in ["stage287-compact-human-songwriting.js","stage288-complete-prompt-synthesis.js","stage293-lyric-language-libraries.js"]:
               if (root/n).resolve() != (d/n).resolve(): shutil.copy2(root/n,d/n)
           legacy=root/"tests/test-stage285-best-genre-approaches.js"; t=legacy.read_text()
-          t=t.replace(r'versionCode\\s*=\\s*133',r'versionCode\\s*=\\s*135').replace(r'versionName\\s*=\\s*"8\\.5\\.33"',r'versionName\\s*=\\s*"8\\.5\\.35"').replace(r'8\\.5\\.33',r'8\\.5\\.35').replace("Stage290","Stage293").replace("Build 133","Build 135"); legacy.write_text(t)
+          t=t.replace(r'versionCode\s*=\s*133',r'versionCode\s*=\s*135').replace(r'versionName\s*=\s*"8\.5\.33"',r'versionName\s*=\s*"8\.5\.35"').replace(r'8\.5\.33',r'8\.5\.35').replace("Stage290","Stage293").replace("Build 133","Build 135"); legacy.write_text(t)
           gpath=root/"android-wrapper/app/build.gradle.kts"; g=gpath.read_text()
           if g.count("versionCode = 133")!=1 or g.count('versionName = "8.5.33"')!=1: raise SystemExit("Stage290 Gradle identity mismatch")
           gpath.write_text(g.replace("versionCode = 133","versionCode = 135",1).replace('versionName = "8.5.33"','versionName = "8.5.35"',1))
