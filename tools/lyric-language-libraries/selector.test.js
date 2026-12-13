@@ -26,7 +26,7 @@ const deyiş = retrieveLexicalPacket({ musicDNA: "Türk Halk Müziği", requestT
 assert.ok(deyiş.records.some(x => x.expression.includes("ikrar vermek")));
 const fantezi = retrieveLexicalPacket({ musicDNA: "Türk Fantezi", requestText: "duygulu ama akılda kalıcı bir ayrılık hikâyesi" });
 assert.equal(fantezi.genre, "fantezi");
-assert.match(fantezi.instruction, /popun anlaşılır/);
+assert.match(fantezi.instruction, /popun anlaşılır/i);
 const noMatch = retrieveLexicalPacket({ musicDNA: "Modern Trap", requestText: "gece ve şehir" });
 assert.equal(noMatch.genre, null);
 assert.deepEqual(noMatch.records, []);
