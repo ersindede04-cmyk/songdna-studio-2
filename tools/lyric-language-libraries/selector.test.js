@@ -4,7 +4,8 @@ const { detectGenre, detectThemes, retrieveLexicalPacket } = require("./selector
 
 assert.equal(detectGenre("Turkish Arabesk", "yoksulluk ve adaletsizlik"), "arabesk");
 assert.equal(detectGenre("Türk Halk Müziği", "anneme hasret"), "folk");
-assert.equal(detectGenre("Türk Sanat Müziği", "hicran"), "tsm");\nassert.equal(detectGenre("Türk Fantezi", "ayrılık"), "fantezi");
+assert.equal(detectGenre("Türk Sanat Müziği", "hicran"), "tsm");
+assert.equal(detectGenre("Türk Fantezi", "ayrılık"), "fantezi");
 assert.deepEqual(detectThemes("Gurbette anneme duyduğum özlem ve hasret"), ["hasret"]);
 const arabesk = retrieveLexicalPacket({
   musicDNA: "Turkish Arabesk",
@@ -21,7 +22,12 @@ assert.ok(tsm.records.some(x => x.expression === "hicran" || x.expression === "v
 const folk = retrieveLexicalPacket({ musicDNA: "Türk Halk Müziği", requestText: "gurbette annesinin yolunu gözleyen biri" });
 assert.equal(folk.genre, "folk");
 assert.ok(folk.records.length > 0);
-const deyiş = retrieveLexicalPacket({ musicDNA: "Türk Halk Müziği", requestText: "Alevi-Bektaşi deyişinde ikrar ve yol erkânı", tradition: "deyiş" });\nassert.ok(deyiş.records.some(x => x.expression.includes("ikrar vermek")));\nconst fantezi = retrieveLexicalPacket({ musicDNA: "Türk Fantezi", requestText: "duygulu ama akılda kalıcı bir ayrılık hikâyesi" });\nassert.equal(fantezi.genre, "fantezi");\nassert.match(fantezi.instruction, /popun anlaşılır/);\nconst noMatch = retrieveLexicalPacket({ musicDNA: "Modern Trap", requestText: "gece ve şehir" });
+const deyiş = retrieveLexicalPacket({ musicDNA: "Türk Halk Müziği", requestText: "Alevi-Bektaşi deyişinde ikrar ve yol erkânı", tradition: "deyiş" });
+assert.ok(deyiş.records.some(x => x.expression.includes("ikrar vermek")));
+const fantezi = retrieveLexicalPacket({ musicDNA: "Türk Fantezi", requestText: "duygulu ama akılda kalıcı bir ayrılık hikâyesi" });
+assert.equal(fantezi.genre, "fantezi");
+assert.match(fantezi.instruction, /popun anlaşılır/);
+const noMatch = retrieveLexicalPacket({ musicDNA: "Modern Trap", requestText: "gece ve şehir" });
 assert.equal(noMatch.genre, null);
 assert.deepEqual(noMatch.records, []);
 console.log("lyric-language-libraries: all tests passed");
