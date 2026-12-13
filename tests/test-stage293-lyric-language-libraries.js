@@ -50,6 +50,13 @@ test('explicit Alevi-Bektashi deyiş context filters to tradition-specific vocab
   assert.equal(packet.genre, 'folk');
   assert.ok(packet.records.some(x => x.expression.includes('ikrar vermek')));
   assert.ok(packet.records.every(x => x.provenance));
+  const selectedTradition = r.MelodyDNALexicalLibraries.retrieveLexicalPacket({
+    musicDNA: 'Alevi-Bektaşi Deyiş',
+    requestText: 'İnsan sevgisi ve yol kardeşliği',
+    limit: 5
+  });
+  assert.ok(selectedTradition.records.length > 0);
+  assert.ok(selectedTradition.records.every(x => x.traditions.includes('deyiş')));
 });
 
 test('Fantezi uses a restrained Pop-Arabesk bridge rather than a fourth huge lexicon', () => {
