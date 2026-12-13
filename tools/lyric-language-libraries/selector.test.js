@@ -22,6 +22,7 @@ assert.ok(tsm.records.some(x => x.expression === "hicran" || x.expression === "v
 const folk = retrieveLexicalPacket({ musicDNA: "Türk Halk Müziği", requestText: "gurbette annesinin yolunu gözleyen biri" });
 assert.equal(folk.genre, "folk");
 assert.ok(folk.records.length > 0);
+assert.ok(folk.records.every(x => !/ikrar|yol erkânı|miraçlama|mersiye|muhabbet \(deyiş/i.test(x.expression)));
 const deyiş = retrieveLexicalPacket({ musicDNA: "Türk Halk Müziği", requestText: "Alevi-Bektaşi deyişinde ikrar ve yol erkânı", tradition: "deyiş" });
 assert.ok(deyiş.records.some(x => x.expression.includes("ikrar vermek")));
 const fantezi = retrieveLexicalPacket({ musicDNA: "Türk Fantezi", requestText: "duygulu ama akılda kalıcı bir ayrılık hikâyesi" });
