@@ -217,7 +217,7 @@ jobs:
           cp "$RUNNER_TEMP/stage288-test-summary.txt" "$OUT/FOCUSED-TEST-SUMMARY.txt"
           cp "$RUNNER_TEMP/stage288-full-tests.log" "$OUT/FULL-HISTORICAL-TESTS.log"
           cp "$RUNNER_TEMP/stage288-full-test-summary.txt" "$OUT/FULL-HISTORICAL-TEST-SUMMARY.txt"
-          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_31_STAGE287_COMPACT_HUMAN_SONGWRITING_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*" "**/.git/*")
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_32_STAGE288_COMPLETE_PROMPT_SYNTHESIS_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*" "**/.git/*")
           (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
           { echo "Product: MelodiDNA"; echo "Stage: 288"; echo "Version: 8.5.32"; echo "VersionCode: 132"; echo "ApplicationId: com.songdna.studio"; echo "Build: Android Debug APK"; echo "Gradle: 8.9"; echo "Base: verified Stage287 artifact run 49062055053"; echo "SHA256:"; cat "$OUT/SHA256SUMS.txt"; } > "$OUT/BUILD-INFO.txt"
 
