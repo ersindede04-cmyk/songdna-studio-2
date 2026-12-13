@@ -91,7 +91,7 @@ test('Stage288 loads after Stage287 in every HTML mirror and keeps Android ident
 test('real historical prompt functions compose for all key Music DNA profiles under the server prompt-size limit', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   const start = app.indexOf('function buildStage266HumanLanguageFirstArchitecture(');
-  const end = app.indexOf('\\nfunction buildStage267HumanTruthDirective(', start);
+  const end = app.indexOf('\nfunction buildStage267HumanTruthDirective(', start);
   assert.ok(start >= 0 && end > start, 'historical prompt functions must be present');
   const runtime = vm.createContext({});
   vm.runInContext(app.slice(start, end), runtime);
