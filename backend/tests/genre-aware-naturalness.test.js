@@ -47,7 +47,7 @@ test('Melodic Trap / Emotional Trap retains selective melodic imagery and conver
 
 test('expressive Pop and Arabesk profiles allow natural artistic language without ornament on every line', () => {
   const r = load();
-  for (const dna of ['Turkish Pop', 'Melodic Pop', 'Turkish Emotional Pop', 'Arabesk', 'Traditional Turkish Arabesk', 'Traditional Turkish Fantazi Music']) {
+  for (const dna of ['Turkish Pop', 'Melodic Pop', 'Turkish Slow', 'Turkish Emotional Pop', 'Arabesk', 'Traditional Turkish Arabesk', 'Traditional Turkish Fantazi Music']) {
     const p = r.buildStage288CompletePromptSynthesis({ primaryMusicDna: dna }, false);
     assert.match(p, /[Ii]magery and metaphor are welcome|emotionally direct, expressive, melodic language/);
   }
