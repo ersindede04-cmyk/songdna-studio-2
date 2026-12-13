@@ -33,8 +33,9 @@
     const profile = normalizeStage290Profile(value);
     if (!profile) return null;
     if (/organic afro house/.test(profile)) return 'afroHouse';
-    if (/modern trap|drill/.test(profile)) return 'modernTrap';
+    // Preserve melodic identity before the broader Drill token is considered.
     if (/melodic rap|melodic trap|emotional trap|cloud rap/.test(profile)) return 'melodicRap';
+    if (/modern trap|drill/.test(profile)) return 'modernTrap';
     if (/boom bap|soul hip hop/.test(profile)) return 'boomBap';
     if (/melodic pop|emotional pop|turkish pop|arabesk|fantezi|fantazi|t s m|turkish classical art music|classical turkish/.test(profile)) return 'melodic';
     return null;
