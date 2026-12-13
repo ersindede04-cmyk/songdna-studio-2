@@ -120,9 +120,9 @@ jobs:
               raise SystemExit("Missing inherited Stage285 regression test")
           legacy_text = legacy.read_text()
           replacements = [
-              (r"versionCode\\s*=\\s*132", r"versionCode\\s*=\\s*133"),
-              (r'versionName\\s*=\\s*"8\\.5\\.32"', r'versionName\\s*=\\s*"8.5.33"'),
-              (r"8\\.5\\.32", r"8.5.33"),
+              (r"versionCode\s*=\s*132", r"versionCode\s*=\s*133"),
+              (r'versionName\s*=\s*"8\.5\.32"', r'versionName\s*=\s*"8.5.33"'),
+              (r"8\.5\.32", r"8.5.33"),
               (r"Stage288", r"Stage290"),
               (r"Build 132", r"Build 133")
           ]
