@@ -1,14 +1,14 @@
-name: MelodiDNA Stage295 production state diagnostic + Android APK
+name: MelodiDNA 8.5.37 Stage295 Smart Production state fix + Android APK
 on:
   workflow_dispatch:
   push:
     branches: [stage295-production-state-diagnostic]
-    paths: [.github/workflows/build-stage295.yml, inspect-production-state.py]
+    paths: [.github/workflows/build-stage295.yml, apply-stage295.py, stage295-production-state.js, tests/test-stage295-production-state.js]
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: melodydna-stage295-diagnostic-${{ github.ref }}
+  group: melodydna-stage295-android-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -21,7 +21,7 @@ jobs:
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.33-STAGE290-GENRE-AWARE-NATURALNESS-ANDROID-DEBUG"
     steps:
       - uses: actions/checkout@v4
-        with: {path: overlay294}
+        with: {path: overlay295}
       - uses: actions/checkout@v4
         with:
           ref: stage293-turkish-lyric-language-libraries
@@ -90,17 +90,17 @@ jobs:
           print("PASS: Stage293 overlays applied.")
           PY
       - name: Apply Stage294 selected rewrite
-        run: python "$GITHUB_WORKSPACE/overlay294/apply-stage294.py" "$PROJECT_DIR" "$GITHUB_WORKSPACE/overlay294"
-      - name: Audit production state ownership and reset paths
-        run: python "$GITHUB_WORKSPACE/overlay294/inspect-production-state.py" "$PROJECT_DIR"
-      - name: Preserve production state audit report
-        run: mkdir -p "$RUNNER_TEMP/stage294-output" && cp "$PROJECT_DIR/STAGE295_PRODUCTION_STATE_AUDIT.txt" "$RUNNER_TEMP/stage294-output/STAGE295_PRODUCTION_STATE_AUDIT.txt"
+        run: python "$GITHUB_WORKSPACE/overlay295/apply-stage294.py" "$PROJECT_DIR" "$GITHUB_WORKSPACE/overlay295"
+      - name: Apply Stage295 Smart Production state fix
+        run: python "$GITHUB_WORKSPACE/overlay295/apply-stage295.py" "$PROJECT_DIR" "$GITHUB_WORKSPACE/overlay295"
       - name: Run regression, backend and mirror tests
         shell: bash
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
           node --check app.js
+          node --check smart-production-coordinator.js
+          node --check stage295-production-state.js
           node --check backend/server.js
           node --check stage287-compact-human-songwriting.js
           node --check stage288-complete-prompt-synthesis.js
@@ -109,7 +109,7 @@ jobs:
           node tools/lyric-language-libraries/selector.test.js
           npm --prefix backend run check
           npm --prefix backend test
-          node --test tests/test-stage252-story-fidelity.js tests/test-stage285-best-genre-approaches.js tests/test-stage287-compact-human-songwriting.js tests/test-stage288-complete-prompt-synthesis.js tests/test-stage290-android-script-mirrors.js tests/test-stage292-compact-quality-core.js tests/test-stage293-lyric-language-libraries.js tests/test-stage294-lyricmind-selected-rewrite.js
+          node --test tests/test-stage96-three-layer-live-integration.js tests/test-stage209-production-ui-contract.js tests/test-stage219-smart-production-coordinator.js tests/test-stage227-unified-language-adlib-coordination.js tests/test-stage252-story-fidelity.js tests/test-stage285-best-genre-approaches.js tests/test-stage287-compact-human-songwriting.js tests/test-stage288-complete-prompt-synthesis.js tests/test-stage290-android-script-mirrors.js tests/test-stage292-compact-quality-core.js tests/test-stage293-lyric-language-libraries.js tests/test-stage294-lyricmind-selected-rewrite.js tests/test-stage295-production-state.js
           cmp app.js www/app.js
           cmp app.js android-wrapper/app/src/main/assets/app.js
           cmp app.js android-wrapper/app/src/main/assets/www/app.js
@@ -118,22 +118,27 @@ jobs:
           cmp index.html android-wrapper/app/src/main/assets/index.html
           cmp index.html android-wrapper/app/src/main/assets/www/index.html
           cmp index.html android-wrapper/app/src/main/assets-runtime/www/index.html
+          cmp smart-production-coordinator.js www/smart-production-coordinator.js
+          cmp smart-production-coordinator.js android-wrapper/app/src/main/assets/smart-production-coordinator.js
+          cmp smart-production-coordinator.js android-wrapper/app/src/main/assets/www/smart-production-coordinator.js
           for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
             cmp stage287-compact-human-songwriting.js "$d/stage287-compact-human-songwriting.js"
             cmp stage288-complete-prompt-synthesis.js "$d/stage288-complete-prompt-synthesis.js"
             cmp stage293-lyric-language-libraries.js "$d/stage293-lyric-language-libraries.js"
             cmp stage294-lyricmind-selected-rewrite.js "$d/stage294-lyricmind-selected-rewrite.js"
+            cmp stage295-production-state.js "$d/stage295-production-state.js"
           done
-          grep -Fq 'versionCode = 136' android-wrapper/app/build.gradle.kts
-          grep -Fq 'versionName = "8.5.36"' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionCode = 137' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.37"' android-wrapper/app/build.gradle.kts
           grep -Fq 'applicationId = "com.songdna.studio"' android-wrapper/app/build.gradle.kts
           grep -Fq 'stage294-lyricmind-selected-rewrite.js' index.html
+          grep -Fq 'stage295-production-state.js' index.html
           python - <<'PY'
           import json
           m=json.load(open('BUILD_MANIFEST.json'))
-          assert m['stage']==294 and m['version']=='8.5.36'
-          assert m['android']['application_id']=='com.songdna.studio' and m['android']['version_code']==136
-          print('PASS: Stage294 manifest identity.')
+          assert m['stage']==295 and m['version']=='8.5.37'
+          assert m['android']['application_id']=='com.songdna.studio' and m['android']['version_code']==137
+          print('PASS: Stage295 manifest identity.')
           PY
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: "17"}
@@ -152,21 +157,23 @@ jobs:
           gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"; test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"; echo "$BADGING"
-          grep -Fq "package: name='com.songdna.studio' versionCode='136' versionName='8.5.36'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='137' versionName='8.5.37'" <<< "$BADGING"
           python - "$PROJECT_DIR/BUILD_MANIFEST.json" <<'PY'
           import json,sys
           p=sys.argv[1]; m=json.load(open(p)); a=m.setdefault("android",{})
-          a.update({"application_id":"com.songdna.studio","version_code":136,"version_name":"8.5.36","configured_version_name":"8.5.36","target_version_name":"8.5.36","build_ready":True,"version_code_status":"VERIFIED"})
-          m["version"]="8.5.36"; m["stage"]=294
+          a.update({"application_id":"com.songdna.studio","version_code":137,"version_name":"8.5.37","configured_version_name":"8.5.37","target_version_name":"8.5.37","build_ready":True,"version_code_status":"VERIFIED"})
+          m["version"]="8.5.37"; m["stage"]=295
           open(p,"w").write(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
           PY
           unzip -l "$APK" | grep -Fq 'assets/stage294-lyricmind-selected-rewrite.js'
+          unzip -l "$APK" | grep -Fq 'assets/stage295-production-state.js'
           unzip -l "$APK" | grep -Fq 'assets/www/stage294-lyricmind-selected-rewrite.js'
-          OUT="$RUNNER_TEMP/stage294-output"; mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_36_STAGE294_LYRICMIND_DEBUG.apk"
+          unzip -l "$APK" | grep -Fq 'assets/www/stage295-production-state.js'
+          OUT="$RUNNER_TEMP/stage295-output"; mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_37_STAGE295_SMART_PRODUCTION_DEBUG.apk"
           cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
-          node --test "$PROJECT_DIR/tests/test-stage294-lyricmind-selected-rewrite.js" > "$OUT/STAGE294-TESTS.log"
-          python - "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_36_STAGE294_LYRICMIND_SELECTED_REWRITE_SOURCE.zip" <<'PY'
+          node --test "$PROJECT_DIR/tests/test-stage294-lyricmind-selected-rewrite.js" > "$OUT/STAGE295-TESTS.log"
+          python - "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_37_STAGE295_SMART_PRODUCTION_SOURCE.zip" <<'PY'
           import pathlib,sys,zipfile
           root,out=map(pathlib.Path,sys.argv[1:]); excluded={'.git','node_modules','.gradle','build'}
           with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
@@ -180,11 +187,11 @@ jobs:
           PY
           cd "$OUT"
           sha256sum MELODYDNA_8_5_36_STAGE294_LYRICMIND_DEBUG.apk MELODYDNA_8_5_36_STAGE294_LYRICMIND_SELECTED_REWRITE_SOURCE.zip > SHA256SUMS.txt
-          { echo "Stage: 294"; echo "Version: 8.5.36"; echo "Version Code: 136"; echo "Application ID: com.songdna.studio"; echo "Gradle: 8.9"; echo "Android SDK: 35"; echo "SHA-256:"; cat SHA256SUMS.txt; } > BUILD-INFO.txt
+          { echo "Stage: 295"; echo "Version: 8.5.37"; echo "Version Code: 137"; echo "Application ID: com.songdna.studio"; echo "Gradle: 8.9"; echo "Android SDK: 35"; echo "SHA-256:"; cat SHA256SUMS.txt; } > BUILD-INFO.txt
       - name: Upload Stage294 source, APK and reports
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.36-STAGE295-PRODUCTION-STATE-DIAGNOSTIC
-          path: ${{ runner.temp }}/stage294-output/*
+          name: MELODYDNA-8.5.37-STAGE295-SMART-PRODUCTION-STATE-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage295-output/*
           if-no-files-found: error
           retention-days: 30
