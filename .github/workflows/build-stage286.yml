@@ -95,14 +95,18 @@ jobs:
           if not legacy_test.is_file():
               raise SystemExit("Stage285 regression test is missing")
           legacy_source = legacy_test.read_text()
-          # Update only the known release-identity assertions; preserve every behavioral assertion.
-          legacy_source = legacy_source.replace(r"versionCode\s*=\s*129", r"versionCode\s*=\s*130")
-          legacy_source = legacy_source.replace(r'versionName\s*=\s*"8\.5\.29"', r'versionName\s*=\s*"8\.5\.30"')
-          legacy_source = legacy_source.replace(r"8\.5\.29", r"8\.5\.30")
-          legacy_source = legacy_source.replace(r"Stage285", r"Stage286")
-          legacy_source = legacy_source.replace(r"Build 129", r"Build 130")
-          if r"versionCode\s*=\s*130" not in legacy_source or "Stage286" not in legacy_source:
-              raise SystemExit("Stage285 regression identity assertions could not be rebased safely")
+          # Rebase only the three explicit release-identity assertions. Preserve all behavioral assertions.
+          replacements = [
+              (r'assert.match(gradle,/versionCode\\s*=\\s*129/);', r'assert.match(gradle,/versionCode\\s*=\\s*130/);'),
+              (r'assert.match(gradle,/versionName\\s*=\\s*"8\\.5\\.29"/);', r'assert.match(gradle,/versionName\\s*=\\s*"8\\.5\\.30"/);'),
+              (r'assert.match(h,/8\\.5\\.29/);assert.match(h,/Stage285/);assert.match(h,/Build 129/);', r'assert.match(h,/8\\.5\\.30/);assert.match(h,/Stage286/);assert.match(h,/Build 130/);')
+          ]
+          for before, after in replacements:
+              if legacy_source.count(before) != 1:
+                  raise SystemExit("Expected one exact release identity assertion: " + before)
+              legacy_source = legacy_source.replace(before, after, 1)
+          if "assert.match(gradle,/versionCode\\s*=\\s*130/)" not in legacy_source or "assert.match(h,/Stage286/)" not in legacy_source:
+              raise SystemExit("Stage286 release identity assertions were not updated")
           legacy_test.write_text(legacy_source)
 
           htmls = [
