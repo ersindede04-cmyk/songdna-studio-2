@@ -14,7 +14,7 @@ const LIBRARIES = {
 const ALIASES = {
   folk: ["folk", "halk", "turk halk muzigi", "türk halk müziği", "ozan", "ozanlik", "aşık", "asik", "deyiş", "deyis", "nefes"],
   tsm: ["tsm", "turk sanat muzigi", "türk sanat müziği", "gufte", "güfte", "klasik turk musikisi", "klasik türk musikisi"],
-  arabesk: ["arabesk", "fantezi arabesk", "turk arabesk", "türk arabesk"]
+  arabesk: ["arabesk", "turk arabesk", "türk arabesk"],\n  fantezi: ["fantezi", "fantazi"]
 };
 
 const THEME_TERMS = {
@@ -45,7 +45,7 @@ function normalize(value) {
 
 function detectGenre(musicDNA, requestText) {
   const text = normalize([musicDNA, requestText].filter(Boolean).join(" "));
-  for (const genre of ["arabesk", "tsm", "folk"]) {
+  for (const genre of ["fantezi", "arabesk", "tsm", "folk"]) {
     if (ALIASES[genre].some(alias => text.includes(normalize(alias)))) return genre;
   }
   return null;
@@ -86,7 +86,7 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
   };
 
   const themes = detectThemes(requestText);
-  const collection = LIBRARIES[genre];
+  const collection = LIBRARIES[genre === "fantezi" ? "arabesk" : genre];
   const normalizedRegion = normalize(region);
   const requestedTradition = normalize(tradition);
   const candidates = collection.records
@@ -106,7 +106,7 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
   const genreInstruction = {
     folk: "Anadolu halk şiiri ve ozanlık geleneğinin sade, yaşayan Türkçesini kullan. Yöresel ağız taklidi yapma; bölge belirtilmediyse standart ve doğal Türkçe yaz. Deyiş/nefes terminolojisini yalnızca açıkça istenen uygun bağlamda kullan.",
     tsm: "Türk sanat müziği güfte anlayışını seçilen klasik/çağdaş dil düzeyine göre kur. Prozodi, Türkçe vurgu, anlam ve ezgiye söylenebilirlik birlikte gözetilsin; aruz her güfteye zorla uygulanmasın.",
-    arabesk: "Türk arabesk anlatımında duyguyu soyut kelime yığınıyla değil, inandırıcı insan hikâyesi ve somut hayat ayrıntılarıyla kur. Hasret, terk edilme, geçim sıkıntısı ve adaletsizlik gibi temalar ancak istenen hikâyeye uyuyorsa işlensin."
+    arabesk: "Türk arabesk anlatımında duyguyu soyut kelime yığınıyla değil, inandırıcı insan hikâyesi ve somut hayat ayrıntılarıyla kur. Hasret, terk edilme, geçim sıkıntısı ve adaletsizlik gibi temalar ancak istenen hikâyeye uyuyorsa işlensin.",\n    fantezi: "Türk fantezi anlatımında popun anlaşılır ve akılda kalıcı nakarat yapısını, arabeskin ölçülü duygusal derinliğiyle birleştir. Güncel ve doğal Türkçe kullan; ağır eski kelimeleri, aşırı karamsarlığı ve hazır arabesk kalıplarını zorlamadan kaçın."
   }[genre];
 
   return {
