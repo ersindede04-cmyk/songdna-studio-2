@@ -95,9 +95,18 @@ jobs:
           if not legacy_test.is_file():
               raise SystemExit("Stage285 regression test is missing")
           legacy_source = legacy_test.read_text()
-          if "129" not in legacy_source or "8.5.29" not in legacy_source:
-              raise SystemExit("Stage285 regression identity assertions changed unexpectedly")
-          legacy_source = legacy_source.replace("129", "130").replace("8.5.29", "8.5.30")
+          # Update only the known release-identity assertions; preserve every behavioral assertion.
+          replacements = [
+              (r"/versionCode\\s*=\\s*129/", r"/versionCode\\s*=\\s*130/"),
+              (r'/versionName\\s*=\\s*"8\\.5\\.29"/', r'/versionName\\s*=\\s*"8\\.5\\.30"/'),
+              (r"/8\\.5\\.29/", r"/8\\.5\\.30/"),
+              (r"/Stage285/", r"/Stage286/"),
+              (r"/Build 129/", r"/Build 130/")
+          ]
+          for before, after in replacements:
+              legacy_source = legacy_source.replace(before, after)
+          if "versionCode\\\\s*=\\\\s*130" not in legacy_source or "Stage286" not in legacy_source:
+              raise SystemExit("Stage285 regression identity assertions could not be rebased safely")
           legacy_test.write_text(legacy_source)
 
           htmls = [
@@ -117,6 +126,7 @@ jobs:
                   if marker not in s:
                       raise SystemExit("app.js script tag missing in " + rel)
                   s = s.replace(marker, marker + helper_tag, 1)
+              s = s.replace("8.5.29", "8.5.30").replace("Stage285", "Stage286").replace("Build 129", "Build 130")
               p.write_text(s)
 
           # Gemini instruction changes only for lyrics; preserve existing request count and other task instructions.
