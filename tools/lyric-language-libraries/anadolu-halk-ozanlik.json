@@ -236,8 +236,8 @@
       ],
       "register": "regional",
       "provenance": "source-attested",
-      "source": "Halk şiiri üzerine AÖF ders materyalinde Karacaoğlan örneği olarak verilen yöresel söz.",
-      "usageGuidance": "Yalnızca kırsal/bozkır bağlamında ve anlamı doğruysa; yöre dışı sahneye gelişigüzel taşıma."
+      "source": "Türk Dil Kurumu, Güncel Türkçe Sözlük: “taylak”, halk ağzında at veya deve yavrusu. Bir yöreye veya belirli bir şaire özgü olduğu iddia edilmez.",
+      "usageGuidance": "Hayvan veya kırsal yaşam bağlamı gerçekten varsa kullan; yalnız eski/yerel tınlasın diye ekleme."
     },
     {
       "id": "alevi-ikrar-vermek",
@@ -378,6 +378,83 @@
       "provenance": "source-attested",
       "source": "Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045.",
       "usageGuidance": "Yalnızca Alevi-Bektaşi deyiş bağlamında ve anlamı uygunsa kullan; günlük 'sohbet' anlamıyla karıştırma."
+    },
+    {
+      "id": "hece-olcusu-deyis",
+      "expression": "hece ölçüsü (deyiş/nefes)",
+      "meaning": "Deyiş geleneğinde şiir ve ezginin sıkça hece ölçüsüyle kurulan ritmik ilişkisi.",
+      "themes": [
+        "olcu",
+        "ezgi-uyumu",
+        "gelenek"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045. Makale, deyiş biçiminde hece ölçüsünün ayırt edici ve yaygın bir unsur olduğunu belirtir.",
+      "usageGuidance": "Hece sayısını mekanik biçimde doldurma; Türkçe vurgu ve melodik akışla birlikte düşün. Her çağdaş yorumun tek bir ölçüye uyması gerektiğini varsayma."
+    },
+    {
+      "id": "dortluk-deyis",
+      "expression": "dörtlük (deyiş biçimi)",
+      "meaning": "Dört dizelik bent; Alevi deyişlerinde yaygın metin biçimi olmakla birlikte bütün tarihsel örnekler için zorunlu değildir.",
+      "themes": [
+        "form",
+        "gelenek",
+        "olcu"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045. Makale, deyişlerde dörtlüğün yaygınlaştığını; erken Bektaşi şiirinde beyit biçimlerinin de bulunduğunu açıklar.",
+      "usageGuidance": "Dörtlük geleneğe uygun bir seçenek; kullanıcı veya melodi farklı bir form istiyorsa zorla dört dizeye sıkıştırma."
+    },
+    {
+      "id": "mersiye",
+      "expression": "mersiye",
+      "meaning": "Yas ve matem şiiri; Alevi-Bektaşi bağlamında Kerbelâ ve matem anlatılarıyla ilişkili olabilir.",
+      "themes": [
+        "yas",
+        "matem",
+        "inanc",
+        "tarih"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045. Makale, mersiyeyi Alevi cemindeki matem ve Kerbelâ anmalarıyla ilişkili şiir türü olarak ele alır.",
+      "usageGuidance": "Yalnız açıkça yas/matem veya ilgili tarihî-inanç bağlamı istendiğinde kullan; sıradan ayrılık şarkısına dinî anlam yükleme."
+    },
+    {
+      "id": "miraclama",
+      "expression": "miraçlama",
+      "meaning": "Alevi-Bektaşi şiir geleneğinde Miraç anlatısıyla ilişkili şiir türü.",
+      "themes": [
+        "inanc",
+        "mitik-anlati",
+        "gelenek"
+      ],
+      "traditions": [
+        "deyiş",
+        "nefes",
+        "alevi-bektasi"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045. Makale, miraçlamayı Miraç anlatısını işleyen şiir türü olarak tanımlar.",
+      "usageGuidance": "Yalnız açıkça bu gelenek ve konu istendiğinde kullan; sözcüğü süs veya genel yükseliş metaforu olarak ekleme."
     }
   ]
 }
