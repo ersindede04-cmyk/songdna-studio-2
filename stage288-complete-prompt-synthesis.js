@@ -95,7 +95,7 @@
       .find(value => typeof value === 'string' && value.trim()) || '';
     const requestText = [
       c.userStoryRequest, c.theme, c.songTheme, c.creativeTopic, c.storyEvent,
-      c.currentTopic, c.selectedTopicTemplate, c.broadTheme, c.localWords, c.notes
+      c.currentTopic, c.selectedTopicTemplate, c.broadTheme,\n      c.autoStorySeed && (c.autoStorySeed.storyBrief || c.autoStorySeed.topic),\n      c.localWords, c.notes
     ].filter(value => typeof value === 'string' && value.trim()).join(' ');
     const tradition = c.tradition || c.selectedTradition || '';
     const region = c.region || c.selectedRegion || c.regionalIdentity || '';
