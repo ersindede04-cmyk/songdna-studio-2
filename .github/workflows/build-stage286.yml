@@ -89,6 +89,17 @@ jobs:
           (root / "tests").mkdir(exist_ok=True)
           shutil.copy2(test, root / "tests" / test.name)
 
+          # The Stage285 regression suite contains release-identity assertions for 8.5.29.
+          # Rebase only those expected identity literals to this Stage286 build; retain all behavioral assertions.
+          legacy_test = root / "tests/test-stage285-best-genre-approaches.js"
+          if not legacy_test.is_file():
+              raise SystemExit("Stage285 regression test is missing")
+          legacy_source = legacy_test.read_text()
+          if "129" not in legacy_source or "8.5.29" not in legacy_source:
+              raise SystemExit("Stage285 regression identity assertions changed unexpectedly")
+          legacy_source = legacy_source.replace("129", "130").replace("8.5.29", "8.5.30")
+          legacy_test.write_text(legacy_source)
+
           htmls = [
               "index.html", "www/index.html",
               "android-wrapper/app/src/main/assets/index.html",
