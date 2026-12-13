@@ -126,8 +126,8 @@ jobs:
 
           gradle = root / "android-wrapper/app/build.gradle.kts"
           s = gradle.read_text()
-          s, a = re.subn(r"versionCode\\s*=\\s*129", "versionCode = 130", s, count=1)
-          s, b = re.subn(r'versionName\\s*=\\s*"8\\.5\\.29"', 'versionName = "8.5.30"', s, count=1)
+          s, a = re.subn(r"versionCode\s*=\s*129", "versionCode = 130", s, count=1)
+          s, b = re.subn(r'versionName\s*=\s*"8\.5\.29"', 'versionName = "8.5.30"', s, count=1)
           if a != 1 or b != 1:
               raise SystemExit("Expected Stage285 version identity was not found exactly once")
           gradle.write_text(s)
