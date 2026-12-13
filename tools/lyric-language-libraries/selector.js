@@ -12,8 +12,8 @@ const LIBRARIES = {
 };
 
 const ALIASES = {
-  folk: ["folk", "halk", "turk halk muzigi", "türk halk müziği", "ozan", "ozanlik", "aşık", "asik", "deyiş", "deyis", "nefes"],
-  tsm: ["tsm", "turk sanat muzigi", "türk sanat müziği", "gufte", "güfte", "klasik turk musikisi", "klasik türk musikisi"],
+  folk: ["folk", "halk", "turk halk muzigi", "türk halk müziği", "ozan", "ozanlik", "aşık", "asik", "deyiş", "deyis", "nefes", "alevi-bektasi", "zeybek", "karadeniz", "thm", "anadolu halk"],
+  tsm: ["tsm", "turk sanat muzigi", "türk sanat müziği", "gufte", "güfte", "klasik turk musikisi", "klasik türk musikisi", "turkish classical art music", "turkish makam", "makam"],
   arabesk: ["arabesk", "turk arabesk", "türk arabesk"],\n  fantezi: ["fantezi", "fantazi"]
 };
 
@@ -44,7 +44,7 @@ function normalize(value) {
 }
 
 function detectGenre(musicDNA, requestText) {
-  const text = normalize([musicDNA, requestText].filter(Boolean).join(" "));
+  const primary = normalize(musicDNA);\n  const text = primary || normalize(requestText);
   for (const genre of ["fantezi", "arabesk", "tsm", "folk"]) {
     if (ALIASES[genre].some(alias => text.includes(normalize(alias)))) return genre;
   }
@@ -88,7 +88,7 @@ function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", t
   const themes = detectThemes(requestText);
   const collection = LIBRARIES[genre === "fantezi" ? "arabesk" : genre];
   const normalizedRegion = normalize(region);
-  const requestedTradition = normalize(tradition);
+  const inferredTradition = /deyiş|deyis|nefes|alevi.bektasi/i.test(requestText) ? "deyiş" : "";\n  const requestedTradition = normalize(tradition || inferredTradition);
   const candidates = collection.records
     .filter(record => !record.region || !normalizedRegion || normalize(record.region).includes(normalizedRegion))
     .filter(record => !requestedTradition || (record.traditions || []).some(t => normalize(t).includes(requestedTradition)))
