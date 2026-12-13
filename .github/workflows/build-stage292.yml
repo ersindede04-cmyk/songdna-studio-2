@@ -115,9 +115,9 @@ jobs:
 
           legacy = root / "tests/test-stage285-best-genre-approaches.js"
           text = legacy.read_text()
-          text = text.replace(r'versionCode\\s*=\\s*133', r'versionCode\\s*=\\s*134')
-          text = text.replace(r'versionName\\s*=\\s*"8\\.5\\.33"', r'versionName\\s*=\\s*"8\\.5\\.34"')
-          text = text.replace(r'8\\.5\\.33', r'8\\.5\\.34')
+          text = text.replace(r'versionCode\s*=\s*133', r'versionCode\s*=\s*134')
+          text = text.replace(r'versionName\s*=\s*"8\.5\.33"', r'versionName\s*=\s*"8\.5\.34"')
+          text = text.replace(r'8\.5\.33', r'8\.5\.34')
           text = text.replace("Stage290", "Stage292").replace("Build 133", "Build 134")
           legacy.write_text(text)
 
