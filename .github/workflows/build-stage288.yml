@@ -4,7 +4,7 @@ on:
   push:
     branches: [stage288-complete-prompt-synthesis]
     paths:
-      - .github/workflows/build-stage287.yml
+      - .github/workflows/build-stage288.yml
       - stage288-complete-prompt-synthesis.js
       - tests/test-stage288-complete-prompt-synthesis.js
       - docs/quality-reports/STAGE288-COMPLETE-PROMPT-SYNTHESIS-TR.md
@@ -28,7 +28,7 @@ jobs:
       BASE_RUN_ID: "49062055053"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.32-STAGE288-COMPLETE-PROMPT-SYNTHESIS-ANDROID-DEBUG"
     steps:
-      - name: Checkout Stage287 overlay
+      - name: Checkout Stage288 overlay
         uses: actions/checkout@v4
         with:
           ref: stage288-complete-prompt-synthesis
@@ -41,10 +41,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/stage288-artifact"
           gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage288-artifact"
           cd "$RUNNER_TEMP/stage288-artifact"
-          test -s MELODYDNA_8_5_32_STAGE288_COMPLETE_PROMPT_SYNTHESIS_SOURCE.zip
+          test -s MELODYDNA_8_5_31_STAGE287_COMPACT_HUMAN_SONGWRITING_SOURCE.zip
           test -s SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
-          unzip -t MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_SOURCE.zip
+          unzip -t MELODYDNA_8_5_31_STAGE287_COMPACT_HUMAN_SONGWRITING_SOURCE.zip
           mkdir -p "$RUNNER_TEMP/stage288-project"
           python - "$RUNNER_TEMP/stage288-artifact/MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_SOURCE.zip" "$RUNNER_TEMP/stage288-project" <<'PY'
           import pathlib, stat, sys, zipfile
@@ -221,7 +221,7 @@ jobs:
           (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
           { echo "Product: MelodiDNA"; echo "Stage: 288"; echo "Version: 8.5.32"; echo "VersionCode: 132"; echo "ApplicationId: com.songdna.studio"; echo "Build: Android Debug APK"; echo "Gradle: 8.9"; echo "Base: verified Stage287 artifact run 49062055053"; echo "SHA256:"; cat "$OUT/SHA256SUMS.txt"; } > "$OUT/BUILD-INFO.txt"
 
-      - name: Upload Stage287 APK, source and test reports
+      - name: Upload Stage288 APK, source and test reports
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.31-STAGE287-COMPACT-HUMAN-SONGWRITING-ANDROID-DEBUG
