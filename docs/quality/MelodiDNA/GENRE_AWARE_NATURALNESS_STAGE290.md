@@ -1,3 +1,5 @@
+> **Historical record:** This Stage290 design note is retained for traceability. Its stacked Stage278–290 prompt composition is superseded in the Stage292 candidate by the compact shared core plus one primary-Music-DNA lens documented in COMPACT_GENRE_AWARE_QUALITY_STANDARD_STAGE292.md. The older builders remain in source for historical tests but are no longer called by the active prompt composer. No UI translation or localization work is part of Stage292.
+
 # MelodiDNA Stage290 — Genre-Aware Naturalness
 
 ## Purpose
