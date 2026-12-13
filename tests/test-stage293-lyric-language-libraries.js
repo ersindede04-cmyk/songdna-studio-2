@@ -28,6 +28,17 @@ test('Arabesk request receives only a short topic-matched living-language packet
   assert.ok(prompt.length < 6000, 'lexical packet should stay compact');
 });
 
+test('automatic story seeds also guide lexical retrieval', () => {
+  const r = runtime();
+  const prompt = r.buildStage288CompletePromptSynthesis({
+    primaryMusicDna: 'Traditional Turkish Arabesk',
+    language: 'Turkish',
+    autoStorySeed: { storyBrief: 'Geçim sıkıntısı çeken bir babanın ailesine yetme mücadelesi.' }
+  }, true);
+  assert.match(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
+  assert.match(prompt, /geçim derdi|ekmek kavgası|alın teri/);
+});
+
 test('TSM retrieves classical vocabulary and keeps prosody guidance', () => {
   const r = runtime();
   const prompt = r.buildStage288CompletePromptSynthesis({
