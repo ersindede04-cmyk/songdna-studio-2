@@ -50,6 +50,16 @@ test('Melodic Trap balances conversational phrasing with selective melodic image
   assert.doesNotMatch(result, /do not add literary ornament/);
 });
 
+test('Melodic Trap keeps its melodic register even when Drill is named as a secondary descriptor', () => {
+  const runtime = loadRuntime();
+  const result = runtime.buildStage290GenreAwareNaturalnessGuidance({
+    primaryMusicDna: 'Melodic Trap / Drill'
+  });
+  assert.match(result, /conversational, believable phrasing/);
+  assert.match(result, /selective melodic imagery/);
+  assert.doesNotMatch(result, /do not add literary ornament/);
+});
+
 test('expressive melodic and Turkish classical profiles permit natural poetic imagery', () => {
   const runtime = loadRuntime();
   for (const primaryMusicDna of ['Turkish Pop', 'Arabesk', 'Fantezi', 'Turkish Classical Art Music']) {
