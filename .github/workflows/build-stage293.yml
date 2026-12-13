@@ -22,6 +22,9 @@ on:
       - tests/test-stage288-complete-prompt-synthesis.js
       - tests/test-stage290-android-script-mirrors.js
       - tests/test-stage292-compact-quality-core.js
+      - tests/test-stage293-lyric-language-libraries.js
+      - stage293-lyric-language-libraries.js
+      - tools/lyric-language-libraries/**
   workflow_dispatch:
 
 permissions:
@@ -243,12 +246,12 @@ jobs:
           unzip -l "$APK" | grep -Fq 'assets/www/stage293-lyric-language-libraries.js'
           OUT="$RUNNER_TEMP/stage293-artifact"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_34_STAGE293_COMPACT_GENRE_AWARE_QUALITY_CORE_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_35_STAGE293_TURKISH_LEXICAL_LIBRARIES_DEBUG.apk"
           cp "$RUNNER_TEMP/stage293-full-tests.log" "$OUT/FULL-HISTORICAL-TESTS.log"
           cp "$RUNNER_TEMP/stage293-full-test-summary.txt" "$OUT/FULL-HISTORICAL-TEST-SUMMARY.txt"
-          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_34_STAGE293_COMPACT_GENRE_AWARE_QUALITY_CORE_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*" "**/.git/*")
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_35_STAGE293_TURKISH_LEXICAL_LIBRARIES_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*" "**/.git/*")
           (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
-          { echo "Product: MelodiDNA"; echo "Stage: 292"; echo "Version: 8.5.35"; echo "VersionCode: 135"; echo "ApplicationId: com.songdna.studio"; echo "Build: Android Debug APK"; echo "Gradle: 8.9"; echo "Base: verified Stage290 artifact run 49089869293"; echo "SHA256:"; cat "$OUT/SHA256SUMS.txt"; } > "$OUT/BUILD-INFO.txt"
+          { echo "Product: MelodiDNA"; echo "Stage: 293"; echo "Version: 8.5.35"; echo "VersionCode: 135"; echo "ApplicationId: com.songdna.studio"; echo "Build: Android Debug APK"; echo "Gradle: 8.9"; echo "Base: verified Stage290 artifact run 49089869293"; echo "SHA256:"; cat "$OUT/SHA256SUMS.txt"; } > "$OUT/BUILD-INFO.txt"
 
       - name: Upload Stage293 APK, source and test reports
         uses: actions/upload-artifact@v4
