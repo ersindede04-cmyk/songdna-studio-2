@@ -58,8 +58,8 @@
     if (/modern trap|dark trap|uk drill|turkish drill|\bdrill\b/.test(p)) return 'modernTrap';
     if (/boom bap|soul hip hop/.test(p)) return 'boomBap';
     if (/melodic rap|organic rap|dark rap|turkish rap|hip hop|hiphop|turkish r b|r b/.test(p)) return 'rap';
-    if (/turkish makam|turkish classical|classical turkish|turkish art music|\btsm\b|makam|usul|mugham|hindustani vocal|carnatic|western classical/.test(p)) return 'turkishClassical';
-    if (/zeybek|karadeniz|turkish folk|folk music|anatolian folk|\bthm\b|traditional turkish folk|folk iso polyphony|baul|pansori|urtiin duu|maloya|gnawa|gamelan|morin khuur|canto a tenore|ahellil|bomba|plena|son jarocho|samba de roda|balkan brass|flamenco/.test(p)) return 'traditional';
+    if (/turkish makam|turkish classical|classical turkish|turkish art music|\btsm\b|makam|usul/.test(p)) return 'turkishClassical';
+    if (/zeybek|karadeniz|turkish folk|folk music|anatolian folk|\bthm\b|traditional turkish folk|folk iso polyphony|baul|pansori|urtiin duu|maloya|gnawa|gamelan|morin khuur|canto a tenore|ahellil|bomba|plena|son jarocho|samba de roda|balkan brass|flamenco|mugham|hindustani vocal|carnatic|western classical/.test(p)) return 'traditional';
     if (/traditional turkish arabesk|modern arabesk|arabesk|fantezi|fantazi/.test(p)) return 'arabesk';
     if (/bollywood|desi rhythm|indian emotional/.test(p)) return 'indianPopular';
     if (/dancehall|reggae/.test(p)) return 'dancehall';
