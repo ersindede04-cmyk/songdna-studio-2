@@ -8,15 +8,15 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: melodydna-stage296-android-\${{ github.ref }}
+  group: melodydna-stage296-android-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49172978956"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.37-STAGE295-SMART-PRODUCTION-STATE-ANDROID-DEBUG"
     steps:
@@ -144,6 +144,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.38-STAGE296-PRODUCTION-VARIANT-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage296-output/*
+          path: ${{ runner.temp }}/stage296-output/*
           if-no-files-found: error
           retention-days: 30
