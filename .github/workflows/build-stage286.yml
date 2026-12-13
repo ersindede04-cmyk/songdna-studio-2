@@ -13,7 +13,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: melodydna-stage286-apk
+  group: melodydna-stage286-apk-retry-2
   cancel-in-progress: false
 
 jobs:
@@ -35,15 +35,20 @@ jobs:
           ref: stage286-build-workflow-pr
           path: workflow-repo
 
-      - name: Checkout isolated Stage286 overlay
-        uses: actions/checkout@v4
-        with:
-          ref: stage286-human-songwriting-apk
-          path: stage286-overlay
-          sparse-checkout: |
-            stage286-human-songwriting-core.js
-            tests/test-stage286-human-songwriting-core.js
-            docs/engineering/KNOWN_BUILD_FAILURES.md
+      - name: Fetch isolated Stage286 overlay files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/stage286-overlay/tests"
+          fetch_file() {
+            local source_path="$1"
+            local destination="$2"
+            gh api "repos/$REPO/contents/$source_path?ref=$OVERLAY_BRANCH" --jq .content | tr -d '\n' | base64 --decode > "$destination"
+            test -s "$destination"
+          }
+          fetch_file "stage286-human-songwriting-core.js" "$GITHUB_WORKSPACE/stage286-overlay/stage286-human-songwriting-core.js"
+          fetch_file "tests/test-stage286-human-songwriting-core.js" "$GITHUB_WORKSPACE/stage286-overlay/tests/test-stage286-human-songwriting-core.js"
+          fetch_file "docs/engineering/KNOWN_BUILD_FAILURES.md" "$RUNNER_TEMP/KNOWN_BUILD_FAILURES.md"
 
       - name: Recover and verify the known-good Stage285 source archive
         shell: bash
