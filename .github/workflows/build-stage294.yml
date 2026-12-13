@@ -71,7 +71,8 @@ jobs:
           dirs=[root,root/"www",root/"android-wrapper/app/src/main/assets",root/"android-wrapper/app/src/main/assets/www",root/"android-wrapper/app/src/main/assets-runtime/www"]
           for d in dirs:
             d.mkdir(parents=True,exist_ok=True)
-            for n in ["stage287-compact-human-songwriting.js","stage288-complete-prompt-synthesis.js","stage293-lyric-language-libraries.js"]: shutil.copy2(root/n,d/n)
+            for n in ["stage287-compact-human-songwriting.js","stage288-complete-prompt-synthesis.js","stage293-lyric-language-libraries.js"]:
+              if (root/n).resolve() != (d/n).resolve(): shutil.copy2(root/n,d/n)
           legacy=root/"tests/test-stage285-best-genre-approaches.js"; t=legacy.read_text()
           t=t.replace(r'versionCode\\s*=\\s*133',r'versionCode\\s*=\\s*135').replace(r'versionName\\s*=\\s*"8\\.5\\.33"',r'versionName\\s*=\\s*"8\\.5\\.35"').replace(r'8\\.5\\.33',r'8\\.5\\.35').replace("Stage290","Stage293").replace("Build 133","Build 135"); legacy.write_text(t)
           gpath=root/"android-wrapper/app/build.gradle.kts"; g=gpath.read_text()
