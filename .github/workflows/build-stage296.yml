@@ -45,9 +45,9 @@ jobs:
           python - "$RUNNER_TEMP/stage296" <<'PY'
           import pathlib,sys
           base=pathlib.Path(sys.argv[1])
-          matches=list(base.rglob("android-wrapper/app/build.gradle.kts"))
-          if len(matches)!=1: raise SystemExit("Expected one Android Gradle project; found "+str(len(matches)))
-          project=matches[0].parents[2]
+          matches=list(base.rglob("android-wrapper/build.gradle.kts"))
+          if len(matches)!=1: raise SystemExit("Expected one Android root Gradle project; found "+str(len(matches)))
+          project=matches[0].parent.parent
           print("Detected source root:",project)
           with open("/tmp/stage296-project-dir","w") as f: f.write(str(project))
           PY
@@ -59,7 +59,7 @@ jobs:
           python - "$PROJECT_DIR" "$GITHUB_WORKSPACE/overlay296" <<'PY'
           import json,pathlib,shutil,sys
           root,ov=map(pathlib.Path,sys.argv[1:])
-          for rel in ["stage295-production-state.js","tests/test-stage295-production-state.js"]:
+          for rel in ["stage295-production-state.js","tests/test-stage295-production-state.js","android-wrapper/app/build.gradle.kts"]:
             src=ov/rel
             if not src.is_file(): raise SystemExit("Missing Stage296 overlay: "+rel)
             dst=root/rel; dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(src,dst)
