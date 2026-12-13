@@ -31,7 +31,6 @@
    if(!field||field.value!==state.snapshot||field.value.slice(state.selection.start,state.selection.end)!==state.selection.text){pending=null;render(host,null);status(host,tr('Şarkı sözleri bu sırada değişti. Güvenlik için öneri uygulanmadı; yeniden seçim yap.','The lyrics changed while the proposal was pending. Nothing was applied; select again.'));return;}
    field.value=field.value.slice(0,state.selection.start)+state.result.rewrittenSelection+field.value.slice(state.selection.end);
    pending=null;window.__lyricMindApplying=true;field.dispatchEvent(new Event('input',{bubbles:true}));window.__lyricMindApplying=false;
-   if(window.last&&typeof window.last==='object')window.last.lyrics=field.value;
    field.focus();field.setSelectionRange(state.selection.start,state.selection.start+state.result.rewrittenSelection.length);
    render(host,null);status(host,tr('Yalnızca seçtiğin bölüm değiştirildi. Diğer sözler aynen korundu.','Only the selected passage was changed. All other lyrics remain untouched.'));
   });
