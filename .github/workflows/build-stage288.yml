@@ -8,6 +8,13 @@ on:
       - stage288-complete-prompt-synthesis.js
       - tests/test-stage288-complete-prompt-synthesis.js
       - docs/quality-reports/STAGE288-COMPLETE-PROMPT-SYNTHESIS-TR.md
+  pull_request:
+    branches: [stage287-compact-human-songwriting]
+    paths:
+      - .github/workflows/build-stage288.yml
+      - stage288-complete-prompt-synthesis.js
+      - tests/test-stage288-complete-prompt-synthesis.js
+      - docs/quality-reports/STAGE288-COMPLETE-PROMPT-SYNTHESIS-TR.md
   workflow_dispatch:
 
 permissions:
