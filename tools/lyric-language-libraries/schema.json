@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Genre-aware Turkish lyric lexicon record. Expressions are retrieval hints, never mandatory lyric tokens.",
+  "required": [
+    "id",
+    "expression",
+    "meaning",
+    "themes",
+    "traditions",
+    "register",
+    "provenance",
+    "source",
+    "usageGuidance"
+  ],
+  "fields": {
+    "id": "Stable kebab-case identifier",
+    "expression": "Word, idiom, phrase or imagery cue",
+    "meaning": "Plain Turkish semantic explanation",
+    "themes": "Array of thematic tags",
+    "traditions": "Array of supported lyric traditions",
+    "register": "living|folk|classical|modern-classical|arabesk",
+    "region": "Optional region; never infer dialect from a generic expression",
+    "provenance": "source-attested|general-language|curated-guidance",
+    "source": "Bibliographic or explanatory provenance; null only for original editorial guidance",
+    "usageGuidance": "How to use naturally; avoid forcing phrase into lyric",
+    "example": "Optional original prose example; not a lyric quotation"
+  },
+  "safetyRules": [
+    "Never claim an idiom was invented by a poet unless a reliable source proves authorship.",
+    "Do not copy existing song lyrics or imitate a living artist's distinctive style.",
+    "Do not force retrieved expressions into lyrics.",
+    "Do not mix regional dialect markers without an explicitly selected region.",
+    "Use source-attested only for expressions documented in the cited source, and describe attestation as usage, not authorship."
+  ]
+}

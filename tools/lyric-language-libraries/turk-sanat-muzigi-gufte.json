@@ -1,0 +1,236 @@
+{
+  "libraryId": "turk-sanat-muzigi-gufte",
+  "title": "Türk Sanat Müziği Güfte Kütüphanesi",
+  "version": "1.0.0",
+  "status": "curated-starter-lexicon",
+  "records": [
+    {
+      "id": "cannan",
+      "expression": "cânân",
+      "meaning": "Sevgili, gönülden sevilen kişi.",
+      "themes": [
+        "aşk",
+        "özlem",
+        "vuslat"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik Türkçe şiir ve güfte söz varlığında yerleşik kelime; belirli bir besteye veya şaire özgü değildir.",
+      "usageGuidance": "Klasik üslup açıkça seçilmişse kullan; çağdaş güftede 'sevgili' daha doğal olabilir."
+    },
+    {
+      "id": "nigar",
+      "expression": "nigâr",
+      "meaning": "Güzel sevgili veya sevgilinin hayal edilen sureti.",
+      "themes": [
+        "aşk",
+        "güzellik",
+        "özlem"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik şiir söz varlığında yerleşik kelime.",
+      "usageGuidance": "Klasik söyleyişe uygundur; aynı güftede çok sayıda eski kelimeyi üst üste bindirme."
+    },
+    {
+      "id": "hicran",
+      "expression": "hicran",
+      "meaning": "Ayrılığın verdiği derin acı.",
+      "themes": [
+        "ayrilik",
+        "hasret",
+        "keder"
+      ],
+      "traditions": [
+        "tsm",
+        "arabesk"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik Türkçe şiir ve musiki söz varlığında yerleşik kelime.",
+      "usageGuidance": "Ayrılık gerçekten merkezdeyse; çevresindeki cümleyi anlaşılır Türkçeyle kur."
+    },
+    {
+      "id": "firak",
+      "expression": "firak",
+      "meaning": "Ayrılık, ayrı düşme.",
+      "themes": [
+        "ayrilik",
+        "hasret"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik şiir söz varlığında yerleşik kelime.",
+      "usageGuidance": "Klasik dil düzeyinde ölçülü kullan; hicran ile aynı satırda gereksiz eş anlam yığma."
+    },
+    {
+      "id": "vuslat",
+      "expression": "vuslat",
+      "meaning": "Sevgiliye kavuşma.",
+      "themes": [
+        "kavusma",
+        "umut",
+        "ask"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik şiir söz varlığında yerleşik kelime.",
+      "usageGuidance": "Kavuşma teması varsa kullan; yalnızca kafiye için ekleme."
+    },
+    {
+      "id": "visal",
+      "expression": "visal",
+      "meaning": "Kavuşma, sevgiliye erişme.",
+      "themes": [
+        "kavusma",
+        "ask"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik şiir söz varlığında yerleşik kelime.",
+      "usageGuidance": "Vuslat ile aynı güftede birlikte kullanmak çoğu zaman anlam tekrarına yol açar."
+    },
+    {
+      "id": "sitem",
+      "expression": "sitem",
+      "meaning": "İncinmiş kişinin sevdiğine kırgınlığını dile getirmesi.",
+      "themes": [
+        "kirginlik",
+        "ask",
+        "vefasizlik"
+      ],
+      "traditions": [
+        "tsm",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaşayan Türkçe ve klasik şiirde ortak kullanımlı kelime.",
+      "usageGuidance": "Sitemin sebebini somutlaştır; yalnızca 'sitem ettim' demekle yetinme."
+    },
+    {
+      "id": "vefa",
+      "expression": "vefa",
+      "meaning": "Bağlılık, verilen değeri ve iyiliği unutmama.",
+      "themes": [
+        "sadakat",
+        "dostluk",
+        "ask",
+        "insanlik"
+      ],
+      "traditions": [
+        "tsm",
+        "folk",
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Türkçede yaygın ortak kelime.",
+      "usageGuidance": "Bir davranışla göster; soyut değer listesine dönüştürme."
+    },
+    {
+      "id": "seher",
+      "expression": "seher",
+      "meaning": "Sabaha yakın vakit.",
+      "themes": [
+        "umut",
+        "bekleyis",
+        "dogа",
+        "ask"
+      ],
+      "traditions": [
+        "tsm",
+        "folk"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik şiir ve halk şiirinde ortak kullanılan zaman imgesi.",
+      "usageGuidance": "Sabahın erken saatinde geçen gerçek bir sahne varsa kullan."
+    },
+    {
+      "id": "saba",
+      "expression": "saba yeli",
+      "meaning": "Sabah vakti esen hafif rüzgâr; şiirde haber veya hatırlayış taşıyıcısı olabilir.",
+      "themes": [
+        "haber",
+        "hasret",
+        "dogа",
+        "ask"
+      ],
+      "traditions": [
+        "tsm",
+        "folk"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik şiirde yerleşik imge.",
+      "usageGuidance": "Rüzgâra haber taşıtma imgesini ancak anlatının duygusuna hizmet ediyorsa kullan."
+    },
+    {
+      "id": "zulf",
+      "expression": "zülf",
+      "meaning": "Sevgilinin saçı veya saç lülesi.",
+      "themes": [
+        "ask",
+        "guzellik"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik şiir mazmunlarında yerleşik kelime.",
+      "usageGuidance": "Klasik mazmun bağlamı gerektirir; modern ve gündelik TSM sözlerinde zorlamadan kaçın."
+    },
+    {
+      "id": "gul-bulbul",
+      "expression": "gül ve bülbül",
+      "meaning": "Sevgili ile âşığı veya güzellik ile ona yönelen aşkı temsil eden klasik imge çifti.",
+      "themes": [
+        "ask",
+        "ayrilik",
+        "guzellik"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "general-language",
+      "source": "Klasik şiir geleneğinin yaygın mazmun çifti.",
+      "usageGuidance": "Klişe riskini azaltmak için yeni bir olay veya özgün bakış açısıyla yeniden bağlamlandır."
+    },
+    {
+      "id": "prozodi-gufte",
+      "expression": "güfte–beste prozodisi",
+      "meaning": "Sözün hece, vurgu, ses ve anlam akışının ezgiyle uyumu.",
+      "themes": [
+        "form",
+        "olcu",
+        "ezgi-uyumu"
+      ],
+      "traditions": [
+        "tsm",
+        "folk"
+      ],
+      "register": "technical",
+      "provenance": "curated-guidance",
+      "source": "Mehmet Sait Halim Gençoğlu (2018), Türk Mûsikîsi’nde Güfte–Beste Münâsebeti, Konservatoriya 4(42).",
+      "usageGuidance": "Kelimeleri yalnız hece sayısına göre dizme; Türkçe vurgu, açık-kapalı hece, anlam vurgusu ve melodik akışı birlikte gözet."
+    }
+  ]
+}

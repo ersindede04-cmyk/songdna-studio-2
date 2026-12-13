@@ -1,0 +1,386 @@
+{
+  "libraryId": "turk-arabesk-duygu",
+  "title": "Türk Arabesk Duygu ve Anlatım Kütüphanesi",
+  "version": "1.0.0",
+  "status": "curated-starter-lexicon",
+  "records": [
+    {
+      "id": "hasret-cekmek",
+      "expression": "hasret çekmek",
+      "meaning": "Uzakta veya erişilemez olan birini ya da şeyi özlemek.",
+      "themes": [
+        "hasret",
+        "ayrilik",
+        "gurbet",
+        "ask"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın yaşayan Türkçe deyimsel kullanım.",
+      "usageGuidance": "Özlemin gündelik hayatta nasıl hissedildiğini anlatan somut bir ayrıntıyla eşleştir."
+    },
+    {
+      "id": "ayri-dusmek",
+      "expression": "ayrı düşmek",
+      "meaning": "Sevdiği kişiden veya ait olduğu yerden uzak kalmak.",
+      "themes": [
+        "hasret",
+        "ayrilik",
+        "gurbet"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe kullanım.",
+      "usageGuidance": "Ayrılığın nedenini ve etkisini hikâyede görünür kıl."
+    },
+    {
+      "id": "yari-yolda-birakmak",
+      "expression": "yarı yolda bırakmak",
+      "meaning": "İhtiyaç anında desteğini çekmek, verilen bağlılığı boşa çıkarmak.",
+      "themes": [
+        "terkedilme",
+        "vefasizlik",
+        "guven",
+        "kirginlik"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe deyimsel kullanım.",
+      "usageGuidance": "Kişinin hangi anda yalnız bırakıldığını göster; soyut suçlama olarak bırakma."
+    },
+    {
+      "id": "hatir-bilmemek",
+      "expression": "hatır bilmemek",
+      "meaning": "Birinin geçmiş iyiliğini, yakınlığını veya gönül bağını gözetmemek.",
+      "themes": [
+        "vefasizlik",
+        "kirginlik",
+        "aile",
+        "dostluk"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe kullanım.",
+      "usageGuidance": "Yakın ilişki ve geçmiş bağ varsa anlamlıdır; her ayrılıkta kullanma."
+    },
+    {
+      "id": "ekmek-kavgasi",
+      "expression": "ekmek kavgası",
+      "meaning": "Geçimini sağlamak için verilen gündelik mücadele.",
+      "themes": [
+        "yoksulluk",
+        "emek",
+        "hayat-mucadelesi",
+        "adalet"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın toplumsal Türkçe ifade.",
+      "usageGuidance": "İş, ücret, ev masrafı veya aile sorumluluğu gibi somut bir sahneyle ilişkilendir."
+    },
+    {
+      "id": "alin-teri",
+      "expression": "alın teri",
+      "meaning": "Emek vererek kazanılan geçim ve hak edilmiş kazanç.",
+      "themes": [
+        "emek",
+        "yoksulluk",
+        "adalet",
+        "onur"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe ifade.",
+      "usageGuidance": "Emeğin karşılığı verilmediğinde veya bir aile geçinmeye çalışırken kullan."
+    },
+    {
+      "id": "gecim-derdi",
+      "expression": "geçim derdi",
+      "meaning": "Temel ihtiyaçları karşılayabilmek için yaşanan ekonomik kaygı.",
+      "themes": [
+        "yoksulluk",
+        "aile",
+        "hayat-mucadelesi"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın yaşayan Türkçe kullanım.",
+      "usageGuidance": "Sadece 'geçim derdi' demek yerine faturayı, pazarı, kirayı veya ertelenen ihtiyacı hikâyeye taşı."
+    },
+    {
+      "id": "hakkini-yemek",
+      "expression": "hakkını yemek",
+      "meaning": "Birinin emeğini, payını veya adil karşılığını vermemek.",
+      "themes": [
+        "adalet",
+        "emek",
+        "esitsizlik",
+        "kirginlik"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe deyim.",
+      "usageGuidance": "Haksızlığın ne olduğunu ve kime zarar verdiğini belirginleştir."
+    },
+    {
+      "id": "kul-hakki",
+      "expression": "kul hakkı",
+      "meaning": "Bir insanın diğer insan üzerindeki hakkı ve sorumluluğu.",
+      "themes": [
+        "adalet",
+        "vicdan",
+        "ahlak",
+        "merhamet"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Türkçede ve İslam ahlakı söyleminde yerleşik kavram.",
+      "usageGuidance": "Dini/ahlaki bağlam gerçekten uygunsa kullan; sıradan bir aşk ayrılığına gelişigüzel ekleme."
+    },
+    {
+      "id": "garibin-sesi",
+      "expression": "garibin sesini duymamak",
+      "meaning": "Güçsüz veya yoksul kişinin derdine kulak vermemek.",
+      "themes": [
+        "adalet",
+        "yoksulluk",
+        "esitsizlik",
+        "merhamet"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Toplumsal Arabesk temalarından hareketle oluşturulmuş yeni editoryal ifade; alıntı veya geleneksel sabit deyim iddiası değildir.",
+      "usageGuidance": "Bir kurum, kişi veya toplumsal olay üzerinden somutlaştır; sloganlaştırma."
+    },
+    {
+      "id": "el-kapisi",
+      "expression": "el kapısı",
+      "meaning": "Kişinin kendi evi ve güvencesi dışında, başkasının yanında veya işinde bulunması.",
+      "themes": [
+        "gurbet",
+        "emek",
+        "yoksulluk",
+        "hayat-mucadelesi"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "general-language",
+      "source": "Anadolu Türkçesinde yerleşik ifade.",
+      "usageGuidance": "Bağımlılık, geçim veya gurbet bağlamında; anlamı açık tut."
+    },
+    {
+      "id": "boynu-bukuk",
+      "expression": "boynu bükük kalmak",
+      "meaning": "Çaresiz, mahcup veya desteksiz durumda kalmak.",
+      "themes": [
+        "yoksulluk",
+        "terkedilme",
+        "keder",
+        "aile"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe deyimsel kullanım.",
+      "usageGuidance": "Çok bilinen bir kalıp olduğu için özgün bir olay ayrıntısıyla tazele."
+    },
+    {
+      "id": "felek",
+      "expression": "felek",
+      "meaning": "İnsanın karşısına çıkan talih, kader veya hayatın cilvesi için kullanılan şiirsel adlandırma.",
+      "themes": [
+        "kader",
+        "cile",
+        "keder",
+        "hayat-mucadelesi"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk",
+        "tsm"
+      ],
+      "register": "folk",
+      "provenance": "general-language",
+      "source": "Türk şiir ve müzik geleneğinde yaygın kavram.",
+      "usageGuidance": "Kaderi tek sorumlu gibi göstermeden anlatıcının seçimlerini ve hayat koşullarını da göster."
+    },
+    {
+      "id": "alin-yazisi",
+      "expression": "alın yazısı",
+      "meaning": "Kişinin kaderi veya önceden belirlenmiş saydığı hayat payı.",
+      "themes": [
+        "kader",
+        "cile",
+        "ask",
+        "keder"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe ifade.",
+      "usageGuidance": "Kaderci anlatımı çeşitlendirmek için karakterin direnişini veya kararını da göster."
+    },
+    {
+      "id": "emege-karsilik",
+      "expression": "emeğinin karşılığını alamamak",
+      "meaning": "Çalıştığı hâlde hak ettiği ücret veya değeri görememek.",
+      "themes": [
+        "emek",
+        "yoksulluk",
+        "adalet",
+        "esitsizlik"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe anlatım.",
+      "usageGuidance": "Toplumsal Arabesk için güçlü bir olay çekirdeği; bir iş günü veya aile ihtiyacı üzerinden kur."
+    },
+    {
+      "id": "bir-lokma-paylasmak",
+      "expression": "bir lokmayı paylaşmak",
+      "meaning": "Kısıtlı imkânı başkasıyla bölüşmek.",
+      "themes": [
+        "merhamet",
+        "dayanisma",
+        "yoksulluk",
+        "dostluk"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Ortak dayanışma kültüründen türetilmiş editoryal ifade.",
+      "usageGuidance": "Yoksulluğu yalnız acı olarak değil, insan dayanışması ve onur üzerinden de anlat."
+    },
+    {
+      "id": "dost-kara-gunde",
+      "expression": "dost kara günde belli olur",
+      "meaning": "Gerçek dostun zor zamanda yanında duran kişi olması.",
+      "themes": [
+        "dostluk",
+        "vefa",
+        "dayanisma"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın atasözü.",
+      "usageGuidance": "Tam kalıp hâlinde kullanmak yerine olay içinde davranışla göstermek daha özgün olabilir."
+    },
+    {
+      "id": "kapikapi-dolasmak",
+      "expression": "kapı kapı dolaşmak",
+      "meaning": "Çaresizlik veya ihtiyaç nedeniyle birçok yere başvurmak.",
+      "themes": [
+        "yoksulluk",
+        "adalet",
+        "hayat-mucadelesi"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe deyimsel kullanım.",
+      "usageGuidance": "İş, yardım veya hakkını arama bağlamı varsa kullan; dramatik etkiyi abartma."
+    },
+    {
+      "id": "icinde-tutmak",
+      "expression": "içine atmak",
+      "meaning": "Üzüntüyü veya öfkeyi başkalarına söylemeden içinde biriktirmek.",
+      "themes": [
+        "kirginlik",
+        "keder",
+        "terkedilme",
+        "aile"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Yaygın Türkçe deyimsel kullanım.",
+      "usageGuidance": "Duygunun dışarı vurmadığı küçük davranışları anlat; aynı şarkıda çok fazla içe atma klişesi kurma."
+    },
+    {
+      "id": "merhamet",
+      "expression": "merhamet",
+      "meaning": "Başkasının acısını fark edip ona karşı şefkat ve sorumluluk duymak.",
+      "themes": [
+        "merhamet",
+        "adalet",
+        "insanlik",
+        "aile"
+      ],
+      "traditions": [
+        "arabesk",
+        "folk",
+        "tsm"
+      ],
+      "register": "living",
+      "provenance": "general-language",
+      "source": "Türkçede ortak ve yaşayan kavram.",
+      "usageGuidance": "Kavramı doğrudan sıralamak yerine bir yardım, vazgeçiş veya paylaşma eylemiyle göster."
+    }
+  ]
+}
