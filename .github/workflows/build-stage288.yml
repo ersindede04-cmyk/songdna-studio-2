@@ -1,0 +1,230 @@
+name: MelodiDNA Stage288 8.5.32 Complete Prompt Synthesis APK
+
+on:
+  push:
+    branches: [stage288-complete-prompt-synthesis]
+    paths:
+      - .github/workflows/build-stage287.yml
+      - stage288-complete-prompt-synthesis.js
+      - tests/test-stage288-complete-prompt-synthesis.js
+      - docs/quality-reports/STAGE288-COMPLETE-PROMPT-SYNTHESIS-TR.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodydna-stage288-android
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49062055053"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.32-STAGE288-COMPLETE-PROMPT-SYNTHESIS-ANDROID-DEBUG"
+    steps:
+      - name: Checkout Stage287 overlay
+        uses: actions/checkout@v4
+        with:
+          ref: stage288-complete-prompt-synthesis
+          path: overlay
+
+      - name: Recover and verify Stage287 source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage288-artifact"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage288-artifact"
+          cd "$RUNNER_TEMP/stage288-artifact"
+          test -s MELODYDNA_8_5_32_STAGE288_COMPLETE_PROMPT_SYNTHESIS_SOURCE.zip
+          test -s SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          unzip -t MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_SOURCE.zip
+          mkdir -p "$RUNNER_TEMP/stage288-project"
+          python - "$RUNNER_TEMP/stage288-artifact/MELODYDNA_8_5_30_STAGE286_HUMAN_SONGWRITING_SOURCE.zip" "$RUNNER_TEMP/stage288-project" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, destination = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip():
+                  raise SystemExit("ZIP CRC check failed")
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  mode = item.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe ZIP entry: " + item.filename)
+              z.extractall(destination)
+          PY
+          test -s "$RUNNER_TEMP/stage288-project/app.js"
+          test -s "$RUNNER_TEMP/stage288-project/android-wrapper/app/build.gradle.kts"
+          echo "PROJECT_DIR=$RUNNER_TEMP/stage288-project" >> "$GITHUB_ENV"
+
+      - name: Apply exact historical prompt composition and Stage288 identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" "$GITHUB_WORKSPACE/overlay" <<'PY'
+          import json, pathlib, shutil, sys
+          root, overlay = map(pathlib.Path, sys.argv[1:])
+          for rel in ["stage288-complete-prompt-synthesis.js", "tests/test-stage288-complete-prompt-synthesis.js"]:
+              source = overlay / rel
+              if not source.is_file():
+                  raise SystemExit("Missing Stage288 overlay file: " + rel)
+              target = root / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, target)
+
+          legacy = root / "tests/test-stage285-best-genre-approaches.js"
+          s = legacy.read_text()
+          pairs = [
+              (r'versionCode\s*=\s*131', r'versionCode\s*=\s*132'),
+              (r'versionName\s*=\s*"8\.5\.31"', r'versionName\s*=\s*"8\.5\.32"'),
+              (r'8\.5\.31', r'8\.5\.32'),
+              (r'Stage287', r'Stage288'),
+              (r'Build 131', r'Build 132')
+          ]
+          for old, new in pairs:
+              if old not in s:
+                  raise SystemExit("Inherited release assertion not found: " + old)
+              s = s.replace(old, new)
+          legacy.write_text(s)
+
+          html_paths = [
+              "index.html", "www/index.html",
+              "android-wrapper/app/src/main/assets/index.html",
+              "android-wrapper/app/src/main/assets/www/index.html",
+              "android-wrapper/app/src/main/assets-runtime/www/index.html"
+          ]
+          tag = '<script src="stage288-complete-prompt-synthesis.js" defer></script>'
+          previous = '<script src="stage287-compact-human-songwriting.js" defer></script>'
+          for rel in html_paths:
+              p = root / rel
+              if not p.is_file():
+                  raise SystemExit("Missing HTML mirror: " + rel)
+              html = p.read_text()
+              if html.count(previous) != 1:
+                  raise SystemExit("Stage287 script tag missing or duplicated: " + rel)
+              if tag not in html:
+                  html = html.replace(previous, previous + tag, 1)
+              if html.count(tag) != 1:
+                  raise SystemExit("Stage288 script tag invalid: " + rel)
+              html = html.replace("8.5.31", "8.5.32").replace("Stage287", "Stage288").replace("Build 131", "Build 132")
+              p.write_text(html)
+
+          gradle = root / "android-wrapper/app/build.gradle.kts"
+          g = gradle.read_text()
+          if g.count("versionCode = 131") != 1 or g.count('versionName = "8.5.31"') != 1:
+              raise SystemExit("Stage287 Gradle identity mismatch")
+          gradle.write_text(g.replace("versionCode = 131", "versionCode = 132", 1).replace('versionName = "8.5.31"', 'versionName = "8.5.32"', 1))
+
+          manifest = root / "BUILD_MANIFEST.json"
+          if manifest.exists():
+              data = json.loads(manifest.read_text())
+              data.update({"version":"8.5.32","stage":288})
+              data.setdefault("android", {}).update({"application_id":"com.songdna.studio","version_code":132,"version_name":"8.5.32","target_version_name":"8.5.32","build_ready":True,"version_code_status":"VERIFIED"})
+              data.setdefault("changes", []).append("Stage288: exact prompt composition of Stage279/278, Stage283/281/282 and Stage285 genre profiles.")
+              manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + chr(10))
+
+          package_manifest = root / "BUILD_PACKAGE_MANIFEST_STAGE252.json"
+          if package_manifest.exists():
+              data = json.loads(package_manifest.read_text())
+              data.update({"version":"8.5.32","package_stage":288,"application_version":"8.5.32","android_version_code":132,"application_id":"com.songdna.studio","base_stage":287})
+              data.setdefault("android", {}).update({"application_id":"com.songdna.studio","configured_version_code":132,"configured_version_name":"8.5.32","target_version_name":"8.5.32","version_code_status":"VERIFIED","build_ready":True})
+              data["changes"] = [
+                "Stage288: preserve historical Stage278/279 human-story and genre-specific lyric instructions verbatim.",
+                "Stage288: append Stage283's Stage281/282 language, hook, section-purpose and genre-specific prompt outputs verbatim.",
+                "Stage288: append Stage285's highest directly evaluated genre-specific prompt outputs verbatim.",
+                "Stage288: keep one lyrics request, Styles + Lyrics, selected primary Music DNA and all production/user choices unchanged.",
+                "Stage288: Android 8.5.32 / versionCode 132 / applicationId com.songdna.studio."
+              ]
+              package_manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + chr(10))
+
+          (root / "CHANGELOG_STAGE288_COMPLETE_PROMPT_SYNTHESIS_TR.md").write_text("# Stage288 — MelodiDNA 8.5.32\\n\\n- Stage279 → Stage278 tam insan hikâyesi ve Afro House dâhil tür rehberi aynen korunur.\\n- Stage283 → Stage281/282 doğal dil, hook, bölüm işlevi ve tür profilleri aynen eklenir.\\n- Stage285'in doğrudan değerlendirilmiş en iyi tür profilleri aynen eklenir.\\n- Metinler kısaltılmaz veya yeniden ifade edilmez; tek Gemini Lyrics isteğinde birleştirilir.\\n- Styles + Lyrics, tek API çağrısı, primary Music DNA, BPM, groove, enstrümanlar ve vokal seçimleri korunur.\\n- Stage252 Render/production ayarları değiştirilmedi; deploy ve main merge yapılmadı.\\n")
+          print("PASS: Stage288 exact prompt composition and version identity.")
+          PY
+
+      - name: Validate source and run focused prompt regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage287-compact-human-songwriting.js
+          node --check stage288-complete-prompt-synthesis.js
+          node --check backend/server.js
+          node --check server.js
+          npm --prefix backend run check
+          node --test tests/test-stage252-story-fidelity.js tests/test-stage285-best-genre-approaches.js tests/test-stage287-compact-human-songwriting.js tests/test-stage288-complete-prompt-synthesis.js 2>&1 | tee "$RUNNER_TEMP/stage288-focused-tests.log"
+          grep -E '# (tests|pass|fail)' "$RUNNER_TEMP/stage288-focused-tests.log" > "$RUNNER_TEMP/stage288-test-summary.txt"
+          cmp backend/server.js server.js
+          cmp app.js www/app.js
+          cmp app.js android-wrapper/app/src/main/assets/app.js
+          cmp app.js android-wrapper/app/src/main/assets/www/app.js
+          cmp app.js android-wrapper/app/src/main/assets-runtime/www/app.js
+          cmp index.html www/index.html
+          cmp index.html android-wrapper/app/src/main/assets/index.html
+          cmp index.html android-wrapper/app/src/main/assets/www/index.html
+          cmp index.html android-wrapper/app/src/main/assets-runtime/www/index.html
+          grep -Fq 'versionCode = 132' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.32"' android-wrapper/app/build.gradle.kts
+          grep -Fq 'applicationId = "com.songdna.studio"' android-wrapper/app/build.gradle.kts
+
+      - name: Run complete historical tests and retain failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --test tests/test-stage*.js > "$RUNNER_TEMP/stage288-full-tests.log" 2>&1 || true
+          grep -E '^# (tests|pass|fail) ' "$RUNNER_TEMP/stage288-full-tests.log" > "$RUNNER_TEMP/stage288-full-test-summary.txt" || true
+
+      - name: Set up Java 17, Android SDK 35 and Gradle 8.9
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build APK, verify package identity and SHA256
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='132' versionName='8.5.32'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage288-artifact"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_32_STAGE288_COMPLETE_PROMPT_SYNTHESIS_DEBUG.apk"
+          cp "$RUNNER_TEMP/stage288-focused-tests.log" "$OUT/FOCUSED-TESTS.log"
+          cp "$RUNNER_TEMP/stage288-test-summary.txt" "$OUT/FOCUSED-TEST-SUMMARY.txt"
+          cp "$RUNNER_TEMP/stage288-full-tests.log" "$OUT/FULL-HISTORICAL-TESTS.log"
+          cp "$RUNNER_TEMP/stage288-full-test-summary.txt" "$OUT/FULL-HISTORICAL-TEST-SUMMARY.txt"
+          (cd "$PROJECT_DIR" && zip -qr "$OUT/MELODYDNA_8_5_31_STAGE287_COMPACT_HUMAN_SONGWRITING_SOURCE.zip" . -x "android-wrapper/.gradle/*" "android-wrapper/app/build/*" "**/.git/*")
+          (cd "$OUT" && sha256sum *.apk *.zip > SHA256SUMS.txt)
+          { echo "Product: MelodiDNA"; echo "Stage: 288"; echo "Version: 8.5.32"; echo "VersionCode: 132"; echo "ApplicationId: com.songdna.studio"; echo "Build: Android Debug APK"; echo "Gradle: 8.9"; echo "Base: verified Stage287 artifact run 49062055053"; echo "SHA256:"; cat "$OUT/SHA256SUMS.txt"; } > "$OUT/BUILD-INFO.txt"
+
+      - name: Upload Stage287 APK, source and test reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.31-STAGE287-COMPACT-HUMAN-SONGWRITING-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage288-artifact/*
+          if-no-files-found: error
+          retention-days: 30
