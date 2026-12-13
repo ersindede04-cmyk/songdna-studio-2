@@ -96,15 +96,11 @@ jobs:
               raise SystemExit("Stage285 regression test is missing")
           legacy_source = legacy_test.read_text()
           # Update only the known release-identity assertions; preserve every behavioral assertion.
-          replacements = [
-              (r"/versionCode\\s*=\\s*129/", r"/versionCode\\s*=\\s*130/"),
-              (r'/versionName\\s*=\\s*"8\\.5\\.29"/', r'/versionName\\s*=\\s*"8\\.5\\.30"/'),
-              (r"/8\\.5\\.29/", r"/8\\.5\\.30/"),
-              (r"/Stage285/", r"/Stage286/"),
-              (r"/Build 129/", r"/Build 130/")
-          ]
-          for before, after in replacements:
-              legacy_source = legacy_source.replace(before, after)
+          legacy_source = legacy_source.replace(r"versionCode\s*=\s*129", r"versionCode\s*=\s*130")
+          legacy_source = legacy_source.replace(r'versionName\s*=\s*"8\.5\.29"', r'versionName\s*=\s*"8\.5\.30"')
+          legacy_source = legacy_source.replace(r"8\.5\.29", r"8\.5\.30")
+          legacy_source = legacy_source.replace(r"Stage285", r"Stage286")
+          legacy_source = legacy_source.replace(r"Build 129", r"Build 130")
           if r"versionCode\s*=\s*130" not in legacy_source or "Stage286" not in legacy_source:
               raise SystemExit("Stage285 regression identity assertions could not be rebased safely")
           legacy_test.write_text(legacy_source)
