@@ -87,3 +87,41 @@ test('Stage288 loads after Stage287 in every HTML mirror and keeps Android ident
   assert.match(gradle, /versionCode\s*=\s*132/);
   assert.match(gradle, /versionName\s*=\s*"8\.5\.32"/);
 });
+
+test('real historical prompt functions compose for all key Music DNA profiles under the server prompt-size limit', () => {
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const start = app.indexOf('function buildStage266HumanLanguageFirstArchitecture(');
+  const end = app.indexOf('\\nfunction buildStage267HumanTruthDirective(', start);
+  assert.ok(start >= 0 && end > start, 'historical prompt functions must be present');
+  const runtime = vm.createContext({});
+  vm.runInContext(app.slice(start, end), runtime);
+  vm.runInContext(source, runtime);
+
+  const profiles = [
+    'Organic Afro House', 'Emotional Trap', 'Cloud Rap', 'Melodic Trap',
+    'Modern Trap / Drill', 'Turkish Pop', 'Boom Bap / Soul Hip-Hop',
+    'Melodic Rap / Hip-Hop / R&B', 'Zeybek / THM', 'Turkish Classical Art Music'
+  ];
+  for (const dna of profiles) {
+    const prompt = runtime.buildStage288CompletePromptSynthesis({
+      dna, style: dna, primaryMusicDna: dna, language: 'Turkish', bpm: 105
+    }, false);
+    assert.ok(prompt.length > 0, dna + ' prompt must not be empty');
+    assert.ok(prompt.length < 150000, dna + ' prompt must stay below backend limit: ' + prompt.length);
+    assert.match(prompt, /STAGE281 — NATURAL LANGUAGE, DISTINCTIVE HOOK AND GENRE CONSISTENCY|GENRE FINGERPRINT —/);
+  }
+
+  const afro = runtime.buildStage288CompletePromptSynthesis({
+    dna: 'Organic Afro House', style: 'Organic Afro House', primaryMusicDna: 'Organic Afro House', language: 'Turkish'
+  }, false);
+  assert.match(afro, /ORGANIC AFRO HOUSE DELIVERY/);
+  assert.match(afro, /STAGE283 SOURCE: STAGE277 \+ STAGE278/);
+  assert.match(afro, /STAGE279 — ORGANIC AFRO HOUSE/);
+
+  const emotional = runtime.buildStage288CompletePromptSynthesis({
+    dna: 'Emotional Trap', style: 'Emotional Trap', primaryMusicDna: 'Emotional Trap', language: 'Turkish'
+  }, false);
+  assert.match(emotional, /STAGE279 — MELODIC \/ EMOTIONAL TRAP PRECISION/);
+  assert.match(emotional, /STAGE270 — MELODIC \/ EMOTIONAL TRAP/);
+  assert.match(emotional, /STAGE274 — EMOTIONAL TRAP \/ CLOUD RAP/);
+});
