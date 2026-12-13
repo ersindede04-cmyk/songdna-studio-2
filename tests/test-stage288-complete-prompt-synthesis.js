@@ -26,7 +26,8 @@ test('Stage288 concatenates historical prompt outputs verbatim in the intended o
   assert.equal(result, [
     'EXACT_STAGE279_STAGE278_CORE',
     'EXACT_STAGE283_STAGE281_STAGE282_PROFILE',
-    'EXACT_STAGE285_BEST_EVALUATED_PROFILE'
+    'EXACT_STAGE285_BEST_EVALUATED_PROFILE',
+    'STAGE290 — GENRE-AWARE NATURALNESS\n' + context.buildStage290GenreAwareNaturalnessGuidance(c)
   ].join('\n\n'));
   assert.deepEqual(calls, [
     ['279', 'Organic Afro House', true],
@@ -84,8 +85,8 @@ test('Stage288 loads after Stage287 in every HTML mirror and keeps Android ident
   }
   const gradle = fs.readFileSync(path.join(root, 'android-wrapper/app/build.gradle.kts'), 'utf8');
   assert.match(gradle, /applicationId\s*=\s*"com\.songdna\.studio"/);
-  assert.match(gradle, /versionCode\s*=\s*132/);
-  assert.match(gradle, /versionName\s*=\s*"8\.5\.32"/);
+  assert.match(gradle, /versionCode\s*=\s*133/);
+  assert.match(gradle, /versionName\s*=\s*"8\.5\.33"/);
 });
 
 test('real historical prompt functions compose for all key Music DNA profiles under the server prompt-size limit', () => {
