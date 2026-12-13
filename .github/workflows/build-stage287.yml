@@ -23,8 +23,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49051437315"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.30-STAGE286-HUMAN-SONGWRITING-ANDROID-DEBUG"
     steps:
@@ -230,6 +230,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.31-STAGE287-COMPACT-HUMAN-SONGWRITING-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage287-artifact/*
+          path: ${{ runner.temp }}/stage287-artifact/*
           if-no-files-found: error
           retention-days: 30
