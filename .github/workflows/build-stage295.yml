@@ -35,8 +35,8 @@ jobs:
           cd "$RUNNER_TEMP/base"
           ZIP=MELODYDNA_8_5_33_STAGE290_GENRE_AWARE_NATURALNESS_SOURCE.zip
           test -s "$ZIP"; unzip -t "$ZIP"
-          mkdir -p "$RUNNER_TEMP/stage294"
-          python - "$ZIP" "$RUNNER_TEMP/stage294" <<'PY'
+          mkdir -p "$RUNNER_TEMP/stage295"
+          python - "$ZIP" "$RUNNER_TEMP/stage295" <<'PY'
           import pathlib,stat,sys,zipfile
           zpath,dest=map(pathlib.Path,sys.argv[1:])
           with zipfile.ZipFile(zpath) as z:
@@ -172,7 +172,7 @@ jobs:
           OUT="$RUNNER_TEMP/stage295-output"; mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_37_STAGE295_SMART_PRODUCTION_DEBUG.apk"
           cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
-          node --test "$PROJECT_DIR/tests/test-stage294-lyricmind-selected-rewrite.js" > "$OUT/STAGE295-TESTS.log"
+          node --test "$PROJECT_DIR/tests/test-stage295-production-state.js" "$PROJECT_DIR/tests/test-stage219-smart-production-coordinator.js" > "$OUT/STAGE295-TESTS.log"
           python - "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_37_STAGE295_SMART_PRODUCTION_SOURCE.zip" <<'PY'
           import pathlib,sys,zipfile
           root,out=map(pathlib.Path,sys.argv[1:]); excluded={'.git','node_modules','.gradle','build'}
@@ -186,9 +186,9 @@ jobs:
             if bad: raise SystemExit('Source ZIP CRC error: '+bad)
           PY
           cd "$OUT"
-          sha256sum MELODYDNA_8_5_36_STAGE294_LYRICMIND_DEBUG.apk MELODYDNA_8_5_36_STAGE294_LYRICMIND_SELECTED_REWRITE_SOURCE.zip > SHA256SUMS.txt
+          sha256sum MELODYDNA_8_5_37_STAGE295_SMART_PRODUCTION_DEBUG.apk MELODYDNA_8_5_37_STAGE295_SMART_PRODUCTION_SOURCE.zip > SHA256SUMS.txt
           { echo "Stage: 295"; echo "Version: 8.5.37"; echo "Version Code: 137"; echo "Application ID: com.songdna.studio"; echo "Gradle: 8.9"; echo "Android SDK: 35"; echo "SHA-256:"; cat SHA256SUMS.txt; } > BUILD-INFO.txt
-      - name: Upload Stage294 source, APK and reports
+      - name: Upload Stage295 source, APK and reports
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.37-STAGE295-SMART-PRODUCTION-STATE-ANDROID-DEBUG
