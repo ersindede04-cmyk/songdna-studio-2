@@ -1,6 +1,6 @@
 # MelodiDNA Stage252 Backend
 
-Independent Stage252 backend for the MelodiDNA quality-first development track. It does not depend on Stage198 source files, ZIP archives, API code, or deployment services.
+Independent Stage252 backend for the MelodiDNA quality-first development track. This source is self-contained and does not use the cancelled Stage198 deployment.
 
 ## Current Render service
 
@@ -62,6 +62,6 @@ The lyrics prompt additionally rejects rhyming-prose, formulaic couplets, mechan
 - Node.js 22.23.5; `npm run check`: PASS; `npm test`: 14/14 PASS, 0 FAIL.
 - Tests use a local Gemini mock and do not contact Google.
 - QA reports: `../QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md` and `../STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`.
-- The exact Stage252 client source archive still needs recovery/inspection before end-to-end client compatibility can be claimed.
+- End-to-end compatibility with the installed Stage252 APK still requires a verified live health check and an authenticated API smoke test after the Render switch.
 - Updated source has not been deployed to the existing parallel Render service; no new live Gemini test or APK/device test has been performed.
 - `songdna-ai-api` is not a Stage252 dependency. Its continued presence in the Render workspace is a separate cleanup item; do not route Stage252 app traffic to it.
