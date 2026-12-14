@@ -1,0 +1,217 @@
+{
+  "libraryId": "turk-afro-house",
+  "title": "Türkçe Afro House Söz Varlığı ve Vokal Motif Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "afro-house"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "AFRO-HOUSE-GENRE-CHARACTERISTICS-2026",
+    "ELECTRONIC-DANCE-VOCAL-HOOKS-EDITORIAL"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-afro-house-001",
+      "expression": "bedenim ritmi bulur",
+      "meaning": "Bedenin ritme kendiliğinden uyum sağlaması.",
+      "emotion": [
+        "özgürlük",
+        "coşku",
+        "aidiyet"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "bedensel groove",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kısa vokal cümlesi; klişe dans çağrısına çevirmeden kullan."
+    },
+    {
+      "id": "turk-afro-house-002",
+      "expression": "kalpten gelen ses",
+      "meaning": "İçten ve samimi bir duygunun dışa vurumu.",
+      "emotion": [
+        "samimiyet",
+        "birliktelik",
+        "umut"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "soulful vocal",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Duyguyu somut bir insan veya olayla ilişkilendir."
+    },
+    {
+      "id": "turk-afro-house-003",
+      "expression": "bir olalım",
+      "meaning": "Birlikte hareket etme ve ortaklık çağrısı.",
+      "emotion": [
+        "birlik",
+        "aidiyet",
+        "neşe"
+      ],
+      "register": "simple-chant",
+      "language": "tr",
+      "function": "toplu vokal",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kapsayıcı ve anlaşılır; kültürel/ritüel iddia yükleme."
+    },
+    {
+      "id": "turk-afro-house-004",
+      "expression": "yüksel benimle",
+      "meaning": "Enerji veya duygunun birlikte artmasına davet.",
+      "emotion": [
+        "coşku",
+        "umut",
+        "yakınlık"
+      ],
+      "register": "imperative",
+      "language": "tr",
+      "function": "call-and-response",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Yanıt verebilecek kısa bir vokal karşılığı tasarla."
+    },
+    {
+      "id": "turk-afro-house-005",
+      "expression": "dön ve hisset",
+      "meaning": "Ritimle hareket edip duyguyu bedensel olarak deneyimleme çağrısı.",
+      "emotion": [
+        "hareket",
+        "özgürlük",
+        "coşku"
+      ],
+      "register": "imperative",
+      "language": "tr",
+      "function": "dans çağrısı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Söylenebilir hece yapısı ve doğal Türkçe korunmalı."
+    },
+    {
+      "id": "turk-afro-house-006",
+      "expression": "içimde güneş",
+      "meaning": "İçsel sıcaklık, umut veya canlılık metaforu.",
+      "emotion": [
+        "umut",
+        "neşe",
+        "yenilenme"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "sıcak atmosfer",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Her Afro House parçasını güneş/ışık klişesine bağlama."
+    },
+    {
+      "id": "turk-afro-house-007",
+      "expression": "soul",
+      "meaning": "Ruh, içtenlik veya soul müzik geleneğine gönderme.",
+      "emotion": [
+        "derinlik",
+        "samimiyet",
+        "huzur"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "vokal karakteri",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "İngilizce sözcüğün müzikal/kültürel anlamını bağlama göre seç."
+    },
+    {
+      "id": "turk-afro-house-008",
+      "expression": "one love",
+      "meaning": "Birlik ve sevgi fikrini kısa İngilizce kalıpla ifade etmek.",
+      "emotion": [
+        "birlik",
+        "sevgi",
+        "barış"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "toplu nakarat",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kültürel bağlamı gözet; sloganı hikâyenin yerine koyma."
+    },
+    {
+      "id": "turk-afro-house-009",
+      "expression": "higher",
+      "meaning": "Daha yukarı/yüksek; yükselme ve enerji artışı.",
+      "emotion": [
+        "coşku",
+        "umut",
+        "yükseliş"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "enerji yükselişi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Uyuşturucu çağrışımına kaymadan, müzikal/duygusal anlamı belirginleştir."
+    },
+    {
+      "id": "turk-afro-house-010",
+      "expression": "we are one",
+      "meaning": "Birlikte tek topluluk olma duygusu.",
+      "emotion": [
+        "aidiyet",
+        "birlik",
+        "neşe"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "toplu vokal",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Evrensel kısa hook; bağlamın özgün ayrıntılarını koru."
+    },
+    {
+      "id": "turk-afro-house-011",
+      "expression": "eh-eh / oh-oh",
+      "meaning": "Anlamdan çok ritmik ve melodik işlev gören vokal heceleri.",
+      "emotion": [
+        "coşku",
+        "oyun",
+        "birliktelik"
+      ],
+      "register": "non-lexical-vocal",
+      "language": "tr",
+      "function": "vokal motif",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Sözlük anlamı yükleme; vokal düzenleme aracı olarak etiketle."
+    },
+    {
+      "id": "turk-afro-house-012",
+      "expression": "çağrı-cevap",
+      "meaning": "Öncü vokal ifadesine grup veya ikinci vokalin kısa yanıt vermesi.",
+      "emotion": [
+        "birlik",
+        "coşku",
+        "katılım"
+      ],
+      "register": "performance-pattern",
+      "language": "tr",
+      "function": "vokal etkileşimi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Yanıt kısa, anlaşılır ve ritmik olsun; belirli bir Afrika dilini taklit etme."
+    }
+  ]
+}
