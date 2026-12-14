@@ -90,6 +90,7 @@ jobs:
           cd "$PROJECT_DIR"
           node --check app.js
           node --check stage302-human-story-engine.js
+          node --check lyrics-coherence-engine.js
           node --test \
             tests/test-stage302-human-story-architecture.js \
             tests/test-stage190-story-diversity.js \
@@ -107,6 +108,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
+          for f in www/lyrics-coherence-engine.js android-wrapper/app/src/main/assets/lyrics-coherence-engine.js android-wrapper/app/src/main/assets/www/lyrics-coherence-engine.js; do cmp lyrics-coherence-engine.js "$f"; done
           for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
             test -s docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md
             cmp app.js "$d/app.js"
@@ -115,8 +117,8 @@ jobs:
             cmp BUILD_MANIFEST.json "$d/BUILD_MANIFEST.json"
           done
           grep -Fq 'applicationId = "com.songdna.studio"' android-wrapper/app/build.gradle.kts
-          grep -Fq 'versionCode = 145' android-wrapper/app/build.gradle.kts
-          grep -Fq 'versionName = "8.5.45"' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionCode = 146' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.46"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 303' BUILD_PACKAGE_MANIFEST_STAGE303.json
 
       - name: Set up Java 17
@@ -148,29 +150,29 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='145' versionName='8.5.45'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='146' versionName='8.5.46'" <<< "$BADGING"
           unzip -l "$APK" | grep -Fq 'assets/www/stage302-human-story-engine.js'
           OUT="$RUNNER_TEMP/stage303-output"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_45_STAGE303_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_46_STAGE303_DEBUG.apk"
           cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
           cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE303.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE303.json"
-          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_45_STAGE303_SOURCE.zip"
-          unzip -t "$OUT/MELODYDNA_8_5_45_STAGE303_SOURCE.zip"
-          unzip -l "$OUT/MELODYDNA_8_5_45_STAGE303_SOURCE.zip" | grep -Fq 'stage302-human-story-engine.js'
-          unzip -l "$OUT/MELODYDNA_8_5_45_STAGE303_SOURCE.zip" | grep -Fq 'BUILD_PACKAGE_MANIFEST_STAGE303.json'
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_45_STAGE303_DEBUG.apk MELODYDNA_8_5_45_STAGE303_SOURCE.zip > SHA256SUMS.txt)
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_46_STAGE303_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_46_STAGE303_SOURCE.zip"
+          unzip -l "$OUT/MELODYDNA_8_5_46_STAGE303_SOURCE.zip" | grep -Fq 'stage302-human-story-engine.js'
+          unzip -l "$OUT/MELODYDNA_8_5_46_STAGE303_SOURCE.zip" | grep -Fq 'BUILD_PACKAGE_MANIFEST_STAGE303.json'
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_46_STAGE303_DEBUG.apk MELODYDNA_8_5_46_STAGE303_SOURCE.zip > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
             echo "Stage: 303"
-            echo "Version: 8.5.45"
-            echo "Version Code: 145"
+            echo "Version: 8.5.46"
+            echo "Version Code: 146"
             echo "Application ID: com.songdna.studio"
             echo "Build: Android Debug APK"
             echo "Gradle: 8.9"
             echo "Android SDK: 35"
             echo "Base: verified Stage301 run 49282851515 plus Stage302"
-            echo "Story diversity: semantic event and motif cooldown engine v2"
+            echo "Story diversity: semantic event and motif cooldown engine v2"\n            echo "Quality policy: advisory-only scores; no motif-triggered retry or automatic full-song rewrite"
             echo "Render: unchanged / not deployed"
             echo "SHA-256:"
             cat "$OUT/SHA256SUMS.txt"
@@ -179,7 +181,7 @@ jobs:
       - name: Upload Stage303 APK, source and checksums
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.45-STAGE303-SEMANTIC-STORY-DIVERSITY-ANDROID-DEBUG
+          name: MELODYDNA-8.5.46-STAGE303-QUALITY-POLICY-CLEANUP-ANDROID-DEBUG
           path: ${{ runner.temp }}/stage303-output/*
           if-no-files-found: error
           retention-days: 30
