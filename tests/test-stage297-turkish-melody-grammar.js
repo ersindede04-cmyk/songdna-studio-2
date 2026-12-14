@@ -23,6 +23,11 @@ test('localized Turkish DNA labels are classified correctly', () => {
   assert.match(r.buildStage285BestGenreGuidance({ primaryMusicDna: 'MDNA-067 · Türk Halk Müziği', language: 'Türkçe' }, false), /TURKISH FOLK SONG/);
   assert.match(r.buildStage285BestGenreGuidance({ primaryMusicDna: 'MDNA-068 · Türk Sanat Müziği', language: 'Türkçe' }, false), /TURKISH CLASSICAL ART MUSIC/);
 });
+test('regional Anatolian folk and Bozlak profiles receive folk melody guidance', () => {
+  const r = runtime();
+  assert.match(r.buildStage285BestGenreGuidance({ primaryMusicDna: 'MDNA-082 · Eastern Anatolian Regional Folk', language: 'Turkish' }, false), /TURKISH FOLK SONG/);
+  assert.match(r.buildStage285BestGenreGuidance({ primaryMusicDna: 'Bozlak / Uzun Hava', language: 'Turkish' }, false), /TURKISH FOLK SONG/);
+});
 test('Arabesk gets a vocal emotional arc without cliché stacking or grammar distortion', () => {
   const p = runtime().buildStage285BestGenreGuidance({ primaryMusicDna: 'Traditional Turkish Arabesk', language: 'Turkish' }, false);
   assert.match(p, /TURKISH ARABESK/); assert.match(p, /rising refrain/); assert.match(p, /Avoid stacking fate, tears, darkness/);
