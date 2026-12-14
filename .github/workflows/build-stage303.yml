@@ -2,6 +2,9 @@ name: MelodiDNA Stage303 Semantic Story Diversity
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - stage303-story-diversity-controls
   pull_request:
     branches:
       - stage302-radical-story-architecture
