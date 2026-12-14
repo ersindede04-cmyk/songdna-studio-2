@@ -63,7 +63,8 @@ def package_source(project_root: pathlib.Path, output_zip: pathlib.Path) -> str:
             info = zipfile.ZipInfo(name, date_time=(2020, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 3
-            info.external_attr = (stat.S_IFREG | 0o644) << 16
+            mode = stat.S_IMODE(path.stat().st_mode)
+            info.external_attr = (stat.S_IFREG | mode) << 16
             archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
     with zipfile.ZipFile(output, "r") as archive:
