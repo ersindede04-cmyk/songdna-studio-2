@@ -1,0 +1,290 @@
+name: MelodiDNA 8.5.42 Stage300 Unified Lexical Engine Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - stage300-modern-lexical-engine
+    paths:
+      - .github/workflows/build-stage300.yml
+      - stage288-complete-prompt-synthesis.js
+      - stage293-lyric-language-libraries.js
+      - scripts/build-stage293-lexical-runtime.py
+      - tools/lyric-language-libraries/**
+      - tests/test-stage288-complete-prompt-synthesis.js
+      - tests/test-stage293-lyric-language-libraries.js
+      - tests/test-stage298-turkish-language-silos.js
+      - tests/test-stage299-modern-genre-lexicons.js
+      - tests/test-stage300-unified-lexical-engine.js
+      - docs/quality-reports/STAGE298-TURKISH-LANGUAGE-SILOS.md
+      - docs/quality-reports/STAGE299-MODERN-GENRE-LEXICONS.md
+      - docs/quality-reports/STAGE300-UNIFIED-TURKISH-LEXICAL-ENGINE.md
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodydna-stage300-android
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: \${{ github.token }}
+      REPO: \${{ github.repository }}
+      BASE_RUN_ID: "49195765891"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.39-STAGE297-TURKISH-MELODY-ANDROID-DEBUG"
+      RELEASE_VERSION: "8.5.42"
+      RELEASE_VERSION_CODE: "142"
+    steps:
+      - name: Checkout Stage300 additive overlay
+        uses: actions/checkout@v4
+        with:
+          path: overlay300
+
+      - name: Recover verified Stage297 Android source artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/unpacked"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/base"
+          SOURCE="$RUNNER_TEMP/base/MELODYDNA_8_5_39_STAGE297_TURKISH_MELODY_SOURCE.zip"
+          test -s "$SOURCE"
+          unzip -t "$SOURCE"
+          python - "$SOURCE" "$RUNNER_TEMP/unpacked" <<'PY'
+          import pathlib, stat, sys, zipfile
+          src, dest = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(src) as z:
+              if z.testzip():
+                  raise SystemExit("Source ZIP CRC failure")
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  mode = item.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe ZIP path: " + item.filename)
+              z.extractall(dest)
+          PY
+          PROJECT_FILE="$(find "$RUNNER_TEMP/unpacked" -type f -path '*/android-wrapper/build.gradle.kts' -print -quit)"
+          test -n "$PROJECT_FILE"
+          PROJECT_DIR="$(dirname "$(dirname "$PROJECT_FILE")")"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Recovered Stage297 source root: $PROJECT_DIR"
+
+      - name: Apply additive Stage298-300 lexical overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" "$GITHUB_WORKSPACE/overlay300" "$RELEASE_VERSION" "$RELEASE_VERSION_CODE" <<'PY'
+          import json, pathlib, shutil, subprocess, sys
+          root, overlay = map(pathlib.Path, sys.argv[1:3])
+          version, version_code = sys.argv[3], int(sys.argv[4])
+          files = [
+              "stage288-complete-prompt-synthesis.js",
+              "stage293-lyric-language-libraries.js",
+              "scripts/build-stage293-lexical-runtime.py",
+              "tests/test-stage288-complete-prompt-synthesis.js",
+              "tests/test-stage293-lyric-language-libraries.js",
+              "tests/test-stage298-turkish-language-silos.js",
+              "tests/test-stage299-modern-genre-lexicons.js",
+              "tests/test-stage300-unified-lexical-engine.js",
+              "docs/quality-reports/STAGE298-TURKISH-LANGUAGE-SILOS.md",
+              "docs/quality-reports/STAGE299-MODERN-GENRE-LEXICONS.md",
+              "docs/quality-reports/STAGE300-UNIFIED-TURKISH-LEXICAL-ENGINE.md"
+          ]
+          for rel in files:
+              src = overlay / rel
+              if not src.is_file():
+                  raise SystemExit("Missing Stage300 overlay file: " + rel)
+              dst = root / rel
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+
+          shutil.copytree(
+              overlay / "tools/lyric-language-libraries",
+              root / "tools/lyric-language-libraries",
+              dirs_exist_ok=True
+          )
+
+          subprocess.run([
+              sys.executable,
+              str(root / "scripts/build-stage293-lexical-runtime.py"),
+              str(root)
+          ], check=True)
+
+          scripts = [
+              "stage287-compact-human-songwriting.js",
+              "stage288-complete-prompt-synthesis.js",
+              "stage293-lyric-language-libraries.js"
+          ]
+          mirrors = [
+              root,
+              root / "www",
+              root / "android-wrapper/app/src/main/assets",
+              root / "android-wrapper/app/src/main/assets/www",
+              root / "android-wrapper/app/src/main/assets-runtime/www"
+          ]
+          for directory in mirrors:
+              if not (directory / "index.html").is_file():
+                  raise SystemExit("Missing HTML mirror: " + str(directory / "index.html"))
+              for name in scripts:
+                  source = root / name
+                  if not source.is_file():
+                      raise SystemExit("Missing runtime script: " + name)
+                  destination = directory / name
+                  if source.resolve() != destination.resolve():
+                      shutil.copy2(source, destination)
+
+              html_path = directory / "index.html"
+              html = html_path.read_text(encoding="utf-8")
+              stage288 = '<script src="stage288-complete-prompt-synthesis.js" defer></script>'
+              stage293 = '<script src="stage293-lyric-language-libraries.js" defer></script>'
+              stage297 = '<script src="stage297-turkish-melody-grammar.js" defer></script>'
+              if html.count(stage288) != 1 or html.count(stage293) != 1 or html.count(stage297) != 1:
+                  raise SystemExit("Stage288/293/297 script tags missing or duplicated: " + str(html_path))
+              if not (html.index(stage288) < html.index(stage293) < html.index(stage297)):
+                  raise SystemExit("Runtime script order is incorrect: " + str(html_path))
+              html = html.replace("8.5.39", version).replace("Stage297", "Stage300").replace("Build 139", "Build 142")
+              html_path.write_text(html, encoding="utf-8")
+
+          gradle = root / "android-wrapper/app/build.gradle.kts"
+          source = gradle.read_text(encoding="utf-8")
+          if 'applicationId = "com.songdna.studio"' not in source:
+              raise SystemExit("Android applicationId changed unexpectedly")
+          source = source.replace("versionCode = 139", "versionCode = " + str(version_code))
+          source = source.replace('versionName = "8.5.39"', 'versionName = "' + version + '"')
+          if "versionCode = " + str(version_code) not in source or 'versionName = "' + version + '"' not in source:
+              raise SystemExit("Stage300 Android version identity update failed")
+          gradle.write_text(source, encoding="utf-8")
+
+          manifest = root / "BUILD_MANIFEST.json"
+          if manifest.exists():
+              data = json.loads(manifest.read_text(encoding="utf-8"))
+              data.update({"version": version, "stage": 300})
+              android = data.setdefault("android", {})
+              android.update({
+                  "application_id": "com.songdna.studio",
+                  "version_code": version_code,
+                  "version_name": version,
+                  "target_version_name": version,
+                  "build_ready": True,
+                  "version_code_status": "VERIFIED"
+              })
+              data.setdefault("changes", []).append(
+                  "Stage300 integrates 279 contextual lexical records across 16 Turkish genre and language collections."
+              )
+              data.setdefault("preserved", []).append(
+                  "Stage198 Render backend, Android applicationId, Stage297 melody guidance, Music DNA profiles, scoring and Styles/Lyrics output contract are preserved."
+              )
+              manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+          print("PASS: Stage300 lexical overlay generated and copied to all five runtime mirrors.")
+          PY
+
+      - name: Validate lexical engine, prompts, mirrors and Android identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage288-complete-prompt-synthesis.js
+          node --check stage293-lyric-language-libraries.js
+          node --check stage297-turkish-melody-grammar.js
+          node tools/lyric-language-libraries/selector.test.js
+          node --test \
+            tests/test-stage288-complete-prompt-synthesis.js \
+            tests/test-stage293-lyric-language-libraries.js \
+            tests/test-stage290-android-script-mirrors.js \
+            tests/test-stage297-turkish-melody-grammar.js \
+            tests/test-stage298-turkish-language-silos.js \
+            tests/test-stage299-modern-genre-lexicons.js \
+            tests/test-stage300-unified-lexical-engine.js
+          for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            cmp stage287-compact-human-songwriting.js "$d/stage287-compact-human-songwriting.js"
+            cmp stage288-complete-prompt-synthesis.js "$d/stage288-complete-prompt-synthesis.js"
+            cmp stage293-lyric-language-libraries.js "$d/stage293-lyric-language-libraries.js"
+            cmp index.html "$d/index.html"
+          done
+          grep -Fq 'applicationId = "com.songdna.studio"' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionCode = 142' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.42"' android-wrapper/app/build.gradle.kts
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK 35
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build APK, source ZIP and SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='142' versionName='8.5.42'" <<< "$BADGING"
+          unzip -l "$APK" | grep -Fq 'assets/www/stage293-lyric-language-libraries.js'
+          unzip -l "$APK" | grep -Fq 'assets/www/stage288-complete-prompt-synthesis.js'
+          unzip -l "$APK" | grep -Fq 'assets/www/stage297-turkish-melody-grammar.js'
+          OUT="$RUNNER_TEMP/stage300-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_42_STAGE300_UNIFIED_LEXICAL_ENGINE_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          python - "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_42_STAGE300_UNIFIED_LEXICAL_ENGINE_SOURCE.zip" <<'PY'
+          import pathlib, sys, zipfile
+          root, output = map(pathlib.Path, sys.argv[1:])
+          excluded = {".git", "node_modules", ".gradle", "build"}
+          with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=7) as z:
+              for path in root.rglob("*"):
+                  if not path.is_file():
+                      continue
+                  relative = path.relative_to(root)
+                  if any(part in excluded for part in relative.parts):
+                      continue
+                  if "android-wrapper/app/build" in path.as_posix():
+                      continue
+                  z.write(path, relative.as_posix())
+          with zipfile.ZipFile(output) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit("Source ZIP CRC error: " + bad)
+          PY
+          cd "$OUT"
+          sha256sum MELODYDNA_8_5_42_STAGE300_UNIFIED_LEXICAL_ENGINE_DEBUG.apk MELODYDNA_8_5_42_STAGE300_UNIFIED_LEXICAL_ENGINE_SOURCE.zip > SHA256SUMS.txt
+          {
+            echo "Product: MelodiDNA"
+            echo "Stage: 300"
+            echo "Version: 8.5.42"
+            echo "Version Code: 142"
+            echo "Application ID: com.songdna.studio"
+            echo "Build: Android Debug APK"
+            echo "Gradle: 8.9"
+            echo "Android SDK: 35"
+            echo "Base source: verified Stage297 artifact run 49195765891"
+            echo "SHA-256:"
+            cat SHA256SUMS.txt
+          } > BUILD-INFO.txt
+
+      - name: Upload Stage300 APK, source and SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.42-STAGE300-UNIFIED-LEXICAL-ENGINE-ANDROID-DEBUG
+          path: \${{ runner.temp }}/stage300-output/*
+          if-no-files-found: error
+          retention-days: 30
