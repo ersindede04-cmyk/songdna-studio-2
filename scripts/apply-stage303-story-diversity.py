@@ -25,6 +25,6 @@ def main():
  for d in DIRS:
   p=d/'index.html';t=p.read_text(encoding='utf-8').replace('8.5.44','8.5.45').replace('Stage302','Stage303').replace('Build 144','Build 145');p.write_text(t,encoding='utf-8')
  package={'package_stage':303,'application_version':'8.5.45','android_version_code':145,'application_id':'com.songdna.studio','source_base':{'stage':301,'workflow_run_id':49282851515,'source_zip_sha256':'47fbb5fd7c6548a979f34652c1e8573d6439cebf9d6c44559b2f1c542474423b'},'story_diversity':{'engine_file':ENGINE,'engine_version':2,'semantic_dimensions':['event','relationship','conflict','choice','outcome','lens','stakes','point of view'],'recent_motif_cooldown':'soft/advisory, based on successful automatic lyrics only','custom_story_route':'preserved','additional_generation_api_calls':0},'render_deployment':{'changed':False,'deployed':False}}
- (R/'BUILD_PACKAGE_MANIFEST_STAGE303.json').write_text(json.dumps(package,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+ (R/'BUILD_PACKAGE_MANIFEST_STAGE303.json').write_text(json.dumps(package,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('PASS Stage303 semantic story diversity overlay; five runtime mirrors synchronized.')
 if __name__=='__main__':main()
