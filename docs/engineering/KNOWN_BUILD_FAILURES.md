@@ -53,7 +53,7 @@ A Stage286 build workflow must fail early unless all of the following are true:
 ## 4. Preservation and safety constraints
 
 - Do not deploy to Render as part of an Android APK build.
-- Do not modify the Stage252 production service or the Stage198 legacy standby source.
+- Render tarafında Stage252 tek onaylı backend referansıdır. Bu Android build işlemi Stage252 üretim servisini değiştirmez; servis değişikliği ayrı ve açık onay gerektirir.
 - Do not change the default application branch, merge the Stage286 branch, or publish/release the APK without explicit user approval.
 - Do not overwrite a known-good Stage285 artifact.
 - Do not mark a build successful until the workflow reports success and the APK artifact is downloaded and independently checksum-verified.
