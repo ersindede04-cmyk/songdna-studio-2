@@ -1,6 +1,6 @@
 # MelodiDNA Stage284 — LYRICMIND Read-only Repair
 
-Stage284 is based on Stage283. It changes only lyric review and the song-idea field, preserving the Android package ID, Stage283 hybrid Music DNA guidance, two-output generation contract, and Stage198 Render production pin.
+Stage284 is based on Stage283. It changes only lyric review and the song-idea field, preserving the Android package ID, Stage283 hybrid Music DNA guidance, and two-output generation contract. It does not change the Render backend; Stage252 remains the sole approved backend reference.
 
 ## LYRICMIND
 - The primary button sends one focused /api/lyrics-audit request.
