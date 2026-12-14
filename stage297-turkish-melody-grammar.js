@@ -69,7 +69,19 @@
     if (pattern) details.push('USER-SPECIFIED MELODIC PATTERN: ' + pattern + '. Shape syllable, stress and phrase closure around this pattern.');
     return 'STAGE297 — TRADITION-SPECIFIC MELODIC WRITING\n' + GUIDANCE[family] +
       (details.length ? '\nEXPLICIT MUSICAL SELECTIONS\n' + details.join('\n') : '') +
-      '\nSCOPE: This layer changes lyric craft only. Do not change Music DNA, Styles, BPM, instruments, arrangement, production, vocal selections, language, user controls or output count. Do not claim an actual melody/audio performance has been generated or validated. The musical patterns above are optional compositional archetypes, never a fixed template.';
+      '\nSCOPE: This layer guides lyric craft and the descriptive Suno Styles text only. It does not change selected Music DNA, BPM, instruments, arrangement, production settings, vocal selections, language, user controls or output count. Do not claim an actual melody/audio performance has been generated or validated. The musical patterns above are optional compositional archetypes, never a fixed template.';
+  }
+
+  const STYLE_GUIDANCE = Object.freeze({
+    folk: 'STAGE297 MELODIC IDENTITY FOR SUNO STYLE: Preserve the selected Turkish folk subtradition and its regional identity. Shape the melody around one memorable folk motif, a natural answering phrase and a clear cadence; use call-and-response or a recurring refrain only when the selected form supports it. Keep the melodic contour singable and orally memorable. Follow only the selected regional rhythm, makam or form; do not invent a meter, regional accent or instrument.',
+    tsm: 'STAGE297 MELODIC IDENTITY FOR SUNO STYLE: Preserve Turkish Classical Art Music identity. Follow the selected makam seyir, usûl and form only when explicitly specified; never assign or substitute them by mood. Favor measured melodic phrases, balanced cadences and tradition-appropriate ornamentation; a meyan-like expansion is optional only when the selected form supports it. Keep the ensemble and vocal identity classical rather than generic pop.',
+    arabesk: 'STAGE297 MELODIC IDENTITY FOR SUNO STYLE: Preserve Turkish Arabesk melodic identity. Shape a restrained, speech-near verse into a rising, emotionally open refrain, with expressive melodic turns, meaningful sustained vowels and a resolving descending phrase. Use melisma selectively on meaningful words. Do not replace the selected Arabesk identity with generic pop or trap, and do not force every section to peak.',
+    fantazi: 'STAGE297 MELODIC IDENTITY FOR SUNO STYLE: Balance a memorable contemporary melodic hook with measured Turkish Arabesk-inflected turns. Keep the verse clear and accessible, let the refrain open melodically, and retain a distinct Fantezi identity without turning it into generic pop or full Arabesk.'
+  });
+
+  function buildStage297TurkishMelodyStyleGuidance(context) {
+    const family = classify(context && typeof context === 'object' ? context : {});
+    return family ? STYLE_GUIDANCE[family] : '';
   }
 
   root.buildStage297TurkishMelodyGuidance = buildStage297TurkishMelodyGuidance;
@@ -83,5 +95,16 @@
     wrappedBuilder.__stage297Wrapped = true;
     root.buildStage285BestGenreGuidance = wrappedBuilder;
   }
-  root.MelodyDNAStage297 = { buildTurkishMelodyGuidance: buildStage297TurkishMelodyGuidance, classify };
+  root.buildStage297TurkishMelodyStyleGuidance = buildStage297TurkishMelodyStyleGuidance;
+  const previousStyleBuilder = root.buildGeminiStylePrompt;
+  if (typeof previousStyleBuilder === 'function' && !previousStyleBuilder.__stage297Wrapped) {
+    const wrappedStyleBuilder = function (context, baseStyle, exclude) {
+      const existing = previousStyleBuilder(context, baseStyle, exclude);
+      const melody = buildStage297TurkishMelodyStyleGuidance(context);
+      return [existing, melody].filter(Boolean).join('\n\n');
+    };
+    wrappedStyleBuilder.__stage297Wrapped = true;
+    root.buildGeminiStylePrompt = wrappedStyleBuilder;
+  }
+  root.MelodyDNAStage297 = { buildTurkishMelodyGuidance: buildStage297TurkishMelodyGuidance, buildTurkishMelodyStyleGuidance: buildStage297TurkishMelodyStyleGuidance, classify };
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
