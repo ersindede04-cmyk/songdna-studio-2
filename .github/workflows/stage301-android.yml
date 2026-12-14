@@ -1,0 +1,201 @@
+name: MelodiDNA Stage301 staged Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha256:
+        description: "SHA-256 of the exact Stage301 source ZIP committed at repository root"
+        required: true
+        type: string
+      version_name:
+        description: "Version name declared by the Stage301 package manifest"
+        required: true
+        type: string
+      version_code:
+        description: "Android versionCode declared by the Stage301 package manifest"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melodidna-stage301-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    name: Verify Stage301 source, then build Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SOURCE_ZIP: MELODYDNA_STAGE301_SOURCE.zip
+      EXPECTED_SHA256: ${{ inputs.source_sha256 }}
+      EXPECTED_VERSION: ${{ inputs.version_name }}
+      EXPECTED_VERSION_CODE: ${{ inputs.version_code }}
+
+    steps:
+      - name: Checkout exact Stage301 branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
+
+      - name: Validate source archive, checksum and safe paths
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA256" =~ ^[A-Fa-f0-9]{64}$ ]] || { echo "::error::Invalid SHA-256 input."; exit 1; }
+          [[ "$EXPECTED_VERSION_CODE" =~ ^[0-9]+$ ]] || { echo "::error::version_code must be numeric."; exit 1; }
+          [[ -n "$EXPECTED_VERSION" ]] || { echo "::error::version_name is required."; exit 1; }
+          ZIP="$GITHUB_WORKSPACE/$SOURCE_ZIP"
+          test -s "$ZIP" || { echo "::error::Missing $SOURCE_ZIP in repository root."; exit 1; }
+          ACTUAL="$(sha256sum "$ZIP" | awk '{print $1}')"
+          echo "Expected SHA-256: $EXPECTED_SHA256"
+          echo "Actual SHA-256:   $ACTUAL"
+          [[ "${ACTUAL,,}" == "${EXPECTED_SHA256,,}" ]] || { echo "::error::Source ZIP SHA-256 mismatch."; exit 1; }
+          python - "$ZIP" "$RUNNER_TEMP/stage301-source" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, destination = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              for info in z.infolist():
+                  p = pathlib.PurePosixPath(info.filename)
+                  mode = info.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit(f"Unsafe ZIP entry: {info.filename}")
+              z.extractall(destination)
+          PY
+          echo "source_sha256=$ACTUAL" >> "$GITHUB_OUTPUT"
+          echo "SOURCE_DIR=$RUNNER_TEMP/stage301-source" >> "$GITHUB_ENV"
+
+      - name: Locate one Android project and validate Stage301 manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t ANDROID_DIRS < <(find "$SOURCE_DIR" -type d -name android-wrapper -print)
+          if [ "${#ANDROID_DIRS[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one android-wrapper directory; found ${#ANDROID_DIRS[@]}."
+            exit 1
+          fi
+          ANDROID_DIR="${ANDROID_DIRS[0]}"
+          PROJECT_DIR="$(dirname "$ANDROID_DIR")"
+          test -s "$ANDROID_DIR/app/src/main/AndroidManifest.xml"
+          test -s "$ANDROID_DIR/app/build.gradle.kts" -o -s "$ANDROID_DIR/app/build.gradle"
+          test -s "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE301.json"
+          python - "$PROJECT_DIR" "$EXPECTED_VERSION" "$EXPECTED_VERSION_CODE" <<'PY'
+          import json, pathlib, re, sys
+          root = pathlib.Path(sys.argv[1])
+          version, code = sys.argv[2], int(sys.argv[3])
+          manifest = json.loads((root / "BUILD_PACKAGE_MANIFEST_STAGE301.json").read_text(encoding="utf-8"))
+          assert manifest.get("package_stage") == 301, "Package manifest is not Stage301"
+          assert str(manifest.get("application_version")) == version, "Version name mismatch"
+          assert int(manifest.get("android_version_code", -1)) == code, "Version code mismatch"
+          gradle_files = [root / "android-wrapper/app/build.gradle.kts", root / "android-wrapper/app/build.gradle"]
+          gradle = next((p.read_text(encoding="utf-8") for p in gradle_files if p.is_file()), "")
+          assert re.search(r'com\\.songdna\\.studio', gradle), "Expected applicationId com.songdna.studio"
+          assert re.search(r'versionCode\\s*(?:=\\s*)?' + str(code) + r'\\b', gradle), "Gradle versionCode mismatch"
+          assert re.search(r'versionName\\s*(?:=\\s*)?["\\']' + re.escape(version) + r'["\\']', gradle), "Gradle versionName mismatch"
+          (root / ".stage301-project-path").write_text(str(root), encoding="utf-8")
+          print("PASS: Stage301 manifest, application ID and Android version.")
+          PY
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_DIR=$ANDROID_DIR" >> "$GITHUB_ENV"
+
+      - name: Run source-level checks before Android build
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          if [ -f app.js ]; then node --check app.js; fi
+          if [ -f backend/server.js ]; then node --check backend/server.js; fi
+          if [ -f backend/package.json ]; then
+            npm --prefix backend install
+            npm --prefix backend run check --if-present
+            npm --prefix backend test --if-present
+          fi
+          if [ -f scripts/verify-source.py ]; then python scripts/verify-source.py; fi
+          if [ -f scripts/ci-preflight.py ]; then python scripts/ci-preflight.py; fi
+          if [ -f tests/test-stage301-package-integrity.js ]; then
+            node --test tests/test-stage301-package-integrity.js
+          fi
+
+      - name: Set up Java 17 and Node.js 22
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Android SDK packages
+        uses: android-actions/setup-android@v4
+
+      - name: Accept Android SDK licenses and install platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build clean Stage301 Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$ANDROID_DIR"
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+          else
+            gradle clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+          fi
+
+      - name: Verify APK package identity and create checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$ANDROID_DIR/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK" || { echo "::error::APK output missing."; exit 1; }
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='$EXPECTED_VERSION_CODE' versionName='$EXPECTED_VERSION'" <<< "$BADGING" || {
+            echo "::error::APK package identity/version mismatch."; exit 1;
+          }
+          OUT="$RUNNER_TEMP/stage301-artifacts"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_STAGE301_DEBUG.apk"
+          (cd "$OUT" && sha256sum MELODYDNA_STAGE301_DEBUG.apk > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"
+            echo "Stage: 301"
+            echo "Version: $EXPECTED_VERSION"
+            echo "Version code: $EXPECTED_VERSION_CODE"
+            echo "Application ID: com.songdna.studio"
+            echo "Build type: Debug"
+            echo "Source branch: $GITHUB_REF_NAME"
+            echo "Source ZIP: $SOURCE_ZIP"
+            echo "Source ZIP SHA-256: $EXPECTED_SHA256"
+            echo "APK SHA-256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD_INFO.txt"
+
+      - name: Upload Stage301 APK and build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-STAGE301-ANDROID-DEBUG
+          path: |
+            ${{ runner.temp }}/stage301-artifacts/MELODYDNA_STAGE301_DEBUG.apk
+            ${{ runner.temp }}/stage301-artifacts/SHA256SUMS.txt
+            ${{ runner.temp }}/stage301-artifacts/BUILD_INFO.txt
+          if-no-files-found: error
+          retention-days: 30
