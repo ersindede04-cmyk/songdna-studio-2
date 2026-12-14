@@ -1,3 +1,21 @@
+# Binding decision — current Render target (2026-12-14)
+
+**The active project and backend target is MelodiDNA Stage252. Stage198 is cancelled and is not an implementation base, Render target, dependency, fallback, or compatibility requirement.** Any older Stage198 references later in this historical progress file are superseded by this decision and must not guide new work.
+
+- Current Stage252 development base: `stage252-development`.
+- Prepared independent Stage252 Render source: `stage252-render-backend`, directory `backend-stage252`.
+- Existing Render service to repoint: `melodidna-parallel-api` (`https://melodidna-parallel-api.onrender.com`).
+- Observed Render configuration still points to `stage253-parallel-backend` / `backend-stage253`; the Stage252 switch has not yet been made.
+- Target Render branch: `stage252-render-backend`.
+- Target root directory: blank / repository root.
+- Target build command: `cd backend-stage252 && npm install`.
+- Target start command: `cd backend-stage252 && npm start`.
+- Target health path: `/health`; Stage252 health identity is tested.
+- The Render service settings cannot be changed through the currently connected Render actions. Do not claim the live service has switched until the Dashboard settings and a successful Stage252 deploy are verified.
+- Preserve existing secret values; only variable names were inspected. No secret value is to be exposed.
+
+---
+
 # MelodiDNA Stage252 — Ana Geliştirme Kaydı
 
 Güncelleme: 2026-12-10  
