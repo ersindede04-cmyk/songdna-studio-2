@@ -24,6 +24,17 @@ test('Stage300 source collections contain 279 valid records', () => {
   }
   assert.equal(total, 279);
 });
+test('theme detection uses the full genre vocabulary, not only a small fixed emotion list', () => {
+  const detected = lexical.detectThemes('Hayat mücadelesi, özgüven ve kendi değerini bilmek');
+  assert.ok(detected.some(theme => theme === 'özgüven'));
+  const rap = lexical.retrieveLexicalPacket({
+    musicDNA: 'Hip-Hop / Rap',
+    requestText: 'hayat mücadelesi ve özgüven',
+    limit: 5
+  });
+  assert.ok(rap.records.length > 0);
+  assert.ok(rap.records.some(record => /özgüven|kanıtlamak|çizgim/i.test(record.expression)));
+});
 test('primary Music DNA selects its own modern vocabulary family', () => {
   const cases = [
     ['Turkish Pop','aşk ve özlem','pop'],
