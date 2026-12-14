@@ -1,144 +1,175 @@
 "use strict";
 
-/**
- * Small, deterministic retrieval layer for the three Turkish lyric lexicons.
- * It does not call Gemini, alter the shared writing core, or force expressions.
+/* Stage300 unified lexical selector. The same API is used by Stage288:
+ * retrieveLexicalPacket({ musicDNA, requestText, region, tradition, limit }).
+ * Expressions are optional hints, never mandatory lyric tokens.
  */
-
-const LIBRARIES = {
-  folk: require("./anadolu-halk-ozanlik.json"),
-  tsm: require("./turk-sanat-muzigi-gufte.json"),
-  arabesk: require("./turk-arabesk-duygu.json")
-};
-
-const ALIASES = {
-  folk: ["folk", "halk", "turk halk muzigi", "türk halk müziği", "ozan", "ozanlik", "aşık", "asik", "deyiş", "deyis", "nefes", "alevi-bektasi", "zeybek", "karadeniz", "thm", "anadolu halk"],
-  tsm: ["tsm", "turk sanat muzigi", "türk sanat müziği", "gufte", "güfte", "klasik turk musikisi", "klasik türk musikisi", "turkish classical art music", "turkish makam", "makam"],
-  arabesk: ["arabesk", "turk arabesk", "türk arabesk"],
-  fantezi: ["fantezi", "fantazi"]
-};
-
-const THEME_TERMS = {
-  hasret: ["hasret", "özlem", "ozlem", "gurbet", "ayrılık", "ayrilik", "kavuş", "kavus"],
-  terkedilme: ["terk", "bırak", "birak", "vefasız", "vefasiz", "yalnız", "yalniz"],
-  yoksulluk: ["yoksul", "fakir", "geçim", "gecim", "ekmek", "alın teri", "alin teri", "emek"],
-  adalet: ["adalet", "haksız", "haksiz", "hak", "hakkını", "kul hakkı", "eşitsiz", "esitsiz", "gariban", "zulüm", "zulum"],
-  ask: ["aşk", "ask", "sevgi", "sevgili", "gönül", "gonul", "sevda"],
-  aile: ["anne", "baba", "aile", "evlat", "çocuk", "cocuk", "yuva"],
-  dostluk: ["dost", "arkadaş", "arkadas", "vefa", "dayanışma", "dayanisma"],
-  kader: ["kader", "felek", "alın yazısı", "alin yazisi", "talih", "nasip"],
-  kirginlik: ["kırgın", "kirgin", "sitem", "incin", "güven", "guven"],
-  hayat_mucadelesi: ["hayat mücadelesi", "hayat mucadelesi", "geçim", "gecim", "iş", "işsizlik", "borç", "borc"]
-};
-
-const STOP = new Set(["ve", "ile", "bir", "bu", "şu", "su", "için", "icin", "anlat", "üret", "uret", "yaz", "şarkı", "sarki", "türk", "turk", "doğal", "dogal", "dilinde"]);
+const RAW_LIBRARIES = __RAW_LIBRARIES__;
 
 function normalize(value) {
-  return String(value || "")
-    .toLocaleLowerCase("tr-TR")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/ı/g, "i")
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return String(value || "").toLocaleLowerCase("tr-TR").normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i")
+    .replace(/[^a-z0-9\\s-]/g, " ").replace(/\\s+/g, " ").trim();
 }
-
-function detectGenre(musicDNA, requestText) {
-  const primary = normalize(musicDNA);
-  const text = primary || normalize(requestText);
-  for (const genre of ["fantezi", "arabesk", "tsm", "folk"]) {
-    if (ALIASES[genre].some(alias => text.includes(normalize(alias)))) return genre;
-  }
-  return null;
+function normalizeLibrary(library, key) {
+  const fallbackTags = Array.isArray(library.genreProfiles) ? library.genreProfiles : [];
+  return (library.records || []).map(record => ({
+    ...record,
+    themes: Array.isArray(record.themes) ? record.themes : (record.emotion || []),
+    traditions: Array.isArray(record.traditions) && record.traditions.length ? record.traditions : fallbackTags,
+    register: record.register || "living",
+    language: record.language || "tr",
+    function: record.function || "lexical",
+    provenance: record.provenance || "curated-guidance",
+    source: record.source || (record.sourceRefs || library.researchBasis || []).join("; "),
+    usageGuidance: record.usageGuidance || ""
+  }));
 }
+const LIBRARIES = Object.fromEntries(Object.entries(RAW_LIBRARIES).map(([key, value]) => [key, normalizeLibrary(value, key)]));
 
+const THEME_TERMS = {
+  ask:["aşk","sevda","sevgili","romantik","flört","kalp","ilişki","love"],
+  ozlem:["özlem","özledim","hasret","gurbet","beklemek","bekliyorum","geri dön","miss you"],
+  kirginlik:["kırgın","incin","sitem","vefasız","ihanet","güvenim","hayal kırıklığı"],
+  yalnizlik:["yalnız","tek başıma","kimsem yok","yalnızlık","solitude"],
+  umut:["umut","yeniden","başlamak","iyileş","toparlan","gelecek"],
+  ozgurluk:["özgür","kurtul","kaçmak","bağımsız","zincir","kendi yolum"],
+  isyan:["isyan","başkaldır","haksızlık","adaletsiz","baskı","öfke","itiraz"],
+  ozsaygi:["özsaygı","kendime değer","kendim olmak","gurur","onur"],
+  heyecan:["heyecan","kıpır","çekim","ilk görüş","flört"],
+  nese:["neşe","mutlu","gülmek","kahkaha","eğlen"],
+  cosku:["coşku","enerji","dans","ritim","hareket","parti","gece"],
+  huzur:["huzur","sakin","dingin","nefes","rahatla"],
+  kaygi:["kaygı","endişe","korku","overthinking","panik"],
+  pismanlik:["pişman","keşke","hata","özür"],
+  guven:["güven","sadakat","sözünü tut","ihanet","respect"],
+  mucadele:["mücadele","emek","çalış","geçim","hak","başarı","kendimi kanıt"],
+  kimlik:["kimliğim","kendim","duruş","tarzım","çizgim"],
+  gece:["gece","tonight","all night","sabah"],
+  dans:["dans","beat","groove","hareket","beden"]
+};
 function containsTerm(text, term) {
   const needle = normalize(term);
   if (!needle) return false;
   return needle.length <= 3 ? text.split(" ").includes(needle) : text.includes(needle);
 }
-
 function detectThemes(requestText) {
   const text = normalize(requestText);
-  const themes = [];
-  for (const [theme, terms] of Object.entries(THEME_TERMS)) {
-    if (terms.some(term => containsTerm(text, term))) themes.push(theme);
-  }
-  return themes;
+  return Object.entries(THEME_TERMS).filter(([, terms]) => terms.some(term => containsTerm(text, term))).map(([theme]) => theme);
 }
-
-function scoreRecord(record, themes, requestText, requestedTradition) {
-  const haystack = normalize([
-    record.expression,
-    record.meaning,
-    ...(record.themes || [])
-  ].join(" "));
+function detectGenre(musicDNA, requestText) {
+  const primary = normalize(musicDNA);
+  const text = primary || normalize(requestText);
+  if (!text) return null;
+  // Explicit modern primary identities precede broad traditional/folk tags.
+  if (/afro house|afro-house/.test(text)) return "afroHouse";
+  if (/emotional trap|duygusal trap|melodic trap|cloud rap/.test(text)) return "melodicTrap";
+  if (/modern trap|dark trap|uk drill|turkish drill|\\bdrill\\b|\\btrap\\b/.test(text)) return "trap";
+  if (/hip hop|hip-hop|hiphop|boom bap|\\brap\\b/.test(text)) return "rap";
+  if (/dance pop|dance-pop/.test(text)) return "dancePop";
+  if (/deep house|melodic house|organic house|\\bhouse\\b/.test(text)) return "house";
+  if (/electronic|techno|trance|edm|electronica|progressive house/.test(text)) return "electronic";
+  if (/rock|metal|punk|alternative rock|indie rock/.test(text)) return "rock";
+  if (/turkish pop|türkçe pop|turkce pop|slow pop|melodic pop|contemporary pop|\\bpop\\b/.test(text)) return "pop";
+  if (/fantezi|fantazi/.test(text)) return "fantezi";
+  if (/turkish arabesk|türk arabesk|\\barabesk\\b/.test(text)) return "arabesk";
+  if (/turkish classical|classical turkish|turkish art music|\\btsm\\b|makam|güfte|gufte/.test(text)) return "tsm";
+  if (/turkish folk|anatolian folk|turk halk muzigi|türk halk müziği|\\bthm\\b|zeybek|karadeniz|bozlak|deyiş|deyis|nefes|ozan|âşık|asik/.test(text)) return "folk";
+  return null;
+}
+const GROUPS = {
+  common:["turk-yasayan-gunluk-dil.json"],
+  pop:["turk-modern-pop-sozluk.json"],
+  rap:["turk-modern-hiphop-rap-sozluk.json"],
+  trap:["turk-modern-trap-sozluk.json"],
+  melodicTrap:["turk-duygusal-trap-melodic-rap-sozluk.json"],
+  rock:["turk-modern-rock-sozluk.json"],
+  dancePop:["turk-dance-pop-sozluk.json","turk-modern-pop-sozluk.json"],
+  house:["turk-house-sozluk.json"],
+  afroHouse:["turk-afro-house-sozluk.json","turk-house-sozluk.json"],
+  electronic:["turk-elektronik-muzik-sozluk.json","turk-house-sozluk.json"],
+  folk:["anadolu-halk-ozanlik.json","turk-halk-muzigi-soz-varligi.json"],
+  tsm:["turk-sanat-muzigi-gufte.json","turk-sanat-muzigi-gufte-ek-kutuphanesi.json"],
+  arabesk:["turk-arabesk-duygu.json","turk-arabesk-duygu-ek-kutuphanesi.json"],
+  fantezi:["turk-arabesk-duygu.json","turk-arabesk-duygu-ek-kutuphanesi.json","turk-modern-pop-sozluk.json"]
+};
+const GENRE_INSTRUCTIONS = {
+  pop:"Pop: yaşayan, anlaşılır ve melodik Türkçe kullan. Duyguyu konuşma dilinden koparma; nakaratı kolay hatırlanır ama kişiye ve hikâyeye özgü kur.",
+  rap:"Hip-hop/Rap: kişisel gözlem, özgün bakış, doğal konuşma ritmi ve amaçlı kelime oyunları kullan. Teknik terim veya argo gösterişi için söz yazma.",
+  trap:"Modern Trap/Drill: kısa, doğrudan, ritmik ve inandırıcı ifadeler seç. Gereksiz şiirsellik, yapay sokak dili ve zoraki İngilizce ekleme.",
+  melodicTrap:"Duygusal Trap/Melodic Rap: iç konuşma ve duygusal ayrıntıyı doğal konuşma akışıyla birleştir. Melodik bölümde imge kullanabilirsin; klişe ayrılık cümleleriyle doldurma.",
+  rock:"Rock: kendine özgü, doğrudan ve güçlü bir anlatıcı sesi kur. Başkaldırı ve özgürlük sloganlarını somut bir çatışma veya seçimle temellendir.",
+  dancePop:"Dance Pop: kısa, akıcı ve ritme oturan vokal ifadeleri seç. Hook tekrarı anlam veya enerji geliştirsin; sırf dolgu olmasın.",
+  house:"House: nefes alan, kısa ve groove odaklı cümleler kullan. Tekrarı hipnotik etki için ölçülü kur; uzun anlatımı zorla ekleme.",
+  afroHouse:"Afro House: kısa, nefesli, ritmik vokal motifleri ve uygun olduğunda çağrı-cevap kullan. Belirli bir Afrika dilini, ritüelini veya kültürel ifadesini uydurma/taklit etme.",
+  electronic:"Elektronik: kısa ve atmosfer taşıyan vokal motiflerini tercih et. Soyut ifadeleri hikâyenin yerine koyma; tekrarın müzikal bir işlevi olsun.",
+  folk:"Halk dili sade ve yaşayan kalsın; yöresel ağızları karıştırma. Deyiş/nefes terimlerini yalnızca açıkça seçilmiş ve bağlama uygun Alevi-Bektaşi geleneğinde kullan.",
+  tsm:"Klasik veya çağdaş güfte dilini seçilen kayda göre ayarla; Türkçe vurgu ve güfte–beste prozodisini gözet, aruzu her güfteye zorlama.",
+  arabesk:"İstenen temayı somut bir insan hikâyesiyle anlat; soyut dert kelimelerini yığma. İsyan, toplumsal mücadele ve direnç gibi yönleri de brief destekliyorsa işle.",
+  fantezi:"Popun anlaşılır ve akılda kalıcı nakaratını, ölçülü Arabesk duygusuyla birleştir; eski kelimeleri ve hazır kalıpları zorlamadan kaçın."
+};
+function scoreRecord(record, themes, requestText) {
+  const request = normalize(requestText);
+  const labels = (record.themes || []).map(normalize);
+  const haystack = normalize([record.expression, record.meaning, record.function, ...(record.themes || [])].join(" "));
   let score = 0;
   for (const theme of themes) {
-    if ((record.themes || []).some(t => normalize(t).replace(/-/g, "_") === theme)) score += 4;
-    if ((THEME_TERMS[theme] || []).some(term => haystack.includes(normalize(term)))) score += 1;
+    const variants = THEME_TERMS[theme] || [];
+    if (labels.some(label => label === normalize(theme) || variants.some(term => label === normalize(term)))) score += 5;
+    if (variants.some(term => containsTerm(haystack, term))) score += 1;
   }
-  const request = normalize(requestText);
-  if (request.includes(normalize(record.expression))) score += 8;
-  if (requestedTradition && (record.traditions || []).some(t => normalize(t).includes(requestedTradition))) score += 3;
+  if (containsTerm(request, record.expression)) score += 10;
+  const expressionWords = normalize(record.expression).split(" ").filter(x => x.length > 3);
+  if (expressionWords.length && expressionWords.some(word => containsTerm(request, word))) score += 2;
   return score;
 }
-
-function retrieveLexicalPacket({ musicDNA = "", requestText = "", region = "", tradition = "", limit = 6 } = {}) {
+function retrieveLexicalPacket({ musicDNA="", requestText="", region="", tradition="", limit=5 }={}) {
   const genre = detectGenre(musicDNA, requestText);
-  if (!genre) return {
-    genre: null,
-    themes: detectThemes(requestText),
-    records: [],
-    instruction: "No dedicated Turkish lexical collection matched. Keep the existing shared naturalness and selected-genre guidance unchanged."
-  };
-
   const themes = detectThemes(requestText);
-  const collection = LIBRARIES[genre === "fantezi" ? "arabesk" : genre];
-  const normalizedRegion = normalize(region);
-  const inferredTradition = /deyiş|deyis|nefes|alevi.bektasi/i.test([musicDNA, requestText].join(" ")) ? "deyiş" : "";
-  const requestedTradition = normalize(tradition || inferredTradition);
-  const candidates = collection.records
-    .filter(record => !record.region || !normalizedRegion || normalize(record.region).includes(normalizedRegion))
-    .filter(record => {
-      const tags = (record.traditions || []).map(normalize);
-      const specialized = tags.some(tag => ["deyis", "nefes", "alevi-bektasi"].includes(tag));
-      if (!requestedTradition) return !specialized;
-      const matchesSelected = tags.some(tag => tag.includes(requestedTradition));
-      const compatibleGeneralFolk = genre === "folk" && !specialized && tags.some(tag => tag === "folk" || tag === "ozan");
-      return matchesSelected || compatibleGeneralFolk;
-    })
-    .map(record => ({ record, score: scoreRecord(record, themes, requestText, requestedTradition) }))
+  if (!genre) return { genre:null, themes, records:[], instruction:"No dedicated Turkish lexical collection matched. Preserve the shared naturalness core and selected primary Music DNA." };
+  const keys = [...(GROUPS[genre] || []), ...GROUPS.common];
+  const combined = [];
+  const seen = new Set();
+  for (const key of keys) for (const record of (LIBRARIES[key] || [])) {
+    const unique = record.id + "|" + normalize(record.expression);
+    if (!seen.has(unique)) { seen.add(unique); combined.push(record); }
+  }
+  const reqTradition = normalize(tradition);
+  const reqRegion = normalize(region);
+  const candidates = combined.filter(record => {
+    const tags = (record.traditions || []).map(normalize);
+    const ritual = tags.some(tag => ["deyis","nefes","alevi-bektasi"].includes(tag));
+    if (ritual && !/(deyiş|deyis|nefes|alevi.?bektaşi|alevi.?bektasi)/i.test([musicDNA, tradition, requestText].join(" "))) return false;
+    if (reqTradition && tags.length && !tags.some(tag => tag.includes(reqTradition)) && !tags.some(tag => ["modern","pop","rap","trap","rock","house","electronic","dance-pop"].includes(tag))) return false;
+    if (record.region && reqRegion && !normalize(record.region).includes(reqRegion)) return false;
+    return true;
+  }).map(record => ({record,score:scoreRecord(record,themes,requestText)}))
     .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score || a.record.id.localeCompare(b.record.id));
-
-  const selected = candidates.slice(0, Math.max(1, Math.min(Number(limit) || 6, 8))).map(x => x.record);
+    .sort((a,b)=>b.score-a.score || a.record.id.localeCompare(b.record.id));
+  const max = Math.max(1,Math.min(Number(limit)||5,6));
+  const selected = [];
+  let englishCount = 0;
+  for (const item of candidates) {
+    const lang = String(item.record.language || "tr").toLowerCase();
+    const isEnglish = lang !== "tr" && lang !== "tr-en";
+    if ((isEnglish || lang === "tr-en") && englishCount >= 1) continue;
+    selected.push(item.record);
+    if (isEnglish || lang === "tr-en") englishCount++;
+    if (selected.length >= max) break;
+  }
   const packet = selected.map(record => ({
-    expression: record.expression,
-    meaning: record.meaning,
-    usageGuidance: record.usageGuidance,
-    provenance: record.provenance
+    expression:record.expression, meaning:record.meaning,
+    usageGuidance:record.usageGuidance, provenance:record.provenance,
+    language:record.language, function:record.function
   }));
-
-  const genreInstruction = {
-    folk: "Halk dili sade ve yaşayan kalsın; yöresel ağızları karıştırma. Deyiş/nefes terimlerini yalnızca açıkça seçilmiş ve bağlama uygun Alevi-Bektaşi geleneğinde kullan.",
-    tsm: "Klasik veya çağdaş güfte dilini seçilen kayda göre ayarla; Türkçe vurgu ve güfte–beste prozodisini gözet, aruzu her güfteye zorlama.",
-    arabesk: "İstenen temayı somut bir insan hikâyesiyle anlat; soyut dert kelimelerini yığma. Yoksulluk ve adaletsizlik gibi toplumsal temaları yalnızca brief destekliyorsa işle.",
-    fantezi: "Popun anlaşılır ve akılda kalıcı nakaratını, ölçülü Arabesk duygusuyla birleştir; eski kelimeleri ve hazır kalıpları zorlamadan kaçın."
-  }[genre];
-
-  return {
-    genre,
-    themes,
-    records: packet,
-    instruction: [
-      genreInstruction,
-      "Aşağıdaki ifadeler yalnızca anlamları ve hikâyeye uydukları yerde kullanılabilecek seçeneklerdir; hepsini kullanmak zorunda değilsin.",
-      "Kaynak ifadeleri belirli bir sanatçıya mal etme; mevcut şarkı sözlerini kopyalama.",
-      packet.length ? "İlgili söz varlığı: " + packet.map(x => x.expression + " — " + x.meaning).join("; ") : ""
-    ].filter(Boolean).join("\n")
-  };
+  const instruction = [
+    GENRE_INSTRUCTIONS[genre],
+    "Bu kelime ve ifadeler zorunlu değildir; yalnızca anlamı, anlatıcıya ve hikâyeye gerçekten uyuyorsa seç. Doğal bir Türkçe karşılığı daha iyiyse onu tercih et.",
+    "Kafiye uğruna kelimeyi, dilbilgisini veya anlamı bozma. Aynı ifadeyi veya aynı imgeyi tekrar tekrar kullanma.",
+    "İngilizce/karma dil ifadesi en fazla bir küçük seçenek olarak değerlendir; karakterin konuşma biçimine ve seçilen türe doğal gelmiyorsa hiç kullanma.",
+    "Sanatçı sözlerini kopyalama veya yaşayan bir sanatçının ayırt edici üslubunu taklit etme.",
+    packet.length ? "Bağlama uygun söz varlığı adayları: " + packet.map(x=>x.expression+" — "+x.meaning+" ("+x.usageGuidance+")").join("; ") : ""
+  ].filter(Boolean).join("\n");
+  return {genre,themes,records:packet,instruction};
 }
-
-module.exports = { LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };
+if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };
