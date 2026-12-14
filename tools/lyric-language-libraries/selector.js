@@ -72,7 +72,20 @@ function containsTerm(text, term) {
 }
 function detectThemes(requestText) {
   const text = normalize(requestText);
-  return Object.entries(THEME_TERMS).filter(([, terms]) => terms.some(term => containsTerm(text, term))).map(([theme]) => theme);
+  const selected = new Map();
+  for (const [theme, terms] of Object.entries(THEME_TERMS)) {
+    if (terms.some(term => containsTerm(text, term))) selected.set(normalize(theme), theme);
+  }
+  // Include the actual labels used by all genre libraries, not only the
+  // initial shared emotion taxonomy. This keeps retrieval useful for themes
+  // such as belonging, confidence, curiosity, solidarity and transformation.
+  const knownLabels = new Set(
+    Object.values(LIBRARIES).flat().flatMap(record => record.themes || [])
+  );
+  for (const label of knownLabels) {
+    if (containsTerm(text, label)) selected.set(normalize(label), label);
+  }
+  return [...selected.values()];
 }
 function detectGenre(musicDNA, requestText) {
   const primary = normalize(musicDNA);
