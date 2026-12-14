@@ -1,0 +1,105 @@
+{
+  "researchIndexId": "stage299-modern-genre-research-index",
+  "version": "1.0.0",
+  "sources": [
+    {
+      "id": "TR-POP-SOZVARLIGI-2022",
+      "title": "Türkçe Pop Şarkılarda Söz Varlığı",
+      "url": "https://smartofjournal.com/index.jsp?makale_id=66706&mod=makale_tr_ozet",
+      "supports": "Pop şarkı sözlerinde deyim, mecaz, argo, ünlem ve diğer söz varlığı kategorilerinin incelenmesi.",
+      "limitation": "Tek tek listedeki her ifadenin yaygınlık sırasını vermez."
+    },
+    {
+      "id": "TR-POP-50-SONG-CONTENT-ANALYSIS-2024",
+      "title": "Spotify’da 2022 Yılının Türkçe Popüler Şarkılarının İçerik Analizi",
+      "url": "https://dergipark.org.tr/tr/pub/ijsi/article/1344585",
+      "supports": "Güncel Türkçe popüler şarkılardaki tematik ve söylemsel örüntüler.",
+      "limitation": "Bir sözlük/frekans listesi değildir."
+    },
+    {
+      "id": "TR-POP-DICTION-IDIOMS-RESEARCH",
+      "title": "Türk pop müziğinde deyim ve atasözü kullanımı",
+      "url": "https://acikerisim.comu.edu.tr/items/011bddf8-4855-4e9c-87aa-065a76a9d587",
+      "supports": "Pop şarkılarında deyim ve atasözü kullanımına ilişkin inceleme.",
+      "limitation": "İncelenen sanatçı/albüm kapsamıyla sınırlıdır."
+    },
+    {
+      "id": "TR-RAP-DISCOURSE-1990-2025",
+      "title": "Türkçe Rap Müziğinde 1990-2025 Yılları Arasında Söylemin Dönüşümü",
+      "url": "https://dergipark.org.tr/tr/pub/ejmd/article/1660396",
+      "supports": "Türkçe rapte dönemlere göre tema ve söylem değişimi.",
+      "limitation": "Her alt türün kelime sıklığına ilişkin tam sözlük değildir."
+    },
+    {
+      "id": "TR-RAP-IDIOMS-INTERTEXTUALITY",
+      "title": "Rap Müzikte Deyimlerin Kullanımının Sagopa Kajmer Örneği Üzerinden Metinlerarasılık Bağlamında Değerlendirilmesi",
+      "url": "https://dergipark.org.tr/en/pub/mahder/article/562657",
+      "supports": "Rapte deyimlerin bağlama göre dönüştürülmesi ve eleştirel işlevi.",
+      "limitation": "Tek sanatçı örneklemi; sanatçı taklidi veya söz kopyası için kullanılmaz."
+    },
+    {
+      "id": "TR-RAP-LINGUISTIC-ANALYSIS-2024",
+      "title": "Linguistic Analysis of Rap Music Tracks as a Popular Culture Element",
+      "url": "https://gcris.pau.edu.tr/server/api/core/bitstreams/5ef04f8a-16ae-4f2e-8d41-af84e15e07bb/content",
+      "supports": "Rapte argo, yeni sözcük, mecaz ve söz sanatları gibi dil özellikleri.",
+      "limitation": "İncelenen seçili şarkılarla sınırlıdır."
+    },
+    {
+      "id": "HIPHOP-CORPUS-METHOD-2026",
+      "title": "The Language of Hip-Hop: A Corpus Analysis",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0271530926000613",
+      "supports": "Hip-hop söz varlığında argo, alternatif yazımlar ve zaman içindeki değişimi ölçme yöntemi.",
+      "limitation": "ABD hip-hop korpusu; Türkçe söz varlığına doğrudan aktarılmaz."
+    },
+    {
+      "id": "TR-ROCK-LYRICS-SOCIOPOLITICAL-CORPUS-1963-2019",
+      "title": "Rereading Turkey’s recent history through the lens of rock music",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/01436597.2021.1994385",
+      "supports": "Türk rock şarkılarında toplumsal-politik söylem ve tarihsel değişim.",
+      "limitation": "Rock sözlüğünde tek tek kelimelerin sıklık sırası değildir."
+    },
+    {
+      "id": "TR-ROCK-FORMULAIC-LANGUAGE-2025",
+      "title": "Barış Manço Şarkılarında Bulunan Kalıplaşmış Dil Birimlerinin Tespiti",
+      "url": "https://turkishstudies.net/language?makale_id=88829&mod=makale_tr_ozet",
+      "supports": "Rock/Anadolu rock repertuvarında deyim, ikileme ve atasözü türü kalıplaşmış dil birimleri.",
+      "limitation": "Belirli sanatçı repertuvarı; genel rock sıklığı olarak yorumlanmamalı."
+    },
+    {
+      "id": "TURKISH-LYRICS-MOOD-VECTORS-2020",
+      "title": "MooDetecTR: Mood Detection for Turkish Lyrics Through Word Vectors",
+      "url": "https://dergipark.org.tr/en/pub/konjes/article/788046",
+      "supports": "Türkçe şarkı sözlerinde duygu/ruh hâli çözümleme yaklaşımı.",
+      "limitation": "Tür bazlı sözlük üretmez; duygu etiketleme yöntemini destekler."
+    },
+    {
+      "id": "TURKISH-SONG-EMOTION-ANALYSIS-2025",
+      "title": "Large-scale computational framework for emotional and cultural dimensions of Turkish song lyrics",
+      "url": "https://webupload.gazi.edu.tr/upload/1231/2025/12/26/aabbcaf6-b62b-46b7-8d0a-689972d5667b-ice2025-proceedings-e-book-with-isbn_son.pdf",
+      "supports": "Şarkı sözlerinde duygu yoğunluğu ve tema etiketleme yaklaşımı.",
+      "limitation": "Ön çalışma niteliğinde; alt tür kelime sıklığı sağlamaz."
+    },
+    {
+      "id": "KOREAN-HIPHOP-ENGLISH-CODE-SWITCHING-2024",
+      "title": "Code-Switching in Korean Hip-Hop: A Corpus-Based Study of English Usage in Korean Rap Lyrics",
+      "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003182583",
+      "supports": "Hip-hopta İngilizce-Türkçe gibi çok dilli kullanımların işlevlerini düşünmek için karşılaştırmalı yöntem.",
+      "limitation": "Korece hip-hop verisi; Türkçe rapteki sıklığı kanıtlamaz."
+    },
+    {
+      "id": "AFRO-HOUSE-GENRE-CHARACTERISTICS-2026",
+      "title": "Afro House Guide: History, Artists & How to Mix It",
+      "url": "https://www.zipdj.com/blog/afro-house",
+      "supports": "Afro House vokal, ritim, tekrar ve çağrı-cevap yaklaşımına dair tür çerçevesi.",
+      "limitation": "Akademik söz varlığı derlemi değildir; dilsel kayıtlar editoryal ve dikkatli tutulmuştur."
+    },
+    {
+      "id": "ELECTRONIC-DANCE-VOCAL-HOOKS-EDITORIAL",
+      "title": "Electronic/dance vocal hook editorial category",
+      "url": "https://www.zipdj.com/blog/afro-house",
+      "supports": "Elektronik dans müziğinde kısa, tekrarlanabilir vokal motifleri için genel tür bağlamı.",
+      "limitation": "Genel editoryal sınıflandırma; frekans verisi değildir."
+    }
+  ],
+  "methodology": "Araştırma kaynakları türlerin tema, söylem, dil kategorisi, code-switch ve vokal yaklaşım ayrımlarını desteklemek için kullanılmıştır. Kütüphanelerdeki her bir ifade bireysel olarak kaynakta birebir geçtiği veya istatistiksel olarak en sık kullanıldığı iddiasıyla sunulmaz; kayıtlar araştırma destekli editoryal adaylardır."
+}
