@@ -23,7 +23,7 @@ Primary Music DNA routes to Pop, Hip-hop/Rap, Modern Trap/Drill, Emotional Trap/
 - Primary Music DNA controls routing; secondary style tags do not redirect the vocabulary family.
 
 ## Build
-`scripts/build-stage293-lyric-language-runtime.py` regenerates the existing `stage293-lyric-language-libraries.js` browser bundle from all 16 JSON collections and the selector source. The existing Stage288 integration point and script path remain unchanged.
+`scripts/build-stage293-lexical-runtime.py` regenerates the existing `stage293-lyric-language-libraries.js` browser bundle from all 16 JSON collections and the selector source. The existing Stage288 integration point and script path remain unchanged.
 
 ## Validation status
 Regression tests have been added for collection integrity, primary-DNA routing, cross-genre contamination, English cap, browser runtime compatibility and Stage288 API compatibility. They are authored but not yet executed in the project Node/Android build environment. No claim is made yet about real Gemini lyric quality or an 8+ rating.
