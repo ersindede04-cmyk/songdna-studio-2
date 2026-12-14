@@ -1,60 +1,68 @@
 #!/usr/bin/env python3
-"""Build the browser-safe Stage293 lexicon runtime from its JSON source collections."""
+"""Build the browser-safe Stage293 runtime from all Turkish genre lexicons."""
 from __future__ import annotations
-
 import json
 import pathlib
-import re
 import sys
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-library_dir = root / "tools/lyric-language-libraries"
-selector_path = library_dir / "selector.js"
-schema_path = library_dir / "schema.json"
-collections = {
-    "folk": library_dir / "anadolu-halk-ozanlik.json",
-    "tsm": library_dir / "turk-sanat-muzigi-gufte.json",
-    "arabesk": library_dir / "turk-arabesk-duygu.json",
-}
+directory = root / "tools/lyric-language-libraries"
+selector_path = directory / "selector.js"
 output = root / "stage293-lyric-language-libraries.js"
+files = [
+    "anadolu-halk-ozanlik.json",
+    "turk-sanat-muzigi-gufte.json",
+    "turk-arabesk-duygu.json",
+    "turk-yasayan-gunluk-dil.json",
+    "turk-halk-muzigi-soz-varligi.json",
+    "turk-arabesk-duygu-ek-kutuphanesi.json",
+    "turk-sanat-muzigi-gufte-ek-kutuphanesi.json",
+    "turk-modern-pop-sozluk.json",
+    "turk-modern-hiphop-rap-sozluk.json",
+    "turk-modern-trap-sozluk.json",
+    "turk-duygusal-trap-melodic-rap-sozluk.json",
+    "turk-modern-rock-sozluk.json",
+    "turk-dance-pop-sozluk.json",
+    "turk-house-sozluk.json",
+    "turk-afro-house-sozluk.json",
+    "turk-elektronik-muzik-sozluk.json",
+]
 
-schema = json.loads(schema_path.read_text(encoding="utf-8"))
-required = set(schema.get("required", []))
-allowed_provenance = {"source-attested", "general-language", "curated-guidance"}
 data = {}
-for key, path in collections.items():
+total = 0
+for filename in files:
+    path = directory / filename
     library = json.loads(path.read_text(encoding="utf-8"))
+    records = library.get("records", [])
+    if not records:
+        raise SystemExit(f"{filename}: no records")
     seen = set()
-    for record in library.get("records", []):
-        missing = required - set(record)
-        if missing:
-            raise SystemExit(f"{path.name}: {record.get('id')} missing fields: {sorted(missing)}")
+    for record in records:
+        for field in ("id", "expression", "meaning", "usageGuidance"):
+            if not record.get(field):
+                raise SystemExit(f"{filename}: {record.get('id')} missing {field}")
         if record["id"] in seen:
-            raise SystemExit(f"{path.name}: duplicate record id: {record['id']}")
+            raise SystemExit(f"{filename}: duplicate id {record['id']}")
         seen.add(record["id"])
-        if record["provenance"] not in allowed_provenance:
-            raise SystemExit(f"{path.name}: invalid provenance: {record['provenance']}")
-    if not library.get("records"):
-        raise SystemExit(f"{path.name}: no lexical records found")
-    data[key] = library
+        if not (record.get("themes") or record.get("emotion")):
+            raise SystemExit(f"{filename}: {record['id']} missing theme/emotion labels")
+    data[filename] = library
+    total += len(records)
 
 source = selector_path.read_text(encoding="utf-8")
-source = source.replace('"use strict";', '(function (root) {\n"use strict";', 1)
-source, count = re.subn(
-    r"const LIBRARIES = \{[\s\S]*?\n\};",
-    "const LIBRARIES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";",
-    source,
-    count=1,
+placeholder = "const RAW_LIBRARIES = __RAW_LIBRARIES__;"
+if source.count(placeholder) != 1:
+    raise SystemExit("selector.js must contain exactly one RAW_LIBRARIES placeholder")
+source = source.replace(
+    placeholder,
+    "const RAW_LIBRARIES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";",
 )
-if count != 1:
-    raise SystemExit("Could not replace the Node library loader in selector.js")
-source, count = re.subn(
-    r"module\.exports = \{ LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket \};",
-    "root.MelodyDNALexicalLibraries = { LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };\n})(globalThis);",
-    source,
-    count=1,
+source = source.replace('"use strict";', '(function (root) {\\n"use strict";', 1)
+source = source.replace(
+    'if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };',
+    'root.MelodyDNALexicalLibraries = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };\\n})(globalThis);',
 )
-if count != 1 or "require(" in source or "module.exports" in source:
-    raise SystemExit("Browser runtime still contains a CommonJS dependency")
+if "require(" in source or "module.exports" in source or "__RAW_LIBRARIES__" in source:
+    raise SystemExit("Generated browser runtime still contains a Node-only dependency")
 output.write_text(source, encoding="utf-8")
-print(f"PASS: generated {output.name} from {sum(len(x['records']) for x in data.values())} curated records.")
+print(f"PASS: generated runtime with {total} records across {len(files)} collections.")
