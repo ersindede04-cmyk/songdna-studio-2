@@ -26,7 +26,7 @@ Primary Music DNA routes to Pop, Hip-hop/Rap, Modern Trap/Drill, Emotional Trap/
 `scripts/build-stage293-lexical-runtime.py` regenerates the existing `stage293-lyric-language-libraries.js` browser bundle from all 16 JSON collections and the selector source. The existing Stage288 integration point and script path remain unchanged.
 
 ## Validation status
-Regression tests have been added for collection integrity, primary-DNA routing, cross-genre contamination, English cap, browser runtime compatibility and Stage288 API compatibility. They are authored but not yet executed in the project Node/Android build environment. No claim is made yet about real Gemini lyric quality or an 8+ rating.
+The Stage300 GitHub Actions validation workflow completed successfully on 2026-12-14 (run 49237539069, commit d090c675270741d41173570ad218bebdc932933d). The passing job executed the Stage293–Stage300 selector and prompt regression suites and verified reproducible browser-bundle generation. This confirms the automated code-level checks in that workflow only; it does not establish real Gemini lyric quality, an 8+ editorial rating, Android APK build success, or real-device behavior.
 
 ## Protected scope
 No Render backend change, Android applicationId change (`com.songdna.studio`), UI change, scoring change, story-engine change or APK build is included. Render Stage252 remains the sole approved backend reference.
