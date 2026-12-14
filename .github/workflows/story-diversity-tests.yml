@@ -7,7 +7,7 @@ on:
       - '.github/workflows/story-diversity-tests.yml'
   push:
     branches:
-      - stage251-story-diversity-engine
+      - stage252-story-diversity-engine
     paths:
       - 'backend/story-diversity/**'
       - '.github/workflows/story-diversity-tests.yml'
