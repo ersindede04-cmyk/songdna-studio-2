@@ -17,7 +17,7 @@ Sistem, her gelenek için birden fazla olası cümle/motif arketipi tarif eder; 
 - Yalnızca Türkçe söz üretiminde ve ilgili birincil Music DNA seçildiğinde etkinleşir.
 - Modern Trap/Drill, Pop ve diğer türlere sızmaz; Türkçe olmayan söz üretimini etkilemez.
 - Fusion seçimini tahmin ederek yeniden sınıflandırmaz.
-- Mevcut Styles içeriği korunur ve yalnızca türüne uygun melodik anlatım yönergesi eklenir; BPM, enstrüman seçimi, aranjman, prodüksiyon, vokal seçimi, kullanıcı kontrolleri, Styles/Lyrics çıktı sayısı veya Render Stage198 değiştirilmez.
+- Mevcut Styles içeriği korunur ve yalnızca türüne uygun melodik anlatım yönergesi eklenir; BPM, enstrüman seçimi, aranjman, prodüksiyon, vokal seçimi, kullanıcı kontrolleri ve Styles/Lyrics çıktı sayısı değiştirilmez. Bu aşama Render backend'ine dokunmaz; Stage252 tek onaylı backend referansı olarak kalır.
 - Yeni API/Gemini isteği eklemez; mevcut tek Lyrics isteğine ek bağlam sağlar.
 
 ## Test kapsamı
