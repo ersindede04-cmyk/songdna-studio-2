@@ -71,8 +71,10 @@ jobs:
           cp stage302-human-story-engine.js "$PROJECT_DIR/stage302-human-story-engine.js"
           cp scripts/apply-stage302-story-architecture.py "$PROJECT_DIR/scripts/apply-stage302-story-architecture.py"
           cp tests/test-stage302-human-story-architecture.js "$PROJECT_DIR/tests/test-stage302-human-story-architecture.js"
+          test -s "$PROJECT_DIR/docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md"
           mkdir -p "$PROJECT_DIR/docs/quality-reports" "$PROJECT_DIR/.github/workflows"
           cp docs/quality-reports/STAGE303-SEMANTIC-STORY-DIVERSITY.md "$PROJECT_DIR/docs/quality-reports/STAGE303-SEMANTIC-STORY-DIVERSITY.md"
+          cp docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md "$PROJECT_DIR/docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md"
           cp .github/workflows/build-stage302.yml "$PROJECT_DIR/.github/workflows/build-stage302.yml"
           python "$PROJECT_DIR/scripts/apply-stage302-story-architecture.py" "$PROJECT_DIR"
           cp stage302-human-story-engine.js "$PROJECT_DIR/stage302-human-story-engine.js"
@@ -106,6 +108,7 @@ jobs:
           set -euo pipefail
           cd "$PROJECT_DIR"
           for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            test -s docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md
             cmp app.js "$d/app.js"
             cmp index.html "$d/index.html"
             cmp stage302-human-story-engine.js "$d/stage302-human-story-engine.js"
