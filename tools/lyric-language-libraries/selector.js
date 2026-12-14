@@ -8,8 +8,8 @@ const RAW_LIBRARIES = __RAW_LIBRARIES__;
 
 function normalize(value) {
   return String(value || "").toLocaleLowerCase("tr-TR").normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i")
-    .replace(/[^a-z0-9\\s-]/g, " ").replace(/\\s+/g, " ").trim();
+    .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i")
+    .replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
 }
 function normalizeLibrary(library, key) {
   const fallbackTags = Array.isArray(library.genreProfiles) ? library.genreProfiles : [];
@@ -64,17 +64,17 @@ function detectGenre(musicDNA, requestText) {
   // Explicit modern primary identities precede broad traditional/folk tags.
   if (/afro house|afro-house/.test(text)) return "afroHouse";
   if (/emotional trap|duygusal trap|melodic trap|cloud rap/.test(text)) return "melodicTrap";
-  if (/modern trap|dark trap|uk drill|turkish drill|\\bdrill\\b|\\btrap\\b/.test(text)) return "trap";
-  if (/hip hop|hip-hop|hiphop|boom bap|\\brap\\b/.test(text)) return "rap";
+  if (/modern trap|dark trap|uk drill|turkish drill|\bdrill\b|\btrap\b/.test(text)) return "trap";
+  if (/hip hop|hip-hop|hiphop|boom bap|\brap\b/.test(text)) return "rap";
   if (/dance pop|dance-pop/.test(text)) return "dancePop";
-  if (/deep house|melodic house|organic house|\\bhouse\\b/.test(text)) return "house";
+  if (/deep house|melodic house|organic house|\bhouse\b/.test(text)) return "house";
   if (/electronic|techno|trance|edm|electronica|progressive house/.test(text)) return "electronic";
   if (/rock|metal|punk|alternative rock|indie rock/.test(text)) return "rock";
-  if (/turkish pop|türkçe pop|turkce pop|slow pop|melodic pop|contemporary pop|\\bpop\\b/.test(text)) return "pop";
+  if (/turkish pop|türkçe pop|turkce pop|slow pop|melodic pop|contemporary pop|\bpop\b/.test(text)) return "pop";
   if (/fantezi|fantazi/.test(text)) return "fantezi";
-  if (/turkish arabesk|türk arabesk|\\barabesk\\b/.test(text)) return "arabesk";
-  if (/turkish classical|classical turkish|turkish art music|\\btsm\\b|makam|güfte|gufte/.test(text)) return "tsm";
-  if (/turkish folk|anatolian folk|turk halk muzigi|türk halk müziği|\\bthm\\b|zeybek|karadeniz|bozlak|deyiş|deyis|nefes|ozan|âşık|asik/.test(text)) return "folk";
+  if (/turkish arabesk|türk arabesk|\barabesk\b/.test(text)) return "arabesk";
+  if (/turkish classical|classical turkish|turkish art music|\btsm\b|makam|güfte|gufte/.test(text)) return "tsm";
+  if (/turkish folk|anatolian folk|turk halk muzigi|türk halk müziği|\bthm\b|zeybek|karadeniz|bozlak|deyiş|deyis|nefes|ozan|âşık|asik/.test(text)) return "folk";
   return null;
 }
 const GROUPS = {
