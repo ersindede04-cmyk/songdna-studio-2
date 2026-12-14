@@ -18,6 +18,11 @@ test('TSM respects explicitly supplied makam/usul/form and never invents them', 
   assert.match(p, /TURKISH CLASSICAL ART MUSIC/); assert.match(p, /USER-SPECIFIED MAKAM: Hicaz/); assert.match(p, /USER-SPECIFIED USÛL: Aksak Semai/); assert.match(p, /USER-SPECIFIED FORM: Şarkı/);
   assert.match(p, /never invent or casually substitute a makam/);
 });
+test('localized Turkish DNA labels are classified correctly', () => {
+  const r = runtime();
+  assert.match(r.buildStage285BestGenreGuidance({ primaryMusicDna: 'MDNA-067 · Türk Halk Müziği', language: 'Türkçe' }, false), /TURKISH FOLK SONG/);
+  assert.match(r.buildStage285BestGenreGuidance({ primaryMusicDna: 'MDNA-068 · Türk Sanat Müziği', language: 'Türkçe' }, false), /TURKISH CLASSICAL ART MUSIC/);
+});
 test('Arabesk gets a vocal emotional arc without cliché stacking or grammar distortion', () => {
   const p = runtime().buildStage285BestGenreGuidance({ primaryMusicDna: 'Traditional Turkish Arabesk', language: 'Turkish' }, false);
   assert.match(p, /TURKISH ARABESK/); assert.match(p, /rising refrain/); assert.match(p, /Avoid stacking fate, tears, darkness/);
