@@ -1,6 +1,6 @@
-# MelodiDNA Parallel Backend — Stage252
+# MelodiDNA Stage252 Backend
 
-Independent backend for the MelodiDNA quality-first development track. It does not modify or replace the legacy `songdna-ai-api` Render service.
+Independent Stage252 backend for the MelodiDNA quality-first development track. It does not depend on Stage198 source files, ZIP archives, API code, or deployment services.
 
 ## Current Render service
 
@@ -39,7 +39,7 @@ Secrets belong only in the Render service's secret environment settings; never c
 
 POST body: `{ "prompt": "...", "model": "optional-model-id" }`; auth header: `X-App-Token`.
 
-Success responses preserve the Stage198-compatible field names: `lyrics`, `style`, `command`, `audit`, or `storyPlan`, with `provider`, `model`, `fallbackUsed` and `usage`.
+Success responses preserve the current client-facing field names: `lyrics`, `style`, `command`, `audit`, or `storyPlan`, with `provider`, `model`, `fallbackUsed` and `usage`.
 
 ## Story-first quality module
 
@@ -64,4 +64,4 @@ The lyrics prompt additionally rejects rhyming-prose, formulaic couplets, mechan
 - QA reports: `../QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md` and `../STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`.
 - The exact Stage252 client source archive still needs recovery/inspection before end-to-end client compatibility can be claimed.
 - Updated source has not been deployed to the existing parallel Render service; no new live Gemini test or APK/device test has been performed.
-- Do not use or depend on `songdna-ai-api` / Stage198. This Stage252 backend is independent; no Stage198 code, ZIP, route, or deployment path is required.
+- `songdna-ai-api` is not a Stage252 dependency. Its continued presence in the Render workspace is a separate cleanup item; do not route Stage252 app traffic to it.
