@@ -1,4 +1,5 @@
 name: MelodiDNA 8.5.42 Stage300 Unified Lexical Engine Android APK
+# Rebuild trigger: package the latest Stage300 source for controlled real-song testing.
 
 on:
   workflow_dispatch:
