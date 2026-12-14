@@ -98,7 +98,7 @@ def main():
  for p in MANIFESTS:p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  gp=R/'android-wrapper/app/build.gradle.kts';g=gp.read_text(encoding='utf-8')
  if 'versionCode = 144' not in g or 'versionName = "8.5.44"' not in g:raise SystemExit('Expected Stage302 Gradle identity')
- g=g.replace('versionCode = 144','versionCode = 145',1).replace('versionName = "8.5.44"','versionName = "8.5.45"',1);gp.write_text(g,encoding='utf-8')
+ g=g.replace('versionCode = 144','versionCode = 146',1).replace('versionName = "8.5.44"','versionName = "8.5.46"',1);gp.write_text(g,encoding='utf-8')
  for d in DIRS:
   p=d/'index.html';t=p.read_text(encoding='utf-8').replace('8.5.44','8.5.46').replace('Stage302','Stage303').replace('Build 144','Build 145');p.write_text(t,encoding='utf-8')
  package={'package_stage':303,'application_version':'8.5.46','android_version_code':146,'application_id':'com.songdna.studio','source_base':{'stage':301,'workflow_run_id':49282851515,'source_zip_sha256':'47fbb5fd7c6548a979f34652c1e8573d6439cebf9d6c44559b2f1c542474423b'},'story_diversity':{'engine_file':ENGINE,'engine_version':2,'semantic_dimensions':['event','relationship','conflict','choice','outcome','lens','stakes','point of view'],'recent_motif_cooldown':'soft/advisory, based on successful automatic lyrics only','custom_story_route':'preserved','additional_generation_api_calls':0},'quality_policy_enforcement':{'canonical_document':'docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md','low_score_delivery_gate':False,'automatic_full_song_rewrite':False,'motif_triggered_retry':False,'manual_selected_section_editing':True},'render_deployment':{'changed':False,'deployed':False}}
