@@ -20,7 +20,7 @@
   function classify(c) {
     const dna = normalize(first(c, ['primaryMusicDna', 'musicDNA', 'dna', 'style']));
     const language = normalize(c.language || '');
-    if (!dna || c.fusion || /arabesk rap/.test(dna)) return null;
+    if (!dna || /arabesk rap/.test(dna)) return null;
     if (language && !/(^tr$|turkish|turkce|türkçe)/.test(language)) return null;
     if (/turkish classical|classical turkish|turkish art music|turkish makam|türk sanat müzi|turk sanat muz|\btsm\b|makam|usul/.test(dna)) return 'tsm';
     if (/turkish arabesk|arabesk|fantezi|fantazi/.test(dna)) return /fantezi|fantazi/.test(dna) ? 'fantazi' : 'arabesk';
