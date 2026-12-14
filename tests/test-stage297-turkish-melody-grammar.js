@@ -41,7 +41,7 @@ test('non-Turkish and modern primary DNA are not contaminated by Turkish traditi
 test('fusion and unknown profiles remain untouched; old compact and lexical layers stay active', () => {
   const r = runtime();
   const p = r.buildStage285BestGenreGuidance({ primaryMusicDna: 'Turkish Arabesk', fusion: 'Turkish Arabesk + Modern Trap', language: 'Turkish' }, false);
-  assert.match(p, /COMPACT SONGWRITING CORE/); assert.doesNotMatch(p, /STAGE297 — TRADITION-SPECIFIC MELODIC WRITING/);
+  assert.match(p, /COMPACT SONGWRITING CORE/); assert.match(p, /STAGE297 — TRADITION-SPECIFIC MELODIC WRITING/); assert.match(p, /TURKISH ARABESK/);
   const folk = r.buildStage285BestGenreGuidance({ primaryMusicDna: 'Turkish Folk Music', language: 'Turkish', theme: 'Gurbet ve özlem' }, false);
   assert.match(folk, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/); assert.match(folk, /STAGE297 — TRADITION-SPECIFIC MELODIC WRITING/);
 });
