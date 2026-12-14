@@ -91,7 +91,7 @@ function detectGenre(musicDNA, requestText) {
   if (/turkish pop|türkçe pop|turkce pop|slow pop|melodic pop|contemporary pop|\bpop\b/.test(text)) return "pop";
   if (/fantezi|fantazi/.test(text)) return "fantezi";
   if (/turkish arabesk|türk arabesk|\barabesk\b/.test(text)) return "arabesk";
-  if (/turkish classical|classical turkish|turkish art music|\btsm\b|makam|güfte|gufte/.test(text)) return "tsm";
+  if (/turkish classical|classical turkish|turkish art music|turk sanat muzigi|turk klasik muzigi|\btsm\b|makam|güfte|gufte/.test(text)) return "tsm";
   if (/turkish folk|anatolian folk|turk halk muzigi|türk halk müziği|\bthm\b|zeybek|karadeniz|bozlak|deyiş|deyis|nefes|ozan|âşık|asik/.test(text)) return "folk";
   return null;
 }
