@@ -6,7 +6,7 @@
 
   function normalize(value) {
     return String(value || '').normalize('NFKC').toLocaleLowerCase('tr-TR')
-      .replace(/[‐‑‒–—]/g, '-').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
+      .replace(/[‐‑‒–—]/g, '-').replace(/[^0-9a-zçğıöşüâîû]+/gi, ' ').trim().replace(/\s+/g, ' ');
   }
 
   function first(c, keys) {
@@ -84,4 +84,4 @@
     root.buildStage285BestGenreGuidance = wrappedBuilder;
   }
   root.MelodyDNAStage297 = { buildTurkishMelodyGuidance: buildStage297TurkishMelodyGuidance, classify };
-})(globalThis);
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
