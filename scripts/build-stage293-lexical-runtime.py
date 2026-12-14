@@ -50,13 +50,14 @@ for filename in files:
     total += len(records)
 
 source = selector_path.read_text(encoding="utf-8")
-placeholder = "const RAW_LIBRARIES = __RAW_LIBRARIES__;"
-if source.count(placeholder) != 1:
-    raise SystemExit("selector.js must contain exactly one RAW_LIBRARIES placeholder")
-source = source.replace(
-    placeholder,
-    "const RAW_LIBRARIES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";",
+pattern = re.compile(r"const RAW_LIBRARIES = \\{[\\s\\S]*?\\};")
+source, count = pattern.subn(
+    lambda _: "const RAW_LIBRARIES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";",
+    source,
+    count=1,
 )
+if count != 1:
+    raise SystemExit("Could not replace the Node library loader in selector.js")
 source = source.replace('"use strict";', '(function (root) {\n"use strict";', 1)
 source = source.replace(
     'if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };',
