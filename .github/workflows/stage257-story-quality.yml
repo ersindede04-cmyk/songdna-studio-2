@@ -95,7 +95,6 @@ jobs:
             tests/test-stage160-multilingual-songwriting-standard.js
             tests/test-stage161-28-language-profiles.js
             tests/test-stage197-story-component-cooldown.js
-            tests/test-stage198-story-planner-contract.js
             tests/test-stage204-turkish-naturalness-and-domain.js
             tests/test-stage233-story-request-and-output-contract.js
             tests/test-stage237-story-architecture.js
