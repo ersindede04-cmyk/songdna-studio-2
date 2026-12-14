@@ -95,14 +95,6 @@ if(automaticStoryMode){
     s=s[:start]+replacement+s[end:]
     p.write_text(s,encoding='utf-8')
 
-p=root/'tests/test-stage198-story-planner-contract.js'
-if p.is_file():
-    s=p.read_text(encoding='utf-8')
-    s=s.replace("assert.match(app,/planFromSeed/,'automatic 32-slot plan is built from the selected story seed');","assert.match(app,/generateCreativeDirection/,'automatic story production passes only a creative category to Gemini');")
-    s=s.replace("assert.match(app,/local planner|client-owned 32-slot cycle/i,'the immutable Stage198 story-plan endpoint is bypassed for the new client-owned schedule');","assert.match(app,/generateCreativeDirection/,'automatic category rotation is local and Gemini authors the plot');")
-    s=s.replace("assert.match(app,/storyPlan\\.themeType!==expectedThemeType/);\nassert.match(app,/storyPlan\\.themeType!==expectedThemeType/);","assert.match(app,/seed\\.themeType!==expectedThemeType/);\nassert.match(app,/currentContext\\.approvedStoryPlan=null/);")
-    s=s.replace("assert.match(diversity,/THEME TYPE: \\$\\{seed\\.themeType\\}/);\nassert.match(diversity,/MANDATORY ROMANTIC STORY/);\nassert.match(diversity,/MANDATORY NON-ROMANTIC STORY/);","assert.match(diversity,/generateCreativeDirection/);\nassert.match(diversity,/CREATIVE TERRITORY ONLY — NOT A PREWRITTEN PLOT/);")
-    p.write_text(s,encoding='utf-8')
 p=root/'tests/test-stage237-story-architecture.js'
 if p.is_file():
     s=p.read_text(encoding='utf-8')
