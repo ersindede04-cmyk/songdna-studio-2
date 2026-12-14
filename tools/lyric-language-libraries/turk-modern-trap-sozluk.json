@@ -1,0 +1,222 @@
+{
+  "libraryId": "turk-modern-trap",
+  "title": "Türkçe Modern Trap Söz Varlığı Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "trap",
+    "modern-trap"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "TR-RAP-DISCOURSE-1990-2025",
+    "TR-RAP-IDIOMS-INTERTEXTUALITY",
+    "TR-RAP-LINGUISTIC-ANALYSIS-2024",
+    "HIPHOP-CORPUS-METHOD-2026",
+    "KOREAN-HIPHOP-ENGLISH-CODE-SWITCHING-2024",
+    "TR-RAP-DISCOURSE-1990-2025"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-modern-trap-001",
+      "expression": "vibe",
+      "meaning": "Bir ortamın, kişinin veya anın genel hissi/enerjisi.",
+      "emotion": [
+        "çekim",
+        "rahatlık",
+        "özgüven"
+      ],
+      "register": "code-switch",
+      "language": "tr",
+      "function": "atmosfer",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Türkçe karşılığı yetmiyorsa kullan; her satıra serpiştirme."
+    },
+    {
+      "id": "turk-modern-trap-002",
+      "expression": "mood",
+      "meaning": "O anki ruh hâli veya duygusal durum.",
+      "emotion": [
+        "değişkenlik",
+        "içe dönüş",
+        "enerji"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "ruh hâli etiketi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Karakterin mood'unu davranışla destekle."
+    },
+    {
+      "id": "turk-modern-trap-003",
+      "expression": "flex",
+      "meaning": "Başarıyı, imkânı veya tarzı görünür biçimde sergilemek.",
+      "emotion": [
+        "özgüven",
+        "iddia",
+        "gösteriş"
+      ],
+      "register": "slang-code-switch",
+      "language": "en",
+      "function": "statü/öz sunum",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Gösteriş, mizah veya öz eleştiri olabilir; tek anlamlı kullanma."
+    },
+    {
+      "id": "turk-modern-trap-004",
+      "expression": "switch",
+      "meaning": "Değiştirmek veya bir durumdan diğerine geçmek.",
+      "emotion": [
+        "dönüşüm",
+        "kararlılık",
+        "gerilim"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "geçiş/karar",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Neyin değiştiğini netleştir; teknik dolgu olarak kullanma."
+    },
+    {
+      "id": "turk-modern-trap-005",
+      "expression": "geceye karışmak",
+      "meaning": "Gece hayatına veya kalabalığa dahil olup gündelik kimlikten uzaklaşmak.",
+      "emotion": [
+        "özgürlük",
+        "kaçış",
+        "heyecan"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "sahne/atmosfer",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Gece kulübü klişesine düşmeden özgün bir olay kur."
+    },
+    {
+      "id": "turk-modern-trap-006",
+      "expression": "kafama göre",
+      "meaning": "Kendi tercihine ve kararına göre hareket etmek.",
+      "emotion": [
+        "özgürlük",
+        "özgüven",
+        "bağımsızlık"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "function": "tavır",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Konuşma dilinde doğal; ritim uğruna ekleri bozma."
+    },
+    {
+      "id": "turk-modern-trap-007",
+      "expression": "düşene kadar",
+      "meaning": "Enerji veya kararlılık son noktaya ulaşana dek sürdürmek.",
+      "emotion": [
+        "hırs",
+        "coşku",
+        "dayanıklılık"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "function": "enerji yükselişi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Şiddet veya kendine zarar çağrışımı varsa bağlamı dikkatle kur."
+    },
+    {
+      "id": "turk-modern-trap-008",
+      "expression": "bas gaza",
+      "meaning": "Hızlanma veya tereddütsüz harekete geçme çağrısı.",
+      "emotion": [
+        "coşku",
+        "cesaret",
+        "acele"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "function": "hareket çağrısı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Araba/tehlikeli sürüş anlatısı gerektirmez; mecazi de olabilir."
+    },
+    {
+      "id": "turk-modern-trap-009",
+      "expression": "tek mod",
+      "meaning": "Tek bir ruh hâli veya kararlı tavırda kalmak.",
+      "emotion": [
+        "odak",
+        "özgüven",
+        "kararlılık"
+      ],
+      "register": "slang",
+      "language": "tr",
+      "function": "persona ifadesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kullanıldığı çevreye göre doğal olup olmadığını denetle."
+    },
+    {
+      "id": "turk-modern-trap-010",
+      "expression": "low key",
+      "meaning": "Gösterişsiz, belli etmeden veya hafifçe anlamı taşıyan İngilizce kalıp.",
+      "emotion": [
+        "çekingenlik",
+        "mahremiyet",
+        "ölçülülük"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "ton ayarı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Türkçe karşılığı daha doğal ise onu tercih et."
+    },
+    {
+      "id": "turk-modern-trap-011",
+      "expression": "high key",
+      "meaning": "Açıkça, belirgin biçimde veya saklamadan anlamı taşıyan İngilizce kalıp.",
+      "emotion": [
+        "açıklık",
+        "heyecan",
+        "iddia"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "vurgu",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "İngilizce kullanım doğallığı ve persona uyumunu denetle."
+    },
+    {
+      "id": "turk-modern-trap-012",
+      "expression": "locked in",
+      "meaning": "Tam odaklanmış, dikkatini hedefe vermiş olma.",
+      "emotion": [
+        "odak",
+        "hırs",
+        "disiplin"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "performans zihniyeti",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Spor/başarı anlatısına özgü değil; hikâyeye bağla."
+    }
+  ]
+}
