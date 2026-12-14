@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49178906480"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.38-STAGE296-PRODUCTION-VARIANT-ANDROID-DEBUG"
     steps:
@@ -144,6 +144,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.39-STAGE297-TURKISH-MELODY-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage297-output/*
+          path: ${{ runner.temp }}/stage297-output/*
           if-no-files-found: error
           retention-days: 30
