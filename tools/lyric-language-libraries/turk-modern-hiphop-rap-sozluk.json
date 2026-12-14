@@ -1,0 +1,222 @@
+{
+  "libraryId": "turk-modern-hiphop-rap",
+  "title": "Türkçe Hip-hop ve Rap Söz Varlığı Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "hip-hop",
+    "rap"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "TR-RAP-DISCOURSE-1990-2025",
+    "TR-RAP-IDIOMS-INTERTEXTUALITY",
+    "TR-RAP-LINGUISTIC-ANALYSIS-2024",
+    "HIPHOP-CORPUS-METHOD-2026",
+    "KOREAN-HIPHOP-ENGLISH-CODE-SWITCHING-2024",
+    "TR-RAP-DISCOURSE-1990-2025"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-modern-hiphop-rap-001",
+      "expression": "flow",
+      "meaning": "Rap vokalinin ritim, hece ve vurgu üzerinde akış biçimi.",
+      "emotion": [
+        "özgüven",
+        "ustalık",
+        "enerji"
+      ],
+      "register": "genre-term",
+      "language": "tr",
+      "function": "performans dili",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Teknik terim olarak doğru bağlamda; Türkçe doğal anlatımın yerine geçmesin."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-002",
+      "expression": "bar",
+      "meaning": "Rap ölçüsünde söz bölümü/ölçü; bağlama göre bir satır veya ölçü fikri.",
+      "emotion": [
+        "rekabet",
+        "ustalık",
+        "iddia"
+      ],
+      "register": "genre-term",
+      "language": "tr",
+      "function": "yapı/performans",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Teknik kullanım; dinleyiciye anlaşılır bağlam sağla."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-003",
+      "expression": "punchline",
+      "meaning": "Beklenmedik, keskin veya zekice biten vurucu söz.",
+      "emotion": [
+        "mizah",
+        "özgüven",
+        "meydan okuma"
+      ],
+      "register": "genre-term",
+      "language": "tr",
+      "function": "söz oyunu",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Yalnızca sert hakaret değil; ters köşe ve zekâ da olabilir."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-004",
+      "expression": "lafı gediğine koymak",
+      "meaning": "Tam yerinde, etkili ve karşılık veren söz söylemek.",
+      "emotion": [
+        "özgüven",
+        "zekâ",
+        "kararlılık"
+      ],
+      "register": "idiomatic",
+      "language": "tr",
+      "function": "retorik hamle",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Türkçe deyim; rapte kelime oyunu ve karşılık verme için uygun."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-005",
+      "expression": "kendimi kanıtlamak",
+      "meaning": "Yetenek veya değerini başkalarına göstermek.",
+      "emotion": [
+        "hırs",
+        "özsaygı",
+        "azim"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "öz kimlik",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Başarıyı soyut övünme yerine eylem ve bedelle anlat."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-006",
+      "expression": "arka sokak",
+      "meaning": "Şehrin ana akışından uzak, belirli bir toplumsal çevreyi çağrıştıran mekân.",
+      "emotion": [
+        "aidiyet",
+        "gerilim",
+        "gözlem"
+      ],
+      "register": "urban imagery",
+      "language": "tr",
+      "function": "mekân/kimlik",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Her rap hikâyesini sokakta kurma; gerçek mekân ve karakter gerektirir."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-007",
+      "expression": "sözümün arkasındayım",
+      "meaning": "Verdiği sözün ve duruşun sorumluluğunu almak.",
+      "emotion": [
+        "sadakat",
+        "özsaygı",
+        "kararlılık"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "karakter duruşu",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Güç gösterisi yerine tutarlılık ve bedel üzerinden anlat."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-008",
+      "expression": "oyunu bozmak",
+      "meaning": "Kurulmuş düzeni veya beklentiyi geçersiz kılmak.",
+      "emotion": [
+        "meydan okuma",
+        "özgürlük",
+        "öfke"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "çatışma",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Hangi oyunun ve kimin kurduğu açık olsun."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-009",
+      "expression": "kendi çizgim",
+      "meaning": "Kişinin benimsediği ilke ve sınırlar.",
+      "emotion": [
+        "kimlik",
+        "özsaygı",
+        "bağımsızlık"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "kimlik beyanı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Genel slogan olmaması için kişisel ilkeyi belirt."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-010",
+      "expression": "real",
+      "meaning": "Sahici, dürüst veya yapmacıksız olmayı vurgulayan İngilizce sözcük.",
+      "emotion": [
+        "sahicilik",
+        "güven",
+        "aidiyet"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "kimlik vurgusu",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kültürel bağlamı gözet; her Türkçe rapte zorunlu değil."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-011",
+      "expression": "respect",
+      "meaning": "Saygı; karşılıklı değer tanıma veya hak edilmiş itibar.",
+      "emotion": [
+        "saygı",
+        "onur",
+        "aidiyet"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "ilişki/değer",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kimin kime neden saygı duyduğu anlaşılır olsun."
+    },
+    {
+      "id": "turk-modern-hiphop-rap-012",
+      "expression": "no cap",
+      "meaning": "Abartmadan, gerçekten/doğruyu söylediğini belirten İngilizce argo kalıp.",
+      "emotion": [
+        "iddia",
+        "samimiyet",
+        "özgüven"
+      ],
+      "register": "slang-code-switch",
+      "language": "en",
+      "function": "vurgu/konuşma tonu",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kuşak ve persona uyumu kontrol edilmeli; otomatik kullanma."
+    }
+  ]
+}
