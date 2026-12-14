@@ -1,0 +1,221 @@
+{
+  "libraryId": "turk-elektronik-muzik",
+  "title": "Türkçe Modern Elektronik Müzik Söz ve Vokal Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "electronic",
+    "melodic-electronic",
+    "progressive-electronic"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "AFRO-HOUSE-GENRE-CHARACTERISTICS-2026",
+    "ELECTRONIC-DANCE-VOCAL-HOOKS-EDITORIAL",
+    "TURKISH-LYRICS-MOOD-VECTORS-2020",
+    "TURKISH-SONG-EMOTION-ANALYSIS-2025"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-elektronik-muzik-001",
+      "expression": "yeni bir boyut",
+      "meaning": "Algı veya deneyimde farklı bir seviyeye geçiş.",
+      "emotion": [
+        "merak",
+        "dönüşüm",
+        "hayranlık"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "soyut atmosfer",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Bilimkurgu klişesine kaçmadan kişisel deneyimle bağla."
+    },
+    {
+      "id": "turk-elektronik-muzik-002",
+      "expression": "sınırların ötesinde",
+      "meaning": "Alışılmış sınırları aşan deneyim veya duygu.",
+      "emotion": [
+        "özgürlük",
+        "merak",
+        "coşku"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "genişleme",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Genel slogan yerine hangi sınırın aşıldığını belirt."
+    },
+    {
+      "id": "turk-elektronik-muzik-003",
+      "expression": "zaman durdu sanki",
+      "meaning": "Yoğun bir anda zaman algısının değişmesi.",
+      "emotion": [
+        "hayranlık",
+        "aşk",
+        "gerilim"
+      ],
+      "register": "conversational-metaphor",
+      "language": "tr",
+      "function": "anın büyümesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Her duygusal zirvede kullanma; gerçek dönüm noktasına sakla."
+    },
+    {
+      "id": "turk-elektronik-muzik-004",
+      "expression": "ışığın içinde kaybolmak",
+      "meaning": "Yoğun görsel/duygusal atmosferde kendini bırakmak.",
+      "emotion": [
+        "hayranlık",
+        "teslimiyet",
+        "huzur"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "sinematik imge",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Işık metaforunu sık tekrarlama; farklı duyusal alanlar seç."
+    },
+    {
+      "id": "turk-elektronik-muzik-005",
+      "expression": "yeniden başlamak",
+      "meaning": "Bir deneyimden sonra yeni bir başlangıç yapmak.",
+      "emotion": [
+        "umut",
+        "kararlılık",
+        "yenilenme"
+      ],
+      "register": "living",
+      "language": "tr",
+      "function": "dönüşüm",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Dönüşümün somut adımını göster."
+    },
+    {
+      "id": "turk-elektronik-muzik-006",
+      "expression": "uzaklara çağırıyor",
+      "meaning": "Bilinmeyen yere veya deneyime yönelme isteği.",
+      "emotion": [
+        "merak",
+        "özgürlük",
+        "özlem"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "yolculuk/çekim",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Mekânı ve çağrının kaynağını özgünleştir."
+    },
+    {
+      "id": "turk-elektronik-muzik-007",
+      "expression": "beyond",
+      "meaning": "Ötesinde; mevcut sınırların dışına geçme fikri.",
+      "emotion": [
+        "merak",
+        "özgürlük",
+        "yükseliş"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "kısa atmosferik hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Tek başına anlamı muğlaksa Türkçe bağlamla destekle."
+    },
+    {
+      "id": "turk-elektronik-muzik-008",
+      "expression": "release",
+      "meaning": "Bırakma, serbest kalma veya duygusal boşalma.",
+      "emotion": [
+        "rahatlama",
+        "özgürlük",
+        "arınma"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "drop/duygusal çözülme",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Müzikal drop ile duygusal serbest kalmayı karıştırmadan bağla."
+    },
+    {
+      "id": "turk-elektronik-muzik-009",
+      "expression": "rise",
+      "meaning": "Yükselmek; enerji veya umut artışı.",
+      "emotion": [
+        "umut",
+        "coşku",
+        "direnç"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "build-up hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Özne ve yükselişin anlamı anlaşılır olsun."
+    },
+    {
+      "id": "turk-elektronik-muzik-010",
+      "expression": "echo",
+      "meaning": "Yankı; sesin veya anının geri dönmesi.",
+      "emotion": [
+        "hatırlama",
+        "yalnızlık",
+        "derinlik"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "ses/hatıra imgesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Teknik efekt anlamı ve mecaz anlamı ayrıştır."
+    },
+    {
+      "id": "turk-elektronik-muzik-011",
+      "expression": "weightless",
+      "meaning": "Ağırlıksız; yüklerden kurtulmuş hissetme.",
+      "emotion": [
+        "özgürlük",
+        "hafifleme",
+        "huzur"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "atmosferik duygu",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Türkçe söz içinde kulağa doğal geliyorsa kullan; çeviri yükü yaratma."
+    },
+    {
+      "id": "turk-elektronik-muzik-012",
+      "expression": "take me there",
+      "meaning": "Beni oraya götür; bilinmeyen deneyime davet.",
+      "emotion": [
+        "özlem",
+        "merak",
+        "teslimiyet"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "vokal hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "There ifadesinin referansı müzik/hikâye bağlamında açık olmalı."
+    }
+  ]
+}
