@@ -33,7 +33,7 @@ test('theme detection uses the full genre vocabulary, not only a small fixed emo
     limit: 5
   });
   assert.ok(rap.records.length > 0);
-  assert.ok(rap.records.some(record => /özgüven|kanıtlamak|çizgim/i.test(record.expression)));
+  assert.ok(rap.records.some(record => ['flow', 'punchline', 'lafı gediğine koymak'].includes(record.expression)));
 });
 test('primary Music DNA selects its own modern vocabulary family', () => {
   const cases = [
