@@ -33,6 +33,10 @@ class Stage301SourceArchiveTests(unittest.TestCase):
         (self.project / "backend/node_modules/example/package.json").write_text("{}", encoding="utf-8")
         (self.project / "www/app.js").parent.mkdir(parents=True, exist_ok=True)
         (self.project / "www/app.js").write_text("runtime", encoding="utf-8")
+        executable = self.project / "scripts" / "ci-check.sh"
+        executable.parent.mkdir(parents=True, exist_ok=True)
+        executable.write_text("#!/bin/sh\\necho ok\\n", encoding="utf-8")
+        executable.chmod(0o755)
         self.output = self.root / "out" / "source.zip"
 
     def tearDown(self):
@@ -52,6 +56,7 @@ class Stage301SourceArchiveTests(unittest.TestCase):
             self.assertIn("android-wrapper/build.gradle.kts", names)
             self.assertIn("android-wrapper/settings.gradle.kts", names)
             self.assertIn("www/app.js", names)
+            self.assertEqual((archive.getinfo("scripts/ci-check.sh").external_attr >> 16) & 0o777, 0o755)
             self.assertNotIn("android-wrapper/app/build/outputs/apk/debug/app-debug.apk", names)
             self.assertFalse(any("/node_modules/" in "/" + name for name in names))
             self.assertIsNone(archive.testzip())
