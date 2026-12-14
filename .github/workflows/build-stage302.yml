@@ -2,6 +2,9 @@ name: MelodiDNA Stage302 Human-Event-First Story Architecture
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - stage301-from-stage300
 
 permissions:
   contents: read
