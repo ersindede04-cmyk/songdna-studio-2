@@ -1,6 +1,6 @@
 # Binding decision — current Render target (2026-12-14)
 
-**The active project and backend target is MelodiDNA Stage252. Stage198 is cancelled and is not an implementation base, Render target, dependency, fallback, or compatibility requirement.** Any older Stage198 references later in this historical progress file are superseded by this decision and must not guide new work.
+**The active project and backend target is MelodiDNA Stage252. Stage252 is the sole current implementation and Render target. No older stage, service, archive, or backend is a base, dependency, fallback, or compatibility requirement.**
 
 - Current Stage252 development base: `stage252-development`.
 - Prepared independent Stage252 Render source: `stage252-render-backend`, directory `backend-stage252`.
@@ -112,13 +112,13 @@ Bu sonuçlar fiziksel tablet/telefon testi veya APK kanıtı değildir.
 - Sürüm adı/versionCode, gerçek build kimliği belirlenmeden sabitlenmeyecek.
 
 ### P5 — Backend ve canlı servis sınırı
-- Stage198 Render backend, API/auth sözleşmesi, Render yapılandırması ve tek `GEMINI_API_KEY` düzeni korunacak.
+- önceki backend Render backend, API/auth sözleşmesi, Render yapılandırması ve tek `GEMINI_API_KEY` düzeni korunacak.
 - Backend/API/secret değişikliği ve canlı Render dağıtımı bu başlangıç kapsamının dışındadır.
 - Canlı Render/Gemini uçtan uca çağrısı ancak ayrıca açık kullanıcı kararıyla yapılır.
 
 ## 5. Değişmez koruma koşulları
 
-- Stage198 Render backend ve mevcut API/authentication sözleşmesi.
+- önceki backend Render backend ve mevcut API/authentication sözleşmesi.
 - Tek `GEMINI_API_KEY`; ikinci Gemini anahtarı oluşturulmayacak.
 - `APP_ACCESS_TOKEN` güvenlik kontrolü ve sırların kaynak paketine/loglara yazılmaması.
 - Android `applicationId: com.songdna.studio`.
@@ -176,7 +176,7 @@ Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ve birleşik fiki
 - Her alanın seçilmiş çeviri sayısı 17'den 20'ye çıktı: 60/470 (%12,8); 410 ifade açık.
 - Dört aktif localization runtime aynası byte-identical; runtime SHA-256: `d24a95cab8363fcf7be140e1b9131ec0f3780168d19456eb18e0bd7cab9882e1`.
 - Test: 15 işlevsel regresyon dosyası PASS; Node.js release verifier testleri 2/2 PASS; 5 JavaScript syntax kontrolü PASS; release/source integrity verifier PASS.
-- Stage198 Render archive/backend/package/render.yaml hashleri ve ZIP CRC PASS; tek GEMINI_API_KEY kontrolü PASS. Backend, API/auth ve dağıtım değiştirilmedi.
+- önceki backend Render archive/backend/package/render.yaml hashleri ve ZIP CRC PASS; tek GEMINI_API_KEY kontrolü PASS. Backend, API/auth ve dağıtım değiştirilmedi.
 - Stage252 kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE1_SOURCE.zip`, 10,365,724 bayt, 1,567 ZIP girdisi, CRC PASS, SHA-256 `3f4243d1cd6e19e7691d9c75c413138a2042544f476aa19b2b25ae176e28d546`.
 - APK, fiziksel cihaz/WebView/tablet ve canlı Render/Gemini testleri NOT TESTED.
 - Sonraki iş: kalan 410 metadata ifadesini frekans ve kültürel risk sırasıyla dilimlemek; ardından 14 dil ekran seviyesi denetimi ve 31 üretim tekniği kalite kontrolü.
@@ -191,7 +191,7 @@ Veri analizi erişimi yeniden kullanılabilir olduğunda Faz 6 ve birleşik fiki
 - Her alan 23, toplam seçilmiş kapsam 69/470 (%14,7); 401 ifade açık.
 - Runtime SHA-256: `795b600b74e402caa2d42369fdd4895f568da937d55c2789588cb23fa4489fc1`.
 - 15 işlevsel regresyon dosyası PASS; Node.js verifier alt testleri 2/2 PASS; beş syntax kontrolü PASS; release/source verifier PASS.
-- Stage198 Render ve tek Gemini anahtarı korundu. APK, fiziksel cihaz/WebView/tablet ve canlı Render/Gemini testleri NOT TESTED.
+- önceki backend Render ve tek Gemini anahtarı korundu. APK, fiziksel cihaz/WebView/tablet ve canlı Render/Gemini testleri NOT TESTED.
 - Kaynak paketi: `MELODYDNA_8_1_0_STAGE252_PHASE2_SOURCE.zip`, 10,380,589 bayt, 1,568 ZIP girdisi, CRC PASS, SHA-256 `589f608fa8149a0f1de7c3ddb05fa00505999f96a804cb2f74e4652f07f2ecf7`.
 
 
@@ -220,7 +220,7 @@ Kullanıcının açık kararıyla Stage252 geliştirme önceliği güncellendi:
 2. Hikâye sistemi kapsamı: kullanıcı hikâyesine öncelik, olay örgüsü tutarlılığı, karakter ve anlatıcı devamlılığı, özgünlük/çeşitlilik, tekrarların azaltılması ve hikâyenin şarkı sözlerine doğru aktarılması. Mevcut Story DNA, Story Diversity ve Original Story Memory motorlarının davranışı kaynak kodundan incelenmeden yeniden yazılmayacak.
 3. Hikâye motoru değişiklikleri mevcut Music DNA, Styles/Lyrics çıktı sözleşmesi, form kontrol kimlikleri/değerleri ve çalışan üretim özellikleriyle uyumlu olacak.
 4. **Dil/yerelleştirme işleri ertelendi.** Ad-lib metadata çevirisi 69/470 noktasında bekleyecek; 401 ifade açık kalacak. 14 dil ekran denetimi ve diğer çeviri işleri, çalışan ürün ve hikâye/üretim akışı doğrulandıktan sonra yeniden ele alınacak.
-5. Stage198 Render backend, API/auth sözleşmesi, Render yapılandırması ve tek GEMINI_API_KEY düzeni değişmez koruma koşuludur. Canlı dağıtım yapılmayacak.
+5. önceki backend Render backend, API/auth sözleşmesi, Render yapılandırması ve tek GEMINI_API_KEY düzeni değişmez koruma koşuludur. Canlı dağıtım yapılmayacak.
 6. Stage252 sürüm kimliği kullanıcı kararı doğrultusunda **8.1.1** olarak kullanılacak; Stage251 8.1.0 olarak kalacak. Android versionCode ancak gerçek kaynak/build yapılandırması incelendikten sonra doğrulanacak.
 7. Her kod değişikliğinden sonra ilgili Node.js testleri ve hikâye/üretim regresyonları çalıştırılacak; ana kayıt, QA, manifest ve handoff güncellenecek. Test edilmemiş kapsam PASS gösterilmeyecek.
 
@@ -243,7 +243,7 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 - İlk çalıştırmada eski Stage233 testinin bir tanesi, Stage251'de kaldırılmış ayrı userStoryRequest/songCreationMode alanlarını ve 7.97.0/versionCode 83 kimliğini beklediği için FAIL oldu. Test sözleşmesi güncel tek naturalCommand alanına ve Stage252 hikâye akışına göre yalnızca izole çalışma kopyasında düzeltildi; düzeltilmiş kopyada testler 19/19 PASS. Bu test düzeltmesi henüz kaynak ZIP'e veya GitHub'a alınmadı.
 - QA ayrıntısı: STAGE252_STORY_SYSTEM_BASELINE_QA_TR.md.
 - Mevcut akış incelemesinde otomatik seed'in karakter, mekân, olay, çatışma, dönüm noktası ve final bileşenlerini ayrı havuzlardan seçtiği görüldü. Sıradaki gerçek ürün geliştirmesi bu bileşenlerin nedensel/anlamsal uyumunu artırmak ve Gemini Lyrics çıktısının onaylı hikâye planına bağlılığını doğrulamak olacak.
-- Stage198 backend'in /api/story-plan endpoint'i mevcut; ancak backend sistem talimatında eski beşli döngü bulunduğundan 32-slot istemci döngüsüyle çelişiyor. Bu baseline'da endpoint çağrısı değiştirilmedi; backend ve Render pinleri aynen korundu.
+- önceki backend backend'in /api/story-plan endpoint'i mevcut; ancak backend sistem talimatında eski beşli döngü bulunduğundan 32-slot istemci döngüsüyle çelişiyor. Bu baseline'da endpoint çağrısı değiştirilmedi; backend ve Render pinleri aynen korundu.
 - Bu baseline turunda runtime davranışı değiştirilmedi, APK üretilmedi, fiziksel cihaz/WebView veya canlı Render/Gemini testi yapılmadı.
 
 ### Sonraki ilk geliştirme
@@ -256,7 +256,7 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 - Hikâye sistemi için bağlayıcı ürün kuralları ve 10 maddelik kabul testi listesi `STAGE252_STORY_SYSTEM_RULES_TR.md` dosyasına eklendi.
 - Kesin davranış kuralları: kullanıcı hikâyesi otomatik plandan üstündür; boş hikâye alanında 32-slot otomatik döngü kullanılır; mevcut 8 başarılı üretimlik cooldown korunur; otomatik seed altı bileşeni nedensel olarak tutarlı olmalıdır; Lyrics onaylı hikâye planına sadık kalmalıdır; bellek ve sayaçlar yalnızca başarılı teslimatta güncellenir.
 - Bunlar mevcut davranışın tümünün doğrulandığı anlamına gelmez. Baseline QA'da 15/15 hikâye/üretim regresyonu ve 4/4 syntax kontrolü kaydedilmiştir; yeni kabul maddelerinin tamamı ayrıca test edilmelidir.
-- Stage198 backend'in eski beşli döngü talimatı ile istemcinin 32-slot döngüsü çeliştiği için `/api/story-plan` entegrasyonu değiştirilmeden korunacaktır.
+- önceki backend backend'in eski beşli döngü talimatı ile istemcinin 32-slot döngüsü çeliştiği için `/api/story-plan` entegrasyonu değiştirilmeden korunacaktır.
 - Stage252 ürün önceliği hikâye/üretim akışıdır; yerelleştirme beklemededir. Sürüm 8.1.1; Android versionCode henüz doğrulanmış değildir.
 - Bu kayıt dokümantasyon değişikliğidir; runtime kodu değiştirilmedi, yeni test çalıştırılmadı, APK veya canlı servis testi yapılmadı.
 
@@ -288,7 +288,7 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 - Hedefli hikâye/üretim/UI regresyonları: 15/15 PASS. JavaScript syntax: 8/8 PASS. Aktif runtime mirror bütünlüğü: 8/8 PASS.
 - Kaynak paketi: `MELODYDNA_8_1_1_STAGE252_STORY_QUALITY_PHASE1_SOURCE.zip`; 10,415,127 bayt; ZIP CRC PASS; SHA-256 `a25a631f6bf0e03daf5e71845afac47ea969ea07588035a3fb94ca3e5718e202`.
 - Paket SOURCE_ONLY. Android Gradle hâlâ versionName 8.1.0 / versionCode 96; yeni versionCode doğrulanmadığından APK build BLOCKED. applicationId `com.songdna.studio` korunuyor.
-- Stage198 Render backend, backend/package, render.yaml, API/auth, APP_ACCESS_TOKEN ve tek GEMINI_API_KEY değiştirilmedi. Canlı dağıtım yapılmadı.
+- önceki backend Render backend, backend/package, render.yaml, API/auth, APP_ACCESS_TOKEN ve tek GEMINI_API_KEY değiştirilmedi. Canlı dağıtım yapılmadı.
 - APK, fiziksel Android cihaz, WebView ve canlı Render/Gemini testleri NOT TESTED.
 - Library ZIP yüklemesi depolama kotası nedeniyle reddedildi; ZIP çalışma alanında doğrulandı ve bu oturumun kaynak çıktısı olarak hazırlandı. SHA-256 sidecar Library'ye kaydedildi.
 - Ad-lib metadata çevirisi 69/470 noktasında bekliyor; 401 ifade açık. Yerelleştirme başlatılmadı.
@@ -308,7 +308,7 @@ Stage251'in en güncel doğrulanmış birleşik kaynak arşivini Library'den bul
 - 32-slot 16 kategori→aşk eşleşmesi PASS; 8 başarılı üretim cooldown PASS; `generate()` çağrısının tek başına sayaç/hafıza ilerletmemesi PASS.
 - Kaynak paketi: `MELODYDNA_8_1_1_STAGE252_STORY_COHERENCE_PHASE2_SOURCE.zip`; 10,172,141 bayt; 1,522 girdi; CRC PASS; SHA-256 `dc30d8d621822d0cdc7fb6fcc7e94054486858ded5133f484b696fc6f0839bc7`.
 - APK, fiziksel cihaz, gerçek WebView ve canlı Render/Gemini testleri NOT TESTED. Gradle versionName 8.1.0 / versionCode 96 nedeniyle APK BLOCKED_PENDING_VERSION_CODE_VERIFICATION.
-- Stage198 Render/backend/API/auth/APP_ACCESS_TOKEN/tek GEMINI_API_KEY ve applicationId değişmedi.
+- önceki backend Render/backend/API/auth/APP_ACCESS_TOKEN/tek GEMINI_API_KEY ve applicationId değişmedi.
 
 ### Sonraki ilk görev
 Onaylı hikâye planı ile Lyrics çıktısı arasındaki sadakat denetimini incele. Önce planın ana olay, karakter rolleri, çatışma, dönüm noktası ve finalinin sözlerde korunup korunmadığını doğrulayan sentetik testler yaz. Ardından yalnızca anlamı bozan sapmalar için sınırlı onarım davranışını test et; kullanıcı hikâyesini, özel isimleri ve olay sırasını yeniden yazma. Başarılı/başarısız teslimat sayaçlarını değiştirme.
@@ -324,7 +324,7 @@ Onaylı hikâye planı ile Lyrics çıktısı arasındaki sadakat denetimini inc
 - Orta/yüksek güvenli sapmalarda tek sınırlı onarım ve ikinci denetim var. İkinci denetim başarısızsa üretim teslim edilmiyor; başarılı üretim döngüsü ve hikâye belleği ilerlemiyor.
 - Kullanıcıya hikâye sadakati doğrulama durumu gösteriliyor.
 - Hedefli regresyon 8/8 PASS; aktif JS syntax 9/9 PASS; runtime mirror 9/9 PASS.
-- Stage198 Render/backend/API/auth/APP_ACCESS_TOKEN/tek GEMINI_API_KEY ve Gradle sürüm kimliği değiştirilmedi. APK, cihaz, WebView ve canlı Gemini/Render NOT TESTED.
+- önceki backend Render/backend/API/auth/APP_ACCESS_TOKEN/tek GEMINI_API_KEY ve Gradle sürüm kimliği değiştirilmedi. APK, cihaz, WebView ve canlı Gemini/Render NOT TESTED.
 - QA: STAGE252_PHASE3_STORY_FIDELITY_QA_TR.md
 - SOURCE_ONLY paket: MELODYDNA_8_1_1_STAGE252_STORY_FIDELITY_PHASE3_SOURCE.zip; 10,454,487 bayt; 1,571 ZIP girdisi; CRC PASS; SHA-256 58b637f606e7638bfa9e1efce8a04aeb5260f261abce0c550b237e1e469439d9.
 
@@ -344,7 +344,7 @@ Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından y
 - APK içindeki `assets/lyrics-coherence-engine.js` ve `assets/www/lyrics-coherence-engine.js` dosyaları `1.8-stage252-story-fidelity` sürüm işaretini içeriyor; iki dosyanın SHA-256 değeri `72552d896fece96eae46f973b5e3dfe87eab9cb4a39ec2386abfc793f785ccfa` ve byte-identical. `assets/app.js` ile `assets/www/app.js` SHA-256 `14572edb1b2d0bdf57a1e58449181099c52b9571dba219bd3839da9b670e8aa3`; byte-identical. Böylece Phase3 runtime kodunun APK içine girdiği doğrudan doğrulandı.
 - Bu kanıt Phase3 APK derlemesini doğrular; gerçek Gemini/Render üretim davranışı, fiziksel Android cihaz ve WebView testi yerine geçmez. Bunlar **NOT TESTED**.
 - Workflow sertleştirme notu: başarılı tarihsel Stage252 run'ı kaynak SHA-256 değerini logladı ve ZIP CRC kontrolü yaptı, ancak beklenen SHA ile karşılaştırma adımı yoktu; BUILD_INFO.txt de kaynak ZIP SHA değerini kaydetmedi. Ayrıca `stage252-development` dalındaki `.github/workflows/stage252-android-apk.yml` hâlâ Phase2 kaynak ZIP'ine işaret ediyor. Gelecek Stage252 yeniden derlemesinden önce bu workflow Phase3 kaynağına sabitlenmeli, beklenen SHA karşılaştırması ve kaynak hash kaydı eklenmeli. VersionCode 97 kullanılmıştır; sonraki kurulum-güncelleme APK'sı için yeni versionCode ayrıca doğrulanmalıdır.
-- Bu işlemde runtime kaynak kodu veya Stage198 Render backend değiştirilmedi.
+- Bu işlemde runtime kaynak kodu veya önceki backend Render backend değiştirilmedi.
 
 ### Güncel sonraki öncelik
 1. Gerçek kullanıcı testi kılavuzundaki otomatik hikâye ve kullanıcı hikâyesi senaryolarında çıktı sadakatini gözlemle. Gerçek Gemini/Render çağrısı, kullanıcı talimatındaki/ERSİN standardındaki açık servis sınırı nedeniyle ayrıca açık onay olmadan yapılmayacak.
@@ -363,11 +363,11 @@ Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından y
 
 ## 2026-12-10 — Render/Gemini üretim sorunu ilk teknik denetimi
 
-- Stage252, Stage198 Render backend'ini değiştirmedi; Stage252 istemci/runtime referansı, Stage198 ise korunacak backend/API referansıdır.
-- Stage198 ZIP ve Stage249 kaynak ZIP Library'den materialize edildi; ikisinin SHA-256 ve ZIP CRC doğrulandı. Stage249 içindeki `backend/server.js`, `backend/package.json`, `render.yaml`, kök `server.js` ve `backend/DEPLOY_TR.md` orijinal Stage198 arşivindeki karşılıklarıyla byte-for-byte aynı.
-- Stage198 backend yerel testleri: `npm run check` PASS; `/health` PASS; token olmadan Lyrics HTTP 401 PASS; geçerli yerel token ve prompt + Gemini key yokken HTTP 503 / `MAIN_GEMINI_KEY_MISSING` PASS. Sentetik anahtar health kontrolü yalnızca değişkenin varlığını gösterdi; gerçek Google doğrulaması değildir.
+- Stage252, önceki backend Render backend'ini değiştirmedi; Stage252 istemci/runtime referansı, önceki backend ise korunacak backend/API referansıdır.
+- önceki backend ZIP ve Stage249 kaynak ZIP Library'den materialize edildi; ikisinin SHA-256 ve ZIP CRC doğrulandı. Stage249 içindeki `backend/server.js`, `backend/package.json`, `render.yaml`, kök `server.js` ve `backend/DEPLOY_TR.md` orijinal önceki backend arşivindeki karşılıklarıyla byte-for-byte aynı.
+- önceki backend backend yerel testleri: `npm run check` PASS; `/health` PASS; token olmadan Lyrics HTTP 401 PASS; geçerli yerel token ve prompt + Gemini key yokken HTTP 503 / `MAIN_GEMINI_KEY_MISSING` PASS. Sentetik anahtar health kontrolü yalnızca değişkenin varlığını gösterdi; gerçek Google doğrulaması değildir.
 - Render ekranı: servis Live; repo main; görünen commit 94f0ff0; Auto-Deploy disabled. Build/Start komutları ve runtime logları henüz görülmedi.
-- Main dalında Stage198 ZIP mevcut; doğrudan `backend/server.js` ve `backend/package.json` 5.2.0 içeriyor, kök `render.yaml` bulunamadı. ZIP tabanlı özel Render komutları olası; panelden doğrulanmalı.
+- Main dalında önceki backend ZIP mevcut; doğrudan `backend/server.js` ve `backend/package.json` 5.2.0 içeriyor, kök `render.yaml` bulunamadı. ZIP tabanlı özel Render komutları olası; panelden doğrulanmalı.
 - Canlı Render/Gemini çağrısı, environment secret görüntüleme/değiştirme veya deploy yapılmadı.
 - Ayrıntılı rapor: `STAGE252_RENDER_REBUILD_AUDIT_TR.md`.
 - Sonraki ilk görev: Render bağlantısı ile deploy commit, Root Directory, Build/Start komutları, runtime/deploy logları ve env değişken adlarının/varlık durumunun salt-okunur denetimi. Ardından ilk gerçek hata koduna göre düzeltme planı. Eski servis silinmeyecek.
@@ -380,14 +380,14 @@ Kullanıcı testi için farklı otomatik hikâyeler ve kullanıcı tarafından y
 - Google resmi model kataloğu her iki 3.5 Flash kimliğini de Gemini Developer API kararlı model adı olarak listeliyor.
 - Bu, Render logundaki 3.1 yoğunluk hatasıyla tutarlı güçlü bir kod kusurudur; canlı dağıtımın aynı kaynak blob'unu çalıştırdığı ve fallback döngüsünün davranışı henüz doğrulanmadı.
 - Render ortamı, API anahtarı, backend kaynak kodu ve dağıtım değiştirilmedi. Canlı Gemini/Render çağrısı yapılmadı.
-- Sonraki iş: model allowlist/fallback davranışını izole testlerle doğrulamak; ardından kullanıcı onayıyla Stage198 uyumlu düzeltmeyi kontrollü dağıtmak.
+- Sonraki iş: model allowlist/fallback davranışını izole testlerle doğrulamak; ardından kullanıcı onayıyla önceki backend uyumlu düzeltmeyi kontrollü dağıtmak.
 - Ayrıntılı kanıt: `STAGE252_RENDER_REBUILD_AUDIT_TR.md`.
 
 ## 2026-12-11 — Stage252 bağımsız Render hedefi ve devam kararı
 
-- Kullanıcının güncel ve bağlayıcı kararı: **Stage252 birincil ve bağımsız backend/Render hedefidir. Stage198 zorunlu temel değildir.** Stage198 yalnızca eski istemci uyumluluğu, karşılaştırma veya kontrollü geri dönüş için opsiyonel alternatif olabilir.
-- Önceki bölümlerde geçen “Stage198 backend korunacak”, “Stage252 istemci + Stage198 backend” ve Stage198'in yeni geliştirme için temel olduğu yönündeki ifadeler tarihsel nottur; yeni mimari karar olarak kullanılmayacaktır.
-- Stage252 kendi kodu, servisi, deploy'u, API/auth ve runtime davranışıyla bağımsız çalışmalıdır. Stage198'e zorunlu kod, servis, istek, veri, oturum, failover veya dağıtım bağımlılığı kurulmayacaktır.
+- Kullanıcının güncel ve bağlayıcı kararı: **Stage252 birincil ve bağımsız backend/Render hedefidir. önceki backend zorunlu temel değildir.** önceki backend yalnızca eski istemci uyumluluğu, karşılaştırma veya kontrollü geri dönüş için opsiyonel alternatif olabilir.
+- Önceki bölümlerde geçen “önceki backend backend korunacak”, “Stage252 istemci + önceki backend backend” ve önceki backend'in yeni geliştirme için temel olduğu yönündeki ifadeler tarihsel nottur; yeni mimari karar olarak kullanılmayacaktır.
+- Stage252 kendi kodu, servisi, deploy'u, API/auth ve runtime davranışıyla bağımsız çalışmalıdır. önceki backend'e zorunlu kod, servis, istek, veri, oturum, failover veya dağıtım bağımlılığı kurulmayacaktır.
 - Render'da Stage252 servisinin güncellendiği kullanıcı tarafından bildirildi; bu oturumda Render paneli, deploy commit'i, Root Directory, Build/Start komutları, environment değişkenlerinin isim/varlık durumu veya canlı health/üretim çağrısı yeniden doğrulanmadı. Bu nedenle canlı Stage252 backend doğrulaması **BEKLEMEDE / NOT TESTED**.
 - Canlı servis ve secret üzerinde değişiklik yapılmadı. Gerçek Gemini/Render testi için kullanıcıdan ayrıca açık onay alınacak; secret değerleri okunmayacak veya kaydedilmeyecek.
 - Sıradaki teknik işler: (1) Faz 3 başarısız audit/onarım yollarında cycle ve memory state'in değişmediğini izole dinamik testle doğrula; (2) Stage252 APK workflow'unu Phase3 kaynak ZIP'i ve SHA-256 ile eşleştir; (3) versionCode benzersizliğini doğrulamadan yeni APK build başlatma; (4) Stage252 Render servisinin salt-okunur metadata/health kontrolünü, canlı üretim çağrısı olmadan mümkün olan kapsamda yap.
