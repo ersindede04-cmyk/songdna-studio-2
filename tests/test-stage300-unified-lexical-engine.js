@@ -64,7 +64,7 @@ test('traditional collections remain separately routed', () => {
 });
 test('browser runtime exposes the same selector API without CommonJS', () => {
   const source = fs.readFileSync(path.join(root,'stage293-lyric-language-libraries.js'),'utf8');
-  assert.doesNotMatch(source,/require\\s*\\(|module\\.exports/);
+  assert.ok(!source.includes('require(') && !source.includes('module.exports'));
   const context = vm.createContext({});
   vm.runInContext(source,context);
   assert.equal(context.MelodyDNALexicalLibraries.detectGenre('Modern Trap',''),'trap');
@@ -72,6 +72,6 @@ test('browser runtime exposes the same selector API without CommonJS', () => {
 });
 test('Stage288 still calls the unchanged retrieveLexicalPacket contract', () => {
   const source = fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
-  assert.match(source,/library\\.retrieveLexicalPacket/);
-  assert.doesNotMatch(source,/postGemini|fetch\\s*\\(|\\/api\\//);
+  assert.ok(source.includes('library.retrieveLexicalPacket'));
+  assert.ok(!source.includes('postGemini') && !source.includes('fetch(') && !source.includes('/api/'));
 });
