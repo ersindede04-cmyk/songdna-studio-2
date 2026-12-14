@@ -1,0 +1,221 @@
+{
+  "libraryId": "turk-modern-rock",
+  "title": "Türkçe Modern Rock Söz Varlığı ve İfade Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "rock",
+    "alternative-rock",
+    "indie-rock"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "TR-ROCK-LYRICS-SOCIOPOLITICAL-CORPUS-1963-2019",
+    "TR-ROCK-FORMULAIC-LANGUAGE-2025",
+    "TURKISH-LYRICS-MOOD-VECTORS-2020",
+    "TURKISH-SONG-EMOTION-ANALYSIS-2025"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-modern-rock-001",
+      "expression": "baş kaldırmak",
+      "meaning": "Baskıya, dayatmaya veya kabullenilmiş düzene karşı çıkmak.",
+      "emotion": [
+        "isyan",
+        "cesaret",
+        "özgürlük"
+      ],
+      "register": "living-idiom",
+      "language": "tr",
+      "function": "başkaldırı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Sadece slogan değil, karakterin seçimi ve bedeli olsun."
+    },
+    {
+      "id": "turk-modern-rock-002",
+      "expression": "duvarları yıkmak",
+      "meaning": "Engelleri veya sınırları aşmak.",
+      "emotion": [
+        "özgürlük",
+        "kararlılık",
+        "umut"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "direniş imgesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Gerçek engeli belirginleştir; otomatik duvar metaforuna yaslanma."
+    },
+    {
+      "id": "turk-modern-rock-003",
+      "expression": "kendi yolumu çizmek",
+      "meaning": "Başkalarının beklentisinden bağımsız yön belirlemek.",
+      "emotion": [
+        "bağımsızlık",
+        "özsaygı",
+        "cesaret"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "kimlik/özgürlük",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Yol metaforunu sık kullanmaktan kaçın; somut seçim ekle."
+    },
+    {
+      "id": "turk-modern-rock-004",
+      "expression": "sesimi kısmak",
+      "meaning": "Birinin ifade özgürlüğünün veya kendini anlatma imkânının engellenmesi.",
+      "emotion": [
+        "öfke",
+        "baskı",
+        "direnç"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "toplumsal eleştiri",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kimin susturduğu ve neyin söylenmek istendiği belli olsun."
+    },
+    {
+      "id": "turk-modern-rock-005",
+      "expression": "içimde bir şey kırıldı",
+      "meaning": "Güvenin, umudun veya benlik algısının zarar görmesi.",
+      "emotion": [
+        "kayıp",
+        "hayal kırıklığı",
+        "dönüşüm"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "duygusal kırılma",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kırılmanın nesnesini ve sonrasındaki değişimi göster."
+    },
+    {
+      "id": "turk-modern-rock-006",
+      "expression": "zincirleri kırmak",
+      "meaning": "Kısıtlayıcı koşullardan veya ilişkilerden kurtulmak.",
+      "emotion": [
+        "özgürlük",
+        "isyan",
+        "umut"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "özgürleşme",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Klişe imge; özgün koşul veya yeni bir eylemle yenile."
+    },
+    {
+      "id": "turk-modern-rock-007",
+      "expression": "yanlış yerde doğru insan",
+      "meaning": "Kişi ile çevre/koşullar arasındaki uyumsuzluğu anlatan ifade.",
+      "emotion": [
+        "yabancılaşma",
+        "özlem",
+        "çatışma"
+      ],
+      "register": "paradoxical",
+      "language": "tr",
+      "function": "kimlik çatışması",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kimin hangi yerde neden yanlış olduğunu hikâyede kur."
+    },
+    {
+      "id": "turk-modern-rock-008",
+      "expression": "düzen böyle gitmez",
+      "meaning": "Mevcut koşulları kabullenmeme ve değişim talebi.",
+      "emotion": [
+        "öfke",
+        "umut",
+        "itiraz"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "toplumsal itiraz",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Genel slogan yerine değiştirilmek istenen somut durumu belirt."
+    },
+    {
+      "id": "turk-modern-rock-009",
+      "expression": "kırılma noktası",
+      "meaning": "Bir olayın yönü geri dönülmez biçimde değiştirdiği an.",
+      "emotion": [
+        "kararlılık",
+        "gerilim",
+        "uyanış"
+      ],
+      "register": "conceptual",
+      "language": "tr",
+      "function": "hikâye dönüm noktası",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Olay örgüsünde gerçek bir dönüm noktası olarak kullan."
+    },
+    {
+      "id": "turk-modern-rock-010",
+      "expression": "alive",
+      "meaning": "Canlı, hayatta, diri hissetmek.",
+      "emotion": [
+        "özgürlük",
+        "coşku",
+        "yeniden doğuş"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "enerji/kimlik",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "İngilizce kısa vurgu; Türkçe sözün yerini doldurmasın."
+    },
+    {
+      "id": "turk-modern-rock-011",
+      "expression": "wild",
+      "meaning": "Dizginlenmemiş, özgür veya taşkın anlamında İngilizce sözcük.",
+      "emotion": [
+        "özgürlük",
+        "öfke",
+        "coşku"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "tavır",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Şiddet/taşkınlığı yüceltmeden, bağlama uygun kullan."
+    },
+    {
+      "id": "turk-modern-rock-012",
+      "expression": "break the silence",
+      "meaning": "Sessizliği bozmak veya konuşmaya başlamak.",
+      "emotion": [
+        "cesaret",
+        "itiraz",
+        "yakınlaşma"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "eylem çağrısı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "İngilizce cümle kısa ve anlaşılır olsun; Türkçe anlatıma bağla."
+    }
+  ]
+}
