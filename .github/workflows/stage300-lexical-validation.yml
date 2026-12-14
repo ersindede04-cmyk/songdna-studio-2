@@ -1,0 +1,35 @@
+name: Stage300 Lexical Engine Validation
+
+on:
+  push:
+    branches:
+      - stage300-modern-lexical-engine
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lexical-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run Stage300 regression tests
+        run: node --test tests/test-stage300-unified-lexical-engine.js
+
+      - name: Verify reproducible browser bundle
+        run: |
+          python scripts/build-stage293-lexical-runtime.py .
+          git diff --exit-code -- stage293-lyric-language-libraries.js
