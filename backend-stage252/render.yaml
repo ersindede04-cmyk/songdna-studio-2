@@ -1,10 +1,9 @@
 services:
   - type: web
-    name: melodidna-stage252-api
+    name: melodidna-parallel-api
     runtime: node
-    rootDir: backend-stage252
-    buildCommand: npm install
-    startCommand: npm start
+    buildCommand: cd backend-stage252 && npm install
+    startCommand: cd backend-stage252 && npm start
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
