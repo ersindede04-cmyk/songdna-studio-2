@@ -57,11 +57,11 @@ The lyrics prompt additionally rejects rhyming-prose, formulaic couplets, mechan
 
 ## Verification and status
 
-- Latest story-first source verification: GitHub Actions run `48620750256`, SUCCESS.
-- Commit tested: `bcb58cc661002b67ef2326b987c3a6a93a6239ac`.
+- Stage252 backend CI run `49269841468`: SUCCESS.
+- Stage252 health identity (`stage: 252`, `MelodiDNA Stage252 API`): asserted by the test suite.
 - Node.js 22.23.5; `npm run check`: PASS; `npm test`: 14/14 PASS, 0 FAIL.
-- Tests use a local Gemini mock and do not contact Google.
-- QA reports: `../QA_REPORT_STAGE253_STORY_FIRST_PROMPTS_TR.md` and `../STAGE252_APK_STORY_PIPELINE_STATIC_AUDIT_TR.md`.
-- End-to-end compatibility with the installed Stage252 APK still requires a verified live health check and an authenticated API smoke test after the Render switch.
+- Tests use a local Gemini mock; no Google API or live Render request is made.
+- Isolated Stage252 story-diversity engine CI run `49265743206`: SUCCESS.
+- End-to-end compatibility with the installed Stage252 APK still requires a verified live `/health` check and an authenticated API smoke test after the Render switch.
 - Updated source has not been deployed to the existing parallel Render service; no new live Gemini test or APK/device test has been performed.
 - `songdna-ai-api` is not a Stage252 dependency. Its continued presence in the Render workspace is a separate cleanup item; do not route Stage252 app traffic to it.
