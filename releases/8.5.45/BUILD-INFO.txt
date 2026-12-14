@@ -1,0 +1,14 @@
+Product: MelodiDNA
+Stage: 303
+Version: 8.5.45
+Version Code: 145
+Application ID: com.songdna.studio
+Build: Android Debug APK
+Gradle: 8.9
+Android SDK: 35
+Base: verified Stage301 run 49282851515 plus Stage302
+Story diversity: semantic event and motif cooldown engine v2
+Render: unchanged / not deployed
+SHA-256:
+49c4a65c34d3105c90d578a7c5f5a717a75da61b9e0fd399dc6536b1e3c5298e  MELODYDNA_8_5_45_STAGE303_DEBUG.apk
+a49dd7145f4b845968123813950798a6b9cdf4d94ba66eb21a908798ada75d9f  MELODYDNA_8_5_45_STAGE303_SOURCE.zip
