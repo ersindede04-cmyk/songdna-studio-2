@@ -1,0 +1,1568 @@
+{
+  "version": "1.0.0",
+  "description": "MelodiDNA dynamic story diversity seed library. Seeds are prompts for original narratives, not fixed plots or lyric templates.",
+  "families": [
+    {
+      "id": "love_relationships",
+      "name": "Aşk ve ilişkiler",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "love_wrong_train",
+          "premise": "İki kişi yanlış trene bindiklerini fark ettiklerinde aynı yere gitmek için değil, aynı kararı erteledikleri için birlikte kalır.",
+          "events": [
+            "yanlış peronda karşılaşma",
+            "yolculuk kararını değiştirme"
+          ],
+          "settings": [
+            "rail_platform",
+            "intercity_train"
+          ],
+          "conflicts": [
+            "iki farklı gelecek planı",
+            "geç kalmış dürüstlük"
+          ],
+          "emotions": [
+            "merak",
+            "çekim",
+            "kararsızlık"
+          ]
+        },
+        {
+          "id": "love_old_promise",
+          "premise": "Yıllar önce yarım bırakılan bir söz, beklenmedik bir karşılaşmayla yeniden gündeme gelir.",
+          "events": [
+            "eski bir sözün hatırlanması",
+            "beklenmedik yeniden karşılaşma"
+          ],
+          "settings": [
+            "book_fair",
+            "public_square"
+          ],
+          "conflicts": [
+            "değişmiş beklentiler",
+            "güvenin yeniden kurulması"
+          ],
+          "emotions": [
+            "özlem",
+            "temkin",
+            "umut"
+          ]
+        },
+        {
+          "id": "love_opposite_schedules",
+          "premise": "Birbirini seven iki insan, yoğun ve zıt çalışma düzenleri yüzünden ilişkiyi sürdürmenin yeni bir yolunu arar.",
+          "events": [
+            "kaçırılan önemli gün",
+            "ortak çözüm arayışı"
+          ],
+          "settings": [
+            "night_bus",
+            "hospital_corridor"
+          ],
+          "conflicts": [
+            "zaman yetersizliği",
+            "öncelik çatışması"
+          ],
+          "emotions": [
+            "özlem",
+            "sabır",
+            "şefkat"
+          ]
+        },
+        {
+          "id": "love_public_mistake",
+          "premise": "Bir kutlamada yapılan masum bir yanlış anlama, iki kişinin birbirine karşı sakladığı duyguları açığa çıkarır.",
+          "events": [
+            "yanlış anons",
+            "beklenmedik itiraf"
+          ],
+          "settings": [
+            "wedding_hall",
+            "community_festival"
+          ],
+          "conflicts": [
+            "yanlış anlaşılma",
+            "duyguları saklama"
+          ],
+          "emotions": [
+            "mahcubiyet",
+            "neşe",
+            "cesaret"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family_bonds",
+      "name": "Aile ve kuşak bağları",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "family_migration_choice",
+          "premise": "Aileden biri başka bir ülkeye taşınmak isterken geride kalanlar ayrılığın ne anlama geldiğini yeniden düşünür.",
+          "events": [
+            "taşınma kararının açıklanması",
+            "aile toplantısı"
+          ],
+          "settings": [
+            "airport_departures",
+            "family_garden"
+          ],
+          "conflicts": [
+            "bağlılık ve bağımsızlık",
+            "kuşak farkı"
+          ],
+          "emotions": [
+            "gurur",
+            "hüzün",
+            "kaygı"
+          ]
+        },
+        {
+          "id": "family_hidden_skill",
+          "premise": "Bir aile üyesinin yıllardır kimseye göstermediği yeteneği, beklenmedik bir anda herkesin hayatına dokunur.",
+          "events": [
+            "yeteneğin ortaya çıkması",
+            "aile desteği"
+          ],
+          "settings": [
+            "school_stage",
+            "local_cultural_center"
+          ],
+          "conflicts": [
+            "kendine güvensizlik",
+            "aile beklentisi"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "gurur",
+            "rahatlama"
+          ]
+        },
+        {
+          "id": "family_sibling_dispute",
+          "premise": "İki kardeş, aileden kalan bir eşyadan çok geçmişteki adaletsizlik duygusu yüzünden karşı karşıya gelir.",
+          "events": [
+            "paylaşım tartışması",
+            "eski bir gerçeğin konuşulması"
+          ],
+          "settings": [
+            "law_office_waiting_area",
+            "family_workshop"
+          ],
+          "conflicts": [
+            "eşitlik algısı",
+            "geçmiş kırgınlık"
+          ],
+          "emotions": [
+            "öfke",
+            "incinmişlik",
+            "barışma"
+          ]
+        },
+        {
+          "id": "family_parent_learning",
+          "premise": "Yetişkin çocuğunun kararını anlamakta zorlanan bir ebeveyn, kendi gençliğinden kalan bir pişmanlıkla yüzleşir.",
+          "events": [
+            "zor bir kararın açıklanması",
+            "kuşaklar arası konuşma"
+          ],
+          "settings": [
+            "bus_terminal",
+            "sports_field"
+          ],
+          "conflicts": [
+            "koruma isteği ve özgürlük",
+            "kuşak çatışması"
+          ],
+          "emotions": [
+            "endişe",
+            "anlayış",
+            "şefkat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "friendship",
+      "name": "Dostluk ve dayanışma",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "friend_reunion_team",
+          "premise": "Yıllar önce dağılan bir arkadaş grubu, eski bir takım arkadaşının önemli gününde yeniden bir araya gelir.",
+          "events": [
+            "yeniden buluşma",
+            "eski anlaşmazlığın çözülmesi"
+          ],
+          "settings": [
+            "amateur_stadium",
+            "sports_club"
+          ],
+          "conflicts": [
+            "geçmişte söylenmeyenler",
+            "değişen hayatlar"
+          ],
+          "emotions": [
+            "nostalji",
+            "neşe",
+            "vefa"
+          ]
+        },
+        {
+          "id": "friend_unexpected_help",
+          "premise": "Zor durumda kalan bir arkadaş yardım istemekten kaçınır; diğeri bunu fark edip sınırları zorlamadan yanında durur.",
+          "events": [
+            "gizlenen sorunun fark edilmesi",
+            "sessiz destek"
+          ],
+          "settings": [
+            "repair_garage",
+            "city_library"
+          ],
+          "conflicts": [
+            "gurur ve yardım kabulü",
+            "mahremiyet"
+          ],
+          "emotions": [
+            "kaygı",
+            "güven",
+            "minnettarlık"
+          ]
+        },
+        {
+          "id": "friend_competing_dreams",
+          "premise": "Aynı hayalin peşinden giden iki arkadaşın yolları rekabet yüzünden ayrılma noktasına gelir.",
+          "events": [
+            "seçme sonuçlarının açıklanması",
+            "arkadaşlık sınavı"
+          ],
+          "settings": [
+            "dance_studio",
+            "music_rehearsal_room"
+          ],
+          "conflicts": [
+            "rekabet ve sadakat",
+            "başarı kıskançlığı"
+          ],
+          "emotions": [
+            "heyecan",
+            "kıskançlık",
+            "olgunluk"
+          ]
+        },
+        {
+          "id": "friend_last_shift",
+          "premise": "Birlikte çalıştıkları son vardiyada iki arkadaş, birbirlerine söyleyemedikleri teşekkürleri dile getirir.",
+          "events": [
+            "iş yerinin kapanması",
+            "veda"
+          ],
+          "settings": [
+            "factory_gate",
+            "ferry_deck"
+          ],
+          "conflicts": [
+            "ayrılık ve belirsizlik",
+            "söylenmemiş minnet"
+          ],
+          "emotions": [
+            "hüzün",
+            "dayanışma",
+            "umut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "childhood_memory",
+      "name": "Çocukluk ve geçmiş",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "childhood_old_game",
+          "premise": "Yetişkin biri, çocukken oynadıkları oyunun son kalan izini görünce arkadaşlarıyla geçirdiği bir günü yeniden hatırlar.",
+          "events": [
+            "eski oyunun izine rastlama",
+            "anıların canlanması"
+          ],
+          "settings": [
+            "abandoned_playground",
+            "school_yard"
+          ],
+          "conflicts": [
+            "geçmişle bugünün farkı",
+            "kaybolan yakınlık"
+          ],
+          "emotions": [
+            "özlem",
+            "neşe",
+            "kabulleniş"
+          ]
+        },
+        {
+          "id": "childhood_letter_found",
+          "premise": "Bir okul etkinliğinde bulunan eski bir mektup, çocuklukta yanlış anlaşılan bir olayı aydınlatır.",
+          "events": [
+            "mektubun bulunması",
+            "eski yanlışın çözülmesi"
+          ],
+          "settings": [
+            "school_archive",
+            "community_museum"
+          ],
+          "conflicts": [
+            "yanlış anlaşılma",
+            "geçmişi yeniden yorumlama"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "mahcubiyet",
+            "rahatlama"
+          ]
+        },
+        {
+          "id": "childhood_return_neighborhood",
+          "premise": "Yıllar sonra eski mahallesine dönen kişi, tanıdığı sokakların değişmesinden çok kendi değişimini fark eder.",
+          "events": [
+            "mahalleye dönüş",
+            "eski bir tanıdıkla karşılaşma"
+          ],
+          "settings": [
+            "neighborhood_court",
+            "street_market"
+          ],
+          "conflicts": [
+            "aidiyet ve değişim",
+            "anıların gerçeklikle çatışması"
+          ],
+          "emotions": [
+            "nostalji",
+            "yabancılık",
+            "kabulleniş"
+          ]
+        },
+        {
+          "id": "childhood_family_recording",
+          "premise": "Eski bir aile kaydındaki küçük bir ayrıntı, anlatılagelen bir çocukluk anısının aslında farklı yaşandığını gösterir.",
+          "events": [
+            "kayıt dinleme",
+            "aile anısının yeniden anlatılması"
+          ],
+          "settings": [
+            "archive_room",
+            "cinema_projection_booth"
+          ],
+          "conflicts": [
+            "hafıza ve gerçek",
+            "aile sırları olmadan yüzleşme"
+          ],
+          "emotions": [
+            "merak",
+            "şaşkınlık",
+            "yakınlık"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_struggles",
+      "name": "Hayat mücadelesi",
+      "weight": 1.1,
+      "seeds": [
+        {
+          "id": "struggle_exam_second_chance",
+          "premise": "Yıllarca ertelediği eğitime geri dönen biri, başarısız olma korkusuna rağmen yeniden sınava hazırlanır.",
+          "events": [
+            "yeniden kayıt",
+            "ilk ciddi başarısızlıkla yüzleşme"
+          ],
+          "settings": [
+            "adult_education_center",
+            "exam_hall"
+          ],
+          "conflicts": [
+            "öz güven eksikliği",
+            "sorumluluk ve hedef çatışması"
+          ],
+          "emotions": [
+            "korku",
+            "azim",
+            "umut"
+          ]
+        },
+        {
+          "id": "struggle_small_business",
+          "premise": "Küçük işletmesini ayakta tutmaya çalışan biri, beklenmedik bir kayıp sonrası yardım istemeyi öğrenir.",
+          "events": [
+            "işin zor duruma düşmesi",
+            "dayanışma çağrısı"
+          ],
+          "settings": [
+            "repair_shop",
+            "covered_market"
+          ],
+          "conflicts": [
+            "gurur ve destek",
+            "geçim kaygısı"
+          ],
+          "emotions": [
+            "kaygı",
+            "direnç",
+            "minnettarlık"
+          ]
+        },
+        {
+          "id": "struggle_care_burden",
+          "premise": "Ailesine destek olurken kendi ihtiyaçlarını sürekli erteleyen kişi, ilk kez sınır koymak zorunda kalır.",
+          "events": [
+            "sorumlulukların artması",
+            "açık konuşma"
+          ],
+          "settings": [
+            "clinic_waiting_room",
+            "municipal_service_center"
+          ],
+          "conflicts": [
+            "özveri ve kişisel sınırlar",
+            "suçluluk"
+          ],
+          "emotions": [
+            "yorgunluk",
+            "öfke",
+            "özsaygı"
+          ]
+        },
+        {
+          "id": "struggle_rebuild_after_loss",
+          "premise": "Önemli bir kaybın ardından gündelik hayatına dönmeye çalışan kişi, küçük bir sorumlulukla yeniden hayata tutunur.",
+          "events": [
+            "ilk kez dışarı çıkma",
+            "yeni bir görevi üstlenme"
+          ],
+          "settings": [
+            "volunteer_center",
+            "community_garden"
+          ],
+          "conflicts": [
+            "yas ve devam etme",
+            "geçmişe bağlılık"
+          ],
+          "emotions": [
+            "keder",
+            "çekingen umut",
+            "dayanıklılık"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new_beginnings",
+      "name": "Yeni başlangıçlar",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "new_city_first_day",
+          "premise": "Yeni bir şehre taşınan kişi, ilk gününde planladığı hiçbir şey yolunda gitmese de beklenmedik bir bağ kurar.",
+          "events": [
+            "ilk gün aksiliği",
+            "yardım isteme"
+          ],
+          "settings": [
+            "ferry_terminal",
+            "shared_workshop"
+          ],
+          "conflicts": [
+            "yabancılık",
+            "kontrol ihtiyacı"
+          ],
+          "emotions": [
+            "heyecan",
+            "kaygı",
+            "merak"
+          ]
+        },
+        {
+          "id": "new_career_shift",
+          "premise": "Güvenli işini bırakıp yıllardır istediği alana geçen kişi, ilk gerçek zorlukla karşılaşınca kararını sorgular.",
+          "events": [
+            "ilk iş günü",
+            "beklenmedik eleştiri"
+          ],
+          "settings": [
+            "design_studio",
+            "community_radio"
+          ],
+          "conflicts": [
+            "güvenlik ve tutku",
+            "başarısızlık korkusu"
+          ],
+          "emotions": [
+            "cesaret",
+            "şüphe",
+            "kararlılık"
+          ]
+        },
+        {
+          "id": "new_after_separation",
+          "premise": "Uzun bir ilişkinin bitişinden sonra kendi düzenini kurmaya çalışan kişi, yalnızlığıyla yeni bir ilişki kurmayı öğrenir.",
+          "events": [
+            "ilk tek başına plan",
+            "kişisel sınır belirleme"
+          ],
+          "settings": [
+            "public_pool",
+            "weekend_workshop"
+          ],
+          "conflicts": [
+            "alışkanlık ve bağımsızlık",
+            "yalnızlıkla yüzleşme"
+          ],
+          "emotions": [
+            "boşluk",
+            "özgürlük",
+            "denge"
+          ]
+        },
+        {
+          "id": "new_return_to_learning",
+          "premise": "Yıllar sonra bir enstrüman veya beceri öğrenmeye başlayan kişi, yaşı nedeniyle geç kaldığını düşünürken kendine yeni bir alan açar.",
+          "events": [
+            "ilk ders",
+            "ilk küçük ilerleme"
+          ],
+          "settings": [
+            "dance_school",
+            "craft_class"
+          ],
+          "conflicts": [
+            "geç kalmışlık hissi",
+            "mükemmeliyetçilik"
+          ],
+          "emotions": [
+            "utangaçlık",
+            "keyif",
+            "özgüven"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey_discovery",
+      "name": "Yolculuk ve keşif",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "journey_ferry_detour",
+          "premise": "Sefer iptali yüzünden rotası değişen yolcu, tesadüfen tanık olduğu bir olay sayesinde yolculuğun amacını yeniden düşünür.",
+          "events": [
+            "seferin iptali",
+            "beklenmedik tanıklık"
+          ],
+          "settings": [
+            "ferry_terminal",
+            "coastal_bus_route"
+          ],
+          "conflicts": [
+            "plan ve belirsizlik",
+            "müdahale edip etmeme"
+          ],
+          "emotions": [
+            "sabırsızlık",
+            "merak",
+            "sorumluluk"
+          ]
+        },
+        {
+          "id": "journey_solo_hike",
+          "premise": "Tek başına çıktığı yürüyüşte yönünü kaybeden kişi, yardım aldığı insanla kısa ama etkili bir bağ kurar.",
+          "events": [
+            "rotadan sapma",
+            "yardımlaşma"
+          ],
+          "settings": [
+            "mountain_trail",
+            "rural_guesthouse"
+          ],
+          "conflicts": [
+            "kontrol ve güven",
+            "yardım kabul etmek"
+          ],
+          "emotions": [
+            "tedirginlik",
+            "rahatlama",
+            "hayranlık"
+          ]
+        },
+        {
+          "id": "journey_border_crossing",
+          "premise": "İlk kez tek başına yurt dışına çıkan genç, dilini bilmediği bir yerde küçük bir yanlış anlaşılmayla kendini tanımaya başlar.",
+          "events": [
+            "yanlış yönlendirme",
+            "yabancıyla iletişim kurma"
+          ],
+          "settings": [
+            "international_station",
+            "city_hostel"
+          ],
+          "conflicts": [
+            "iletişim engeli",
+            "özgüven"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "çekingenlik",
+            "cesaret"
+          ]
+        },
+        {
+          "id": "journey_old_route",
+          "premise": "Her yıl aynı rotayı izleyen biri, bu kez yolculuğa katılan yeni bir yol arkadaşı sayesinde alışkanlıklarını sorgular.",
+          "events": [
+            "alışılmış rotanın değişmesi",
+            "yol arkadaşlığı"
+          ],
+          "settings": [
+            "long_distance_bus",
+            "mountain_pass"
+          ],
+          "conflicts": [
+            "alışkanlık ve yenilik",
+            "kuşak farkı"
+          ],
+          "emotions": [
+            "huzursuzluk",
+            "merak",
+            "yakınlık"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freedom_identity",
+      "name": "Özgürlük ve kimlik",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "freedom_family_expectation",
+          "premise": "Ailesinin kendisi için çizdiği yolu izlemek istemeyen kişi, kendi seçimini kırmadan anlatmanın yolunu arar.",
+          "events": [
+            "kararın açıklanması",
+            "zor konuşma"
+          ],
+          "settings": [
+            "graduation_ceremony",
+            "family_council"
+          ],
+          "conflicts": [
+            "aidiyet ve bireysellik",
+            "onay ihtiyacı"
+          ],
+          "emotions": [
+            "baskı",
+            "cesaret",
+            "rahatlama"
+          ]
+        },
+        {
+          "id": "freedom_stage_name",
+          "premise": "Kendi sesini bulmaya çalışan sanatçı, başkalarının beklentilerine göre şekillendirdiği kimliğini sahnede bırakmaya karar verir.",
+          "events": [
+            "sahne öncesi karar",
+            "özgün performans"
+          ],
+          "settings": [
+            "small_theatre",
+            "open_mic_venue"
+          ],
+          "conflicts": [
+            "kabul görme ve kendin olma",
+            "başarı tanımı"
+          ],
+          "emotions": [
+            "gerginlik",
+            "özgürlük",
+            "gurur"
+          ]
+        },
+        {
+          "id": "freedom_saying_no",
+          "premise": "Herkesi memnun etmeye alışmış biri, önemli bir isteğe ilk kez hayır diyerek ilişkilerinin gerçek sınırlarını görür.",
+          "events": [
+            "talebin reddedilmesi",
+            "ilişkinin yeniden tanımlanması"
+          ],
+          "settings": [
+            "team_meeting",
+            "sports_club"
+          ],
+          "conflicts": [
+            "sınır koyma ve suçluluk",
+            "başkalarının beklentileri"
+          ],
+          "emotions": [
+            "gerginlik",
+            "özsaygı",
+            "huzur"
+          ]
+        },
+        {
+          "id": "freedom_late_decision",
+          "premise": "Hayatının büyük bölümünde ertelediği kişisel kararı alan biri, özgürlüğün bazen kayıp ihtimalini de taşıdığını fark eder.",
+          "events": [
+            "karar verme",
+            "sonuçla yüzleşme"
+          ],
+          "settings": [
+            "ferry_deck",
+            "empty_auditorium"
+          ],
+          "conflicts": [
+            "özgürlük ve bedel",
+            "güvenlik ve değişim"
+          ],
+          "emotions": [
+            "kararlılık",
+            "korku",
+            "hafifleme"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dreams_achievement",
+      "name": "Hayaller ve başarı",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "dream_first_exhibition",
+          "premise": "Yıllardır yaptığı işleri ilk kez sergileyen kişi, beklediği alkıştan çok bir yabancının samimi yorumundan etkilenir.",
+          "events": [
+            "ilk sergi",
+            "beklenmedik geri bildirim"
+          ],
+          "settings": [
+            "art_gallery",
+            "school_hall"
+          ],
+          "conflicts": [
+            "onay beklentisi",
+            "kendi değerini tanımlama"
+          ],
+          "emotions": [
+            "heyecan",
+            "kırılganlık",
+            "gurur"
+          ]
+        },
+        {
+          "id": "dream_local_championship",
+          "premise": "Küçük bir takım, favori olmadığı turnuvada kazanmak için değil birlikte kalmak için mücadele eder.",
+          "events": [
+            "turnuvaya katılma",
+            "beklenmedik yenilgi"
+          ],
+          "settings": [
+            "local_sports_hall",
+            "outdoor_court"
+          ],
+          "conflicts": [
+            "kazanma ve dayanışma",
+            "bireysel hırs"
+          ],
+          "emotions": [
+            "heyecan",
+            "hayal kırıklığı",
+            "takım ruhu"
+          ]
+        },
+        {
+          "id": "dream_family_recipe_business",
+          "premise": "Aileden öğrenilen bir el becerisini işe dönüştüren kişi, gelenekle kendi tarzı arasında denge kurar.",
+          "events": [
+            "ilk sipariş",
+            "beklenmedik talep"
+          ],
+          "settings": [
+            "artisan_market",
+            "shared_kitchen"
+          ],
+          "conflicts": [
+            "gelenek ve yenilik",
+            "maddi risk"
+          ],
+          "emotions": [
+            "gurur",
+            "kaygı",
+            "yaratıcılık"
+          ]
+        },
+        {
+          "id": "dream_audition",
+          "premise": "Uzun süredir beklediği seçmeye çağrılan kişi, sonucu kontrol edemediğini kabul edip performansına odaklanır.",
+          "events": [
+            "seçmeye hazırlanma",
+            "sahneye çıkma"
+          ],
+          "settings": [
+            "dance_audition_room",
+            "recording_studio"
+          ],
+          "conflicts": [
+            "sonuç kaygısı",
+            "kendini kanıtlama"
+          ],
+          "emotions": [
+            "heyecan",
+            "korku",
+            "özgüven"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regret_confrontation",
+      "name": "Pişmanlık ve yüzleşme",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "regret_unspoken_apology",
+          "premise": "Yıllar önce özür dilemediği biriyle yeniden karşılaşan kişi, karşı tarafın affetmesinden bağımsız olarak sorumluluk alır.",
+          "events": [
+            "yeniden karşılaşma",
+            "özür dileme"
+          ],
+          "settings": [
+            "bookshop",
+            "public_lecture"
+          ],
+          "conflicts": [
+            "gurur ve sorumluluk",
+            "affedilme beklentisi"
+          ],
+          "emotions": [
+            "utanç",
+            "cesaret",
+            "huzur"
+          ]
+        },
+        {
+          "id": "regret_missed_opportunity",
+          "premise": "Geçmişte kaçırdığı fırsatın benzerini başkasına sunma şansı bulan kişi, kendi pişmanlığını iyiliğe dönüştürür.",
+          "events": [
+            "başkasının fırsat arayışı",
+            "destek kararı"
+          ],
+          "settings": [
+            "training_center",
+            "community_stage"
+          ],
+          "conflicts": [
+            "geçmişe takılma",
+            "başkasına alan açma"
+          ],
+          "emotions": [
+            "pişmanlık",
+            "şefkat",
+            "anlam"
+          ]
+        },
+        {
+          "id": "regret_truth_at_reunion",
+          "premise": "Eski arkadaşların buluşmasında herkesin bildiği ama kimsenin konuşmadığı bir yanlış, sonunda sakin biçimde masaya yatırılır.",
+          "events": [
+            "eski olayın açılması",
+            "sorumluluk paylaşımı"
+          ],
+          "settings": [
+            "class_reunion",
+            "sports_club"
+          ],
+          "conflicts": [
+            "sadakat ve dürüstlük",
+            "suçun paylaşılması"
+          ],
+          "emotions": [
+            "gerginlik",
+            "kırgınlık",
+            "rahatlama"
+          ]
+        },
+        {
+          "id": "regret_changed_mind",
+          "premise": "Bir zamanlar kesin konuştuğu bir konuda fikrini değiştiren kişi, bunu çevresine açıklamanın zorluğuyla karşılaşır.",
+          "events": [
+            "fikrin değişmesi",
+            "kararı duyurma"
+          ],
+          "settings": [
+            "workshop",
+            "community_meeting"
+          ],
+          "conflicts": [
+            "tutarlılık görüntüsü ve gelişim",
+            "yargılanma korkusu"
+          ],
+          "emotions": [
+            "çekingenlik",
+            "dürüstlük",
+            "özgüven"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "society_community",
+      "name": "Toplumsal yaşam ve dayanışma",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "society_neighborhood_project",
+          "premise": "Bir mahalle sakini, ortak alanı korumak için başlattığı girişimde birbirinden farklı insanları aynı amaçta buluşturur.",
+          "events": [
+            "ortak sorun fark edilmesi",
+            "gönüllülerin bir araya gelmesi"
+          ],
+          "settings": [
+            "community_center",
+            "public_square"
+          ],
+          "conflicts": [
+            "çıkar çatışması",
+            "ortak karar alma"
+          ],
+          "emotions": [
+            "bıkkınlık",
+            "dayanışma",
+            "umut"
+          ]
+        },
+        {
+          "id": "society_public_transport_kindness",
+          "premise": "Kalabalık bir toplu taşıma yolculuğunda küçük bir davranış, birbirini tanımayan insanların birbirine bakışını değiştirir.",
+          "events": [
+            "beklenmedik yardım",
+            "başkalarının katılması"
+          ],
+          "settings": [
+            "metro_carriage",
+            "bus_stop"
+          ],
+          "conflicts": [
+            "kayıtsızlık ve sorumluluk",
+            "önyargı"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "şefkat",
+            "iyimserlik"
+          ]
+        },
+        {
+          "id": "society_fairness_decision",
+          "premise": "Bir ekipte haksızlığa uğrayan kişinin yanında durmak, diğerlerinin rahatını bozacak bir seçim yapmayı gerektirir.",
+          "events": [
+            "haksızlığın görülmesi",
+            "taraf olma kararı"
+          ],
+          "settings": [
+            "workplace_floor",
+            "union_hall"
+          ],
+          "conflicts": [
+            "konfor ve adalet",
+            "grup baskısı"
+          ],
+          "emotions": [
+            "öfke",
+            "korku",
+            "dayanışma"
+          ]
+        },
+        {
+          "id": "society_shared_disaster_recovery",
+          "premise": "Bir bölgedeki zor günlerin ardından farklı geçmişlerden gelen insanlar yeniden düzen kurmak için birlikte çalışır.",
+          "events": [
+            "yardım çağrısı",
+            "ortak toparlanma"
+          ],
+          "settings": [
+            "sports_hall_shelter",
+            "community_kitchen"
+          ],
+          "conflicts": [
+            "kaynak yetersizliği",
+            "güven ve koordinasyon"
+          ],
+          "emotions": [
+            "kaygı",
+            "dayanıklılık",
+            "minnettarlık"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "human_encounters",
+      "name": "İnsan hikâyeleri ve karşılaşmalar",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "encounter_stranger_exchange",
+          "premise": "Birbirini tanımayan iki insan, kısa bir karşılaşmada hayatlarının benzer bir dönemeçten geçtiğini fark eder.",
+          "events": [
+            "kısa sohbet",
+            "ortak deneyimin fark edilmesi"
+          ],
+          "settings": [
+            "airport_gate",
+            "museum_queue"
+          ],
+          "conflicts": [
+            "yakınlık ve mahremiyet",
+            "yardım teklifini kabul etme"
+          ],
+          "emotions": [
+            "merak",
+            "anlayış",
+            "geçici yakınlık"
+          ]
+        },
+        {
+          "id": "encounter_wrong_delivery",
+          "premise": "Yanlış adrese bırakılan bir paket, komşular arasında beklenmedik bir tanışıklığa ve küçük bir iyiliğe yol açar.",
+          "events": [
+            "yanlış teslimat",
+            "paketin sahibini bulma"
+          ],
+          "settings": [
+            "apartment_lobby",
+            "parcel_center"
+          ],
+          "conflicts": [
+            "önyargı",
+            "güven"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "eğlence",
+            "samimiyet"
+          ]
+        },
+        {
+          "id": "encounter_busker_audience",
+          "premise": "Sokakta çalan bir müzisyen, kalabalığın içinden yalnızca bir kişinin dikkatle dinlediğini fark eder ve performansını değiştirir.",
+          "events": [
+            "beklenmedik dinleyici",
+            "doğaçlama performans"
+          ],
+          "settings": [
+            "pedestrian_underpass",
+            "open_air_market"
+          ],
+          "conflicts": [
+            "görülme ihtiyacı",
+            "kendini ifade etme"
+          ],
+          "emotions": [
+            "yalnızlık",
+            "ilham",
+            "bağ kurma"
+          ]
+        },
+        {
+          "id": "encounter_shared_wait",
+          "premise": "Aynı sonucu bekleyen iki yabancı, bekleme süresince birbirlerine destek olur ama sonrasında farklı yönlere gider.",
+          "events": [
+            "aynı haberi bekleme",
+            "sonucun açıklanması"
+          ],
+          "settings": [
+            "hospital_corridor",
+            "court_waiting_area"
+          ],
+          "conflicts": [
+            "belirsizlik",
+            "yabancıya güven"
+          ],
+          "emotions": [
+            "endişe",
+            "şefkat",
+            "kabulleniş"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "humor_coincidence",
+      "name": "Mizah ve tuhaf tesadüfler",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "humor_wrong_party",
+          "premise": "Yanlış davete katılan biri, hatasını fark ettiğinde ayrılmak yerine ev sahibine yardım ederek gecenin parçası olur.",
+          "events": [
+            "yanlış davete gitme",
+            "durumu açıklama"
+          ],
+          "settings": [
+            "birthday_venue",
+            "wedding_reception"
+          ],
+          "conflicts": [
+            "mahcubiyet ve dürüstlük",
+            "yabancılarla uyum"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "mizah",
+            "sıcaklık"
+          ]
+        },
+        {
+          "id": "humor_double_booking",
+          "premise": "Aynı mekâna aynı saat için rezervasyon yapan iki grup, anlaşmazlığı ortak bir kutlamaya dönüştürür.",
+          "events": [
+            "çifte rezervasyon",
+            "ortak çözüm"
+          ],
+          "settings": [
+            "community_hall",
+            "small_theatre"
+          ],
+          "conflicts": [
+            "hak iddiası",
+            "uzlaşma"
+          ],
+          "emotions": [
+            "sinir",
+            "eğlence",
+            "neşe"
+          ]
+        },
+        {
+          "id": "humor_costume_mixup",
+          "premise": "Bir etkinlikte yanlış kostümle sahneye çıkan kişi, aksiliği doğaçlama bir gösteriye çevirir.",
+          "events": [
+            "kostüm karışıklığı",
+            "doğaçlama"
+          ],
+          "settings": [
+            "school_festival",
+            "street_parade"
+          ],
+          "conflicts": [
+            "rezil olma korkusu",
+            "kontrolü bırakma"
+          ],
+          "emotions": [
+            "panik",
+            "cesaret",
+            "kahkaha"
+          ]
+        },
+        {
+          "id": "humor_competition_mistake",
+          "premise": "Yanlışlıkla katıldığı yarışmada kendini bulan kişi, kazanmak yerine diğer yarışmacılarla eğlenceli bir dostluk kurar.",
+          "events": [
+            "yanlış kayıt",
+            "beklenmedik yarışma"
+          ],
+          "settings": [
+            "local_fair",
+            "sports_day"
+          ],
+          "conflicts": [
+            "rekabet ve oyun",
+            "beklenti ve gerçek"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "neşe",
+            "rahatlık"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nature_living_world",
+      "name": "Doğa ve canlı yaşam",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "nature_rescue_animal",
+          "premise": "Yaralı bir hayvana yardım eden kişi, bakım sürecinde sabır ve sorumluluk hakkında beklemediği şeyler öğrenir.",
+          "events": [
+            "hayvanı bulma",
+            "bakım ve iyileşme"
+          ],
+          "settings": [
+            "wildlife_rescue_center",
+            "rural_clinic"
+          ],
+          "conflicts": [
+            "sabır ve kontrol",
+            "sorumluluk"
+          ],
+          "emotions": [
+            "şefkat",
+            "kaygı",
+            "sevinç"
+          ]
+        },
+        {
+          "id": "nature_forest_volunteers",
+          "premise": "Bir grup gönüllü, zarar görmüş bir doğal alanı onarmaya çalışırken kendi aralarındaki fikir ayrılıklarını aşar.",
+          "events": [
+            "gönüllü çalışma",
+            "yöntem tartışması"
+          ],
+          "settings": [
+            "forest_trail",
+            "coastal_wetland"
+          ],
+          "conflicts": [
+            "farklı öncelikler",
+            "insan ve doğa dengesi"
+          ],
+          "emotions": [
+            "endişe",
+            "kararlılık",
+            "umut"
+          ]
+        },
+        {
+          "id": "nature_seasonal_work",
+          "premise": "Mevsimlik iş için memleketinden ayrılan kişi, doğanın döngüsüyle kendi hayatındaki değişimi yan yana görür.",
+          "events": [
+            "mevsimlik işe başlama",
+            "beklenmedik veda"
+          ],
+          "settings": [
+            "orchard",
+            "highland_pasture"
+          ],
+          "conflicts": [
+            "geçim ve aidiyet",
+            "geçicilik"
+          ],
+          "emotions": [
+            "özlem",
+            "yorgunluk",
+            "kabulleniş"
+          ]
+        },
+        {
+          "id": "nature_storm_shelter",
+          "premise": "Ani bir fırtına sırasında aynı yerde mahsur kalan insanlar, birbirlerine yardım ederek farklılıklarını geride bırakır.",
+          "events": [
+            "fırtınaya yakalanma",
+            "birlikte çözüm bulma"
+          ],
+          "settings": [
+            "mountain_shelter",
+            "rural_bus_station"
+          ],
+          "conflicts": [
+            "korku ve işbirliği",
+            "güven"
+          ],
+          "emotions": [
+            "tedirginlik",
+            "dayanışma",
+            "rahatlama"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time_change",
+      "name": "Zaman ve değişim",
+      "weight": 1,
+      "seeds": [
+        {
+          "id": "time_old_profession",
+          "premise": "Emekli olduktan sonra kendini işe yaramaz hisseden kişi, deneyimini genç birine aktararak yeni bir anlam bulur.",
+          "events": [
+            "emeklilik sonrası boşluk",
+            "mentorluk"
+          ],
+          "settings": [
+            "vocational_school",
+            "artisan_workshop"
+          ],
+          "conflicts": [
+            "kimlik ve yaş",
+            "kuşaklar arası iletişim"
+          ],
+          "emotions": [
+            "boşluk",
+            "gurur",
+            "aidiyet"
+          ]
+        },
+        {
+          "id": "time_city_transformation",
+          "premise": "Doğduğu şehrin değişimini izleyen kişi, kaybolan yerlerden çok değişime ayak uyduran insanları fark eder.",
+          "events": [
+            "eski yerin dönüşmesi",
+            "eski tanıdıkla karşılaşma"
+          ],
+          "settings": [
+            "redeveloped_square",
+            "new_transit_hub"
+          ],
+          "conflicts": [
+            "koruma ve gelişim",
+            "aidiyet"
+          ],
+          "emotions": [
+            "nostalji",
+            "şaşkınlık",
+            "kabulleniş"
+          ]
+        },
+        {
+          "id": "time_child_grows",
+          "premise": "Çocuğunun bağımsızlaşmasını izleyen ebeveyn, korumakla alan açmak arasındaki dengeyi öğrenir.",
+          "events": [
+            "ilk bağımsız karar",
+            "ebeveynin geri çekilmesi"
+          ],
+          "settings": [
+            "school_departure",
+            "sports_competition"
+          ],
+          "conflicts": [
+            "koruma ve özgürlük",
+            "değişen roller"
+          ],
+          "emotions": [
+            "gurur",
+            "kaygı",
+            "şefkat"
+          ]
+        },
+        {
+          "id": "time_anniversary_choice",
+          "premise": "Önemli bir dönüm gününde kişi, geçmişteki haline kızmak yerine o günkü şartları anlamaya çalışır.",
+          "events": [
+            "yıl dönümünde karar",
+            "geçmişle barışma"
+          ],
+          "settings": [
+            "mountain_overlook",
+            "empty_train_platform"
+          ],
+          "conflicts": [
+            "kendini yargılama",
+            "değişimi kabul etme"
+          ],
+          "emotions": [
+            "pişmanlık",
+            "şefkat",
+            "huzur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imagination_unusual",
+      "name": "Hayal gücü ve sıra dışı bakış açıları",
+      "weight": 0.8,
+      "seeds": [
+        {
+          "id": "imagination_future_letter",
+          "premise": "Kişi, kendi el yazısıyla yazılmış ama hatırlamadığı bir mektup bulur; mektup geleceğe dair bir kararını sorgulatır.",
+          "events": [
+            "mektubun bulunması",
+            "karar üzerine düşünme"
+          ],
+          "settings": [
+            "archive_room",
+            "observatory"
+          ],
+          "conflicts": [
+            "şüphe ve merak",
+            "kader ve seçim"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "merak",
+            "umut"
+          ]
+        },
+        {
+          "id": "imagination_two_versions",
+          "premise": "Aynı olayın iki farklı tanığı, birbirini suçlamak yerine kendi bakış açılarının eksik olduğunu fark eder.",
+          "events": [
+            "iki anlatının karşılaşması",
+            "ortak gerçeği kurma"
+          ],
+          "settings": [
+            "small_courthouse",
+            "local_radio_studio"
+          ],
+          "conflicts": [
+            "algı farkı",
+            "haklı çıkma arzusu"
+          ],
+          "emotions": [
+            "kuşku",
+            "empati",
+            "şaşkınlık"
+          ]
+        },
+        {
+          "id": "imagination_city_without_sound",
+          "premise": "Bir gün boyunca seslerin duyulmadığı hayali bir şehirde insanlar, iletişim kurmanın başka yollarını keşfeder.",
+          "events": [
+            "sessizliğin başlaması",
+            "yeni iletişim biçimi"
+          ],
+          "settings": [
+            "imagined_city_square",
+            "imagined_transit_station"
+          ],
+          "conflicts": [
+            "anlaşılma ihtiyacı",
+            "alışkanlıkların bozulması"
+          ],
+          "emotions": [
+            "şaşkınlık",
+            "yaratıcılık",
+            "bağlılık"
+          ]
+        },
+        {
+          "id": "imagination_object_witness",
+          "premise": "Bir nesnenin bakış açısından anlatılan hikâye, farklı insanların aynı olaya nasıl ayrı anlamlar yüklediğini gösterir.",
+          "events": [
+            "aynı nesnenin el değiştirmesi",
+            "farklı hayatların kesişmesi"
+          ],
+          "settings": [
+            "auction_room",
+            "museum_storage"
+          ],
+          "conflicts": [
+            "sahiplik ve anlam",
+            "hatırlama"
+          ],
+          "emotions": [
+            "merak",
+            "hüzün",
+            "hayranlık"
+          ]
+        }
+      ]
+    }
+  ],
+  "optionalAnchors": [
+    {
+      "id": "ticket_stub",
+      "family": "travel_trace",
+      "weight": 0.45
+    },
+    {
+      "id": "team_badge",
+      "family": "shared_identity",
+      "weight": 0.35
+    },
+    {
+      "id": "old_scorecard",
+      "family": "past_event",
+      "weight": 0.3
+    },
+    {
+      "id": "festival_wristband",
+      "family": "public_event",
+      "weight": 0.35
+    },
+    {
+      "id": "repair_tool",
+      "family": "craft_work",
+      "weight": 0.3
+    },
+    {
+      "id": "stage_light",
+      "family": "performance",
+      "weight": 0.25
+    },
+    {
+      "id": "school_certificate",
+      "family": "achievement",
+      "weight": 0.25
+    },
+    {
+      "id": "folded_map",
+      "family": "journey",
+      "weight": 0.35
+    },
+    {
+      "id": "train_timetable",
+      "family": "travel_trace",
+      "weight": 0.3
+    },
+    {
+      "id": "handwritten_note",
+      "family": "communication",
+      "weight": 0.25
+    },
+    {
+      "id": "work_glove",
+      "family": "labor",
+      "weight": 0.3
+    },
+    {
+      "id": "medal_ribbon",
+      "family": "competition",
+      "weight": 0.2
+    },
+    {
+      "id": "old_camera",
+      "family": "memory",
+      "weight": 0.25
+    },
+    {
+      "id": "paint_stained_sleeve",
+      "family": "art",
+      "weight": 0.25
+    },
+    {
+      "id": "concert_program",
+      "family": "music_event",
+      "weight": 0.3
+    },
+    {
+      "id": "volunteer_vest",
+      "family": "solidarity",
+      "weight": 0.3
+    }
+  ],
+  "rules": {
+    "objectsAreOptional": true,
+    "objectsMustBeCausallyRelevant": true,
+    "avoidPermanentBans": true,
+    "softCooldowns": {
+      "family": 3,
+      "event": 8,
+      "setting": 8,
+      "anchorFamily": 8
+    },
+    "maxHistoryItems": 100,
+    "recentSceneFamiliesToAvoid": [
+      "domestic_table_drink",
+      "cooling_tea_or_coffee",
+      "window_rain_watch",
+      "door_key_arrival",
+      "quiet_couple_at_home",
+      "shoreline_walk",
+      "old_bridge_walk",
+      "empty_old_house",
+      "construction_site",
+      "generic_project_or_worksite"
+    ]
+  }
+}
