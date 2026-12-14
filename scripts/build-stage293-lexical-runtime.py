@@ -50,7 +50,7 @@ for filename in files:
     total += len(records)
 
 source = selector_path.read_text(encoding="utf-8")
-pattern = re.compile(r"const RAW_LIBRARIES = \\{[\\s\\S]*?\\};")
+pattern = re.compile(r"const RAW_LIBRARIES = \{[\s\S]*?\};")
 source, count = pattern.subn(
     lambda _: "const RAW_LIBRARIES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";",
     source,
