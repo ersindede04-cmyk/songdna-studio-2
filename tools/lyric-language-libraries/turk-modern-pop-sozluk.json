@@ -1,0 +1,219 @@
+{
+  "libraryId": "turk-modern-pop",
+  "title": "Türkçe Modern Pop Söz Varlığı ve İfade Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "turkish-pop",
+    "pop"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "TR-POP-SOZVARLIGI-2022",
+    "TR-POP-50-SONG-CONTENT-ANALYSIS-2024",
+    "TR-POP-DICTION-IDIOMS-RESEARCH"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-modern-pop-001",
+      "expression": "aklım sende",
+      "meaning": "Dikkatin ve düşüncelerin sürekli sevilen kişiye dönmesi.",
+      "emotion": [
+        "özlem",
+        "aşk",
+        "takıntı"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "duygusal odak",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Günlük ve doğrudan; karakterin neyi düşündüğüyle somutlaştır."
+    },
+    {
+      "id": "turk-modern-pop-002",
+      "expression": "bana iyi geliyorsun",
+      "meaning": "Bir kişinin varlığının ruh hâlini olumlu etkilemesi.",
+      "emotion": [
+        "şefkat",
+        "güven",
+        "yakınlık"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "yakınlık ifadesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Samimi ilişkide doğal; her romantik şarkıya otomatik ekleme."
+    },
+    {
+      "id": "turk-modern-pop-003",
+      "expression": "içim kıpır kıpır",
+      "meaning": "Sevinç veya heyecanın bedende hissedilmesi.",
+      "emotion": [
+        "heyecan",
+        "umut",
+        "neşe"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "function": "enerji ifadesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Hareketli popta doğal; ağır baladda aşırı hafif kalabilir."
+    },
+    {
+      "id": "turk-modern-pop-004",
+      "expression": "bir yanım kal diyor",
+      "meaning": "Gitmek ve kalmak arasında iç çatışma yaşamak.",
+      "emotion": [
+        "kararsızlık",
+        "özlem",
+        "korku"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "ikilem",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Ayrılık kararının gerçek bağlamını kur."
+    },
+    {
+      "id": "turk-modern-pop-005",
+      "expression": "akışına bırakmak",
+      "meaning": "Her şeyi kontrol etmeye çalışmadan gelişmelere izin vermek.",
+      "emotion": [
+        "rahatlama",
+        "kabulleniş",
+        "özgürlük"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "tutum ifadesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Klişe slogan yerine karakterin davranışıyla göster."
+    },
+    {
+      "id": "turk-modern-pop-006",
+      "expression": "kafam karışık",
+      "meaning": "Duyguların veya kararların net olmaması.",
+      "emotion": [
+        "kararsızlık",
+        "şaşkınlık",
+        "kaygı"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "function": "iç konuşma",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Konuşma dilinde doğal; yoğun şiirsel bölümde bilinçli tercih."
+    },
+    {
+      "id": "turk-modern-pop-007",
+      "expression": "kalbim hızlanıyor",
+      "meaning": "Heyecan veya çekimin fiziksel belirtisi.",
+      "emotion": [
+        "çekim",
+        "heyecan",
+        "gerilim"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "bedensel duygu",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Sahneyle ilişkilendir; kalp imgesini tekrar ettirme."
+    },
+    {
+      "id": "turk-modern-pop-008",
+      "expression": "bir türlü kopamamak",
+      "meaning": "Bitmiş veya sorunlu bağdan ayrılamamak.",
+      "emotion": [
+        "bağlılık",
+        "özlem",
+        "çatışma"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "ilişki dinamiği",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Bağın neden sürdüğünü açıklayan ayrıntı ekle."
+    },
+    {
+      "id": "turk-modern-pop-009",
+      "expression": "iyi ki varsın",
+      "meaning": "Birinin varlığından duyulan minnettarlığı belirtmek.",
+      "emotion": [
+        "şükran",
+        "sevgi",
+        "huzur"
+      ],
+      "register": "formulaic",
+      "language": "tr",
+      "function": "nakarat çekirdeği",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Çok tanıdık kalıp; özgün ayrıntıyla kişiselleştir."
+    },
+    {
+      "id": "turk-modern-pop-010",
+      "expression": "kendim gibi olmak",
+      "meaning": "Başkalarının beklentilerinden bağımsız davranabilmek.",
+      "emotion": [
+        "özgürlük",
+        "özsaygı",
+        "rahatlama"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "kimlik ifadesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kendilik iddiasını somut seçimle destekle."
+    },
+    {
+      "id": "turk-modern-pop-011",
+      "expression": "forever",
+      "meaning": "Sonsuza dek; ilişkinin veya anın kalıcılığına dair İngilizce ifade.",
+      "emotion": [
+        "bağlılık",
+        "romantizm",
+        "umut"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "İngilizce vurgu",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Türkçe cümlede kısa vurgu olarak; sırf havalı dursun diye ekleme."
+    },
+    {
+      "id": "turk-modern-pop-012",
+      "expression": "tonight",
+      "meaning": "Bu gece; anlık buluşma veya gece atmosferini işaretleyen İngilizce sözcük.",
+      "emotion": [
+        "heyecan",
+        "özgürlük",
+        "çekim"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "zaman/atmosfer işareti",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Gece teması gerçekten varsa kullan; Türkçe anlatımı gölgeletme."
+    }
+  ]
+}
