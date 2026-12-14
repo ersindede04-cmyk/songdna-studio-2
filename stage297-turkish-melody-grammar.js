@@ -24,7 +24,7 @@
     if (language && !/(^tr$|turkish|turkce|türkçe)/.test(language)) return null;
     if (/turkish classical|classical turkish|turkish art music|turkish makam|türk sanat müzi|turk sanat muz|\btsm\b|makam|usul/.test(dna)) return 'tsm';
     if (/turkish arabesk|arabesk|fantezi|fantazi/.test(dna)) return /fantezi|fantazi/.test(dna) ? 'fantazi' : 'arabesk';
-    if (/turkish folk|anatolian folk|traditional turkish folk|türk halk müzi|turk halk muz|\bthm\b|zeybek|karadeniz|turkish alevi|alevi bektasi|deyiş|deyis|nefes/.test(dna)) return 'folk';
+    if (/turkish folk|anatolian folk|traditional turkish folk|türk halk müzi|turk halk muz|regional folk|bozlak|uzun hava|long hava|anadolu türkü|anadolu turku|ozan|aşık|asik|\bthm\b|zeybek|karadeniz|turkish alevi|alevi bektasi|deyiş|deyis|nefes/.test(dna)) return 'folk';
     return null;
   }
 
