@@ -73,7 +73,7 @@ The existing per-genre prompt rules are carried over unchanged in this backend s
 
 ## Verification
 
-- Latest Stage252 backend CI run: `49269841468` — SUCCESS.
+- Latest Stage252 backend CI run: `49270134612` — SUCCESS (14/14 tests, 0 failures).
 - Node.js 22.23.5.
 - `npm run check`: PASS.
 - `npm test`: 14/14 PASS, 0 FAIL.
