@@ -22,3 +22,9 @@ Stage302 added event-first instructions and a successful-song memory, but its me
 
 ## Validation target
 The Stage303 workflow runs the Stage302 architecture tests plus checks for semantic signature dimensions, successful-only motif memory, soft cooldown behavior, repeated-story guidance, runtime mirror equality, backend hash preservation and Android Debug APK packaging. Passing those tests verifies implementation integrity; it does not by itself prove better real-world lyrics. Matched generations across different Music DNA profiles and user listening review remain necessary.
+
+
+### Stage303 quality-policy cleanup
+- Removed the legacy 9/10 delivery threshold and automatic repair-pass instruction from the active LYRICMIND audit prompt.
+- Removed motif-triggered second-generation retries; story motif cooldowns remain advisory.
+- Kept score reporting advisory, with natural word substitution and user-selected-section Gemini editing under user control.
