@@ -18,7 +18,7 @@ def main():
  m['render_target']='Stage303 refines local story diversity memory and lyric prompt guidance only. No Render service, branch, environment, backend, API or deployment setting is changed.'
  m.setdefault('changes',[]).append('Stage303: add semantic event/relationship/conflict/choice/outcome diversity scoring and soft cooldowns for repeated concrete motifs found in successfully delivered automatic lyrics.')
  m['stage303_story_diversity']={'engine':ENGINE,'engine_version':2,'memory_key':'melodydna_stage302_story_concepts_v1','semantic_dimensions':['human event','relationship dynamic','conflict mechanism','character choice','outcome','narrative lens','human stakes','point of view'],'motif_cooldown':'advisory; only repeated motifs in recent delivered automatic lyrics','custom_user_story_preserved':True,'generation_api_calls_added':0}
- for p in MANIFESTS:p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+ for p in MANIFESTS:p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  gp=R/'android-wrapper/app/build.gradle.kts';g=gp.read_text(encoding='utf-8')
  if 'versionCode = 144' not in g or 'versionName = "8.5.44"' not in g:raise SystemExit('Expected Stage302 Gradle identity')
  g=g.replace('versionCode = 144','versionCode = 145',1).replace('versionName = "8.5.44"','versionName = "8.5.45"',1);gp.write_text(g,encoding='utf-8')
