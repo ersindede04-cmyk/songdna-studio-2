@@ -96,9 +96,9 @@ jobs:
           assert int(manifest.get("android_version_code", -1)) == code, "Version code mismatch"
           gradle_files = [root / "android-wrapper/app/build.gradle.kts", root / "android-wrapper/app/build.gradle"]
           gradle = next((p.read_text(encoding="utf-8") for p in gradle_files if p.is_file()), "")
-          assert re.search(r'com\\.songdna\\.studio', gradle), "Expected applicationId com.songdna.studio"
-          assert re.search(r'versionCode\\s*(?:=\\s*)?' + str(code) + r'\\b', gradle), "Gradle versionCode mismatch"
-          assert re.search(r'versionName\\s*(?:=\\s*)?["\\']' + re.escape(version) + r'["\\']', gradle), "Gradle versionName mismatch"
+          assert re.search(r'com\.songdna\.studio', gradle), "Expected applicationId com.songdna.studio"
+          assert re.search(r'versionCode\s*(?:=\s*)?' + str(code) + r'\b', gradle), "Gradle versionCode mismatch"
+          assert re.search(r"versionName\s*(?:=\s*)?['\"]" + re.escape(version) + r"['\"]", gradle), "Gradle versionName mismatch"
           (root / ".stage301-project-path").write_text(str(root), encoding="utf-8")
           print("PASS: Stage301 manifest, application ID and Android version.")
           PY
