@@ -64,7 +64,8 @@ jobs:
           for d in mirrors:
             html=d/"index.html"
             if not html.is_file(): raise SystemExit("Missing HTML mirror: "+str(html))
-            shutil.copy2(root/"stage297-turkish-melody-grammar.js",d/"stage297-turkish-melody-grammar.js")
+            src=root/"stage297-turkish-melody-grammar.js"; dst=d/"stage297-turkish-melody-grammar.js"
+            if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
             h=html.read_text()
             tag='<script src="stage297-turkish-melody-grammar.js" defer></script>'
             if tag not in h:
