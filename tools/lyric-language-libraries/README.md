@@ -1,85 +1,72 @@
-# Turkish Lyric Language Libraries
+# MelodiDNA Turkish Lexical Libraries
 
-Three separate starter collections share one record schema and one small deterministic selector:
+## Scope
 
-- `anadolu-halk-ozanlik.json`
-- `turk-sanat-muzigi-gufte.json`
-- `turk-arabesk-duygu.json`
+The unified lexical system contains 16 separate JSON collections and 279 curated records:
 
-Fantezi intentionally has no fourth large dictionary in v1.0: it can use a restrained blend of Pop and Arabesk guidance later.
+- Stage293 traditional core: Folk/Ozanlık (23), TSM/Güfte (13), Arabesk (20)
+- Stage298 shared and traditional silos: Living daily Turkish (30), Folk (40), Arabesk (25), TSM (20)
+- Stage299 modern genre lexicons: Pop (12), Hip-hop/Rap (12), Modern Trap (12), Emotional Trap/Melodic Rap (12), Rock (12), Dance Pop (12), House (12), Afro House (12), Electronic (12)
 
-## Status and scope
+These are curated, contextual starter libraries, not a complete dictionary or statistically frequency-ranked corpus. Individual expressions are not claimed to be frequent merely because they are included. Research notes and scope limits are recorded in `modern-genre-research-index.json` and the Stage299/Stage300 quality reports.
 
-This is a curated starter lexicon, not a complete or fully corpus-validated dictionary. The collections distinguish:
-- `source-attested`: expression documented in a cited scholarly source as appearing in a poet's work. This means attested use, not that the poet invented the expression.
-- `general-language`: common Turkish expression or established literary vocabulary, not attributed to a particular artist.
-- `curated-guidance`: editorially composed retrieval cue, not a quotation or traditional fixed idiom.
+## Record model
 
-No existing song lyrics are included. Example phrases and guidance are not intended to imitate any individual living artist.
+The selector normalizes the existing library formats into a common runtime record:
+- expression and plain-language meaning
+- emotion/theme labels
+- genre/tradition and register
+- language tag (`tr`, `en`, or `tr-en`)
+- communicative/music function
+- provenance/source note
+- contextual usage guidance
 
-## Retrieval
+`source-attested` means documented usage, not authorship or coinage. `general-language` means a common expression, not artist attribution. `curated-guidance` / `curated-genre-editorial` are editorial retrieval cues, not quotations or fixed traditional idioms.
 
-The browser bundle is reproducibly generated from the three JSON collections and shared selector:
-
-```bash
-python scripts/build-stage293-lexical-runtime.py .
-```
-
-The generator validates required record fields, unique IDs and provenance labels before writing `stage293-lyric-language-libraries.js`.
+## Retrieval and production integration
 
 `selector.js` exports:
 - `detectGenre(musicDNA, requestText)`
 - `detectThemes(requestText)`
 - `retrieveLexicalPacket({ musicDNA, requestText, region, tradition, limit })`
 
-The selector returns at most 8 records (default 6) and a concise genre instruction. It returns no packet for unrelated Music DNA. Region and tradition filters are optional. If no region is selected, it does not invent dialect markers.
+The existing Stage288 prompt synthesis already calls the Stage293 global selector at the lyric prompt assembly stage. The generated browser bundle remains `stage293-lyric-language-libraries.js`, so the existing script loading path and Stage288 API are preserved. No second Gemini request is added.
 
-## Integration contract
+Primary Music DNA selects the vocabulary family. A shared living-Turkish collection is available alongside the matching genre library. Traditional and ritual vocabulary remains separated from modern genres. The selector is deterministic, theme/emotion-aware and capped at six records; Stage288 currently requests five.
 
-At the existing lyrics-generation call site, call `retrieveLexicalPacket` in-process and append only its `instruction` to the already assembled prompt. Do not add another Gemini request. Do not append all JSON collections. Do not duplicate the shared naturalness core or primary Music DNA lens. The expressions are optional retrieval hints, never mandatory tokens.
+English/hybrid expressions are optional and limited to one candidate per packet. The model is told not to use any expression unless it fits the narrator, meaning and story naturally. Meaning and natural Turkish take priority over rhyme.
 
-Recommended shape:
+## Rebuild browser runtime
 
-```js
-const lexicalPacket = retrieveLexicalPacket({
-  musicDNA: selectedMusicDNA,
-  requestText: userTopicAndRequest,
-  region: selectedRegion || "",
-  tradition: selectedTradition || ""
-});
-const finalPrompt = existingPrompt + "\n\n" + lexicalPacket.instruction;
+From the repository root:
+
+```bash
+python scripts/build-stage293-lexical-runtime.py .
 ```
 
-This package is deliberately isolated under `tools/` until the actual production call site and module conventions are inspected. It does not change generation, scoring, review, UI, Android, or deployment behavior by itself.
+The build script validates all 16 source collections and regenerates `stage293-lyric-language-libraries.js` from the Node-compatible selector and JSON files.
 
-## Example user commands
+## Tests
 
-**Arabesk**
-> Türk Arabesk DNA'sında; geçim sıkıntısı yüzünden ailesine yetemeyen bir insanın hikâyesini anlat. Yaşayan, doğal Türkçe kullan. “ekmek kavgası”, “alın teri” ve “emeğinin karşılığını alamamak” ifadelerini yalnızca doğal durdukları yerde geçir. Güçlü ve akılda kalıcı bir nakarat yaz.
+Run the Stage300 selector regression tests with:
 
-**Halk müziği**
-> Anadolu halk müziği ve âşık geleneğinde; gurbette yaşayan bir insanın annesine duyduğu özlemi anlat. Sade, yaşayan halk dili kullan. “hâl hatır sormak” ve “yolunu gözlemek” ifadelerini hikâyeye uygunsa geçir. Yapay yöresel şive kullanma.
+```bash
+node --test tests/test-stage300-unified-lexical-engine.js
+```
 
-**Türk sanat müziği**
-> Türk sanat müziği güfte anlayışında, klasik ama anlaşılır bir dille kavuşamayan iki insanı anlat. “hicran”, “vuslat” ve “sitem” kelimelerini anlamlarına uygun biçimde kullan; eski kelimeleri sırf süs için çoğaltma. Güfte akışını, vurgu ve hece uyumunu gözet.
+The test suite covers library integrity, genre routing, cross-genre contamination, English/hybrid cap, browser bundle compatibility and the unchanged Stage288 selector contract.
 
-**Deyiş / nefes**
-> Alevi-Bektaşi deyiş geleneğinde, yol kardeşliği ve insan sevgisini anlatan özgün bir deyiş yaz. Bu geleneğin kavramlarını yalnızca anlamları doğru yerde kullan; inanç ve erkân terimlerini dekor olarak ekleme. Mevcut bir deyişi taklit etme veya sözlerini kullanma.
+## Quality and cultural safeguards
 
-**Fantezi**
-> Türk fantezi DNA'sında; pop kadar akılda kalıcı ama arabesk kadar duygulu bir ayrılık hikâyesi yaz. Güncel ve doğal Türkçe kullan; ağır eski kelimeleri ve hazır arabesk kalıplarını zorlamadan kaçın.
+- Expressions are retrieval candidates, never mandatory lyric tokens.
+- Do not force rhyme, awkward grammar, inversions or unnatural slang.
+- Do not inject English merely to make a lyric sound modern.
+- Do not infer or fabricate regional dialect.
+- Alevi-Bektashi ritual terminology is used only when that specific tradition is explicitly selected and contextually appropriate.
+- Afro House vocal patterns are treated as performance devices; do not invent African-language or ritual phrases.
+- Do not copy existing song lyrics or imitate a living artist's distinctive style.
+- No scoring, story engine, UI, Render Stage198 service, Android package identity or output-count change is part of Stage300.
 
-## Sources and research notes
+## Research references
 
-1. Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, *ANKARAD* 3(6), 401–415. DOI: 10.53838/ankarad.1220475. Supports the listed Karacaoğlan-attested idiom records. It documents usage in poems; it does not prove authorship or coinage.
-2. Cafer Özdemir & Ahmet Dağlı (2015), “Halk Şairlerinin Diliyle Deyimler”, *Dede Korkut Türk Dili ve Edebiyatı Araştırmaları Dergisi* 4(8), 101–110. Supports the distinction between communal/anonymous idioms and poets’ use or adaptation of them.
-3. Nagehan Kıroğlan & Faruk Çolak (2025), “Karacaoğlan Şiirlerinde Atasözlerinin İşlevleri Üzerine Bir İnceleme”, *Milli Kültür Araştırmaları Dergisi* 9(2). Supports the role of inherited proverbial language in folk poetry.
-4. Mehmet Sait Halim Gençoğlu (2018), “Türk Mûsikîsi’nde Güfte–Beste Münâsebeti”, *Konservatoriya* 4(42). Supports attention to prosody, aruz, phonetic and grammatical rules in lyric–melody fit.
-5. Halil Bunsuz (2025), “Arabesk Müzik Kültüründe Nasihat”, *Akademik Dil ve Edebiyat Dergisi* 9(3). Examines Arabesk themes including abandonment, melancholy, inequality and also justice, loyalty, compassion, hope and social advice.
-6. Martin Stokes (1992), *The Arabesk Debate: Music and Musicians in Modern Turkey*, Oxford University Press. Context for Arabesk's social and urban emotional narratives.
-7. Ali Rıza Özdemir (2022), “Alevi-Bektaşi Yolunda İkrar Kavramının Kuramsal Çerçevesi”, *Kültür Araştırmaları Dergisi* 12, DOI: 10.46250/kulturder.1067909.
-8. Ufuk Yıldız (2023), “Alevi-Bektaşi Metinlerinde Söz Varlığı: Yol Örneği”, *Türk Kültürü ve Hacı Bektaş Veli Araştırma Dergisi* 108.
-9. Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, *New Perspectives on Turkey* 74, DOI: 10.1017/npt.2025.10045. Supports deyiş/nefes context, oral transmission, common quatrain form, syllabic meter, mersiye and miraçlama distinctions.
-10. Türk Dil Kurumu, *Güncel Türkçe Sözlük*, “taylak”: halk ağzında at veya deve yavrusu. Included as a contextual rural word, not attributed to a poet or region.
-
-The initial collections intentionally favor a small number of interpretable records over a large undifferentiated word dump. Expand only with source-backed additions and observed generation/test needs.
+Modern genre research is indexed in `modern-genre-research-index.json`. Traditional-language research is documented in the Stage298 report and the source notes of the original libraries. The research supports genre-level language distinctions and contextual retrieval; it does not establish statistical frequency for every individual entry.
