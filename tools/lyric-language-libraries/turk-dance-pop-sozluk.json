@@ -1,0 +1,220 @@
+{
+  "libraryId": "turk-dance-pop",
+  "title": "Türkçe Dance Pop Söz Varlığı ve Hook Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "dance-pop"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "TR-POP-SOZVARLIGI-2022",
+    "TR-POP-50-SONG-CONTENT-ANALYSIS-2024",
+    "TR-POP-DICTION-IDIOMS-RESEARCH",
+    "AFRO-HOUSE-GENRE-CHARACTERISTICS-2026",
+    "ELECTRONIC-DANCE-VOCAL-HOOKS-EDITORIAL"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-dance-pop-001",
+      "expression": "ritmi yakalamak",
+      "meaning": "Müziğin temposuna ve ortak enerjiye uyum sağlamak.",
+      "emotion": [
+        "coşku",
+        "uyum",
+        "çekim"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "hareket",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Bedensel hareketle anlat; sadece ritim kelimesini tekrarlama."
+    },
+    {
+      "id": "turk-dance-pop-002",
+      "expression": "kendini bırak",
+      "meaning": "Kontrolü azaltıp ana ve harekete teslim olma çağrısı.",
+      "emotion": [
+        "özgürlük",
+        "neşe",
+        "rahatlama"
+      ],
+      "register": "imperative",
+      "language": "tr",
+      "function": "hook/çağrı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Emir kipini doğal ve davetkâr tut."
+    },
+    {
+      "id": "turk-dance-pop-003",
+      "expression": "bu gece bizim",
+      "meaning": "O anın birlikte yaşandığı ve paylaşıldığı hissi.",
+      "emotion": [
+        "aidiyet",
+        "coşku",
+        "özgüven"
+      ],
+      "register": "formulaic",
+      "language": "tr",
+      "function": "nakarat kancası",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Çok kullanılan kalıp; özgün sahne ve ilişki ekle."
+    },
+    {
+      "id": "turk-dance-pop-004",
+      "expression": "yerimde duramıyorum",
+      "meaning": "Yüksek enerji nedeniyle hareketsiz kalamamak.",
+      "emotion": [
+        "heyecan",
+        "neşe",
+        "coşku"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "function": "enerji",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Doğal konuşma ifadesi; dans bağlamına uygundur."
+    },
+    {
+      "id": "turk-dance-pop-005",
+      "expression": "yaklaş biraz",
+      "meaning": "Fiziksel veya duygusal yakınlaşma daveti.",
+      "emotion": [
+        "çekim",
+        "flört",
+        "heyecan"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "flört/hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Karşılıklı rıza ve karakter tavrına uygun, ölçülü kullan."
+    },
+    {
+      "id": "turk-dance-pop-006",
+      "expression": "ışıkları aç",
+      "meaning": "Ortamın enerjisini yükseltme veya görünür olma çağrısı.",
+      "emotion": [
+        "coşku",
+        "umut",
+        "özgüven"
+      ],
+      "register": "imperative",
+      "language": "tr",
+      "function": "sahne imgesi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Sadece gece kulübü dekoruna yaslanma."
+    },
+    {
+      "id": "turk-dance-pop-007",
+      "expression": "feel the beat",
+      "meaning": "Ritmi hissetme çağrısı.",
+      "emotion": [
+        "enerji",
+        "birliktelik",
+        "coşku"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "ritmik hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "İngilizce ifade müzikal kanca olabilir; sık tekrar dışında anlam yükü sınırlı."
+    },
+    {
+      "id": "turk-dance-pop-008",
+      "expression": "all night",
+      "meaning": "Bütün gece boyunca; süreklilik ve eğlence duygusu.",
+      "emotion": [
+        "özgürlük",
+        "coşku",
+        "çekim"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "zaman/enerji",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Gece teması varsa kullan; otomatik ekleme."
+    },
+    {
+      "id": "turk-dance-pop-009",
+      "expression": "let's go",
+      "meaning": "Harekete geçme veya coşkuyu yükseltme çağrısı.",
+      "emotion": [
+        "heyecan",
+        "cesaret",
+        "neşe"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "ad-lib/hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kısa ad-lib işlevinde; ana sözün yerini almasın."
+    },
+    {
+      "id": "turk-dance-pop-010",
+      "expression": "move your body",
+      "meaning": "Dans etmeye yönelik doğrudan İngilizce çağrı.",
+      "emotion": [
+        "hareket",
+        "coşku",
+        "özgürlük"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "dans çağrısı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Hedef dil ve vokal persona uyumunu kontrol et."
+    },
+    {
+      "id": "turk-dance-pop-011",
+      "expression": "yakala anı",
+      "meaning": "Şimdiki zamanı değerlendirme çağrısı.",
+      "emotion": [
+        "özgürlük",
+        "neşe",
+        "cesaret"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "tema/çağrı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Klişe motivasyon sözüne dönüşmemesi için olayla ilişkilendir."
+    },
+    {
+      "id": "turk-dance-pop-012",
+      "expression": "birlikte daha güzel",
+      "meaning": "Ortak deneyimin tek başına olandan daha iyi hissettirmesi.",
+      "emotion": [
+        "aidiyet",
+        "sevgi",
+        "neşe"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "topluluk hissi",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kiminle ve hangi deneyimde olduğu belli olsun."
+    }
+  ]
+}
