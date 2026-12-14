@@ -15,7 +15,7 @@ Total: 279 records (56 + 115 + 108).
 Primary Music DNA routes to Pop, Hip-hop/Rap, Modern Trap/Drill, Emotional Trap/Melodic Rap, Rock, Dance Pop, House, Afro House, Electronic, Folk, TSM, Arabesk or Fantezi. A common living-Turkish-language collection is available across genre families. Traditional/ritual terms are filtered from modern packets.
 
 ## Selection safeguards
-- Deterministic theme/emotion-aware retrieval; Stage288 requests at most five records.
+- Deterministic theme/emotion-aware retrieval; theme detection now reads labels from all 16 collections, not just the initial fixed emotion list. Stage288 requests at most five records.
 - Expressions are optional candidates, not mandatory tokens.
 - Natural Turkish and meaning take priority over rhyme.
 - English/hybrid expressions are capped at one candidate per packet and remain optional.
