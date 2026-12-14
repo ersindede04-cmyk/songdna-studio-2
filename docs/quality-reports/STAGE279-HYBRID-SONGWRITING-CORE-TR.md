@@ -13,11 +13,11 @@ Stage279 is built directly on Stage278 (8.5.22 / code 122). It preserves the Sta
 No production DNA, Styles, BPM, instruments, groove, arrangement, energy, vocal roles or user selections are changed. The app keeps its existing single /api/lyrics request, validation/retry/audit flow, Styles + Lyrics contract, and no extra planner/API call, score gate, automatic full-song rewrite or third output.
 
 ## Backend and deployment decision
-- Stage252 (`stage252-development`) is the current and only primary backend reference for ongoing MelodiDNA development.
-- Render Stage198 is the old backend. It is **not the active backend and must not be treated as an active development target**; it is parked as a standby legacy/rollback alternative for older clients only.
-- Do not add new code, configuration, workflows or dependencies targeting Stage198. If an old Stage198 command, URL or path appears in the repository, treat it as legacy and verify its relationship to Stage252 before using it.
-- Stage279 lyric-writing changes do not depend on Stage198. No Render service deletion, deployment, branch switch or configuration change is performed by this Stage279 work.
-- No Render service deletion, deployment, branch switch or configuration change is performed by this Stage279 work.
+- Render Stage252 is the sole approved backend reference and the only backend baseline for all ongoing and future MelodiDNA development.
+- Preserve Stage252's verified runtime behavior, API contract, configuration and compatibility. New updates must build on Stage252 and must not silently replace, fork away from, or regress its working behavior.
+- Do not add new code, configuration, workflows, deployment steps or dependencies for any superseded Render backend.
+- Any backend change requires explicit scope review, regression tests against the Stage252 contract and verification before deployment.
+- Stage279 lyric-writing changes do not alter the Render backend or perform a deployment, service deletion, branch switch or configuration change.
 
 ## Validation interpretation
 Focused tests verify routing, profile preservation, mirror identity and Android version identity. These are implementation tests, not proof of improved lyric quality. The quality claim must be assessed with matched prompts and blind editorial scoring; prior sample averages are not controlled comparisons.
