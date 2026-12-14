@@ -138,3 +138,13 @@ Bir aşama tamamlandı sayılmadan önce ilgili kod değişikliği, test kanıt�
 ---
 
 **Bu ek, MelodiDNA 8.5 ana kalite standardının kalıcı ve bağlayıcı tamamlayıcısıdır.** Yeni Stage'lerde bu kurallar gözden geçirilmeden kalite standardı tamamlanmış sayılmaz.
+
+
+## 6. Render backend — single source of truth
+
+- Render Stage252 is the sole approved and protected backend reference for MelodiDNA.
+- All future backend development, fixes, deployments, compatibility checks and release validation must use Stage252 as their starting point.
+- Preserve Stage252's verified API contract, runtime behavior and production configuration unless the user explicitly approves a scoped backend change.
+- Do not restore, preserve, target, package, deploy, or add new dependencies/configuration for superseded backend generations.
+- Every backend update must include Stage252-based regression checks and a verified deployment result before it is described as complete.
+- Android app version/stage numbers do not change the Render backend reference. App and backend release identities remain separate.
