@@ -129,4 +129,4 @@ A Stage256 build is not considered story-quality complete until tests demonstrat
 
 Stage256 prioritizes story naturalness and originality above new features. Do not spend this stage on UI redesign or the 14-language interface translation work unless a change is strictly required to keep the existing build functioning.
 
-Preserve the working Stage254 release as the source baseline. Stage198 remains an optional compatibility reference, not the primary development dependency. Do not change production Render services or credentials as part of this story-quality work without a separately verified migration plan.
+Preserve the working Android source baseline applicable to the selected build workflow. For Render, Stage252 is the sole approved backend reference and compatibility baseline. Do not change production Render services or credentials as part of story-quality work without a separately verified, explicitly approved scope.
