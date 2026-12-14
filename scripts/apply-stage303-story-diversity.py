@@ -92,7 +92,8 @@ def main():
  m['stage']=303;m['version']='8.5.46'
  a=m['android'];a.update({'version_code':146,'version_name':'8.5.46','target_version_name':'8.5.46','configured_version_name':'8.5.46'})
  m['render_target']='Stage303 refines local story diversity memory and lyric prompt guidance only. No Render service, branch, environment, backend, API or deployment setting is changed.'
- m.setdefault('changes',[]).append('Stage303: add semantic event/relationship/conflict/choice/outcome diversity scoring and soft cooldowns for repeated concrete motifs found in successfully delivered automatic lyrics.')\n m['changes'].append('Stage303 policy cleanup: remove the legacy 9/10 delivery gate and motif-triggered full-song retry; scores are advisory and corrections remain user-controlled.')
+ m.setdefault('changes',[]).append('Stage303: add semantic event/relationship/conflict/choice/outcome diversity scoring and soft cooldowns for repeated concrete motifs found in successfully delivered automatic lyrics.')
+ m['changes'].append('Stage303 policy cleanup: remove the legacy 9/10 delivery gate and motif-triggered full-song retry; scores are advisory and corrections remain user-controlled.')
  m['quality_policy_enforcement']={'canonical_document':'docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md','low_score_delivery_gate':False,'automatic_full_song_rewrite':False,'motif_triggered_retry':False,'manual_selected_section_editing':True}
  m['stage303_story_diversity']={'engine':ENGINE,'engine_version':2,'memory_key':'melodydna_stage302_story_concepts_v1','semantic_dimensions':['human event','relationship dynamic','conflict mechanism','character choice','outcome','narrative lens','human stakes','point of view'],'motif_cooldown':'advisory; only repeated motifs in recent delivered automatic lyrics','custom_user_story_preserved':True,'generation_api_calls_added':0}
  for p in MANIFESTS:p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
