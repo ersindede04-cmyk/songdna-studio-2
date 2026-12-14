@@ -17,6 +17,10 @@ Stage301 retained a 32-production paired category rotation, but the automatic ly
 - Existing 16 non-love / 16 paired-love rotation.
 - Existing Music DNA profiles, genre adaptation and vocal direction.
 - Existing natural-language and singability standards.
+- Existing independent editorial scoring dimensions and calibrated Music Fit assessment remain untouched.
+- Existing manual word-substitution and user-selected-section Gemini rewrite workflow remain untouched.
+- No new generation gate, low-score rejection or full-song automatic rewrite is introduced.
+- Story guidance explicitly subordinates itself to the selected Music DNA and established lyric-quality standards.
 - Existing editorial scoring remains advisory and does not block lyric delivery.
 - Existing backend/API contract and Android application ID `com.songdna.studio`.
 - No Render deployment, branch, environment, backend or API configuration change.
