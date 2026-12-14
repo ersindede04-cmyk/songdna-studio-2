@@ -65,7 +65,7 @@ The test suite covers library integrity, genre routing, cross-genre contaminatio
 - Alevi-Bektashi ritual terminology is used only when that specific tradition is explicitly selected and contextually appropriate.
 - Afro House vocal patterns are treated as performance devices; do not invent African-language or ritual phrases.
 - Do not copy existing song lyrics or imitate a living artist's distinctive style.
-- No scoring, story engine, UI, Render Stage198 service, Android package identity or output-count change is part of Stage300.
+- No scoring, story engine, UI, Render backend, Android package identity or output-count change is part of Stage300. Render Stage252 remains the sole approved backend reference.
 
 ## Research references
 
