@@ -1,67 +1,83 @@
 # MelodiDNA Stage252 Backend
 
-Independent Stage252 backend for the MelodiDNA quality-first development track. This source is self-contained and does not use the cancelled Stage198 deployment.
+Standalone Stage252 backend for the MelodiDNA quality-first development track. The Stage252 service runs from the dedicated `backend-stage252` directory.
 
-## Current Render service
+## Render configuration
 
-- Service: `melodidna-parallel-api`
-- URL: https://melodidna-parallel-api.onrender.com
-- Runtime: Node.js 22.x
-- Root directory: `backend-stage252`
+Existing service to repoint: `melodidna-parallel-api`
+
+Dashboard: https://dashboard.render.com/web/srv-dcddva0m7kps73beckog  
+Service URL: https://melodidna-parallel-api.onrender.com
+
+**Current observed settings (2026-12-14):**
+- Branch: `stage253-parallel-backend`
+- Root directory: repository root (blank)
+- Build command: `cd backend-stage253 && npm install`
+- Start command: `cd backend-stage253 && npm start`
+
+These settings are not the Stage252 target. The service has not yet been switched to this branch.
+
+**Required Stage252 settings:**
+- Branch: `stage252-render-backend`
+- Root directory: repository root (blank)
 - Build command: `cd backend-stage252 && npm install`
 - Start command: `cd backend-stage252 && npm start`
-- Health check: `/health`
-- Auto-deploy: disabled
+- Health check path: `/health`
+- Runtime: Node.js 22.x
+- Keep auto-deploy disabled until the first Stage252 deployment is verified.
 
-The existing Render service must be switched to this Stage252 branch before this source is considered active. The deployed service is live on commit `2641a03843baed4dda8c12dc70deee3c53711e9b` (deployment `dep-dcdfa32fngtc73ekemtg`). This branch is a prepared Stage252 backend source. It is not live until the existing Render service is explicitly pointed to this branch and a deploy is verified. Do not treat source CI success as live Gemini/Render verification.
+The Render service must be switched to the target settings above and manually deployed. A source-code test does not prove the live service has changed.
 
 ## Environment variables
 
-Required:
-- `APP_ACCESS_TOKEN` — app token, at least 12 characters.
-- `GEMINI_API_KEY` — Google Gemini Developer API key.
-- `GEMINI_MODELS` — ordered model list, for example `gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite`.
+The existing service already has these variable names configured:
+- `APP_ACCESS_TOKEN`
+- `GEMINI_API_KEY`
+- `GEMINI_MODELS`
+- `NODE_VERSION`
 
-Optional:
-- `GEMINI_MODEL`
-- `ALLOWED_ORIGIN`
+Only names were inspected; secret values were not read. Keep the existing secret values in Render. Do not paste them into source control or chat.
 
-Secrets belong only in the Render service's secret environment settings; never commit or paste their values into source control or chat. Unsupported model IDs fail startup instead of being silently discarded.
+Expected ordered model list:
+`gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite`
+
+Unsupported model IDs fail startup rather than being silently discarded.
 
 ## HTTP contract
 
-- `GET /health` (no auth)
+- `GET /health` — public health response; identifies `stage: 252`.
 - `POST /api/lyrics`
 - `POST /api/style`
 - `POST /api/command`
 - `POST /api/lyrics-audit`
 - `POST /api/story-plan`
 
-POST body: `{ "prompt": "...", "model": "optional-model-id" }`; auth header: `X-App-Token`.
+POST body: `{ "prompt": "...", "model": "optional-model-id" }`  
+Authentication header: `X-App-Token`
 
-Success responses preserve the current client-facing field names: `lyrics`, `style`, `command`, `audit`, or `storyPlan`, with `provider`, `model`, `fallbackUsed` and `usage`.
+Successful responses preserve the established client-facing fields: `lyrics`, `style`, `command`, `audit`, or `storyPlan`, together with `provider`, `model`, `fallbackUsed`, and `usage`.
 
-## Story-first quality module
+## Quality safeguards
 
 `quality-prompts.js` centralizes task-specific instructions for:
-- Causal, original story plans with protagonist, goal, inciting event, conflict, turning point and earned ending.
+- Causal, original story plans with a protagonist, goal, inciting event, meaningful conflict, turning point, and earned ending.
 - Human-sounding, idiomatic lyrics that preserve the approved/user story and advance it across song sections.
-- Natural singability, language-specific phrasing, syllable density, stress, BPM and primary Music DNA fit.
-- Avoiding forced rhyme, filler, clichés, slogan hooks, advertising jingles and default children-song patterns.
-- Audit-only review of story fidelity, originality, natural language, singability and DNA fit.
-- Continuity canon across sections (character identity, relationships, narrator knowledge, chronology, causality, object ownership and ending state).
-- Structural originality checks against prior-story context (character role, central dilemma, turning-point mechanism and ending function), not just repeated words or scenery.
-- Emotional progression across sections and evidence-based continuity findings when requested by the caller's audit schema.
+- Natural singability, language-specific phrasing, syllable density, stress, BPM, and primary Music DNA fit.
+- Avoiding forced rhyme, filler, clichés, slogan hooks, advertising jingles, and default children-song patterns.
+- Audit-only review of story fidelity, originality, natural language, singability, and DNA fit.
+- Continuity across character identity, relationships, narrator knowledge, chronology, causality, object ownership, and ending state.
+- Structural originality checks against prior-story context, not merely repeated words or scenery.
+- Independent audit dimensions; Music Fit must be based only on musical evidence actually supplied.
 
-The lyrics prompt additionally rejects rhyming-prose, formulaic couplets, mechanically symmetrical lines and unrequested sections; it favours credible human point of view, emotional subtext and musical compression. The audit prompt scores dimensions independently and requires evidence for Music Fit only from musical facts actually supplied. The server also validates the story plan's `themeType` as `love` or `non-love`. The inspected Android client does not call `/api/story-plan`; it owns its 32-slot story cycle and uses `/api/lyrics` plus `/api/lyrics-audit`.
+The existing per-genre prompt rules are carried over unchanged in this backend source. The story-diversity selector remains a separate, isolated module until integration tests demonstrate that existing lyric quality is preserved.
 
-## Verification and status
+## Verification
 
-- Stage252 backend CI run `49269841468`: SUCCESS.
-- Stage252 health identity (`stage: 252`, `MelodiDNA Stage252 API`): asserted by the test suite.
-- Node.js 22.23.5; `npm run check`: PASS; `npm test`: 14/14 PASS, 0 FAIL.
-- Tests use a local Gemini mock; no Google API or live Render request is made.
-- Isolated Stage252 story-diversity engine CI run `49265743206`: SUCCESS.
-- End-to-end compatibility with the installed Stage252 APK still requires a verified live `/health` check and an authenticated API smoke test after the Render switch.
-- Updated source has not been deployed to the existing parallel Render service; no new live Gemini test or APK/device test has been performed.
-- `songdna-ai-api` is not a Stage252 dependency. Its continued presence in the Render workspace is a separate cleanup item; do not route Stage252 app traffic to it.
+- Latest Stage252 backend CI run: `49269841468` — SUCCESS.
+- Node.js 22.23.5.
+- `npm run check`: PASS.
+- `npm test`: 14/14 PASS, 0 FAIL.
+- The health test asserts `stage: 252` and `MelodiDNA Stage252 API`.
+- Tests use a local Gemini mock; they do not contact Google or the live Render service.
+- Isolated Stage252 story-diversity CI run: `49265743206` — SUCCESS.
+- Live Stage252 Render health check, authenticated API smoke test, real Gemini request, installed-APK compatibility, and physical-device tests remain NOT TESTED until the Render service is switched and deployed.
