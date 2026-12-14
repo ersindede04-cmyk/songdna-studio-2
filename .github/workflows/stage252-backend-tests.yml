@@ -1,0 +1,28 @@
+name: Stage252 Backend Tests
+
+on:
+  pull_request:
+    paths:
+      - 'backend-stage252/**'
+      - '.github/workflows/stage252-backend-tests.yml'
+  push:
+    branches:
+      - stage252-render-backend
+    paths:
+      - 'backend-stage252/**'
+      - '.github/workflows/stage252-backend-tests.yml'
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify syntax
+        working-directory: backend-stage252
+        run: npm run check
+      - name: Run isolated backend tests (mock Gemini; no live API calls)
+        working-directory: backend-stage252
+        run: npm test
