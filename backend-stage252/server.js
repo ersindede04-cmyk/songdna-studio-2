@@ -144,7 +144,7 @@ setInterval(()=>{const now=Date.now();for(const [key,list] of buckets)if(!list.s
 const server=http.createServer(async(req,res)=>{
   if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-App-Token','Access-Control-Max-Age':'86400'});return res.end();}
   const url=new URL(req.url,'http://'+(req.headers.host||'localhost'));
-  if(req.method==='GET'&&url.pathname==='/health') return send(res,200,{ok:true,service:'MelodiDNA Parallel API',apiVersion:'1',stage:253,providers:{gemini:Boolean(API_KEY)},models:MODELS,defaultModel:DEFAULT_MODEL,capabilities:{lyrics:true,style:true,command:true,lyricsAudit:true,storyPlan:true}});
+  if(req.method==='GET'&&url.pathname==='/health') return send(res,200,{ok:true,service:'MelodiDNA Stage252 API',apiVersion:'1',stage:252,providers:{gemini:Boolean(API_KEY)},models:MODELS,defaultModel:DEFAULT_MODEL,capabilities:{lyrics:true,style:true,command:true,lyricsAudit:true,storyPlan:true}});
   if(req.method!=='POST'||!ROUTES.has(url.pathname)) return send(res,404,{error:'Endpoint bulunamadı.',code:'NOT_FOUND'});
   if(!validToken(req.headers['x-app-token'])) return send(res,401,{error:'Uygulama erişim kodu geçersiz.',code:'UNAUTHORIZED'});
   const ip=req.socket.remoteAddress||'unknown', recent=(buckets.get(ip)||[]).filter(t=>Date.now()-t<60000);
