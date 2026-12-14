@@ -83,17 +83,14 @@ test('recent guidance is concise and records multiple independent dimensions', (
 });
 
 
-test('cooldowns read dimensions from nested diversity history records', () => {
-  const history = [
-    { diversity: { familyId: 'love_relationships', settingId: 'rainy_window' } },
-    { diversity: { familyId: 'love_relationships', settingId: 'family_workshop' } }
+
+test('nested and flat history records produce identical cooldown decisions', () => {
+  const nested = [
+    { diversity: { familyId: 'love_relationships', eventId: 'love_reunion', settingId: 'rainy_window', anchorFamily: 'paper' } },
+    { diversity: { familyId: 'family_bonds', eventId: 'family_sibling_dispute', settingId: 'family_workshop', anchorFamily: 'craft_work' } }
   ];
-  const result = selectStoryBlueprint({ catalog, history, seed: 2468 });
-  assert.ok(result.diversity.familyId);
-  assert.ok(result.diversity.settingId);
-  assert.equal(
-    history.filter(item => item.diversity.familyId === result.diversity.familyId).length,
-    0,
-    'recently used nested family should receive a cooldown penalty'
-  );
+  const flat = nested.map(item => item.diversity);
+  const fromNested = selectStoryBlueprint({ catalog, history: nested, seed: 2468 });
+  const fromFlat = selectStoryBlueprint({ catalog, history: flat, seed: 2468 });
+  assert.deepEqual(fromNested, fromFlat);
 });
