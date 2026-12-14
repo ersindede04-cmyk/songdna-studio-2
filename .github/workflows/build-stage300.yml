@@ -177,7 +177,7 @@ jobs:
                   "Stage300 integrates 279 contextual lexical records across 16 Turkish genre and language collections."
               )
               data.setdefault("preserved", []).append(
-                  "Stage198 Render backend, Android applicationId, Stage297 melody guidance, Music DNA profiles, scoring and Styles/Lyrics output contract are preserved."
+                  "Render Stage252 backend compatibility target, Android applicationId, Stage297 melody guidance, Music DNA profiles, scoring and Styles/Lyrics output contract are preserved."
               )
               manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
