@@ -61,7 +61,6 @@ candidates = [
     "android-wrapper/app/src/main/assets/three-layer-production-orchestrator.js",
     "tests/test-stage195-narrative-engine.js",
     "tests/test-stage256-human-story-defaults.js",
-    "tests/test-stage198-story-planner-contract.js",
     "tests/test-stage204-turkish-naturalness-and-domain.js",
     "tests/test-stage233-story-request-and-output-contract.js",
     "tests/test-stage237-story-architecture.js",
