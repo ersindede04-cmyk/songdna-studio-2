@@ -40,8 +40,8 @@ jobs:
           cd "$RUNNER_TEMP/stage301-artifact"
           test -s "$BASE_SOURCE_NAME" && test -s "$BASE_APK_NAME" && test -s SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
-          printf '%s  %s\\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
-          printf '%s  %s\\n' "$BASE_APK_SHA256" "$BASE_APK_NAME" | sha256sum -c -
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          printf '%s  %s\n' "$BASE_APK_SHA256" "$BASE_APK_NAME" | sha256sum -c -
           grep -Fq "Stage: 301" BUILD-INFO.txt
           grep -Fq "Version: 8.5.43" BUILD-INFO.txt
           grep -Fq "Version Code: 143" BUILD-INFO.txt
@@ -84,14 +84,14 @@ jobs:
           cd "$PROJECT_DIR"
           node --check app.js
           node --check stage302-human-story-engine.js
-          node --test \\
-            tests/test-stage302-human-story-architecture.js \\
-            tests/test-stage190-story-diversity.js \\
-            tests/test-stage197-story-component-cooldown.js \\
-            tests/test-stage252-story-coherence.js \\
-            tests/test-stage252-story-fidelity.js \\
-            tests/test-stage258-causal-story.js \\
-            tests/test-stage765-story-dna.js \\
+          node --test \
+            tests/test-stage302-human-story-architecture.js \
+            tests/test-stage190-story-diversity.js \
+            tests/test-stage197-story-component-cooldown.js \
+            tests/test-stage252-story-coherence.js \
+            tests/test-stage252-story-fidelity.js \
+            tests/test-stage258-causal-story.js \
+            tests/test-stage765-story-dna.js \
             tests/test-stage768-adaptive-story-diversity.js
           python tests/test-stage301-source-packaging.py
           test "$(sha256sum backend/server.js | cut -d' ' -f1)" = "7c8e5420c95d36c8f031508e3018445ab4916b0f5ee6a236ee3fecf0cc9cffe6"
