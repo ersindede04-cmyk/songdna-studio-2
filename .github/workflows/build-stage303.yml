@@ -39,7 +39,7 @@ jobs:
           cd "$RUNNER_TEMP/stage301-artifact"
           test -s "$BASE_SOURCE_NAME" && test -s SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
-          printf '%s  %s\\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
           grep -Fq "Stage: 301" BUILD-INFO.txt
           grep -Fq "Version: 8.5.43" BUILD-INFO.txt
           unzip -t "$BASE_SOURCE_NAME"
