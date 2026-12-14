@@ -1,0 +1,179 @@
+name: MelodiDNA Stage302 Human-Event-First Story Architecture
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodidna-stage302-build
+  cancel-in-progress: true
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49282851515"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.43-STAGE301-SOURCE-PACKAGING-FIX-ANDROID-DEBUG"
+      BASE_SOURCE_NAME: "MELODYDNA_8_5_43_STAGE301_SOURCE.zip"
+      BASE_APK_NAME: "MELODYDNA_8_5_43_STAGE301_DEBUG.apk"
+      BASE_SOURCE_SHA256: "47fbb5fd7c6548a979f34652c1e8573d6439cebf9d6c44559b2f1c542474423b"
+      BASE_APK_SHA256: "17580934449bb464b897daeacb7cc7715d0dbf5deaa5e94a35d29362cb0bafd6"
+      RELEASE_VERSION: "8.5.44"
+      RELEASE_VERSION_CODE: "144"
+
+    steps:
+      - name: Checkout Stage302 overlay
+        uses: actions/checkout@v4
+
+      - name: Recover and verify exact Stage301 source artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage301-artifact" "$RUNNER_TEMP/stage301-source"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage301-artifact"
+          cd "$RUNNER_TEMP/stage301-artifact"
+          test -s "$BASE_SOURCE_NAME" && test -s "$BASE_APK_NAME" && test -s SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          printf '%s  %s\\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          printf '%s  %s\\n' "$BASE_APK_SHA256" "$BASE_APK_NAME" | sha256sum -c -
+          grep -Fq "Stage: 301" BUILD-INFO.txt
+          grep -Fq "Version: 8.5.43" BUILD-INFO.txt
+          grep -Fq "Version Code: 143" BUILD-INFO.txt
+          unzip -t "$BASE_SOURCE_NAME"
+          python - "$BASE_SOURCE_NAME" "$RUNNER_TEMP/stage301-source" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, destination = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("Stage301 source ZIP CRC failure")
+              for info in z.infolist():
+                  p=pathlib.PurePosixPath(info.filename); mode=info.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe source path: "+info.filename)
+              z.extractall(destination)
+          PY
+
+      - name: Apply Stage302 story architecture
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage301-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then
+            echo "::error::Expected one Stage301 project root; found ${#SETTINGS[@]}"
+            exit 1
+          fi
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
+          cp stage302-human-story-engine.js "$PROJECT_DIR/stage302-human-story-engine.js"
+          cp scripts/apply-stage302-story-architecture.py "$PROJECT_DIR/scripts/apply-stage302-story-architecture.py"
+          cp tests/test-stage302-human-story-architecture.js "$PROJECT_DIR/tests/test-stage302-human-story-architecture.js"
+          mkdir -p "$PROJECT_DIR/docs/quality-reports" "$PROJECT_DIR/.github/workflows"
+          cp docs/quality-reports/STAGE302-HUMAN-STORY-ARCHITECTURE.md "$PROJECT_DIR/docs/quality-reports/STAGE302-HUMAN-STORY-ARCHITECTURE.md"
+          cp .github/workflows/build-stage302.yml "$PROJECT_DIR/.github/workflows/build-stage302.yml"
+          python "$PROJECT_DIR/scripts/apply-stage302-story-architecture.py" "$PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Run Stage302 and focused story regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage302-human-story-engine.js
+          node --test \\
+            tests/test-stage302-human-story-architecture.js \\
+            tests/test-stage190-story-diversity.js \\
+            tests/test-stage197-story-component-cooldown.js \\
+            tests/test-stage252-story-coherence.js \\
+            tests/test-stage252-story-fidelity.js \\
+            tests/test-stage258-causal-story.js \\
+            tests/test-stage765-story-dna.js \\
+            tests/test-stage768-adaptive-story-diversity.js
+          python tests/test-stage301-source-packaging.py
+          test "$(sha256sum backend/server.js | cut -d' ' -f1)" = "7c8e5420c95d36c8f031508e3018445ab4916b0f5ee6a236ee3fecf0cc9cffe6"
+
+      - name: Verify mirrors and release identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            cmp app.js "$d/app.js"
+            cmp index.html "$d/index.html"
+            cmp stage302-human-story-engine.js "$d/stage302-human-story-engine.js"
+            cmp BUILD_MANIFEST.json "$d/BUILD_MANIFEST.json"
+          done
+          grep -Fq 'applicationId = "com.songdna.studio"' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionCode = 144' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.44"' android-wrapper/app/build.gradle.kts
+          grep -Fq '"package_stage": 302' BUILD_PACKAGE_MANIFEST_STAGE302.json
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK 35
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build and verify Stage302 Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='144' versionName='8.5.44'" <<< "$BADGING"
+          unzip -l "$APK" | grep -Fq 'assets/www/stage302-human-story-engine.js'
+          OUT="$RUNNER_TEMP/stage302-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_44_STAGE302_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE302.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE302.json"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_44_STAGE302_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_44_STAGE302_SOURCE.zip"
+          unzip -l "$OUT/MELODYDNA_8_5_44_STAGE302_SOURCE.zip" | grep -Fq 'stage302-human-story-engine.js'
+          unzip -l "$OUT/MELODYDNA_8_5_44_STAGE302_SOURCE.zip" | grep -Fq 'BUILD_PACKAGE_MANIFEST_STAGE302.json'
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_44_STAGE302_DEBUG.apk MELODYDNA_8_5_44_STAGE302_SOURCE.zip > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"
+            echo "Stage: 302"
+            echo "Version: 8.5.44"
+            echo "Version Code: 144"
+            echo "Application ID: com.songdna.studio"
+            echo "Build: Android Debug APK"
+            echo "Gradle: 8.9"
+            echo "Android SDK: 35"
+            echo "Base: verified Stage301 run 49282851515"
+            echo "Story architecture: event-first human concept engine"
+            echo "Render: unchanged / not deployed"
+            echo "SHA-256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+
+      - name: Upload Stage302 APK, source and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.44-STAGE302-HUMAN-STORY-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage302-output/*
+          if-no-files-found: error
+          retention-days: 30
