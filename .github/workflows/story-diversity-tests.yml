@@ -1,0 +1,24 @@
+name: Story Diversity Engine Tests
+
+on:
+  pull_request:
+    paths:
+      - 'backend/story-diversity/**'
+      - '.github/workflows/story-diversity-tests.yml'
+  push:
+    branches:
+      - stage251-story-diversity-engine
+    paths:
+      - 'backend/story-diversity/**'
+      - '.github/workflows/story-diversity-tests.yml'
+
+jobs:
+  story-diversity-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run isolated diversity engine tests
+        run: node --test backend/story-diversity/selector.test.js
