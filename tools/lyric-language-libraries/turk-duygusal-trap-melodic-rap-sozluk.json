@@ -1,0 +1,225 @@
+{
+  "libraryId": "turk-duygusal-trap-melodic-rap",
+  "title": "Türkçe Duygusal Trap ve Melodic Rap Söz Varlığı Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "emotional-trap",
+    "melodic-rap",
+    "cloud-rap"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "TURKISH-LYRICS-MOOD-VECTORS-2020",
+    "TURKISH-SONG-EMOTION-ANALYSIS-2025",
+    "TR-RAP-DISCOURSE-1990-2025",
+    "TR-RAP-IDIOMS-INTERTEXTUALITY",
+    "TR-RAP-LINGUISTIC-ANALYSIS-2024",
+    "HIPHOP-CORPUS-METHOD-2026",
+    "KOREAN-HIPHOP-ENGLISH-CODE-SWITCHING-2024",
+    "TR-RAP-DISCOURSE-1990-2025"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-duygusal-trap-melodic-rap-001",
+      "expression": "içimde kaldın",
+      "meaning": "Bir ilişkinin veya kişinin duygusal izinin sürmesi.",
+      "emotion": [
+        "özlem",
+        "yarım kalmışlık",
+        "bağlılık"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "iç konuşma",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kimin neden kaldığını hikâyede göster; otomatik nakarat kalıbı yapma."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-002",
+      "expression": "kendime dönemiyorum",
+      "meaning": "Yaşananlardan sonra eski benliğine veya dengesine dönememek.",
+      "emotion": [
+        "yabancılaşma",
+        "yorgunluk",
+        "kırılganlık"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "benlik çatışması",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Soyut bırakma; gündelik davranıştaki değişimi göster."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-003",
+      "expression": "gece uzuyor",
+      "meaning": "Uykusuzluk veya düşünceler nedeniyle gecenin bitmiyor gibi hissedilmesi.",
+      "emotion": [
+        "yalnızlık",
+        "kaygı",
+        "özlem"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "atmosfer",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Gece/karanlık klişesini sürekli tekrarlama."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-004",
+      "expression": "sesin aklımda",
+      "meaning": "Birinin sesini zihinde canlı biçimde hatırlamak.",
+      "emotion": [
+        "özlem",
+        "yakınlık",
+        "hüzün"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "duyusal hatıra",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Sesin hatırlattığı olay veya sözü özgünleştir."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-005",
+      "expression": "yarım kaldık",
+      "meaning": "Bir ilişkinin veya ortak hikâyenin tamamlanmadan bitmesi.",
+      "emotion": [
+        "pişmanlık",
+        "özlem",
+        "kayıp"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "hikâye özeti",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Ne yarım kaldı, iki karakterin payı neydi, netleştir."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-006",
+      "expression": "kendimi topluyorum",
+      "meaning": "Zor bir dönemden sonra yeniden denge kurmaya çalışmak.",
+      "emotion": [
+        "direnç",
+        "umut",
+        "yorgunluk"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "iyileşme",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Bir anda iyileşme değil, küçük ilerleme anlat."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-007",
+      "expression": "kalbim offline",
+      "meaning": "Duygusal olarak kapanmayı teknoloji metaforuyla ifade etmek.",
+      "emotion": [
+        "kapanma",
+        "yorgunluk",
+        "mesafe"
+      ],
+      "register": "hybrid-metaphor",
+      "language": "tr-en",
+      "function": "modern metafor",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Teknoloji imgesi persona ve şarkı dünyasına uyuyorsa kullan; yapaylaştırma."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-008",
+      "expression": "ghostlamak",
+      "meaning": "Bir açıklama yapmadan iletişimi kesmek veya ortadan kaybolmak.",
+      "emotion": [
+        "terk edilme",
+        "öfke",
+        "belirsizlik"
+      ],
+      "register": "contemporary-slang",
+      "language": "tr",
+      "function": "ilişki davranışı",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Genç/modern konuşma bağlamı uygunsa kullan; Türkçe açıklaması da doğal olabilir."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-009",
+      "expression": "let go",
+      "meaning": "Bırakmak, artık tutunmamayı seçmek.",
+      "emotion": [
+        "kabulleniş",
+        "özgürleşme",
+        "hüzün"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "duygusal karar",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "İngilizce nakarat kancası olabilir; anlamı hikâyede açık olsun."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-010",
+      "expression": "overthinking",
+      "meaning": "Bir konuyu tekrar tekrar düşünüp zihinsel olarak yorulmak.",
+      "emotion": [
+        "kaygı",
+        "kararsızlık",
+        "uykusuzluk"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "zihinsel durum",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Günlük dilde kullanımı persona uyumuna bağlı; Türkçe karşılığı da değerlendir."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-011",
+      "expression": "miss you",
+      "meaning": "Seni özlüyorum anlamında kısa İngilizce ifade.",
+      "emotion": [
+        "özlem",
+        "yakınlık",
+        "yalnızlık"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "nakarat/cevap",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Duyguyu tek başına taşımaya bırakma; bağlamı Türkçe sözlerle kur."
+    },
+    {
+      "id": "turk-duygusal-trap-melodic-rap-012",
+      "expression": "faded",
+      "meaning": "Solmuş, etkisi azalmış veya silikleşmiş olma.",
+      "emotion": [
+        "uzaklaşma",
+        "yorgunluk",
+        "hüzün"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "duygu/metafor",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Türkçe şarkıda anlamı tek bağlamda sabitle; yanlış İngilizce kullanımından kaçın."
+    }
+  ]
+}
