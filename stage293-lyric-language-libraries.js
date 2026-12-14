@@ -182,7 +182,7 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   }));
   const instruction = [
     GENRE_INSTRUCTIONS[genre],
-    "Bu kelime ve ifadeleri kullanmak zorunda değilsin; yalnızca anlamı, anlatıcıya ve hikâyeye gerçekten uyuyorsa seç. Doğal bir Türkçe karşılığı daha iyiyse onu tercih et.",
+    "Kullanım zorunlu değildir; bu kelime ve ifadeleri kullanmak zorunda değilsin. Yalnızca anlamı, anlatıcıya ve hikâyeye gerçekten uyuyorsa seç; doğal bir Türkçe karşılığı daha iyiyse onu tercih et.",
     "Kafiye uğruna kelimeyi, dilbilgisini veya anlamı bozma. Aynı ifadeyi veya aynı imgeyi tekrar tekrar kullanma.",
     "İngilizce/karma dil ifadesi en fazla bir küçük seçenek olarak değerlendir; karakterin konuşma biçimine ve seçilen türe doğal gelmiyorsa hiç kullanma.",
     "Sanatçı sözlerini kopyalama veya yaşayan bir sanatçının ayırt edici üslubunu taklit etme.",
@@ -190,4 +190,5 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   ].filter(Boolean).join("\n");
   return {genre,themes,records:packet,instruction};
 }
-
+root.MelodyDNALexicalLibraries = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };
+})(globalThis);
