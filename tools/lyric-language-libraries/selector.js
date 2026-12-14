@@ -4,7 +4,24 @@
  * retrieveLexicalPacket({ musicDNA, requestText, region, tradition, limit }).
  * Expressions are optional hints, never mandatory lyric tokens.
  */
-const RAW_LIBRARIES = __RAW_LIBRARIES__;
+const RAW_LIBRARIES = {
+  "anadolu-halk-ozanlik.json": require("./anadolu-halk-ozanlik.json"),
+  "turk-sanat-muzigi-gufte.json": require("./turk-sanat-muzigi-gufte.json"),
+  "turk-arabesk-duygu.json": require("./turk-arabesk-duygu.json"),
+  "turk-yasayan-gunluk-dil.json": require("./turk-yasayan-gunluk-dil.json"),
+  "turk-halk-muzigi-soz-varligi.json": require("./turk-halk-muzigi-soz-varligi.json"),
+  "turk-arabesk-duygu-ek-kutuphanesi.json": require("./turk-arabesk-duygu-ek-kutuphanesi.json"),
+  "turk-sanat-muzigi-gufte-ek-kutuphanesi.json": require("./turk-sanat-muzigi-gufte-ek-kutuphanesi.json"),
+  "turk-modern-pop-sozluk.json": require("./turk-modern-pop-sozluk.json"),
+  "turk-modern-hiphop-rap-sozluk.json": require("./turk-modern-hiphop-rap-sozluk.json"),
+  "turk-modern-trap-sozluk.json": require("./turk-modern-trap-sozluk.json"),
+  "turk-duygusal-trap-melodic-rap-sozluk.json": require("./turk-duygusal-trap-melodic-rap-sozluk.json"),
+  "turk-modern-rock-sozluk.json": require("./turk-modern-rock-sozluk.json"),
+  "turk-dance-pop-sozluk.json": require("./turk-dance-pop-sozluk.json"),
+  "turk-house-sozluk.json": require("./turk-house-sozluk.json"),
+  "turk-afro-house-sozluk.json": require("./turk-afro-house-sozluk.json"),
+  "turk-elektronik-muzik-sozluk.json": require("./turk-elektronik-muzik-sozluk.json")
+};
 
 function normalize(value) {
   return String(value || "").toLocaleLowerCase("tr-TR").normalize("NFD")
