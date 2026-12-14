@@ -18,8 +18,8 @@ android {
         applicationId = "com.songdna.studio"
         minSdk = 23
         targetSdk = 35
-        versionCode = 137
-        versionName = "8.5.37"
+        versionCode = 139
+        versionName = "8.5.39"
     }
 }
 
