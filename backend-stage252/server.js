@@ -166,4 +166,4 @@ const server=http.createServer(async(req,res)=>{
     return send(res,error.status||500,{error:error.message||'Sunucuda beklenmeyen hata.',...(error.code?{code:error.code}:{})});
   }
 });
-server.listen(PORT,'0.0.0.0',()=>console.info('MelodiDNA parallel backend listening on '+PORT));
+server.listen(PORT,'0.0.0.0',()=>console.info('MelodiDNA Stage252 API listening on '+PORT));
