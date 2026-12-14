@@ -1,0 +1,809 @@
+{
+  "libraryId": "turk-halk-muzigi-soz-varligi",
+  "title": "Türk Halk Müziği, Anadolu Ozanlığı ve Deyiş Söz Varlığı",
+  "version": "1.0.0",
+  "status": "curated-starter-expansion",
+  "description": "Anadolu halk söyleyişi, ozanlık ve Alevi-Bektaşi kavramları için anlam, duygu ve bağlam bilgili başlangıç kütüphanesi. Yöresel ağız biçimleri doğrulanmadan genellenmez.",
+  "records": [
+    {
+      "id": "folk-001",
+      "expression": "gönül gözü",
+      "meaning": "İnsanı dış görünüşten öte, iç dünyasıyla kavrama.",
+      "emotion": [
+        "sezgi",
+        "bilgelik",
+        "merhamet"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "Ahlaki veya insani kavrayış bağlamında; her aşk türküsüne ekleme.",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "general-language"
+    },
+    {
+      "id": "folk-002",
+      "expression": "garip",
+      "meaning": "Kimsesiz, yoksul, yabancı veya talihsiz kişi; bağlama göre farklı tonlar taşır.",
+      "emotion": [
+        "mahzunluk",
+        "dayanışma",
+        "dışlanmışlık"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "Anlamını bağlamdan seç; kişiyi küçümseyen etiket gibi kullanma.",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "general-language"
+    },
+    {
+      "id": "folk-003",
+      "expression": "yad eller",
+      "meaning": "Memleketten uzak, yabancı yerler veya gurbet çevresi.",
+      "emotion": [
+        "gurbet",
+        "yabancılık",
+        "özlem"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "Gurbet hikâyesi varsa kullan; her türküye otomatik koyma.",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "traditional-register"
+    },
+    {
+      "id": "folk-004",
+      "expression": "sıla",
+      "meaning": "İnsanın doğup büyüdüğü veya kendini ait hissettiği yer.",
+      "emotion": [
+        "aidiyet",
+        "özlem",
+        "dönüş arzusu"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "Somut bir bağ ve geçmiş taşımalı.",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "traditional-register"
+    },
+    {
+      "id": "folk-005",
+      "expression": "alın yazısı",
+      "meaning": "Kişinin kaderi olarak görülen yaşam payı.",
+      "emotion": [
+        "kabulleniş",
+        "isyan",
+        "sorgulama"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "Kaderci klişeye dönüştürme; karakterin inancına göre kullan.",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "general-language"
+    },
+    {
+      "id": "folk-006",
+      "expression": "gönül koymak",
+      "meaning": "Bir davranıştan incinip kırılmak.",
+      "emotion": [
+        "kırgınlık",
+        "beklenti",
+        "sevgi"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-007",
+      "expression": "hatır bilmek",
+      "meaning": "İyiliği, yakınlığı ve geçmiş bağı unutmamak.",
+      "emotion": [
+        "vefa",
+        "saygı",
+        "dostluk"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-008",
+      "expression": "yâd etmek",
+      "meaning": "Birini veya geçmişi anmak.",
+      "emotion": [
+        "hasret",
+        "saygı",
+        "hatırlama"
+      ],
+      "traditions": [
+        "traditional-register"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-009",
+      "expression": "yol eri",
+      "meaning": "Bir inanç veya tasavvuf yolunda yürüyen kişi.",
+      "emotion": [
+        "bağlılık",
+        "arayış",
+        "manevi sorumluluk"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-010",
+      "expression": "ikrar",
+      "meaning": "Alevi-Bektaşi yolunda bağlılık ve verilen söz; bağlama göre kabul/beyan anlamı da taşır.",
+      "emotion": [
+        "bağlılık",
+        "sorumluluk",
+        "sadakat"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-011",
+      "expression": "rızalık",
+      "meaning": "Karşılıklı gönül hoşluğu ve razı olma; topluluk ilişkilerinde önemli bir etik ilke.",
+      "emotion": [
+        "barışma",
+        "adalet",
+        "uzlaşma"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-012",
+      "expression": "erkân",
+      "meaning": "Yolun usulü, düzeni ve uygulanış biçimi.",
+      "emotion": [
+        "aidiyet",
+        "gelenek",
+        "sorumluluk"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-013",
+      "expression": "meydan",
+      "meaning": "Deyiş ve erkân bağlamında topluluğun bir araya geldiği manevi/simgesel alan; genel anlamda açık alan.",
+      "emotion": [
+        "birlik",
+        "yüzleşme",
+        "paylaşım"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-014",
+      "expression": "can",
+      "meaning": "Alevi-Bektaşi söyleyişinde insana saygılı hitap ve varlık/ruh anlamları taşıyabilir.",
+      "emotion": [
+        "eşitlik",
+        "kardeşlik",
+        "sevgi"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-015",
+      "expression": "yol kardeşi",
+      "meaning": "Aynı yol ve erkân bağında dayanışma ilişkisi kuran kişi.",
+      "emotion": [
+        "dayanışma",
+        "bağlılık",
+        "güven"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-016",
+      "expression": "dem",
+      "meaning": "Bağlama göre zaman, soluk, içsel hâl veya erkân içindeki özel anlamları olabilir.",
+      "emotion": [
+        "hâl",
+        "birlik",
+        "içtenlik"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-017",
+      "expression": "lokma",
+      "meaning": "Paylaşılan yiyecek; Alevi-Bektaşi bağlamında paylaşım ve hizmetin simgesi olabilir.",
+      "emotion": [
+        "paylaşma",
+        "eşitlik",
+        "bereket"
+      ],
+      "traditions": [
+        "alevi-bektasi"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ALEVI-BEKTASI-YOL-SOZVARLIGI",
+        "ALEVI-BEKTASI-IKRAR"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-018",
+      "expression": "muhabbet",
+      "meaning": "İçten sohbet, sevgi ve gönül yakınlığı.",
+      "emotion": [
+        "dostluk",
+        "sıcaklık",
+        "birlik"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-019",
+      "expression": "hak yemek",
+      "meaning": "Birinin emeğine veya payına haksızlık etmek.",
+      "emotion": [
+        "adalet",
+        "vicdan",
+        "öfke"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-020",
+      "expression": "kul olmak",
+      "meaning": "Birine veya bir değere bağlılık; tarihî/dinî bağlamı gözetilmeli.",
+      "emotion": [
+        "bağlılık",
+        "teslimiyet",
+        "sevgi"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-021",
+      "expression": "yüreği yanmak",
+      "meaning": "Derin acı veya üzüntü duymak.",
+      "emotion": [
+        "yas",
+        "özlem",
+        "çaresizlik"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-022",
+      "expression": "bağrı yanık",
+      "meaning": "Acı çekmiş, derin keder taşıyan kişi.",
+      "emotion": [
+        "keder",
+        "dayanma",
+        "merhamet"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-023",
+      "expression": "başına kakmak",
+      "meaning": "Yapılan iyiliği sonradan yüzüne vurmak.",
+      "emotion": [
+        "incinme",
+        "utanç",
+        "öfke"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-024",
+      "expression": "darda kalmak",
+      "meaning": "Zor durumda, çıkışsız veya yardıma muhtaç olmak.",
+      "emotion": [
+        "çaresizlik",
+        "dayanışma",
+        "sıkışmışlık"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-025",
+      "expression": "dost eli",
+      "meaning": "Zor zamanda uzanan yardım ve dayanışma.",
+      "emotion": [
+        "güven",
+        "kardeşlik",
+        "umut"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-026",
+      "expression": "yüz sürmek",
+      "meaning": "Saygı, bağlılık veya yakarış ifade eden geleneksel söyleyiş; bağlamı hassastır.",
+      "emotion": [
+        "hürmet",
+        "teslimiyet",
+        "yakarış"
+      ],
+      "traditions": [
+        "traditional-register"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-027",
+      "expression": "sevdalanmak",
+      "meaning": "Birine veya bir şeye gönül vermek; bölgeye ve bağlama göre ton değişir.",
+      "emotion": [
+        "aşk",
+        "tutku",
+        "özlem"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-028",
+      "expression": "gözden ırak",
+      "meaning": "Uzakta bulunmak; bazen gönülden uzak olmayı da çağrıştırır.",
+      "emotion": [
+        "gurbet",
+        "mesafe",
+        "özlem"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-029",
+      "expression": "dilinden düşürmemek",
+      "meaning": "Bir kişiyi veya konuyu sürekli anmak.",
+      "emotion": [
+        "özlem",
+        "hayranlık",
+        "takıntı"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-030",
+      "expression": "yolunu şaşırmak",
+      "meaning": "Yönünü veya doğru bildiği yolu kaybetmek.",
+      "emotion": [
+        "kararsızlık",
+        "yanılgı",
+        "arayış"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-031",
+      "expression": "sözünün eri",
+      "meaning": "Verdiği sözü yerine getiren güvenilir kişi.",
+      "emotion": [
+        "onur",
+        "güven",
+        "sadakat"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-032",
+      "expression": "bir lokmayı bölüşmek",
+      "meaning": "Az olanı bile başkasıyla paylaşmak.",
+      "emotion": [
+        "dayanışma",
+        "yoksulluk",
+        "kardeşlik"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-033",
+      "expression": "yoksulun ahı",
+      "meaning": "Haksızlığa uğrayan yoksulun bedduası veya vicdani çağrısı.",
+      "emotion": [
+        "adalet",
+        "isyan",
+        "vicdan"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-034",
+      "expression": "emeğe saygı",
+      "meaning": "İnsanın çalışmasını ve hakkını gözetmek.",
+      "emotion": [
+        "adalet",
+        "onur",
+        "dayanışma"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-035",
+      "expression": "gönül yıkmak",
+      "meaning": "Birini derinden incitmek.",
+      "emotion": [
+        "pişmanlık",
+        "kırgınlık",
+        "vicdan"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-036",
+      "expression": "düşkün",
+      "meaning": "Güçsüz, muhtaç veya bir şeye aşırı bağlı kişi; yöre ve bağlama göre anlamı değişir.",
+      "emotion": [
+        "şefkat",
+        "zaaf",
+        "bağımlılık"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-037",
+      "expression": "yol göstermek",
+      "meaning": "Birine yön veya öğüt vermek.",
+      "emotion": [
+        "bilgelik",
+        "destek",
+        "umut"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-038",
+      "expression": "ocağı sönmek",
+      "meaning": "Ailenin/hanenin dağılması veya soyun/yaşamın kesintiye uğraması anlamında ağır deyim.",
+      "emotion": [
+        "yas",
+        "yıkım",
+        "kayıp"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-039",
+      "expression": "anasının ak sütü gibi helal",
+      "meaning": "Bir hakkın temiz ve meşru olduğunu vurgulayan halk söyleyişi.",
+      "emotion": [
+        "haklılık",
+        "emek",
+        "onur"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "folk-040",
+      "expression": "yâr",
+      "meaning": "Sevgili veya yakın dost; şiirsel/halk şiiri register'ı.",
+      "emotion": [
+        "sevda",
+        "bağlılık",
+        "özlem"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "KARACAOGLAN-DEYIMLER",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    }
+  ]
+}

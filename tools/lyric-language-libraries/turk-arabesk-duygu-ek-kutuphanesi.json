@@ -1,0 +1,483 @@
+{
+  "libraryId": "turk-arabesk-duygu-ek-kutuphanesi",
+  "title": "Türk Arabesk Ek Duygu ve Anlatım Kütüphanesi",
+  "version": "1.0.0",
+  "status": "curated-starter-expansion",
+  "records": [
+    {
+      "id": "arabesk-001",
+      "expression": "boyun eğmemek",
+      "meaning": "Haksızlığa veya baskıya razı olmamak.",
+      "emotion": [
+        "isyan",
+        "özsaygı",
+        "direnç"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "İsyanın nedenini ve bedelini göster."
+    },
+    {
+      "id": "arabesk-002",
+      "expression": "sesini duyuramamak",
+      "meaning": "Derdini veya hakkını ilgili kişilere anlatamamak.",
+      "emotion": [
+        "çaresizlik",
+        "dışlanma",
+        "öfke"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Kimin duymadığı ve neden sustuğu belli olsun."
+    },
+    {
+      "id": "arabesk-003",
+      "expression": "emeği hiçe sayılmak",
+      "meaning": "Verilen çabanın değersiz görülmesi.",
+      "emotion": [
+        "haksızlık",
+        "öfke",
+        "kırgınlık"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Somut emek ve sonuç üzerinden anlat."
+    },
+    {
+      "id": "arabesk-004",
+      "expression": "payına düşeni alamamak",
+      "meaning": "Hak ettiği karşılığı veya fırsatı elde edememek.",
+      "emotion": [
+        "eşitsizlik",
+        "yoksunluk",
+        "isyan"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Kader değil, koşul ve sorumluları belirginleştir."
+    },
+    {
+      "id": "arabesk-005",
+      "expression": "yükü tek başına taşımak",
+      "meaning": "Sorumlulukların bir kişiye bırakılması.",
+      "emotion": [
+        "yorgunluk",
+        "yalnızlık",
+        "dayanıklılık"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Aile, iş veya ilişki yükünü somutlaştır."
+    },
+    {
+      "id": "arabesk-006",
+      "expression": "hesap sormak",
+      "meaning": "Haksızlığın açıklanmasını ve karşılığını istemek.",
+      "emotion": [
+        "öfke",
+        "adalet",
+        "yüzleşme"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Tehdit değil, hesap verme talebi olarak da işlenebilir."
+    },
+    {
+      "id": "arabesk-007",
+      "expression": "haksızlığa uğramak",
+      "meaning": "Adil olmayan davranışla karşılaşmak.",
+      "emotion": [
+        "isyan",
+        "kırgınlık",
+        "çaresizlik"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Genel yakınma yerine olay anlat."
+    },
+    {
+      "id": "arabesk-008",
+      "expression": "sırtından geçinmek",
+      "meaning": "Bir başkasının emeği veya imkânı üzerinden çıkar sağlamak.",
+      "emotion": [
+        "öfke",
+        "sömürü",
+        "güvensizlik"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Toplumsal veya kişisel bağlamı netleştir."
+    },
+    {
+      "id": "arabesk-009",
+      "expression": "ekmeğini elinden almak",
+      "meaning": "Birinin geçim kaynağını kaybetmesine neden olmak.",
+      "emotion": [
+        "yoksunluk",
+        "öfke",
+        "korku"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Somut sonuçları ve insan etkisini anlat."
+    },
+    {
+      "id": "arabesk-010",
+      "expression": "gün yüzü görmemek",
+      "meaning": "Uzun süre rahatlık veya mutluluk bulamamak.",
+      "emotion": [
+        "yorgunluk",
+        "umutsuzluk",
+        "dayanma"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Klişe kullanım yerine yaşam koşullarını aç."
+    },
+    {
+      "id": "arabesk-011",
+      "expression": "içinde ukde kalmak",
+      "meaning": "Gerçekleşmeyen bir isteğin veya söylenemeyen sözün izini taşımak.",
+      "emotion": [
+        "pişmanlık",
+        "özlem",
+        "yarım kalmışlık"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Ukdenin ne olduğunu açıkça kur."
+    },
+    {
+      "id": "arabesk-012",
+      "expression": "kendi kendine yetmeye çalışmak",
+      "meaning": "Destek bulamadan yaşamı sürdürmeye uğraşmak.",
+      "emotion": [
+        "yalnızlık",
+        "gurur",
+        "direnç"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Kırılganlığı ve gücü birlikte gösterebilirsin."
+    },
+    {
+      "id": "arabesk-013",
+      "expression": "gücü yetmemek",
+      "meaning": "İstediği şeyi yapacak imkân veya kudreti bulamamak.",
+      "emotion": [
+        "çaresizlik",
+        "yoksunluk",
+        "kabulleniş"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Fiziksel, ekonomik veya duygusal anlamı belirgin olsun."
+    },
+    {
+      "id": "arabesk-014",
+      "expression": "haksızın karşısında durmak",
+      "meaning": "Adaletsiz davranışa itiraz etmek.",
+      "emotion": [
+        "cesaret",
+        "öfke",
+        "onur"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Kişinin neyi göze aldığını göster."
+    },
+    {
+      "id": "arabesk-015",
+      "expression": "kırıp dökmek",
+      "meaning": "Öfkeyle ilişkilere veya eşyalara zarar vermek; mecazen incitmek.",
+      "emotion": [
+        "öfke",
+        "pişmanlık",
+        "taşkınlık"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Şiddeti yüceltmeden sonuçlarını göster."
+    },
+    {
+      "id": "arabesk-016",
+      "expression": "göz göre göre kaybetmek",
+      "meaning": "Önlenebilir bir kaybın yaşanması.",
+      "emotion": [
+        "çaresizlik",
+        "pişmanlık",
+        "öfke"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Kayıbın nasıl geliştiğini tutarlı anlat."
+    },
+    {
+      "id": "arabesk-017",
+      "expression": "kendini değersiz hissetmek",
+      "meaning": "Başkasının davranışıyla kendi değerinden şüphe etmek.",
+      "emotion": [
+        "incinme",
+        "yalnızlık",
+        "özsaygı arayışı"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Şarkı sonunda özdeğeri yeniden kurmak mümkün."
+    },
+    {
+      "id": "arabesk-018",
+      "expression": "bir daha eskisi gibi olamamak",
+      "meaning": "Yaşanan olaydan sonra değişmiş olmak.",
+      "emotion": [
+        "travma",
+        "dönüşüm",
+        "kabulleniş"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Değişimin izini davranışla göster."
+    },
+    {
+      "id": "arabesk-019",
+      "expression": "son bir kez denemek",
+      "meaning": "Tükenmeden önce son bir çaba göstermek.",
+      "emotion": [
+        "umut",
+        "kararlılık",
+        "korku"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Gerçekten son deneme olup olmadığını hikâyede belirle."
+    },
+    {
+      "id": "arabesk-020",
+      "expression": "yoluna devam etmek",
+      "meaning": "Acıya rağmen yaşamı sürdürmek.",
+      "emotion": [
+        "dayanıklılık",
+        "kabulleniş",
+        "umut"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Kolay çözüm gibi sunma; bedelini hissettir."
+    },
+    {
+      "id": "arabesk-021",
+      "expression": "kırgınlığını içine gömmek",
+      "meaning": "İncindiğini göstermeden yaşamayı sürdürmek.",
+      "emotion": [
+        "suskunluk",
+        "gurur",
+        "yorgunluk"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Sürekli aynı içe atma motifine dönme."
+    },
+    {
+      "id": "arabesk-022",
+      "expression": "güvenini kaybetmek",
+      "meaning": "Bir kişiye veya düzene inanma duygusunu yitirmek.",
+      "emotion": [
+        "ihanet",
+        "hayal kırıklığı",
+        "kuşku"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Güvenin nasıl kırıldığını anlat."
+    },
+    {
+      "id": "arabesk-023",
+      "expression": "baş kaldırmak",
+      "meaning": "Baskıya veya kabullenilmiş düzene karşı çıkmak.",
+      "emotion": [
+        "isyan",
+        "cesaret",
+        "özgürlük"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Sadece slogan değil, karakterin kararı olsun."
+    },
+    {
+      "id": "arabesk-024",
+      "expression": "adalet beklemek",
+      "meaning": "Haksızlığın giderilmesini ummak veya talep etmek.",
+      "emotion": [
+        "umut",
+        "öfke",
+        "yorgunluk"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Bekleyişin somut nedeni olmalı."
+    },
+    {
+      "id": "arabesk-025",
+      "expression": "kaderine razı olmamak",
+      "meaning": "Yaşadıklarını değişmez yazgı olarak kabul etmemek.",
+      "emotion": [
+        "isyan",
+        "irade",
+        "direnç"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "ARABESK-TEMA-ARASTIRMALARI"
+      ],
+      "usageGuidance": "Arabesk geleneğinin kader dilini tersyüz eden anlatım olabilir."
+    }
+  ]
+}

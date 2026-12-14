@@ -1,0 +1,608 @@
+{
+  "libraryId": "turk-yasayan-gunluk-dil",
+  "title": "Türkçe Yaşayan Günlük Dil ve Duygu Kütüphanesi",
+  "version": "1.0.0",
+  "status": "curated-starter-expansion",
+  "description": "Türkçede yaşayan deyimsel ve gündelik ifadeler; duygu etiketleri ve bağlam uyarılarıyla. Bunlar eş anlamlı doldurma havuzu değil, bağlama göre seçilen dil kaynaklarıdır.",
+  "records": [
+    {
+      "id": "yasayan-001",
+      "expression": "içine dert olmak",
+      "meaning": "Bir olayın insanın içinde çözülmeden kalması.",
+      "emotion": [
+        "iç sıkıntısı",
+        "pişmanlık",
+        "kırgınlık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Olayın kişide bıraktığı izi anlat; her üzüntüye otomatik ekleme."
+    },
+    {
+      "id": "yasayan-002",
+      "expression": "aklına düşmek",
+      "meaning": "Bir kişiyi veya olayı ansızın hatırlamak.",
+      "emotion": [
+        "özlem",
+        "hatırlayış",
+        "merak"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hatırlamayı tetikleyen somut ayrıntıyı göster."
+    },
+    {
+      "id": "yasayan-003",
+      "expression": "gözü arkada kalmak",
+      "meaning": "Birini veya bir işi bırakırken kaygı duymak.",
+      "emotion": [
+        "kaygı",
+        "bağlılık",
+        "koruma"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Ayrılık veya emanet edilen bir şey varsa kullan."
+    },
+    {
+      "id": "yasayan-004",
+      "expression": "içi el vermemek",
+      "meaning": "Bir şeyi yapmaya gönlü razı olmamak.",
+      "emotion": [
+        "merhamet",
+        "vicdan",
+        "tereddüt"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Karakterin neden vazgeçtiğini açık tut."
+    },
+    {
+      "id": "yasayan-005",
+      "expression": "dili varmamak",
+      "meaning": "Acı veren bir şeyi söyleyememek.",
+      "emotion": [
+        "çekinme",
+        "korku",
+        "kırgınlık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Söylenemeyen sözün bağlamını kur."
+    },
+    {
+      "id": "yasayan-006",
+      "expression": "göz göze gelmek",
+      "meaning": "Bakışların karşılaşması.",
+      "emotion": [
+        "yakınlık",
+        "yüzleşme",
+        "gerilim"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Sahnenin duygusunu davranışla göster."
+    },
+    {
+      "id": "yasayan-007",
+      "expression": "yüzüne bakamamak",
+      "meaning": "Utanç, suçluluk veya mahcubiyet nedeniyle bakışını kaçırmak.",
+      "emotion": [
+        "utanç",
+        "pişmanlık",
+        "mahcubiyet"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Gerçek bir neden olmadan dramatik dolgu yapma."
+    },
+    {
+      "id": "yasayan-008",
+      "expression": "sözünü tutmak",
+      "meaning": "Verdiği sözü yerine getirmek.",
+      "emotion": [
+        "güven",
+        "sadakat",
+        "sorumluluk"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Sözün ne olduğunu hikâyede belirt."
+    },
+    {
+      "id": "yasayan-009",
+      "expression": "güvenini boşa çıkarmak",
+      "meaning": "Birinin kendisine duyduğu güveni karşılıksız bırakmak.",
+      "emotion": [
+        "ihanet",
+        "hayal kırıklığı"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "İhanetin biçimini somutlaştır."
+    },
+    {
+      "id": "yasayan-010",
+      "expression": "biriktirmek",
+      "meaning": "Duyguları veya söylenmemiş sözleri zamanla içinde toplamak.",
+      "emotion": [
+        "bastırma",
+        "sabır",
+        "kırgınlık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Neyin biriktiğini göster; soyut bırakma."
+    },
+    {
+      "id": "yasayan-011",
+      "expression": "içine atmak",
+      "meaning": "Üzüntü veya öfkesini dile getirmeyip içinde tutmak.",
+      "emotion": [
+        "suskunluk",
+        "kırgınlık",
+        "dayanma"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Her kıtada aynı susma imgesini tekrarlama."
+    },
+    {
+      "id": "yasayan-012",
+      "expression": "başını alıp gitmek",
+      "meaning": "Bulunduğu yerden uzaklaşmak, çekip gitmek.",
+      "emotion": [
+        "kaçış",
+        "özgürlük arayışı",
+        "bunalmışlık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Nereye ve neden gittiğini belirginleştir."
+    },
+    {
+      "id": "yasayan-013",
+      "expression": "yolunu gözlemek",
+      "meaning": "Birinin gelmesini sabırla beklemek.",
+      "emotion": [
+        "özlem",
+        "umut",
+        "bekleyiş"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Yol/kapı imgesini sürekli kullanma; özgün sahne kur."
+    },
+    {
+      "id": "yasayan-014",
+      "expression": "bir türlü elinden gelmemek",
+      "meaning": "İstemesine rağmen bir işi yapamamak.",
+      "emotion": [
+        "çaresizlik",
+        "çekingenlik",
+        "yetersizlik"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Engeli ve iç çatışmayı açıkla."
+    },
+    {
+      "id": "yasayan-015",
+      "expression": "lafı dolandırmak",
+      "meaning": "Asıl söyleyeceğini doğrudan söylememek.",
+      "emotion": [
+        "kaçınma",
+        "tedirginlik",
+        "güvensizlik"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Diyalogda doğal kullan; şiirsel dolguya dönüştürme."
+    },
+    {
+      "id": "yasayan-016",
+      "expression": "içine sinmek",
+      "meaning": "Bir kararın veya davranışın kişiye doğru ve rahat gelmesi.",
+      "emotion": [
+        "huzur",
+        "kabulleniş",
+        "vicdan"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Kararın neden içe sindiğini göster."
+    },
+    {
+      "id": "yasayan-017",
+      "expression": "gönlü kalmak",
+      "meaning": "Birine veya bir şeye karşı kırgınlık/istek taşımak.",
+      "emotion": [
+        "kırgınlık",
+        "özlem",
+        "beklenti"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Güncel konuşmada doğal, ölçülü kullan."
+    },
+    {
+      "id": "yasayan-018",
+      "expression": "hatırını sormak",
+      "meaning": "Birinin hâlini, sağlığını veya gönlünü gözeterek sormak.",
+      "emotion": [
+        "ilgi",
+        "şefkat",
+        "vefa"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Gerçek ilişki ve yakınlık bağlamında kullan."
+    },
+    {
+      "id": "yasayan-019",
+      "expression": "bir şeylerin değiştiğini anlamak",
+      "meaning": "İlişkide veya hayatta eski durumun kalmadığını fark etmek.",
+      "emotion": [
+        "kabulleniş",
+        "kayıp",
+        "büyüme"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Genel cümleyi özgün olayla tamamla."
+    },
+    {
+      "id": "yasayan-020",
+      "expression": "kendine gelmek",
+      "meaning": "Sarsıntıdan sonra toparlanmak veya gerçeği fark etmek.",
+      "emotion": [
+        "uyanış",
+        "toparlanma",
+        "kararlılık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Duygusal ve fiziksel anlamı karıştırma."
+    },
+    {
+      "id": "yasayan-021",
+      "expression": "hakkını aramak",
+      "meaning": "Kendisine yapılması gereken adil davranışı talep etmek.",
+      "emotion": [
+        "özsaygı",
+        "adalet",
+        "direnç"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hakkın ne olduğunu ve engeli anlat."
+    },
+    {
+      "id": "yasayan-022",
+      "expression": "emeğinin karşılığını almak",
+      "meaning": "Verilen çabanın adil karşılığını elde etmek.",
+      "emotion": [
+        "adalet",
+        "gurur",
+        "rahatlama"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Emek ve karşılığı somut olsun."
+    },
+    {
+      "id": "yasayan-023",
+      "expression": "sırtını dönmek",
+      "meaning": "Birini terk etmek veya desteğini çekmek.",
+      "emotion": [
+        "terk edilme",
+        "öfke",
+        "hayal kırıklığı"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Fiziksel hareket mi mecaz mı, bağlamdan anlaşılsın."
+    },
+    {
+      "id": "yasayan-024",
+      "expression": "bir adım geri çekilmek",
+      "meaning": "Tartışmadan veya ilişkiden geçici/kalıcı biçimde uzaklaşmak.",
+      "emotion": [
+        "özdenetim",
+        "yorgunluk",
+        "sınır koyma"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Zayıflık gibi sunmak zorunda değilsin."
+    },
+    {
+      "id": "yasayan-025",
+      "expression": "kendinden ödün vermek",
+      "meaning": "Bir ilişki veya amaç uğruna kendi değerlerinden vazgeçmek.",
+      "emotion": [
+        "fedakârlık",
+        "kayıp",
+        "farkındalık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Fedakârlığın bedelini görünür kıl."
+    },
+    {
+      "id": "yasayan-026",
+      "expression": "içine doğmak",
+      "meaning": "Bir şeyi olacakmış gibi sezmek.",
+      "emotion": [
+        "sezgi",
+        "umut",
+        "endişe"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Gerçeküstü iddia değil, karakterin hissi olarak kullan."
+    },
+    {
+      "id": "yasayan-027",
+      "expression": "dönüp dolaşıp aynı yere gelmek",
+      "meaning": "Çözülmeyen bir meselenin tekrar karşısına çıkması.",
+      "emotion": [
+        "kısır döngü",
+        "yorgunluk",
+        "farkındalık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Tekrar temasını yeni olayla geliştir."
+    },
+    {
+      "id": "yasayan-028",
+      "expression": "gözünün önünden gitmemek",
+      "meaning": "Bir görüntünün veya anının zihninden çıkmaması.",
+      "emotion": [
+        "travmatik hatıra",
+        "özlem",
+        "pişmanlık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Aşırı dramatik kullanımdan kaçın."
+    },
+    {
+      "id": "yasayan-029",
+      "expression": "bir sözün altında kalmak",
+      "meaning": "Söylenen sözün ağırlığını taşımak veya ona cevap verememek.",
+      "emotion": [
+        "mahcubiyet",
+        "baskı",
+        "kırgınlık"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Hangi söz olduğu anlaşılır olmalı."
+    },
+    {
+      "id": "yasayan-030",
+      "expression": "elinden geleni yapmak",
+      "meaning": "Koşullar içinde yapabileceği çabayı göstermek.",
+      "emotion": [
+        "çaba",
+        "sorumluluk",
+        "kabulleniş"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "TDK-GTS",
+        "TDK-DERLEME"
+      ],
+      "usageGuidance": "Klişe cümle olarak değil, eylemle göster."
+    }
+  ]
+}

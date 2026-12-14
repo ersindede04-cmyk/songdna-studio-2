@@ -1,0 +1,388 @@
+{
+  "libraryId": "turk-sanat-muzigi-gufte-ek-kutuphanesi",
+  "title": "Türk Sanat Müziği Ek Güfte ve İfade Kütüphanesi",
+  "version": "1.0.0",
+  "status": "curated-starter-expansion",
+  "records": [
+    {
+      "id": "tsm-001",
+      "expression": "dilruba",
+      "meaning": "Gönül çelen, sevgili; klasik şiir register'ında.",
+      "emotion": [
+        "hayranlık",
+        "aşk",
+        "zarafet"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Klasik söyleyiş bilinçli seçilirse; modern güftede seyrek kullan."
+    },
+    {
+      "id": "tsm-002",
+      "expression": "nâz",
+      "meaning": "Sevgilinin cilveli veya mesafeli tavrı; bazen ince gönül oyunu.",
+      "emotion": [
+        "cilve",
+        "arzu",
+        "sitem"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "İlişki bağlamı gerektirir; anlamsız süs kelimesi yapma."
+    },
+    {
+      "id": "tsm-003",
+      "expression": "işve",
+      "meaning": "Cilve, çekici tavır.",
+      "emotion": [
+        "hayranlık",
+        "flört",
+        "zarafet"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Klasik bağlamda ve ölçülü."
+    },
+    {
+      "id": "tsm-004",
+      "expression": "mahzun",
+      "meaning": "Hüzünlü, kederli.",
+      "emotion": [
+        "keder",
+        "özlem",
+        "incelik"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Güncel Türkçede de anlaşılır; somut duyguya bağla."
+    },
+    {
+      "id": "tsm-005",
+      "expression": "nağme",
+      "meaning": "Ezgi veya ses; mecazen sözün/duygunun melodisi.",
+      "emotion": [
+        "melodi",
+        "hatıra",
+        "zarafet"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Müzik bağlamı varsa kullan; her dizeye ekleme."
+    },
+    {
+      "id": "tsm-006",
+      "expression": "ahenk",
+      "meaning": "Uyum, ritmik ve ses dengesi.",
+      "emotion": [
+        "uyum",
+        "huzur",
+        "bütünlük"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Soyut övgü yerine ses veya davranış uyumunu göster."
+    },
+    {
+      "id": "tsm-007",
+      "expression": "sükûn",
+      "meaning": "Dinginlik, sessizlik ve iç huzur.",
+      "emotion": [
+        "huzur",
+        "kabulleniş",
+        "dinginlik"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Sade güftede 'sessizlik' daha doğal olabilir."
+    },
+    {
+      "id": "tsm-008",
+      "expression": "firkat",
+      "meaning": "Ayrılık ve ayrı kalma hâli.",
+      "emotion": [
+        "hasret",
+        "keder",
+        "özlem"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Klasik register gerektirir; 'ayrılık' ile aynı dizede yığma."
+    },
+    {
+      "id": "tsm-009",
+      "expression": "iştiyak",
+      "meaning": "Şiddetli arzu veya özlem.",
+      "emotion": [
+        "özlem",
+        "tutku",
+        "bekleyiş"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Anlaşılır bağlam kur; sırf kafiye için kullanma."
+    },
+    {
+      "id": "tsm-010",
+      "expression": "nigâh",
+      "meaning": "Bakış, nazar.",
+      "emotion": [
+        "hayranlık",
+        "karşılaşma",
+        "çekim"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Klasik üslup açıkça seçilmişse."
+    },
+    {
+      "id": "tsm-011",
+      "expression": "dilşâd",
+      "meaning": "Gönlü sevinçli, neşeli.",
+      "emotion": [
+        "sevinç",
+        "ferahlık",
+        "kavuşma"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Nadir kelime; anlaşılabilir cümle içinde kullan."
+    },
+    {
+      "id": "tsm-012",
+      "expression": "şeb",
+      "meaning": "Gece.",
+      "emotion": [
+        "gece",
+        "yalnızlık",
+        "düşünce"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Güncel güftede 'gece' daha doğal olabilir."
+    },
+    {
+      "id": "tsm-013",
+      "expression": "sahar",
+      "meaning": "Seher vakti, tan ağarmadan önce.",
+      "emotion": [
+        "umut",
+        "bekleyiş",
+        "dua"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Zaman imgesi gerçekten anlamlıysa."
+    },
+    {
+      "id": "tsm-014",
+      "expression": "müjgân",
+      "meaning": "Kirpik; klasik şiirde bakış imgesi.",
+      "emotion": [
+        "güzellik",
+        "hayranlık",
+        "aşk"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Mazmun yoğunluğu ve anlaşılabilirlik kontrolü yap."
+    },
+    {
+      "id": "tsm-015",
+      "expression": "pervane",
+      "meaning": "Işığın çevresinde dönen kelebek; klasik şiirde âşığın sevgiliye yöneliş imgesi.",
+      "emotion": [
+        "tutku",
+        "teslimiyet",
+        "aşk"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Klişe riskini azalt; özgün olayla ilişkilendir."
+    },
+    {
+      "id": "tsm-016",
+      "expression": "âh",
+      "meaning": "İç çekiş veya derin yakınma.",
+      "emotion": [
+        "özlem",
+        "keder",
+        "sitem"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Ünlem olarak doldurma; gerçek duygu doruğunda."
+    },
+    {
+      "id": "tsm-017",
+      "expression": "ferahlamak",
+      "meaning": "İç sıkıntısının hafiflemesi.",
+      "emotion": [
+        "rahatlama",
+        "umut",
+        "kavuşma"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Klasik şiirsellik zorunlu değil; yaşayan Türkçe."
+    },
+    {
+      "id": "tsm-018",
+      "expression": "gönül ferahlığı",
+      "meaning": "İç huzuru ve rahatlama.",
+      "emotion": [
+        "huzur",
+        "kabulleniş",
+        "umut"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Duygunun sebebini anlat."
+    },
+    {
+      "id": "tsm-019",
+      "expression": "sükûnet bulmak",
+      "meaning": "Dinginliğe kavuşmak.",
+      "emotion": [
+        "huzur",
+        "barışma",
+        "kabulleniş"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Güncel ve klasik register arasında köprü."
+    },
+    {
+      "id": "tsm-020",
+      "expression": "gönül vermek",
+      "meaning": "Sevmek, bağlanmak veya kendini adamak.",
+      "emotion": [
+        "sevgi",
+        "bağlılık",
+        "tutku"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "living",
+      "provenance": "curated-editorial",
+      "sourceRefs": [
+        "GUFTELER-VE-KLASIK-MUSIKI"
+      ],
+      "usageGuidance": "Kime/neye gönül verildiği açık olsun."
+    }
+  ]
+}
