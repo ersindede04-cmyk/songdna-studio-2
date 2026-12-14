@@ -22,7 +22,7 @@ These are curated editorial starter lexicons, not a statistically ranked frequen
 Afro House entries avoid invented African-language phrases or generic imitation of cultural/ritual vocabularies. Non-lexical vocal syllables and call-and-response are categorized as performance devices, not dictionary words.
 
 ## Runtime status
-Files are data-only. No generation loader, Gemini prompt, scoring system, Render Stage198 service, Android package identity, or production route was modified. Runtime integration must be a separate tested stage.
+Files are data-only. No generation loader, Gemini prompt, scoring system, Render service, Android package identity, or production route was modified. Runtime integration must be a separate tested stage. Render Stage252 remains the sole approved backend reference.
 
 ## Next step
 Build a retrieval adapter that selects a small set of entries by primary Music DNA, theme, emotion, narrator, language, and vocal phrasing; test against genre contamination, forced English, repetitive hooks, unnatural Turkish, and regressions in the existing generation flow.
