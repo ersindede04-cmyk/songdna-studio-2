@@ -81,9 +81,9 @@ Focused Node tests now cover profile mapping, primary-DNA priority, fusion/confl
 
 ### Read-only Render verification
 
-The user approved a read-only inspection of the Render workspace. The `songdna-ai-api` service was confirmed active and not suspended. Its deployed commit is `9f40ff0710168b244a81a42126c377e95da633a3`; automatic deployment is disabled. Its build/start commands extract and run the Stage198 archive `SONGDNA_SMART_STUDIO_7_6_8_STAGE198_KAYNAK-STABLE.zip`, not the root `backend/server.js` tracked in the development branch.
+The user approved a read-only inspection of the Render workspace. The `songdna-ai-api` service was confirmed active and not suspended. Its deployed commit is `9f40ff0710168b244a81a42126c377e95da633a3`; automatic deployment is disabled. At that historical inspection, its build/start commands extracted and ran a legacy source archive rather than the root `backend/server.js` tracked in the development branch. That archive is no longer an approved backend target; Stage252 is the sole current Render reference.
 
-The Stage198 archive's backend server file was extracted and confirmed complete (41,000 uncompressed bytes, including the Gemini request handler and server listener). Therefore the truncated root `backend/server.js` is a repository/source-consistency problem, not evidence that the live Render service is running that truncated file. No Render setting, environment variable, deployment, restart or production resource was changed.
+The legacy archive's backend server file was extracted and confirmed complete (41,000 uncompressed bytes, including the Gemini request handler and server listener). Therefore the truncated root `backend/server.js` was a repository/source-consistency problem, not evidence that the live Render service was running that truncated file. No Render setting, environment variable, deployment, restart or production resource was changed.
 
 **Backend governance update (2026-12-14):** The preceding paragraphs are a historical record of the read-only inspection at that time, not a current deployment instruction or compatibility target. Stage198 is superseded and cancelled. Stage252 is now the sole approved Render backend reference; future backend work and verification must use Stage252. This historical report does not authorize any live Render change.
 
