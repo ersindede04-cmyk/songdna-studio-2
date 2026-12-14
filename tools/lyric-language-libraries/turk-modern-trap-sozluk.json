@@ -36,7 +36,7 @@
         "özgüven"
       ],
       "register": "code-switch",
-      "language": "tr",
+      "language": "tr-en",
       "function": "atmosfer",
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
@@ -68,7 +68,7 @@
         "gösteriş"
       ],
       "register": "slang-code-switch",
-      "language": "en",
+      "language": "tr-en",
       "function": "statü/öz sunum",
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
