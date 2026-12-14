@@ -29,4 +29,4 @@ Primary Music DNA routes to Pop, Hip-hop/Rap, Modern Trap/Drill, Emotional Trap/
 Regression tests have been added for collection integrity, primary-DNA routing, cross-genre contamination, English cap, browser runtime compatibility and Stage288 API compatibility. They are authored but not yet executed in the project Node/Android build environment. No claim is made yet about real Gemini lyric quality or an 8+ rating.
 
 ## Protected scope
-No Render Stage198 backend change, Android applicationId change (`com.songdna.studio`), UI change, scoring change, story-engine change or APK build is included.
+No Render backend change, Android applicationId change (`com.songdna.studio`), UI change, scoring change, story-engine change or APK build is included. Render Stage252 remains the sole approved backend reference.
