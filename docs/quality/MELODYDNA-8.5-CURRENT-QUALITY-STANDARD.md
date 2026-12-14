@@ -202,7 +202,7 @@ Testler yalnızca tek örnekle değil, farklı istemlerle tekrarlı çalıştır
 ## 12. Sürüm ve kapsam yönetimi
 
 - Stage256 aktif geliştirme hattıdır; Stage254 çalışan kaynak tabanıdır.
-- Stage198 yalnızca gerektiğinde geriye dönük uyumluluk referansıdır; ana geliştirme bağımlılığı değildir.
+- Render tarafında Stage252 tek onaylı backend referansı ve korunacak uyumluluk tabanıdır. Tüm backend geliştirme, düzeltme ve doğrulamalar Stage252 esas alınarak yapılır.
 - Render servisleri, API anahtarları, Android paket kimliği ve çalışan üretim akışı doğrulanmadan değiştirilmez.
 - Hikâye ve söz kalitesi birinci önceliktir. UI yenileme ve 14 arayüz dilinin tamamlanması sonraki aşamadır.
 - Yeni özellik eklemek, mevcut çalışan üretimi bozma pahasına yapılamaz.
