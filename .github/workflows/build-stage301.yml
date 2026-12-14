@@ -95,6 +95,9 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay301/android-wrapper/app/build.gradle.kts"
           mkdir -p "$PROJECT_DIR/android-wrapper/app"
           cp "$GITHUB_WORKSPACE/overlay301/android-wrapper/app/build.gradle.kts" "$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          mkdir -p "$PROJECT_DIR/scripts" "$PROJECT_DIR/tests"
+          cp "$GITHUB_WORKSPACE/overlay301/scripts/package-stage301-source.py" "$PROJECT_DIR/scripts/package-stage301-source.py"
+          cp "$GITHUB_WORKSPACE/overlay301/tests/test-stage301-source-packaging.py" "$PROJECT_DIR/tests/test-stage301-source-packaging.py"
 
           python - "$PROJECT_DIR" "$RELEASE_VERSION" "$RELEASE_VERSION_CODE" <<'PY'
           import json, pathlib, re, sys
@@ -203,7 +206,7 @@ jobs:
             tests/test-stage298-turkish-language-silos.js \
             tests/test-stage299-modern-genre-lexicons.js \
             tests/test-stage300-unified-lexical-engine.js
-          python "$GITHUB_WORKSPACE/overlay301/tests/test-stage301-source-packaging.py"
+          python tests/test-stage301-source-packaging.py
 
       - name: Verify Stage301 runtime mirrors and source integrity
         shell: bash
