@@ -26,8 +26,10 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Run Stage300 regression tests
-        run: node --test tests/test-stage300-unified-lexical-engine.js
+      - name: Run Stage293–Stage300 selector and prompt regression suites
+        run: |
+          node tools/lyric-language-libraries/selector.test.js
+          node --test tests/test-stage293-lyric-language-libraries.js tests/test-stage298-turkish-language-silos.js tests/test-stage299-modern-genre-lexicons.js tests/test-stage300-unified-lexical-engine.js
 
       - name: Verify reproducible browser bundle
         run: |
