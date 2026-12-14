@@ -138,6 +138,10 @@ jobs:
               raise SystemExit("Recovered source manifest is not Stage300 / 8.5.42")
           manifest["stage"] = 301
           manifest["version"] = version
+          manifest["render_target"] = (
+              "Stage301 is Android packaging-only. No Render service, branch, environment variable, "
+              "backend, API or deployment setting is changed."
+          )
           android = manifest.setdefault("android", {})
           android.update({
               "application_id": "com.songdna.studio",
