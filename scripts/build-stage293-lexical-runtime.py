@@ -57,10 +57,10 @@ source = source.replace(
     placeholder,
     "const RAW_LIBRARIES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";",
 )
-source = source.replace('"use strict";', '(function (root) {\\n"use strict";', 1)
+source = source.replace('"use strict";', '(function (root) {\n"use strict";', 1)
 source = source.replace(
     'if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };',
-    'root.MelodyDNALexicalLibraries = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };\\n})(globalThis);',
+    'root.MelodyDNALexicalLibraries = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };\n})(globalThis);',
 )
 if "require(" in source or "module.exports" in source or "__RAW_LIBRARIES__" in source:
     raise SystemExit("Generated browser runtime still contains a Node-only dependency")
