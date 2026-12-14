@@ -81,7 +81,7 @@ jobs:
             m=json.loads(manifest.read_text()); m.update({"version":"8.5.39","stage":297})
             a=m.setdefault("android",{}); a.update({"application_id":"com.songdna.studio","version_code":139,"version_name":"8.5.39","target_version_name":"8.5.39","build_ready":True,"version_code_status":"VERIFIED"})
             m.setdefault("changes",[]).append("Stage297 adds a Turkish melody/güfte/prosody prompt layer for Folk, Classical Art Music, Arabesk and Fantezi.")
-            m.setdefault("preserved",[]).append("Existing Music DNA profiles, production options, user controls, Styles/Lyrics output count and Stage198 Render backend are preserved.")
+            m.setdefault("preserved",[]).append("Existing Music DNA profiles, production options, user controls and Styles/Lyrics output count are preserved; Render Stage252 remains the sole approved backend compatibility baseline.")
             manifest.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
           print("PASS: additive Stage297 overlay applied to five runtime mirrors.")
           PY
