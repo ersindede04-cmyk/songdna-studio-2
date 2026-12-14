@@ -1,0 +1,221 @@
+{
+  "libraryId": "turk-house",
+  "title": "Türkçe House / Deep House Söz Varlığı Kütüphanesi",
+  "version": "1.0.0",
+  "status": "researched-curated-starter",
+  "language": "tr",
+  "genreProfiles": [
+    "house",
+    "deep-house",
+    "melodic-house"
+  ],
+  "description": "Tür odaklı söz varlığı başlangıç kütüphanesi. Frekans sıralaması iddiası taşımaz; araştırma bulguları ve editoryal bağlamla derlenmiş, üretimde seçici kullanılacak kayıtlardır.",
+  "researchBasis": [
+    "AFRO-HOUSE-GENRE-CHARACTERISTICS-2026",
+    "ELECTRONIC-DANCE-VOCAL-HOOKS-EDITORIAL",
+    "TURKISH-LYRICS-MOOD-VECTORS-2020",
+    "TURKISH-SONG-EMOTION-ANALYSIS-2025"
+  ],
+  "editorialRules": [
+    "Bu kayıtlar zorunlu kelime listesi veya kafiye bankası değildir.",
+    "Bir ifadenin türle uyumu, o türde en sık kullanıldığı anlamına gelmez; frekans iddiası için lisanslı ve temsil gücü olan bir şarkı sözü derlemi gerekir.",
+    "Tür/persona, hikâye, anlatıcı, duygu ve doğal konuşma bağlamı uyuşmuyorsa ifade seçilmez.",
+    "İngilizce kelime veya code-switch yalnızca karakterin ve müzikal bağlamın doğal diliyse kullanılır.",
+    "Küfür, aşağılayıcı argo, şiddet veya madde kullanımını özendirici dil varsayılan tür özelliği olarak kabul edilmez.",
+    "Tanınmış sanatçıların özgün sözleri kopyalanmaz; yaşayan sanatçı taklidi yapılmaz."
+  ],
+  "records": [
+    {
+      "id": "turk-house-001",
+      "expression": "akışa kapılmak",
+      "meaning": "Ritmin veya anın etkisiyle kendini doğal akışa bırakmak.",
+      "emotion": [
+        "rahatlama",
+        "özgürlük",
+        "hipnoz"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "groove/atmosfer",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "House düzenindeki tekrarlı vokal döngülerine kısa ve doğal biçimde uyabilir."
+    },
+    {
+      "id": "turk-house-002",
+      "expression": "içimde yankılanır",
+      "meaning": "Bir sesin veya duygunun zihinde sürmesi.",
+      "emotion": [
+        "özlem",
+        "huzur",
+        "derinlik"
+      ],
+      "register": "metaphorical",
+      "language": "tr",
+      "function": "atmosferik imge",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Yankı imgesini her parçada kullanma; gerçek duygusal kaynağı kur."
+    },
+    {
+      "id": "turk-house-003",
+      "expression": "aynı frekanstayız",
+      "meaning": "İki kişinin ruh hâli veya düşünce bakımından uyumlu olması.",
+      "emotion": [
+        "uyum",
+        "çekim",
+        "aidiyet"
+      ],
+      "register": "modern-metaphor",
+      "language": "tr",
+      "function": "bağ/uyum",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Teknik terim mecazı; anlamı dinleyici için açık olsun."
+    },
+    {
+      "id": "turk-house-004",
+      "expression": "derin nefes al",
+      "meaning": "Sakinleşme ve ana dönme çağrısı.",
+      "emotion": [
+        "huzur",
+        "rahatlama",
+        "kabulleniş"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "sakinleştirici vokal",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Vokal mantra gibi tekrarlanabilir; aşırı terapi dili oluşturma."
+    },
+    {
+      "id": "turk-house-005",
+      "expression": "bırak zaman aksın",
+      "meaning": "Kontrolü azaltıp zamana izin verme.",
+      "emotion": [
+        "kabulleniş",
+        "huzur",
+        "özgürlük"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "mantra/hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Soyutluğu azaltmak için sahneye bağla."
+    },
+    {
+      "id": "turk-house-006",
+      "expression": "yavaşça yaklaş",
+      "meaning": "Kademeli yakınlık veya ritmik hareket çağrısı.",
+      "emotion": [
+        "çekim",
+        "sakinlik",
+        "beklenti"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "function": "minimal vokal",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kısa, nefesli vokal cümlelerinde doğal."
+    },
+    {
+      "id": "turk-house-007",
+      "expression": "stay with me",
+      "meaning": "Benimle kal anlamında İngilizce yakınlık çağrısı.",
+      "emotion": [
+        "yakınlık",
+        "özlem",
+        "güven"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "vokal hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Kısa tekrar için; Türkçe bağlamın anlamını taşımasına izin ver."
+    },
+    {
+      "id": "turk-house-008",
+      "expression": "feel it",
+      "meaning": "Hisset/duyumsamaya davet eden İngilizce ifade.",
+      "emotion": [
+        "coşku",
+        "duyumsama",
+        "özgürlük"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "minimal hook",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Hangi hissin kastedildiği şarkı atmosferinden anlaşılmalı."
+    },
+    {
+      "id": "turk-house-009",
+      "expression": "let it flow",
+      "meaning": "Akmasına izin ver anlamında rahatlama çağrısı.",
+      "emotion": [
+        "kabulleniş",
+        "özgürlük",
+        "rahatlama"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "mantra",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "İngilizce kullanım yerinde olmalı; sırf tür etiketi için ekleme."
+    },
+    {
+      "id": "turk-house-010",
+      "expression": "breathe",
+      "meaning": "Nefes al; sakinleşme ve ana dönme işareti.",
+      "emotion": [
+        "huzur",
+        "toparlanma",
+        "dinginlik"
+      ],
+      "register": "code-switch",
+      "language": "en",
+      "function": "tek kelimelik vokal",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Vokal ad-lib olabilir; sözün anlamını tek başına taşıması gerekmez."
+    },
+    {
+      "id": "turk-house-011",
+      "expression": "gece boyunca",
+      "meaning": "Bir atmosferin veya duygunun gece süresince devam etmesi.",
+      "emotion": [
+        "özgürlük",
+        "yakınlık",
+        "dinginlik"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "function": "zaman/atmosfer",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Sürekli gece temasına dönmemek için gündüz ve farklı mekânları da kullan."
+    },
+    {
+      "id": "turk-house-012",
+      "expression": "sessizce dön",
+      "meaning": "Hareketin veya duygunun gösterişsiz biçimde sürmesi.",
+      "emotion": [
+        "dinginlik",
+        "çekim",
+        "gizem"
+      ],
+      "register": "minimal",
+      "language": "tr",
+      "function": "kısa vokal motif",
+      "provenance": "curated-genre-editorial",
+      "confidence": "editorial-contextual",
+      "usageGuidance": "Ne döndüğü veya kimin döndüğü bağlamdan anlaşılır olsun."
+    }
+  ]
+}
