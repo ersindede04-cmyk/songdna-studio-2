@@ -85,7 +85,7 @@ The user approved a read-only inspection of the Render workspace. The `songdna-a
 
 The legacy archive's backend server file was extracted and confirmed complete (41,000 uncompressed bytes, including the Gemini request handler and server listener). Therefore the truncated root `backend/server.js` was a repository/source-consistency problem, not evidence that the live Render service was running that truncated file. No Render setting, environment variable, deployment, restart or production resource was changed.
 
-**Backend governance update (2026-12-14):** The preceding paragraphs are a historical record of the read-only inspection at that time, not a current deployment instruction or compatibility target. Stage198 is superseded and cancelled. Stage252 is now the sole approved Render backend reference; future backend work and verification must use Stage252. This historical report does not authorize any live Render change.
+**Backend governance update (2026-12-14):** The preceding paragraphs are a historical record of the read-only inspection at that time, not a current deployment instruction or compatibility target. The previously deployed backend generation is superseded and cancelled. Stage252 is now the sole approved Render backend reference; future backend work and verification must use Stage252. This historical report does not authorize any live Render change.
 
 Render application logs dated 10 December show Gemini `gemini-3.1-flash-lite` temporary high-demand responses and Free Tier input-token-per-minute quota errors (reported limit 250,000). This is a provider quota/rate-limit issue, not a Stage290 code failure. No new generation request was sent during this inspection.
 
