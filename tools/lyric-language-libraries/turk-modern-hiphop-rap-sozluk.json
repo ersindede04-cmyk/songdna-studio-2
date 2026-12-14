@@ -36,7 +36,7 @@
         "enerji"
       ],
       "register": "genre-term",
-      "language": "tr",
+      "language": "tr-en",
       "function": "performans dili",
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
@@ -52,7 +52,7 @@
         "iddia"
       ],
       "register": "genre-term",
-      "language": "tr",
+      "language": "tr-en",
       "function": "yapı/performans",
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
@@ -68,7 +68,7 @@
         "meydan okuma"
       ],
       "register": "genre-term",
-      "language": "tr",
+      "language": "tr-en",
       "function": "söz oyunu",
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
