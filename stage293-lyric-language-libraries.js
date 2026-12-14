@@ -30,6 +30,10 @@ const LIBRARIES = Object.fromEntries(Object.entries(RAW_LIBRARIES).map(([key, va
 
 const THEME_TERMS = {
   ask:["aşk","sevda","sevgili","romantik","flört","kalp","ilişki","love"],
+  hasret:["hasret","gurbet","yolunu gözlemek","özlem"],
+  aile:["aile","anne","annem","baba","babam","çocuk","evlat","kardeş"],
+  hayat_mucadelesi:["hayat mücadelesi","geçim derdi","ekmek kavgası","alın teri","işsizlik","emek"],
+  adalet:["adalet","hak aramak","hak arıyorum","eşitsizlik","haksızlık"],
   ozlem:["özlem","özledim","hasret","gurbet","beklemek","bekliyorum","geri dön","miss you"],
   kirginlik:["kırgın","incin","sitem","vefasız","ihanet","güvenim","hayal kırıklığı"],
   yalnizlik:["yalnız","tek başıma","kimsem yok","yalnızlık","solitude"],
@@ -178,7 +182,7 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   }));
   const instruction = [
     GENRE_INSTRUCTIONS[genre],
-    "Bu kelime ve ifadeler zorunlu değildir; yalnızca anlamı, anlatıcıya ve hikâyeye gerçekten uyuyorsa seç. Doğal bir Türkçe karşılığı daha iyiyse onu tercih et.",
+    "Bu kelime ve ifadeleri kullanmak zorunda değilsin; yalnızca anlamı, anlatıcıya ve hikâyeye gerçekten uyuyorsa seç. Doğal bir Türkçe karşılığı daha iyiyse onu tercih et.",
     "Kafiye uğruna kelimeyi, dilbilgisini veya anlamı bozma. Aynı ifadeyi veya aynı imgeyi tekrar tekrar kullanma.",
     "İngilizce/karma dil ifadesi en fazla bir küçük seçenek olarak değerlendir; karakterin konuşma biçimine ve seçilen türe doğal gelmiyorsa hiç kullanma.",
     "Sanatçı sözlerini kopyalama veya yaşayan bir sanatçının ayırt edici üslubunu taklit etme.",
@@ -186,5 +190,4 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   ].filter(Boolean).join("\n");
   return {genre,themes,records:packet,instruction};
 }
-root.MelodyDNALexicalLibraries = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };
-})(globalThis);
+
