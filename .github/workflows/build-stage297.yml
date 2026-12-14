@@ -1,0 +1,149 @@
+name: MelodiDNA 8.5.39 Stage297 Turkish melody grammar + Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage297-turkish-melody-grammar]
+    paths:
+      - .github/workflows/build-stage297.yml
+      - stage297-turkish-melody-grammar.js
+      - tests/test-stage297-turkish-melody-grammar.js
+      - android-wrapper/app/build.gradle.kts
+      - docs/quality-reports/STAGE297-TURKISH-MELODY-GRAMMAR-TR.md
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: \${{ github.token }}
+      REPO: \${{ github.repository }}
+      BASE_RUN_ID: "49178906480"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.38-STAGE296-PRODUCTION-VARIANT-ANDROID-DEBUG"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: overlay297
+      - name: Recover Stage296 source artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/unpacked"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/base"
+          SOURCE="$RUNNER_TEMP/base/MELODYDNA_8_5_38_STAGE296_PRODUCTION_VARIANT_SOURCE.zip"
+          test -s "$SOURCE"
+          unzip -t "$SOURCE"
+          python - "$SOURCE" "$RUNNER_TEMP/unpacked" <<'PY'
+          import pathlib,stat,sys,zipfile
+          src,dest=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(src) as z:
+            if z.testzip(): raise SystemExit("Source ZIP CRC failure")
+            for i in z.infolist():
+              p=pathlib.PurePosixPath(i.filename); mode=i.external_attr>>16
+              if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode): raise SystemExit("Unsafe ZIP path: "+i.filename)
+            z.extractall(dest)
+          PY
+          PROJECT_FILE="$(find "$RUNNER_TEMP/unpacked" -type f -path '*/android-wrapper/build.gradle.kts' -print -quit)"
+          test -n "$PROJECT_FILE"
+          PROJECT_DIR="$(dirname "$(dirname "$PROJECT_FILE")")"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Recovered source root: $PROJECT_DIR"
+      - name: Apply additive Stage297 source overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PROJECT_DIR" "$GITHUB_WORKSPACE/overlay297" <<'PY'
+          import json,pathlib,shutil,sys
+          root,overlay=map(pathlib.Path,sys.argv[1:])
+          for rel in ["stage297-turkish-melody-grammar.js","tests/test-stage297-turkish-melody-grammar.js","docs/quality-reports/STAGE297-TURKISH-MELODY-GRAMMAR-TR.md","android-wrapper/app/build.gradle.kts"]:
+            src=overlay/rel
+            if not src.is_file(): raise SystemExit("Missing overlay file: "+rel)
+            dst=root/rel; dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(src,dst)
+          mirrors=[root,root/"www",root/"android-wrapper/app/src/main/assets",root/"android-wrapper/app/src/main/assets/www",root/"android-wrapper/app/src/main/assets-runtime/www"]
+          for d in mirrors:
+            html=d/"index.html"
+            if not html.is_file(): raise SystemExit("Missing HTML mirror: "+str(html))
+            shutil.copy2(root/"stage297-turkish-melody-grammar.js",d/"stage297-turkish-melody-grammar.js")
+            h=html.read_text()
+            tag='<script src="stage297-turkish-melody-grammar.js" defer></script>'
+            if tag not in h:
+              needle='<script src="stage293-lyric-language-libraries.js" defer></script>'
+              if needle not in h: raise SystemExit("Stage293 script missing: "+str(html))
+              h=h.replace(needle,needle+tag,1)
+            h=h.replace("8.5.38","8.5.39").replace("Stage296","Stage297").replace("Build 138","Build 139")
+            html.write_text(h)
+          settings=root/"android-wrapper/settings.gradle.kts"
+          if settings.exists(): settings.write_text(settings.read_text().replace("MELODYDNA-8.1.0-STAGE251","MELODYDNA-8.5.39-STAGE297"))
+          manifest=root/"BUILD_MANIFEST.json"
+          if manifest.exists():
+            m=json.loads(manifest.read_text()); m.update({"version":"8.5.39","stage":297})
+            a=m.setdefault("android",{}); a.update({"application_id":"com.songdna.studio","version_code":139,"version_name":"8.5.39","target_version_name":"8.5.39","build_ready":True,"version_code_status":"VERIFIED"})
+            m.setdefault("changes",[]).append("Stage297 adds a Turkish melody/güfte/prosody prompt layer for Folk, Classical Art Music, Arabesk and Fantezi.")
+            m.setdefault("preserved",[]).append("Existing Music DNA profiles, production options, user controls, Styles/Lyrics output count and Stage198 Render backend are preserved.")
+            manifest.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
+          print("PASS: additive Stage297 overlay applied to five runtime mirrors.")
+          PY
+      - name: Run Stage297 and existing prompt regression suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check stage297-turkish-melody-grammar.js
+          node --test tests/test-stage297-turkish-melody-grammar.js tests/test-stage288-complete-prompt-synthesis.js tests/test-stage293-lyric-language-libraries.js tests/test-stage290-android-script-mirrors.js
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            cmp stage297-turkish-melody-grammar.js "$d/stage297-turkish-melody-grammar.js"
+            grep -Fq 'stage297-turkish-melody-grammar.js' "$d/index.html"
+          done
+          grep -Fq 'applicationId = "com.songdna.studio"' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionCode = 139' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.39"' android-wrapper/app/build.gradle.kts
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK 35
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build APK, source ZIP and SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='139' versionName='8.5.39'" <<< "$BADGING"
+          unzip -l "$APK" | grep -Fq 'assets/www/stage297-turkish-melody-grammar.js'
+          OUT="$RUNNER_TEMP/stage297-output"; mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_39_STAGE297_TURKISH_MELODY_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          python - "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_39_STAGE297_TURKISH_MELODY_SOURCE.zip" <<'PY'
+          import pathlib,sys,zipfile
+          root,out=map(pathlib.Path,sys.argv[1:])
+          excluded={".git","node_modules",".gradle","build"}
+          with zipfile.ZipFile(out,"w",zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+            for p in root.rglob("*"):
+              if not p.is_file() or any(x in excluded for x in p.relative_to(root).parts): continue
+              if "android-wrapper/app/build" in p.as_posix(): continue
+              z.write(p,p.relative_to(root).as_posix())
+          with zipfile.ZipFile(out) as z:
+            bad=z.testzip()
+            if bad: raise SystemExit("Source ZIP CRC error: "+bad)
+          PY
+          cd "$OUT"
+          sha256sum MELODYDNA_8_5_39_STAGE297_TURKISH_MELODY_DEBUG.apk MELODYDNA_8_5_39_STAGE297_TURKISH_MELODY_SOURCE.zip > SHA256SUMS.txt
+          { echo "Stage: 297"; echo "Version: 8.5.39"; echo "Version Code: 139"; echo "Application ID: com.songdna.studio"; echo "Gradle: 8.9"; echo "Android SDK: 35"; echo "SHA-256:"; cat SHA256SUMS.txt; } > BUILD-INFO.txt
+      - name: Upload Stage297 APK and source artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.39-STAGE297-TURKISH-MELODY-ANDROID-DEBUG
+          path: \${{ runner.temp }}/stage297-output/*
+          if-no-files-found: error
+          retention-days: 30
