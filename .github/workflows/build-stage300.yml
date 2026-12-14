@@ -84,6 +84,7 @@ jobs:
           files = [
               "stage288-complete-prompt-synthesis.js",
               "stage293-lyric-language-libraries.js",
+              "android-wrapper/app/build.gradle.kts",
               "scripts/build-stage293-lexical-runtime.py",
               "tests/test-stage288-complete-prompt-synthesis.js",
               "tests/test-stage293-lyric-language-libraries.js",
