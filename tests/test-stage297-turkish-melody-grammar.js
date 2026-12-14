@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const files = ['stage288-complete-prompt-synthesis.js', 'stage293-lyric-language-libraries.js', 'stage297-turkish-melody-grammar.js'];
-function runtime() { const c = vm.createContext({}); for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), c); return c; }
+function runtime() { const c = vm.createContext({ buildGeminiStylePrompt: (ctx, base, exclude) => 'BASE STYLE ' + (base || '') + ' EXCLUDE ' + (exclude || '') }); for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), c); return c; }
 
 test('Turkish folk receives oral, motif and cadence guidance without forced dialect', () => {
   const p = runtime().buildStage285BestGenreGuidance({ primaryMusicDna: 'Traditional Turkish Folk Music', language: 'Turkish', region: 'Trabzon' }, false);
@@ -44,6 +44,21 @@ test('fusion and unknown profiles remain untouched; old compact and lexical laye
   assert.match(p, /COMPACT SONGWRITING CORE/); assert.doesNotMatch(p, /STAGE297 — TRADITION-SPECIFIC MELODIC WRITING/);
   const folk = r.buildStage285BestGenreGuidance({ primaryMusicDna: 'Turkish Folk Music', language: 'Turkish', theme: 'Gurbet ve özlem' }, false);
   assert.match(folk, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/); assert.match(folk, /STAGE297 — TRADITION-SPECIFIC MELODIC WRITING/);
+});
+test('Suno Styles receives matching melodic contour guidance while preserving its existing prompt', () => {
+  const r = runtime();
+  const folk = r.buildGeminiStylePrompt({ primaryMusicDna: 'MDNA-067 · Turkish Folk Music', language: 'Turkish' }, 'selected instruments and BPM', '');
+  assert.match(folk, /BASE STYLE selected instruments and BPM/);
+  assert.match(folk, /STAGE297 MELODIC IDENTITY FOR SUNO STYLE/);
+  assert.match(folk, /memorable folk motif/);
+  const tsm = r.buildGeminiStylePrompt({ primaryMusicDna: 'MDNA-068 · Turkish Classical Art Music', language: 'Turkish', makam: 'Hicaz' }, 'classical ensemble', '');
+  assert.match(tsm, /selected makam seyir/);
+  assert.match(tsm, /never assign or substitute them by mood/);
+  const arabesk = r.buildGeminiStylePrompt({ primaryMusicDna: 'MDNA-077 · Traditional Turkish Arabesk', language: 'Turkish' }, 'arabesk strings', '');
+  assert.match(arabesk, /rising, emotionally open refrain/);
+  const modern = r.buildGeminiStylePrompt({ primaryMusicDna: 'Modern Trap / Drill', language: 'Turkish' }, '808 and trap drums', '');
+  assert.doesNotMatch(modern, /STAGE297 MELODIC IDENTITY FOR SUNO STYLE/);
+  assert.match(modern, /BASE STYLE 808 and trap drums/);
 });
 test('module has no network, API, or additional generation calls', () => {
   const s = fs.readFileSync(path.join(root, 'stage297-turkish-melody-grammar.js'), 'utf8');
