@@ -23,4 +23,12 @@
 - No Render service, backend archive, secret, environment variable, or deployment change.
 
 ## Validation
-The clean Stage308 source was overlaid locally and the focused regression suite passed: 38 tests, 0 failures. The Stage309 GitHub Actions workflow independently re-downloads and verifies the Stage308 source artifact, reapplies this overlay, runs the same suite, checks source packaging, builds the Android Debug APK and produces a source ZIP with SHA-256 checksums. The first successful build was superseded by the final correction that removes the automatic story-fidelity audit/repair branch; use the latest workflow run and its artifact, not the earlier run. A successful CI build does not substitute for physical Android installation testing.
+GitHub Actions run `49494633112` completed successfully on Stage309 commit `ecbbff14f9a06531d7c712f137d956d84344fa7b`.
+- Focused regression suite: **38 passed, 0 failed**.
+- Android build: Gradle 8.9, Java 17, Android SDK 35.
+- APK identity verified by `aapt`: `com.songdna.studio`, version `8.5.52`, versionCode `152`.
+- Debug APK SHA-256: `ccc8d0615d38a25dcfbcecba8ddfb96531dd1cdbff36095c27d096342f893e19`.
+- Source ZIP SHA-256: `44d5660723886839ada83c4f7537dc6c2430c364563f4774815635024db6a6bc`.
+- GitHub Actions artifact ID: `16857601999` (expires 2027-01-14).
+
+The APK was built and its package/version identity verified in CI. It has **not** been physically installed and tested on a phone yet. Render/backend was not modified or deployed.
