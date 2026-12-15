@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "stage": 306,
+  "provenance": "Historical qualitative editorial evaluations and documented prompt experiments; not controlled matched A/B evidence.",
+  "common_craft": {
+    "stage270_mean": 7.25,
+    "principles": [
+      "natural living language",
+      "meaning before rhyme",
+      "no forced rhyme",
+      "preserve strong lines",
+      "primary Music DNA identity"
+    ]
+  },
+  "genre_reference_peaks": [
+    {
+      "music_dna": "Organic Afro House",
+      "stage": 279,
+      "score": 7.6,
+      "craft": [
+        "short breathable rhythmic vocal phrases",
+        "meaningful repetition",
+        "optional natural call-and-response"
+      ]
+    },
+    {
+      "music_dna": "Turkish Pop",
+      "stage": 274,
+      "score": 7.8,
+      "craft": [
+        "natural contemporary Turkish",
+        "accessible melodic chorus",
+        "section contrast",
+        "coherent emotional progression"
+      ]
+    },
+    {
+      "music_dna": "Emotional Trap / Cloud Rap",
+      "stage": 274,
+      "score": 7.7,
+      "craft": [
+        "everyday relationship behaviour",
+        "simple natural language",
+        "emotion from small human moments",
+        "sincere non-slogan hook"
+      ]
+    },
+    {
+      "music_dna": "Boom Bap / Soul Hip-Hop",
+      "stage": 274,
+      "score": 7.5,
+      "craft": [
+        "human relationship history",
+        "reflective narrator",
+        "natural rap delivery",
+        "chorus carrying emotional change"
+      ]
+    },
+    {
+      "music_dna": "Melodic Rap / Hip-Hop / R&B",
+      "stage": 272,
+      "score": 7.5,
+      "craft": [
+        "conversational rap verse",
+        "melodic chorus contrast",
+        "natural syllable placement",
+        "inner rhythm"
+      ]
+    },
+    {
+      "music_dna": "Melodic Trap",
+      "stage": 284,
+      "score": 7.5,
+      "craft": [
+        "conversational melodic verse",
+        "character-revealing small event",
+        "clear melodic refrain"
+      ]
+    },
+    {
+      "music_dna": "Modern Trap / Drill",
+      "stage": 284,
+      "score": 6.6,
+      "craft": [
+        "thought-led rhythmic speech",
+        "varied emphasis and pauses",
+        "narrator-specific hook",
+        "avoid cliché persona and slogans"
+      ]
+    }
+  ],
+  "stage291_examples": [
+    {
+      "title": "Kahve Lekesi",
+      "score": 8.1,
+      "music_dna": null,
+      "observed_craft": [
+        "distinctive human detail",
+        "character-specific behaviour",
+        "believable small event",
+        "natural expression",
+        "song-specific chorus"
+      ],
+      "prompt_command_order_verified": false
+    },
+    {
+      "title": "Kahkaha Payı",
+      "score": 7.8,
+      "music_dna": "Hybrid Melodic Trap / Emotional Trap / Atmospheric R&B",
+      "observed_craft": [
+        "distinctive human detail",
+        "character-specific behaviour",
+        "believable small event",
+        "natural expression",
+        "song-specific chorus"
+      ],
+      "prompt_command_order_verified": false
+    }
+  ],
+  "motif_policy": {
+    "objects_allowed": true,
+    "objects_required": false,
+    "quota": false,
+    "decorative_inventory": false,
+    "semantic_motif_cooldown": "soft/advisory",
+    "surface_noun_swap_counts_as_diversity": false
+  },
+  "prompt_priority": [
+    "user brief and central human idea",
+    "primary Music DNA writing identity",
+    "natural language and semantic clarity",
+    "distinctive human angle",
+    "only relevant concrete detail",
+    "genre-appropriate song form and hook",
+    "natural stress, breath, cadence and rhyme"
+  ],
+  "limits": [
+    "Historical scores are qualitative editorial judgments, not app scores.",
+    "Different briefs and samples are not matched A/B tests.",
+    "Exact Stage291 prompt strings and command ordering are not verified here; no causal claim is made about a specific prompt line.",
+    "Text-only ratings do not validate recorded vocal performance or audio groove."
+  ]
+}
