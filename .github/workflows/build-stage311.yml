@@ -6,7 +6,10 @@ on:
     branches: [stage311-scene-first-creative-editorial]
     paths:
       - "scripts/apply-stage311-creative-editorial.py"
-      - "scripts/stage311-overlay.gz.b64"
+      - "scripts/stage311-overlay.part1.b64"
+      - "scripts/stage311-overlay.part2.b64"
+      - "scripts/stage311-overlay.part3.b64"
+      - "scripts/stage311-overlay.part4.b64"
       - "tests/test-stage311-creative-editorial.js"
       - "docs/quality-reports/STAGE311-CREATIVE-EDITORIAL.md"
       - ".github/workflows/build-stage311.yml"
@@ -61,7 +64,7 @@ jobs:
           if [ "${#SETTINGS[@]}" -ne 1 ]; then echo "::error::Expected one Stage310 project root"; exit 1; fi
           PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           mkdir -p "$PROJECT_DIR/scripts" "$PROJECT_DIR/tests" "$PROJECT_DIR/docs/quality-reports"
-          cp scripts/apply-stage311-creative-editorial.py scripts/stage311-overlay.gz.b64 "$PROJECT_DIR/scripts/"
+          cp scripts/apply-stage311-creative-editorial.py scripts/stage311-overlay.part1.b64 scripts/stage311-overlay.part2.b64 scripts/stage311-overlay.part3.b64 scripts/stage311-overlay.part4.b64 "$PROJECT_DIR/scripts/"
           cp tests/test-stage311-creative-editorial.js "$PROJECT_DIR/tests/"
           cp docs/quality-reports/STAGE311-CREATIVE-EDITORIAL.md "$PROJECT_DIR/docs/quality-reports/"
           python "$PROJECT_DIR/scripts/apply-stage311-creative-editorial.py" "$PROJECT_DIR"
