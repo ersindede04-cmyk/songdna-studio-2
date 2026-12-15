@@ -1,4 +1,5 @@
 name: MelodiDNA Stage308 Melodic Chorus Editorial System
+# Rebuild from the latest Stage308 overlay and historical chorus evidence.
 on:
   workflow_dispatch:
   push:
