@@ -5,7 +5,11 @@ import base64, gzip, json, shutil, subprocess, sys
 
 root = Path(sys.argv[1]).resolve()
 here = Path(__file__).resolve().parent
-encoded = ''.join((here / f'stage312-overlay-small.part{i}.b64').read_text(encoding='ascii').strip() for i in (1, 2))
+encoded = ''.join((here / name).read_text(encoding='ascii').strip() for name in (
+    'stage312-overlay-small.part1a.b64',
+    'stage312-overlay-small.part1b.b64',
+    'stage312-overlay-small.part2.b64',
+))
 patch = gzip.decompress(base64.b64decode(encoded))
 result = subprocess.run(['patch', '-p1', '--forward', '--batch'], cwd=root, input=patch,
                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -34,8 +38,7 @@ manifest['android'].update({'version_code': 155, 'version_name': '8.5.55',
 manifest['render_target'] = 'Stage312 client-only lyric prompt consolidation and local story-arc variety. No backend, API route, Render service, environment, secret or deployment setting is changed.'
 manifest.setdefault('changes', []).append('Stage312 activates the ordered Stage307/308 composer in the Stage287 request, restores Stage285 primary-genre recipes and Stage297 traditional grammar, removes duplicate story-brief text, balances naturalness with artistic expression, and expands coherent story arcs from 32 to 64 variants.')
 manifest['stage312_hybrid_writing'] = {
-    'reference_stage285_run': 49041236749,
-    'base_stage311_run': 49616779127,
+    'reference_stage285_run': 49041236749, 'base_stage311_run': 49616779127,
     'active_prompt': 'Stage307 ordered composer + Stage308 conditional melodic chorus',
     'genre_recipes': 'Seven historically tested Stage285 primary-Music-DNA recipes; Stage292 fallback; Stage297 tradition-specific grammar',
     'naturalness': 'Meaning and idiomatic language first, without flattening artistic expression',
