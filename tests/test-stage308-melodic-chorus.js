@@ -12,7 +12,8 @@ test('melodic chorus editorial applies to melodic and pop primary DNA profiles',
  for(const dna of ['Melodic Trap','Emotional Trap','Cloud Rap','Melodic Rap / Hip-Hop / R&B','Turkish Pop','Arabesk','Turkish Arabesk Rap']){
   const p=build({primaryMusicDna:dna,language:'Turkish'},false);
   assert.match(p,/6A\. MELODIC CHORUS EDITORIAL/,dna);
-  assert.match(p,/song-specific, memorable and singable hook/i,dna);\n  assert.match(p,/When a title exists and naturally carries the central thought/);
+  assert.match(p,/song-specific, memorable and singable hook/i,dna);
+  assert.match(p,/When a title exists and naturally carries the central thought/);
  }
 });
 
