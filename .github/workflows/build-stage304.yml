@@ -10,7 +10,7 @@ permissions:
   actions: read
 concurrency:
   group: melodidna-stage304-build
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify-and-package:
     runs-on: ubuntu-24.04
