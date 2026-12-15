@@ -13,7 +13,7 @@ OLD_RESOLVE=""" const norm=s=>String(s||'').trim().toLocaleLowerCase('und');
   const notes=[p.guidance];"""
 NEW_RESOLVE=""" const norm=s=>String(s||'').normalize('NFKC').trim().toLocaleLowerCase('und').replace(/[’']/g,'').replace(/\\s+/g,' ');
  const ALIASES=Object.freeze({'Türkçe':'Turkish','Turco':'Turkish','Turc':'Turkish','Türkisch':'Turkish','Турецкий':'Turkish','İngilizce':'English','Inglés':'English','Anglais':'English','Englisch':'English','Inglês':'English','İspanyolca':'Spanish','Español':'Spanish','Espagnol':'Spanish','Spanisch':'Spanish','Espanhol':'Spanish','Fransızca':'French','Français':'French','Francés':'French','Französisch':'French','Almanca':'German','Deutsch':'German','Allemand':'German','Alemán':'German','İtalyanca':'Italian','Italiano':'Italian','Italien':'Italian','Rusça':'Russian','Русский':'Russian','Russe':'Russian','Arapça':'Modern Standard Arabic','العربية الفصحى':'Modern Standard Arabic','Hintçe':'Hindi','हिन्दी':'Hindi','Çince':'Mandarin Chinese','中文':'Mandarin Chinese','Japonca':'Japanese','日本語':'Japanese','Korece':'Korean','한국어':'Korean','Farsça':'Persian (Farsi)','فارسی':'Persian (Farsi)','Bengalce':'Bengali','বাংলা':'Bengali','Yunanca':'Greek','Ελληνικά':'Greek','Endonezce':'Indonesian','Bahasa Indonesia':'Indonesian','Vietnamca':'Vietnamese','Tiếng Việt':'Vietnamese','Tayca':'Thai','ไทย':'Thai','Svahili':'Swahili (Kiswahili)','Kiswahili':'Swahili (Kiswahili)','Kürtçe Kurmanci':'Kurdish Kurmanji','Kürtçe Sorani':'Kurdish Sorani'});
- function resolve(language){const n=norm(language);if(!n)return null;const canonical=ALIASES[language]||ALIASES[n]||language;const target=norm(canonical);return PROFILES.find(p=>norm(p.name)===target)||PROFILES.find(p=>norm(p.name).includes(target)||target.includes(norm(p.name)))||null;}
+ function resolve(language){const n=norm(language);if(!n)return null;const alias=Object.entries(ALIASES).find(([key])=>norm(key)===n)?.[1];const canonical=ALIASES[language]||alias||language;const target=norm(canonical);return PROFILES.find(p=>norm(p.name)===target)||PROFILES.find(p=>norm(p.name).includes(target)||target.includes(norm(p.name)))||null;}
  function analyze(context={}){const candidates=[context.language,context.languageLabel,context.selectedLanguage].filter(x=>String(x||'').trim());let p=null,language='';for(const candidate of candidates){p=resolve(candidate);if(p){language=candidate;break;}}if(!p)return {status:'unresolved-language',language:String(candidates[0]||''),confidence:0,allowLexicalAdlib:false,notes:['Language profile could not be resolved; preserve user text and avoid invented language-specific claims.']};
   const notes=[p.guidance];"""
 def patch_audit(p):
@@ -21,10 +21,10 @@ def patch_audit(p):
  old_call="$"+"{languageAuditLayer(c.languageLabel||c.language)}"
  new_call="$"+"{languageAuditLayer(c.language||c.languageLabel)}"
  s=s.replace(old_call,new_call,1)
- old_guard=new_call+"\\n\\nWrite all summaries"
  profile="$"+"{root.SongDnaMultilingualQualityEngine?.promptGuidance?.({language:c.language||c.languageLabel})||'Use the selected language’s own grammar, idiom, register, orthography and prosody; lower confidence when uncertain.'}"
- new_guard=new_call+"\\n\\n"+profile+"\\n\\nWrite all summaries"
- s=s.replace(old_guard,new_guard,1)
+ old_profile="Supported profiles (28 total: Turkish + 27 other profiles): "+"$"+"{LANGUAGE_PROFILES.join('; ')}.\\nLAYER 1"
+ new_profile="Supported profiles (28 total): "+"$"+"{LANGUAGE_PROFILES.join('; ')}.\\nSELECTED LANGUAGE PROFILE GUIDANCE: "+profile+"\\nLAYER 1"
+ s=s.replace(old_profile,new_profile,1)
  if OLD in s:s=s.replace(OLD,NEW,1)
  elif NEW not in s:raise SystemExit('Turkish-only audit rule missing: '+str(p))
  s=s.replace("Selected song language: "+"$"+"{c.languageLabel||c.language||'preserve the original language'}","Selected song language: "+"$"+"{c.language||c.languageLabel||'preserve the original language'}",1)
