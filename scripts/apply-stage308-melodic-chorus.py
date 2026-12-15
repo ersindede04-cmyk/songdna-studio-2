@@ -65,13 +65,8 @@ for p in PATHS:
     marker="  root.buildStage288CompletePromptSynthesis = buildStage288CompletePromptSynthesis;"
     if marker not in s:
         raise SystemExit("Stage307 export marker missing: "+str(p))
-    s=s.replace(marker,HELPER+"\n"+marker,1)
-    s=s.replace(
-        "  root.buildStage288CompletePromptSynthesis = buildStage308OrderedPrompt;\n"
-        "  root.buildStage308MelodicChorusGuidance = buildStage308MelodicChorusGuidance;\n"
-        "  root.MelodyDNAStage308 = { buildMelodicChorusGuidance: buildStage308MelodicChorusGuidance };",
-        1
-    )
+    replacement=HELPER+"\n"+ "  root.buildStage288CompletePromptSynthesis = buildStage308OrderedPrompt;\n" + "  root.buildStage308MelodicChorusGuidance = buildStage308MelodicChorusGuidance;\n" + "  root.MelodyDNAStage308 = { buildMelodicChorusGuidance: buildStage308MelodicChorusGuidance };"
+    s=s.replace(marker,replacement,1)
     s=s.replace(
         "  root.buildStage285BestGenreGuidance = buildStage288CompletePromptSynthesis;",
         "  root.buildStage285BestGenreGuidance = buildStage308OrderedPrompt;",
