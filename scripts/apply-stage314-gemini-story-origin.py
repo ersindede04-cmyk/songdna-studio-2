@@ -29,7 +29,9 @@ text = text.replace("currentContext.autoStorySeed=automaticStoryMode?activeAutoS
 text = text.replace("currentContext.theme=userStoryRequest||activeAutoTopic;", "currentContext.theme=userStoryRequest||'Gemini-originated original human experience';")
 text = text.replace("currentContext.songTheme=automaticStoryMode?(activeAutoStorySeed?.theme||'independently generated original theme'):'user-defined story premise';", "currentContext.songTheme=automaticStoryMode?'Gemini-originated original human experience':'user-defined story premise';")
 text = text.replace("if(automaticStoryMode&&songThemeMode==='auto'&&normalizedOutput.text)commitSongThemeCycle();", "")
-text = re.sub(r"if\(automaticStoryMode&&normalizedOutput\.text\)\{rememberTemplateChoice\([\s\S]*?activeAutoStorySeed,currentContext\.storyDomain\|\|'modern'\);\}", "", text, count=1)
+text, n = re.subn(r"if\(automaticStoryMode&&normalizedOutput\.text\)\{[\s\S]*?\}(?=if\(currentContext\.approvedStoryPlan)", "", text, count=1)
+if n != 1:
+    raise SystemExit("Stage314: could not remove legacy story-memory generator block")
 text = re.sub(r"globalThis\.MelodyDnaStage302StoryEngine\?\.remember\(\{concept:currentContext\.stage302StoryConcept,[\s\S]*?title:last\?\.title\|\|titleMatch\?\.\[1\]\|\|''\}\);", "", text, count=1)
 # Replace the old Stage302 story-plan construction block with one direct prompt build.
 pattern = re.compile(
@@ -44,7 +46,7 @@ const data=await postGemini('/api/lyrics',prompt);"""
 text, n = pattern.subn(replacement, text, count=1)
 if n != 1:
     raise SystemExit("Stage314: could not replace the Stage302 generation block")
-if "MelodyDnaStage302StoryEngine" in text or "stage302StoryConcept" in text or "activeAutoStorySeed" in text:
+if "MelodyDnaStage302StoryEngine" in text or "stage302StoryConcept" in text or "activeAutoStorySeed" in text or "chooseFreshTopic" in text:
     raise SystemExit("Stage314: obsolete local story engine references remain in app.js")
 app.write_text(text, encoding="utf-8")
 
