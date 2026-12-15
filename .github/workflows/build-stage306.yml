@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: ${ github.token }}
-      REPO: ${ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49436667664"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.48-STAGE305-HYBRID-PROFESSIONAL-SONGWRITING-ANDROID-DEBUG"
       BASE_SOURCE_NAME: "MELODYDNA_8_5_48_STAGE305_SOURCE.zip"
@@ -152,6 +152,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.49-STAGE306-EVIDENCE-LED-SONGWRITING-ANDROID-DEBUG
-          path: ${ runner.temp }}/stage306-output/*
+          path: ${{ runner.temp }}/stage306-output/*
           if-no-files-found: error
           retention-days: 30
