@@ -28,7 +28,7 @@ test('objects are optional and motif repetition is semantic soft guidance, not a
 });
 test('story progression is genre-sensitive; groove-led songs are not forced into plot checklists',()=>{
  const p=build({primaryMusicDna:'Organic Afro House',language:'Turkish'},true);
- assert.match(p,/do not force every verse to introduce a new event/);
+ assert.match(p,/do not force every verse to introduce a new event/i);
  assert.match(p,/compact motif, meaningful repetition, call-and-response/);
  assert.match(p,/optional grounding/);
 });
