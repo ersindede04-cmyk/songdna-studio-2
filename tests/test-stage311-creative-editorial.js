@@ -48,6 +48,14 @@ test('successful-song memory records used details and cools down offered details
  assert.match(story.guidance(),/RECENT SCENE ACTIONS/);
 });
 
+test('pre-Stage311 successful lyrics are scanned to seed the new detail cooldown',()=>{
+ store.clear();
+ story.write([{signature:'legacy-song',eventId:'decision',relation:'friends',choice:'say it',lyricsSignature:'eski akort cihazı prova listesi yanında duruyordu'}]);
+ const guidance=story.guidance();
+ assert.match(guidance,/akort cihazı/);
+ assert.match(guidance,/prova listesi/);
+});
+
 test('detail ideas are optional, never a required object checklist',()=>{
  const c=story.create({seed:{pairIndex:3,isLove:false,themeType:'non-love'}});
  assert.match(c.writerDirective,/Choose zero or one/);
