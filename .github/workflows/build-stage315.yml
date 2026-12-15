@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49668763014"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.57-STAGE314-GEMINI-STORY-ANDROID-DEBUG"
       BASE_SOURCE_NAME: "MELODYDNA_8_5_57_STAGE314_SOURCE.zip"
@@ -60,11 +60,11 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage314-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
-          if [ "\${#SETTINGS[@]}" -ne 1 ]; then
-            echo "::error::Expected one Stage314 project root; found \${#SETTINGS[@]}"
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then
+            echo "::error::Expected one Stage314 project root; found ${#SETTINGS[@]}"
             exit 1
           fi
-          PROJECT_DIR="$(dirname "$(dirname "\${SETTINGS[0]}")")"
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           cp stage315-editorial-story-engine.js "$PROJECT_DIR/stage315-editorial-story-engine.js"
           cp scripts/apply-stage315-editorial-story.py "$PROJECT_DIR/scripts/apply-stage315-editorial-story.py"
           cp tests/test-stage315-editorial-story-engine.js "$PROJECT_DIR/tests/test-stage315-editorial-story-engine.js"
@@ -163,6 +163,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.58-STAGE315-EDITORIAL-STORY-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage315-output/*
+          path: ${{ runner.temp }}/stage315-output/*
           if-no-files-found: error
           retention-days: 30
