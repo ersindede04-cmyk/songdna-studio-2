@@ -5,9 +5,9 @@ on:
     branches: [stage312-stage285-natural-writing-hybrid]
     paths:
       - "scripts/apply-stage312-hybrid-writing-v2.py"
-      - "scripts/stage312-overlay-small.part1.b64"
+      - "scripts/stage312-overlay-small.part1a.b64"
+      - "scripts/stage312-overlay-small.part1b.b64"
       - "scripts/stage312-overlay-small.part2.b64"
-      - "tests/test-stage312-hybrid-writing.js"
       - "docs/quality-reports/STAGE312-HYBRID-WRITING-RESTORE.md"
       - ".github/workflows/build-stage312-hybrid-writing.yml"
 permissions:
@@ -61,7 +61,7 @@ jobs:
           if [ "${#SETTINGS[@]}" -ne 1 ]; then echo "::error::Expected one Stage311 project root"; exit 1; fi
           PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           mkdir -p "$PROJECT_DIR/scripts" "$PROJECT_DIR/tests" "$PROJECT_DIR/docs/quality-reports"
-          cp scripts/apply-stage312-hybrid-writing-v2.py scripts/stage312-overlay-small.part1.b64 scripts/stage312-overlay-small.part2.b64 "$PROJECT_DIR/scripts/"
+          cp scripts/apply-stage312-hybrid-writing-v2.py scripts/stage312-overlay-small.part1a.b64 scripts/stage312-overlay-small.part1b.b64 scripts/stage312-overlay-small.part2.b64 "$PROJECT_DIR/scripts/"
           cp docs/quality-reports/STAGE312-HYBRID-WRITING-RESTORE.md "$PROJECT_DIR/docs/quality-reports/"
           python "$PROJECT_DIR/scripts/apply-stage312-hybrid-writing-v2.py" "$PROJECT_DIR"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
