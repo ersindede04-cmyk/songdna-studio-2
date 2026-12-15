@@ -24,7 +24,7 @@ test('language-specific naturalness is explicit and Turkish lexical support stay
 test('objects are optional and motif repetition is semantic soft guidance, not a ban',()=>{
  const p=build({primaryMusicDna:'Melodic Trap',language:'Turkish'},true);
  assert.match(p,/Objects, places, weather and sensory details are allowed, but none is required/);
- assert.match(p,/surface-level prop swaps/);assert.match(p,/soft originality cue, not a ban/);
+ assert.match(p,/surface-level prop swaps/);assert.match(p,/soft originality cue, never as a ban/);
 });
 test('story progression is genre-sensitive; groove-led songs are not forced into plot checklists',()=>{
  const p=build({primaryMusicDna:'Organic Afro House',language:'Turkish'},true);
