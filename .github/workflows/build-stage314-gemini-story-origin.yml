@@ -1,0 +1,128 @@
+name: MelodiDNA Stage314 Gemini-Originated Story Single Call
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage314-gemini-originated-story-single-call]
+    paths:
+      - "scripts/apply-stage314-gemini-story-origin.py"
+      - "tests/test-stage314-gemini-story-origin.js"
+      - "docs/quality-reports/STAGE314-GEMINI-ORIGINATED-STORY-SINGLE-CALL.md"
+      - ".github/workflows/build-stage314-gemini-story-origin.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: melodidna-stage314-gemini-story-origin
+  cancel-in-progress: false
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49634365205"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.55-STAGE312-HYBRID-WRITING-ANDROID-DEBUG"
+      BASE_SOURCE_NAME: "MELODYDNA_8_5_55_STAGE312_SOURCE.zip"
+      BASE_SOURCE_SHA256: "b0fc1247e5b5b4bc126db155ac4b095635d645a6987fed89869f62086a9d3618"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover and verify Stage312 source artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage312-artifact" "$RUNNER_TEMP/stage314-project"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage312-artifact"
+          cd "$RUNNER_TEMP/stage312-artifact"
+          test -s "$BASE_SOURCE_NAME" && test -s SHA256SUMS.txt
+          echo "$BASE_SOURCE_SHA256  $BASE_SOURCE_NAME" | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          unzip -t "$BASE_SOURCE_NAME"
+          python - "$BASE_SOURCE_NAME" "$RUNNER_TEMP/stage314-project" <<'PY'
+          import pathlib,stat,sys,zipfile
+          archive,destination=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("Stage312 source ZIP CRC failure")
+              for info in z.infolist():
+                  p=pathlib.PurePosixPath(info.filename);mode=info.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe source path: "+info.filename)
+              z.extractall(destination)
+          PY
+          test -s "$RUNNER_TEMP/stage314-project/www/app.js"
+          test -s "$RUNNER_TEMP/stage314-project/android-wrapper/app/build.gradle.kts"
+      - name: Apply Stage314 Gemini story-origin patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/apply-stage314-gemini-story-origin.py "$RUNNER_TEMP/stage314-project"
+          echo "PROJECT_DIR=$RUNNER_TEMP/stage314-project" >> "$GITHUB_ENV"
+      - name: Run Stage314 prompt, story and mirror regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage287-compact-human-songwriting.js
+          node --check stage288-complete-prompt-synthesis.js
+          node --test --test-concurrency=1 tests/test-stage314-gemini-story-origin.js
+          python tests/test-stage301-source-packaging.py
+          for f in app.js index.html stage287-compact-human-songwriting.js stage288-complete-prompt-synthesis.js BUILD_MANIFEST.json; do
+            cmp "$f" "www/$f"
+            cmp "$f" "android-wrapper/app/src/main/assets/$f"
+            cmp "$f" "android-wrapper/app/src/main/assets/www/$f"
+            cmp "$f" "android-wrapper/app/src/main/assets-runtime/www/$f"
+          done
+          grep -Fq 'versionCode = 157' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.57"' android-wrapper/app/build.gradle.kts
+          grep -Fq '"package_stage": 314' BUILD_PACKAGE_MANIFEST_STAGE314.json
+          ! grep -Fq 'stage302-human-story-engine.js' index.html
+          ! test -e stage302-human-story-engine.js
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build and verify Stage314 Debug APK and source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='157' versionName='8.5.57'" <<< "$BADGING"
+          if unzip -l "$APK" | grep -Fq 'assets/www/stage302-human-story-engine.js'; then
+            echo "::error::Obsolete local story engine is still packaged"
+            exit 1
+          fi
+          OUT="$RUNNER_TEMP/stage314-output"; mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_57_STAGE314_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE314.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE314.json"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_57_STAGE314_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_57_STAGE314_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_57_STAGE314_DEBUG.apk MELODYDNA_8_5_57_STAGE314_SOURCE.zip > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"; echo "Stage: 314"; echo "Version: 8.5.57"; echo "Version Code: 157"
+            echo "Application ID: com.songdna.studio"; echo "Base: verified Stage312 artifact run 49634365205"
+            echo "Prompt: Stage288 ordered editorial and seven Stage285 primary-genre recipes"
+            echo "Story: Gemini originates a fresh premise inside the existing single /api/lyrics request when no user idea is supplied"
+            echo "User brief: authoritative; no automatic replacement"
+            echo "Architecture: no local story generator, extra planner, second Gemini call, score gate or automatic full-song rewrite"
+            echo "Render: unchanged / not deployed"; echo "Physical-device install: not tested"; echo "SHA-256:"; cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.57-STAGE314-GEMINI-STORY-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage314-output/*
+          if-no-files-found: error
+          retention-days: 30
