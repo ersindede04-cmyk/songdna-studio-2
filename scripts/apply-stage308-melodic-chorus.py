@@ -134,7 +134,7 @@ pkg={
    "stage304_multilingual_editorial":True,"single_lyrics_request":True,
    "styles_plus_lyrics":True,"primary_music_dna_authoritative":True,
    "forced_rhyme":False,"fixed_syllable_quota":False,
-   "low_score_generation_gate":False,"automatic_full_song_rewrite":False,
+   "low_score_generation_gate":False,"generationOrDeliveryGate":False,"generation_or_delivery_gate":False,"automatic_full_song_rewrite":False,
    "additional_generation_api_calls":0,"render_changed":False,"render_deployed":False
  },
  "android":{"gradle":"8.9","sdk":35,"java":17}
