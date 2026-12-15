@@ -1,0 +1,140 @@
+name: MelodiDNA Stage310 Story Integrity Repair
+# Rebuild the verified Stage309 source, repair story-concept integrity, test and assemble APK.
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage310-story-integrity-repair]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "docs/**"
+      - ".github/workflows/build-stage310.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: melodidna-stage310-story-integrity
+  cancel-in-progress: false
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49494633112"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.52-STAGE309-HISTORICAL-RECIPES-ANDROID-DEBUG"
+      BASE_SOURCE_NAME: "MELODYDNA_8_5_52_STAGE309_SOURCE.zip"
+      BASE_SOURCE_SHA256: "44d5660723886839ada83c4f7537dc6c2430c364563f4774815635024db6a6bc"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover and verify Stage309 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage309-artifact" "$RUNNER_TEMP/stage309-source"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage309-artifact"
+          cd "$RUNNER_TEMP/stage309-artifact"
+          test -s "$BASE_SOURCE_NAME" && test -s SHA256SUMS.txt
+          echo "$BASE_SOURCE_SHA256  $BASE_SOURCE_NAME" | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          unzip -t "$BASE_SOURCE_NAME"
+          python - "$BASE_SOURCE_NAME" "$RUNNER_TEMP/stage309-source" <<'PY'
+          import pathlib,stat,sys,zipfile
+          archive,destination=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("Stage309 source ZIP CRC failure")
+              for info in z.infolist():
+                  p=pathlib.PurePosixPath(info.filename);mode=info.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe source path: "+info.filename)
+              z.extractall(destination)
+          PY
+          grep -R -l 'versionCode = 152' "$RUNNER_TEMP/stage309-source" >/dev/null
+          grep -R -l '"package_stage": 309' "$RUNNER_TEMP/stage309-source" >/dev/null
+      - name: Apply Stage310 story-integrity overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage309-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then echo "::error::Expected one Stage309 project root"; exit 1; fi
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
+          cp scripts/apply-stage310-story-integrity.py scripts/apply-stage310-overlay.part1.b64 scripts/apply-stage310-overlay.part2.b64 scripts/stage310-source-patch.part1.b64 scripts/stage310-source-patch.part2.b64 scripts/stage310-source-patch.part3.b64 scripts/stage310-source-patch.part4.b64 scripts/stage310-source-patch.part5.b64 "$PROJECT_DIR/scripts/"
+          python "$PROJECT_DIR/scripts/apply-stage310-story-integrity.py" "$PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - name: Run Stage310 and inherited regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage287-compact-human-songwriting.js
+          node --check stage302-human-story-engine.js
+          node --check original-story-memory-engine.js
+          node --test --test-concurrency=1 \
+            tests/test-stage310-story-integrity.js \
+            tests/test-stage302-human-story-architecture.js \
+            tests/test-stage287-compact-human-songwriting.js \
+            tests/test-stage309-historical-recipe-integration.js \
+            tests/test-stage288-complete-prompt-synthesis.js \
+            tests/test-stage308-melodic-chorus.js \
+            tests/test-stage307-ordered-prompts.js \
+            tests/test-stage306-evidence-led-songwriting.js \
+            tests/test-stage305-hybrid-professional-songwriting.js \
+            tests/test-stage285-best-genre-approaches.js
+          python tests/test-stage301-source-packaging.py
+          for f in www/app.js android-wrapper/app/src/main/assets/app.js android-wrapper/app/src/main/assets/www/app.js android-wrapper/app/src/main/assets-runtime/www/app.js; do cmp app.js "$f"; done
+          for f in www/stage287-compact-human-songwriting.js android-wrapper/app/src/main/assets/stage287-compact-human-songwriting.js android-wrapper/app/src/main/assets/www/stage287-compact-human-songwriting.js android-wrapper/app/src/main/assets-runtime/www/stage287-compact-human-songwriting.js; do cmp stage287-compact-human-songwriting.js "$f"; done
+          for f in www/stage302-human-story-engine.js android-wrapper/app/src/main/assets/stage302-human-story-engine.js android-wrapper/app/src/main/assets/www/stage302-human-story-engine.js android-wrapper/app/src/main/assets-runtime/www/stage302-human-story-engine.js; do cmp stage302-human-story-engine.js "$f"; done
+          for f in www/original-story-memory-engine.js android-wrapper/app/src/main/assets/original-story-memory-engine.js android-wrapper/app/src/main/assets/www/original-story-memory-engine.js android-wrapper/app/src/main/assets-runtime/www/original-story-memory-engine.js; do cmp original-story-memory-engine.js "$f"; done
+          for f in . www android-wrapper android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do cmp BUILD_MANIFEST.json "$f/BUILD_MANIFEST.json"; done
+          grep -Fq 'applicationId = "com.songdna.studio"' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionCode = 153' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.53"' android-wrapper/app/build.gradle.kts
+          grep -Fq '"package_stage": 310' BUILD_PACKAGE_MANIFEST_STAGE310.json
+          grep -Fq 'Stage310' index.html
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build and verify Stage310 Debug APK and source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='153' versionName='8.5.53'" <<< "$BADGING"
+          unzip -l "$APK" | grep -Fq 'assets/www/stage302-human-story-engine.js'
+          unzip -l "$APK" | grep -Fq 'assets/www/stage287-compact-human-songwriting.js'
+          OUT="$RUNNER_TEMP/stage310-output"; mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_53_STAGE310_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE310.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE310.json"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_53_STAGE310_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_53_STAGE310_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_53_STAGE310_DEBUG.apk MELODYDNA_8_5_53_STAGE310_SOURCE.zip > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"; echo "Stage: 310"; echo "Version: 8.5.53"; echo "Version Code: 153"
+            echo "Application ID: com.songdna.studio"; echo "Base: verified Stage309 run 49494633112"
+            echo "Story: paired love-card repair, theme-aligned relationships, coherent event/conflict/choice/outcome bundles"
+            echo "Prompt: full story brief + prioritized compact memory; one existing /api/lyrics request"
+            echo "Evidence: source tests validate integrity; actual lyric quality remains subject to matched blind evaluation"
+            echo "Render: unchanged / not deployed"; echo "SHA-256:"; cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.53-STAGE310-STORY-INTEGRITY-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage310-output/*
+          if-no-files-found: error
+          retention-days: 30
