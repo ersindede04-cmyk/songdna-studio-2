@@ -4,8 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [stage309-historical-recipe-integration]
-  pull_request:
-    branches: [stage308-melodic-chorus-editorial-system]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/build-stage309.yml"
 permissions:
   contents: read
   actions: read

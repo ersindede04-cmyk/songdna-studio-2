@@ -33,6 +33,7 @@ test('active app uses one final prompt composition on both routes and never appe
  assert.doesNotMatch(app,/buildStage285BestGenreGuidance|stage302Concept\.writerDirective/);
  assert.equal((app.match(/postGemini\('\/api\/lyrics',prompt\)/g)||[]).length,1);
  assert.match(app,/storyBrief:stage302Concept.storyBrief/);
+ assert.doesNotMatch(app,/fidelityEngine|buildStoryFidelityRepairPrompt|currentContext\.storyFidelity|storyFidelityStatus/);
 });
 test('five runtime copies of app and prompt modules are byte-identical',()=>{
  for(const f of ['app.js','stage287-compact-human-songwriting.js','stage288-complete-prompt-synthesis.js']){
