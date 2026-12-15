@@ -59,7 +59,7 @@ jobs:
           mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage309-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
           if [ "\${#SETTINGS[@]}" -ne 1 ]; then echo "::error::Expected one Stage309 project root"; exit 1; fi
           PROJECT_DIR="$(dirname "$(dirname "\${SETTINGS[0]}")")"
-          cp scripts/apply-stage310-story-integrity.py scripts/apply-stage310-story-integrity.py.gz.b64 scripts/stage310-source.patch.gz.b64 "$PROJECT_DIR/scripts/"
+          cp scripts/apply-stage310-story-integrity.py scripts/apply-stage310-overlay.part1.b64 scripts/apply-stage310-overlay.part2.b64 scripts/stage310-source-patch.part1.b64 scripts/stage310-source-patch.part2.b64 scripts/stage310-source-patch.part3.b64 scripts/stage310-source-patch.part4.b64 scripts/stage310-source-patch.part5.b64 "$PROJECT_DIR/scripts/"
           python "$PROJECT_DIR/scripts/apply-stage310-story-integrity.py" "$PROJECT_DIR"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
       - name: Run Stage310 and inherited regression tests
