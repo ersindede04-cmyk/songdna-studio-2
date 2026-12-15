@@ -149,4 +149,4 @@ Tema sırası hatasız; kullanıcı fikri korunmuş; aşk ve aşk dışı havuzl
 - Yeni seçici bir hikâye yazarı değildir. Gemini'ye tema ve yaratıcı eksenlerden oluşan kısa malzeme verir; gerçek karakterleri, olayları, diyalogları ve şarkı anlatısını Gemini kurar.
 - Tek `/api/lyrics` üretim çağrısı korunur; ayrı hikâye planlayıcı veya ikinci Gemini çağrısı eklenmez.
 
-**Uygulama durumu:** Stage315 kodu yeni geliştirme dalında hazırlanıyor. Bu belge kodun build edildiği veya APK'nın başarıyla üretildiği anlamına gelmez; build ve gerçek Gemini çıktı değerlendirmesi ayrıca doğrulanmalıdır.
+**Uygulama durumu (16 Aralık 2026):** Stage315 seçici motoru, uygulama entegrasyon yaması, prompt sadeleştirmesi ve 14 odaklı otomatik test yeni geliştirme dalında hazırlandı. Yerel kaynak tabanında 14/14 Stage315 testi geçti. Android APK build'i henüz tamamlanmadı; GitHub Actions doğrulaması ve gerçek Gemini şarkı çıktılarının editoryal değerlendirmesi ayrıca yapılmalıdır. Main dalı ve Render dağıtımı değiştirilmedi.
