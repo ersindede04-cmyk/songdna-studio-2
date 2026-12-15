@@ -2,6 +2,7 @@
 """Launcher for the compressed, versioned Stage310 overlay."""
 from pathlib import Path
 import base64, gzip
-p = Path(__file__).with_name('apply-stage310-story-integrity.py.gz.b64')
-code = gzip.decompress(base64.b64decode(p.read_text(encoding='ascii'))).decode('utf-8')
-exec(compile(code, str(p), 'exec'))
+here = Path(__file__).resolve().parent
+encoded = ''.join((here / ('apply-stage310-overlay.part%d.b64' % i)).read_text(encoding='ascii').strip() for i in (1, 2))
+code = gzip.decompress(base64.b64decode(encoded)).decode('utf-8')
+exec(compile(code, str(here / 'apply-stage310-story-integrity.py.gz'), 'exec'))
