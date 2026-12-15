@@ -125,7 +125,7 @@ Korunan yedi ölçüt: (1) hikâye özgünlüğü, (2) doğal Türkçe, (3) anla
 1. Stage314 tabanı korunur; main'e dokunulmaz.
 2. Stage302 gerçek kaynak kodu incelenir; işe yarayan çeşitlilik mantığı alınır, eski sabit hikâye motoru aynen geri getirilmez.
 3. Bu kütüphane proje kaynağına eklenir.
-4. Küçük tema sıra seçicisi ve son 30 üretim metadata geçmişi uygulanır.
+4. Tema sırasını saklayan seçici ve 64 kompakt kategori kaydı uygulanır; son 30 kayıt anlamsal benzerlik karşılaştırmasında, son 8 kategori özeti Gemini bağlamında kullanılır. 32 aşk ve 32 aşk dışı alan kendi kategorisinde tamamı dolaşılmadan tekrar edilmez.
 5. Gemini promptu tek, sade yaratıcı briefe çevrilir.
 6. Kullanıcı hikâyesi/kategori override test edilir.
 7. Otomatik testler: Aşk/Aşk dışı/Aşk/Aşk dışı, 64 alan havuzu, cooldown, bozuk storage, metadata sınırı, tek `/api/lyrics` çağrısı.
@@ -136,3 +136,17 @@ Korunan yedi ölçüt: (1) hikâye özgünlüğü, (2) doğal Türkçe, (3) anla
 Tema sırası hatasız; kullanıcı fikri korunmuş; aşk ve aşk dışı havuzları kendi içinde zengin; hikâye farkı nesne değişiminden ibaret değil; geleneksel/modern Türkçe ayrı; prompt tekrarsız; tek üretim çağrısı; Stage285 doğallığı ve yedi tür reçetesi korunmuş; gerçek kalite gerçek Gemini çıktısıyla ölçülmüş olmalıdır.
 
 **Durum:** Araştırma/tasarım tabanı. Bu belge tek başına kodun uygulandığı veya APK üretildiği anlamına gelmez.
+
+## 13. Stage315 uygulama ayrıntıları
+
+- Aşk ve aşk dışı havuzları ayrı 32'şer alandan oluşur. Otomatik üretim ilk kez başlıyorsa aşk kategorisinden başlar; her başarılı teslimden sonra karşıt kategoriye geçer.
+- Seçilen kategori kaydı yalnızca şarkı sözü başarıyla üretildikten sonra kalıcılaştırılır. Boş/başarısız üretim sırayı ilerletmez.
+- Her kategorideki 32 alan, son 64 kompakt üretim kaydı içinde kullanılmış alanlar üzerinden takip edilir; aynı kategori alanları 32'lik havuz tamamlanmadan tekrarlanmaz. Çok eksenli benzerlik puanı son 30 kayıtla hesaplanır.
+- Gemini'ye son sekiz üretimin yalnızca kısa kategori/alan özeti verilir; tam eski sözler tekrar prompta yığılmaz.
+- Aşk alanlarında ilişki ekseni romantik bağla uyumludur; aşk dışı alanlarda romantik partner seçilmez. Böylece seçilen kategori ile karakter ilişkisi çelişmez.
+- Kullanıcının kendi hikâyesi otoritedir; otomatik tema/olay seçimi bu fikri değiştirmez. Kullanıcı fikri kategorilendirilip kaydedilir ve sonraki otomatik üretim karşıt kategoriden sürer.
+- Stage302/303'ün eski `songdna_story_diversity_v2` sayacından son kategori bilgisi taşınır; yeni sürüm eski sırayı sıfırlamadan devam etmeye çalışır.
+- Yeni seçici bir hikâye yazarı değildir. Gemini'ye tema ve yaratıcı eksenlerden oluşan kısa malzeme verir; gerçek karakterleri, olayları, diyalogları ve şarkı anlatısını Gemini kurar.
+- Tek `/api/lyrics` üretim çağrısı korunur; ayrı hikâye planlayıcı veya ikinci Gemini çağrısı eklenmez.
+
+**Uygulama durumu:** Stage315 kodu yeni geliştirme dalında hazırlanıyor. Bu belge kodun build edildiği veya APK'nın başarıyla üretildiği anlamına gelmez; build ve gerçek Gemini çıktı değerlendirmesi ayrıca doğrulanmalıdır.
