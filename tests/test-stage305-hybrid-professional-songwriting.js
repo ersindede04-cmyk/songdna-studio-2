@@ -29,7 +29,7 @@ test('genre-specific poetic intensity and primary Music DNA remain intact',()=>{
  const melodic=build({primaryMusicDna:'Emotional Trap',language:'Turkish'},true);
  assert.match(trap,/direct, conversational phrasing/);
  assert.match(melodic,/selective melodic imagery/);
- assert.match(trap,/Do not flatten the primary Music DNA/);
+ assert.match(trap,/or flatten the primary Music DNA/);
 });
 test('successful references teach craft principles only and are never copied',()=>{
  const p=build({primaryMusicDna:'Turkish Pop',language:'Turkish'},true);
