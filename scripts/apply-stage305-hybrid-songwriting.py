@@ -34,7 +34,7 @@ for p in MIRRORS:
   replacement="""  function buildStage305HybridGuidance(context, automaticStoryMode) {
     const c = context && typeof context === 'object' ? context : {};
     const language = normalize(c.language || c.languageLabel || c.selectedLanguage || '');
-    const turkish = /^(turkish|turkce|turk|tr)$/.test(language);
+    const turkish = /^(turkish|turkce|turkçe|turk|tr)$/.test(language);
     const lines = [
       'STAGE305 HYBRID PROFESSIONAL SONGWRITING LAYER:',
       'Start from the user brief and the Stage302/303 human-story concept when present. Preserve the selected characters, relationship, event, conflict, narrator, choice and consequence; do not replace the story with a generic template.',
