@@ -13,7 +13,7 @@ PATHS=[
     R/"android-wrapper/app/src/main/assets-runtime/www"/REL,
 ]
 HELPER=r"""
-  const buildStage307Prompt = root.buildStage288CompletePromptSynthesis;
+  const buildStage307Prompt = buildStage288CompletePromptSynthesis;
 
   function buildStage308MelodicChorusGuidance(context) {
     const c = context && typeof context === 'object' && !Array.isArray(context) ? context : {};
