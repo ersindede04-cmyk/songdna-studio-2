@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-15",
+  "scoring_provenance": "Qualitative editorial ratings from user-assistant lyric reviews; not application-generated engine scores, not blind or controlled A/B tests.",
+  "stage270": {
+    "sample_count": 6,
+    "mean": 7.25,
+    "scores": [
+      {
+        "name": "Organic Afro House",
+        "score": 7.4
+      },
+      {
+        "name": "Melodic Trap",
+        "score": 7.6
+      },
+      {
+        "name": "Modern Trap / Drill",
+        "score": 6.8
+      },
+      {
+        "name": "Emotional Trap",
+        "score": 7.9
+      },
+      {
+        "name": "Melodic Rap / Hip-Hop",
+        "score": 6.7
+      },
+      {
+        "name": "Turkish Pop",
+        "score": 7.1
+      }
+    ]
+  },
+  "latest_seven_song_series": {
+    "sample_count": 7,
+    "mean": 6.84,
+    "scores": [
+      {
+        "name": "Kökler ve Düğümler",
+        "story_emotion": 8,
+        "coherence_causality": 7.3,
+        "turkish_naturalness": 5.9,
+        "expression_meaning": 6.2,
+        "chorus": 6.5,
+        "originality": 7,
+        "music_fit": 7.8,
+        "overall": 6.8
+      },
+      {
+        "name": "Kırık Kilidi Zorlamak",
+        "story_emotion": 7.8,
+        "coherence_causality": 7.4,
+        "turkish_naturalness": 6.5,
+        "expression_meaning": 6.5,
+        "chorus": 6.9,
+        "originality": 6.8,
+        "music_fit": 7.7,
+        "overall": 7
+      },
+      {
+        "name": "Yükü Bölüşmek",
+        "story_emotion": 7.4,
+        "coherence_causality": 6.7,
+        "turkish_naturalness": 5.7,
+        "expression_meaning": 5.8,
+        "chorus": 6.2,
+        "originality": 6.4,
+        "music_fit": 7,
+        "overall": 6.4
+      },
+      {
+        "name": "Sınır Çizgisi",
+        "story_emotion": 8,
+        "coherence_causality": 7.7,
+        "turkish_naturalness": 6.8,
+        "expression_meaning": 7,
+        "chorus": 7.2,
+        "originality": 6.5,
+        "music_fit": 7.8,
+        "overall": 7.1
+      },
+      {
+        "name": "Masadaki Sessizlik",
+        "story_emotion": 7.7,
+        "coherence_causality": 6.5,
+        "turkish_naturalness": 6.2,
+        "expression_meaning": 6,
+        "chorus": 6.5,
+        "originality": 6.8,
+        "music_fit": 7.8,
+        "overall": 6.7
+      },
+      {
+        "name": "Aynadaki Yabancı",
+        "story_emotion": 7.7,
+        "coherence_causality": 6.5,
+        "turkish_naturalness": 6.1,
+        "expression_meaning": 6,
+        "chorus": 6.8,
+        "originality": 6.7,
+        "music_fit": 7.9,
+        "overall": 6.6
+      },
+      {
+        "name": "Zirvedeki Gölge",
+        "story_emotion": 8,
+        "coherence_causality": 7.8,
+        "turkish_naturalness": 7.2,
+        "expression_meaning": 7.5,
+        "chorus": 7.3,
+        "originality": 6.6,
+        "music_fit": 8.1,
+        "overall": 7.3
+      }
+    ]
+  },
+  "earlier_five_song_series": {
+    "sample_count": 5,
+    "mean": 7.06,
+    "scores": [
+      {
+        "name": "Kendi Sesim",
+        "overall": 7.3
+      },
+      {
+        "name": "Yanlış Anlaşılan İlk Cümle",
+        "overall": 6.9
+      },
+      {
+        "name": "Yükün Yarısı",
+        "overall": 7.2
+      },
+      {
+        "name": "Son Kapısı",
+        "overall": 6.5
+      },
+      {
+        "name": "Masa Altı Rüzgarları",
+        "overall": 7.4
+      }
+    ]
+  },
+  "interpretation_limits": [
+    "Different song samples and prompts; not a matched A/B test.",
+    "Ratings are qualitative editorial judgments, not app scoring-engine outputs.",
+    "No audio listening or native-speaker panel validation implied."
+  ]
+}
