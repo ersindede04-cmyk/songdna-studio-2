@@ -56,6 +56,8 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/apply-stage314-gemini-story-origin.py "$RUNNER_TEMP/stage314-project"
+          mkdir -p "$RUNNER_TEMP/stage314-project/tests"
+          cp tests/test-stage314-gemini-story-origin.js "$RUNNER_TEMP/stage314-project/tests/"
           echo "PROJECT_DIR=$RUNNER_TEMP/stage314-project" >> "$GITHUB_ENV"
       - name: Run Stage314 prompt, story and mirror regressions
         shell: bash
