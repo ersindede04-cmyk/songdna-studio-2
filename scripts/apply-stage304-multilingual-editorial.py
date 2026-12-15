@@ -21,9 +21,10 @@ def patch_audit(p):
  old_call="$"+"{languageAuditLayer(c.languageLabel||c.language)}"
  new_call="$"+"{languageAuditLayer(c.language||c.languageLabel)}"
  s=s.replace(old_call,new_call,1)
+ layer_profile="$"+"{root.SongDnaMultilingualQualityEngine?.promptGuidance?.({language:selected})||'Use the selected language’s own grammar, idiom, register, orthography and prosody; lower confidence when uncertain.'}"
  profile="$"+"{root.SongDnaMultilingualQualityEngine?.promptGuidance?.({language:c.language||c.languageLabel})||'Use the selected language’s own grammar, idiom, register, orthography and prosody; lower confidence when uncertain.'}"
  old_profile="Supported profiles (28 total: Turkish + 27 other profiles): "+"$"+"{LANGUAGE_PROFILES.join('; ')}.\\nLAYER 1"
- new_profile="Supported profiles (28 total): "+"$"+"{LANGUAGE_PROFILES.join('; ')}.\\nSELECTED LANGUAGE PROFILE GUIDANCE: "+profile+"\\nLAYER 1"
+ new_profile="Supported profiles (28 total): "+"$"+"{LANGUAGE_PROFILES.join('; ')}.\\nSELECTED LANGUAGE PROFILE GUIDANCE: "+layer_profile+"\\nLAYER 1"
  s=s.replace(old_profile,new_profile,1)
  if OLD in s:s=s.replace(OLD,NEW,1)
  elif NEW not in s:raise SystemExit('Turkish-only audit rule missing: '+str(p))
@@ -41,7 +42,7 @@ def patch_multi(p):
  s=s.replace("return {status:'profile-guidance-available',language:p.name,script:p.script,alignmentUnit:p.alignmentUnit,validationLevel:p.validationLevel,confidence:0.55,allowLexicalAdlib:false,notes};","return {status:'profile-guidance-available',language:p.name,script:p.script,alignmentUnit:p.alignmentUnit,validationLevel:p.validationLevel,confidence:0.55,nativeReviewRequired:p.validationLevel!=='strong-rule-guidance-native-review-for-poetry',allowLexicalAdlib:false,notes};",1)
  tick=chr(96)
  old="function promptGuidance(context={}){const a=analyze(context);return "+tick+"MULTILINGUAL PROSODY GUARD ("+"$"+"{a.language||'unresolved'}"+"): "+"$"+"{a.notes.join(' ')}"+" Treat this as a checklist, not proof of native quality. Do not invent slang, dialect or idioms. Preserve the user's original lines unless an explicitly approved correction is requested."+tick+";}"
- new="function promptGuidance(context={}){const a=analyze(context);return 'MULTILINGUAL EDITORIAL / PROSODY GUARD ('+(a.language||'unresolved')+'; script='+(a.script||'unresolved')+'; alignment='+(a.alignmentUnit||'unresolved')+'): '+a.notes.join(' ')+' Treat this as language-specific guidance, not proof of native quality. Native-speaker review is required for claims of idiomatic naturalness, dialect authenticity and final singability when the profile says so. Do not invent slang, dialect or idioms. Preserve the user original lines unless an explicitly approved correction is requested.';}"
+ new="function promptGuidance(context={}){const a=analyze(context);return 'MULTILINGUAL PROSODY GUARD / EDITORIAL ('+(a.language||'unresolved')+'; script='+(a.script||'unresolved')+'; alignment='+(a.alignmentUnit||'unresolved')+'): '+a.notes.join(' ')+' Treat this as language-specific guidance, not proof of native quality. Native-speaker review is required for claims of idiomatic naturalness, dialect authenticity and final singability when the profile says so. Do not invent slang, dialect or idioms. Preserve the user original lines unless an explicitly approved correction is requested.';}"
  s=s.replace(old,new,1).replace("version:'1.0-stage229'","version:'1.1-stage304'",1)
  p.write_text(s,encoding='utf-8')
 def main():
