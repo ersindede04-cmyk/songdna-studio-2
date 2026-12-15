@@ -14,13 +14,13 @@ test('Stage305 selects a narrative entry point without imposing a fixed plot tem
  const p=build({primaryMusicDna:'Emotional Trap',language:'Turkish'},true);
  assert.match(p,/Choose the most effective narrative entry point for THIS song/);
  assert.match(p,/These are options, not a mandatory checklist/);
- assert.match(p,/do not force a twist or a plot/);
+ assert.match(p,/Do not force a twist or a plot/);
  assert.match(p,/AUTOMATIC STORY MODE/);
 });
 test('custom story requests remain authoritative and are not overridden by automatic themes',()=>{
  const p=build({primaryMusicDna:'Modern Trap / Drill',language:'English',userStoryRequest:'A brother and sister reconcile'},false);
  assert.match(p,/USER STORY MODE/);
- assert.match(p,/do not override the request/);
+ assert.match(p,/Do not override the request/);
  assert.match(p,/direct, conversational phrasing/);
  assert.match(p,/Never distort meaning/);
 });
@@ -29,7 +29,7 @@ test('genre-specific poetic intensity and primary Music DNA remain intact',()=>{
  const melodic=build({primaryMusicDna:'Emotional Trap',language:'Turkish'},true);
  assert.match(trap,/direct, conversational phrasing/);
  assert.match(melodic,/selective melodic imagery/);
- assert.match(trap,/do not flatten the primary Music DNA/);
+ assert.match(trap,/Do not flatten the primary Music DNA/);
 });
 test('successful references teach craft principles only and are never copied',()=>{
  const p=build({primaryMusicDna:'Turkish Pop',language:'Turkish'},true);
