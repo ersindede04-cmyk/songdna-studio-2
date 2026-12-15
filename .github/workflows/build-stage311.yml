@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [stage311-scene-first-creative-editorial, stage311-ci-trigger]
+  pull_request:
+    branches: [stage310-story-integrity-repair]
     paths:
       - "scripts/apply-stage311-creative-editorial.py"
       - "scripts/stage311-overlay.gz.b64"
