@@ -81,5 +81,6 @@ test('five runtime mirrors are byte-identical and Stage308 package identity is c
  assert.equal(m.android_version_code,151);
  assert.equal(m.application_id,'com.songdna.studio');
  assert.equal(m.preserved.additional_generation_api_calls,0);
+ assert.equal(m.preserved.generationOrDeliveryGate,false);
  assert.equal(m.preserved.render_deployed,false);
 });
