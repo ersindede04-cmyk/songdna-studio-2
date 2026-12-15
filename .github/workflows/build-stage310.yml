@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49494633112"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.52-STAGE309-HISTORICAL-RECIPES-ANDROID-DEBUG"
       BASE_SOURCE_NAME: "MELODYDNA_8_5_52_STAGE309_SOURCE.zip"
@@ -57,8 +57,8 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage309-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
-          if [ "\${#SETTINGS[@]}" -ne 1 ]; then echo "::error::Expected one Stage309 project root"; exit 1; fi
-          PROJECT_DIR="$(dirname "$(dirname "\${SETTINGS[0]}")")"
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then echo "::error::Expected one Stage309 project root"; exit 1; fi
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           cp scripts/apply-stage310-story-integrity.py scripts/apply-stage310-overlay.part1.b64 scripts/apply-stage310-overlay.part2.b64 scripts/stage310-source-patch.part1.b64 scripts/stage310-source-patch.part2.b64 scripts/stage310-source-patch.part3.b64 scripts/stage310-source-patch.part4.b64 scripts/stage310-source-patch.part5.b64 "$PROJECT_DIR/scripts/"
           python "$PROJECT_DIR/scripts/apply-stage310-story-integrity.py" "$PROJECT_DIR"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
@@ -135,6 +135,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.53-STAGE310-STORY-INTEGRITY-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage310-output/*
+          path: ${{ runner.temp }}/stage310-output/*
           if-no-files-found: error
           retention-days: 30
