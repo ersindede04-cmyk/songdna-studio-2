@@ -41,4 +41,4 @@ No additional Gemini/API calls, no new planner or generation route, no low-score
 
 ## Validation boundary
 
-Tests verify the prompt actually emitted by the composer, genre preset retention, language branching, story-mode branching, mirror identity and package metadata. CI/build success does not prove lyric quality. Final quality acceptance still requires matched same-brief Stage306/307 generations and separate editorial scoring; text-only review cannot validate Suno audio performance.
+Tests verify the prompt actually emitted by the composer, genre preset retention, language branching, story-mode branching, inherited Stage305/306 contracts, manifest identity, runtime mirror identity and package metadata. CI/build success does not prove lyric quality. Final quality acceptance still requires matched same-brief Stage306/307 generations and separate editorial scoring; text-only review cannot validate Suno audio performance.
