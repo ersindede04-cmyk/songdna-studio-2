@@ -12,6 +12,9 @@
 4. Her satır tek başına ve şarkının bütünü içinde anlaşılır olmalıdır. Belirsizlik bilinçli sanatsal tercih olabilir; anlamsızlık veya dil hatası olamaz.
 5. Karakterler gerçek insanlar gibi davranmalı; motivasyonları, tepkileri ve kararlarının sonuçları inandırıcı olmalıdır.
 6. Seçilen birincil Music DNA korunur. İkincil etiketler yalnızca katman/renk sağlar; ana türü başka türe dönüştürmez.
+7. Bu dil standardı desteklenen bütün içerik dillerinde zorunludur. Her dil kendi ana dili dilbilgisi, sözdizimi, morfolojisi, deyimleri, doğal kelime birliktelikleri, yazımı, vurgu/prozodisi ve şarkı yazarlığı geleneğiyle değerlendirilir; Türkçe veya İngilizce kuralları başka dillere aktarılmaz.
+8. Sözler seçilen dilde doğrudan oluşturulur; başka bir dilden taslak hazırlayıp çeviri yapılmaz. Bölgesel çeşit, lehçe ve yazı sistemi yalnızca kullanıcı seçimi veya güvenilir bağlamla kullanılır; yapay argo/lehçe uydurulmaz.
+9. Dil profili rehberliği, ana dili seviyesinde doğrulama kanıtı değildir. Ana dili doğallığı, lehçe özgünlüğü veya nihai söylenebilirlik konusunda kesin iddia için ilgili dilde yetkin ana dili konuşuru incelemesi gerekir. Güven yetersizse motor kesin düzeltme uydurmak yerine belirsizliği belirtir.
 
 ## 2. Hikâye ve özgünlük
 
@@ -91,3 +94,10 @@ Bu kalite standardı bütün hikâye motorları, tema döngüleri ve gelecek Sta
 - Geçmiş Stage raporları, benchmark sonuçları, test kayıtları ve sürüm geçmişi tarihsel kanıt niteliğindedir; sırf eski oldukları için silinmez.
 - Bir kural kaldırılmadan önce nerede kullanıldığı ve çalışan kod/test bağımlılıkları aranır. Eski test beklentileri yeni standarda aykırıysa testler güncellenir; çalışan üretim davranışı körlemesine silinmez.
 - Her yeni Stage, bu dosyayı kalite kaynağı olarak kullanmalı ve regresyon testleriyle korumalıdır.
+
+
+## 10. Evrensel çok dilli kalite uygulaması
+
+Bu standardın dil doğallığı ilkesi desteklenen 28 şarkı/içerik dilinin tamamında aynı ciddiyetle uygulanır; ancak tek tip dilbilgisi veya tek tip şiirsel kalıp anlamına gelmez. Her dil kendi doğal söz dizimi, morfoloji, deyim, kelime birlikteliği, register, yazı sistemi, vurgu ve müzikal prozodisiyle değerlendirilir. Arapçanın MSA/Mısır/Levant, Portekizcenin Brezilya/Avrupa, Kürtçenin Kurmancî/Soranî, Pencapçanın seçilen bölgesel çeşit ve yazı sistemi gibi ayrımları birbirinin yerine kullanılamaz.
+
+Seçilen Music DNA, dilin doğal kullanımını bozmaz; yalnızca o dilin içinde şiirsellik, kelime seçimi, cümle yoğunluğu, tekrar ve vokal akışını yönlendirir. Kafiye, ölçü, hece sayısı veya tür beklentisi hiçbir dilde anlamı ve doğal ifadeyi ezemez. Otomatik denetim profilleri yardımcı rehberdir; ana dili konuşuru doğrulaması olmadan native-level kalite iddiası oluşturmaz.
