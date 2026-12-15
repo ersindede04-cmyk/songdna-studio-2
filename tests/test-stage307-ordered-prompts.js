@@ -24,7 +24,7 @@ test('language-specific naturalness is explicit and Turkish lexical support stay
 test('objects are optional and motif repetition is semantic soft guidance, not a ban',()=>{
  const p=build({primaryMusicDna:'Melodic Trap',language:'Turkish'},true);
  assert.match(p,/Objects, places, weather and sensory details are allowed, but none is required/);
- assert.match(p,/surface-level prop swaps/);assert.match(p,/soft originality cue, never as a ban/);
+ assert.match(p,/surface-level prop swaps/);assert.match(p,/soft originality cue, not a ban/);
 });
 test('story progression is genre-sensitive; groove-led songs are not forced into plot checklists',()=>{
  const p=build({primaryMusicDna:'Organic Afro House',language:'Turkish'},true);
@@ -35,7 +35,7 @@ test('story progression is genre-sensitive; groove-led songs are not forced into
 test('automatic and user-requested story modes remain separate',()=>{
  assert.match(build({primaryMusicDna:'Turkish Pop'},true),/AUTOMATIC STORY MODE/);
  const p=build({primaryMusicDna:'Turkish Pop',userStoryRequest:'A sibling relationship'},false);
- assert.match(p,/USER STORY MODE/);assert.match(p,/Do not override them with an automatic theme/);
+ assert.match(p,/USER STORY MODE/);assert.match(p,/Do not override the user’s request with an automatic theme/);
 });
 test('five runtime mirrors and package identity are synchronized',()=>{
  const files=['stage288-complete-prompt-synthesis.js','www/stage288-complete-prompt-synthesis.js','android-wrapper/app/src/main/assets/stage288-complete-prompt-synthesis.js','android-wrapper/app/src/main/assets/www/stage288-complete-prompt-synthesis.js','android-wrapper/app/src/main/assets-runtime/www/stage288-complete-prompt-synthesis.js'];
