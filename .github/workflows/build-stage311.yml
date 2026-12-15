@@ -3,7 +3,7 @@ name: MelodiDNA Stage311 Scene-First Creative Editorial
 on:
   workflow_dispatch:
   push:
-    branches: [stage311-scene-first-creative-editorial]
+    branches: [stage311-scene-first-creative-editorial, stage311-ci-trigger]
     paths:
       - "scripts/apply-stage311-creative-editorial.py"
       - "scripts/stage311-overlay.gz.b64"
