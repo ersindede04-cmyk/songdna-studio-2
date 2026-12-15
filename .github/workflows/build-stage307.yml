@@ -56,6 +56,16 @@ jobs:
           cp scripts/apply-stage307-ordered-prompts.py "$PROJECT_DIR/scripts/"
           cp tests/test-stage307-ordered-prompts.js "$PROJECT_DIR/tests/"
           cp docs/STAGE307-ORDERED-GENRE-AWARE-PROMPTS.md "$PROJECT_DIR/docs/"
+          python - "$PROJECT_DIR/tests/test-stage302-human-story-architecture.js" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text(encoding="utf-8")
+          s=s.replace("six manifests identify Stage306 and preserve Android identity","six manifests identify Stage307 and preserve Android identity")
+          s=s.replace("assert.equal(x.stage,306);assert.equal(x.version,'8.5.49');","assert.equal(x.stage,307);assert.equal(x.version,'8.5.50');")
+          s=s.replace("assert.equal(x.android.version_code,149)","assert.equal(x.android.version_code,150)")
+          s=s.replace("BUILD_PACKAGE_MANIFEST_STAGE306.json","BUILD_PACKAGE_MANIFEST_STAGE307.json")
+          s=s.replace("assert.equal(p.package_stage,306);assert.equal(p.android_version_code,149)","assert.equal(p.package_stage,307);assert.equal(p.android_version_code,150)")
+          p.write_text(s,encoding="utf-8")
+          PY
           python "$PROJECT_DIR/scripts/apply-stage307-ordered-prompts.py" "$PROJECT_DIR"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
       - name: Run Stage307 and inherited tests
