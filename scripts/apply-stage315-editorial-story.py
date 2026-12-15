@@ -39,6 +39,9 @@ def main():
  s=once(s,old,'','remove duplicate automatic story origin block')
  p288.write_text(s,encoding='utf-8')
  ip=R/'index.html';h=ip.read_text(encoding='utf-8')
+ h=once(h,'<title>MelodiDNA 8.5.57 · Stage314 · Her şarkının kendine özgü bir DNA’sı vardır.</title>','<title>MelodiDNA 8.5.58 · Stage315 · Her şarkının kendine özgü bir DNA’sı vardır.</title>','document title release identity')
+ h=once(h,'<div class="footer">MelodiDNA 8.5.57 · Stage314 · © 2026 · Tüm hakları saklıdır</div>','<div class="footer">MelodiDNA 8.5.58 · Stage315 · © 2026 · Tüm hakları saklıdır</div>','footer release identity')
+ h=once(h,'id="appReleaseIdentity">8.5.57 · Stage314 · Build 157</p>','id="appReleaseIdentity">8.5.58 · Stage315 · Build 158</p>','about release identity')
  h=once(h,'<script src="original-story-memory-engine.js" defer></script>','<script src="original-story-memory-engine.js" defer></script><script src="stage315-editorial-story-engine.js" defer></script>','engine script registration')
  ip.write_text(h,encoding='utf-8')
  dirs=[R,R/'www',R/'android-wrapper/app/src/main/assets',R/'android-wrapper/app/src/main/assets/www',R/'android-wrapper/app/src/main/assets-runtime/www']
@@ -50,7 +53,7 @@ def main():
  mpaths=[R/'BUILD_MANIFEST.json',R/'www/BUILD_MANIFEST.json',R/'android-wrapper/BUILD_MANIFEST.json',R/'android-wrapper/app/src/main/assets/BUILD_MANIFEST.json',R/'android-wrapper/app/src/main/assets/www/BUILD_MANIFEST.json',R/'android-wrapper/app/src/main/assets-runtime/www/BUILD_MANIFEST.json']
  m=json.loads(mpaths[0].read_text(encoding='utf-8'))
  if m.get('stage')!=314 or m.get('version')!='8.5.57' or m.get('android',{}).get('version_code')!=157 or m.get('android',{}).get('application_id')!='com.songdna.studio':raise SystemExit('Canonical Stage314 manifest or Android identity mismatch')
- m['stage']=315;m['version']='8.5.58';a=m['android'];a.update({'version_code':158,'version_name':'8.5.58','target_version_name':'8.5.58','configured_version_name':'8.5.58'})
+ m['stage']=315;m['version']='8.5.58';m['phase_label']='Stage315 editorial story diversity and alternating love/non-love cycle';m['render_target']='Stage315 client-side editorial story selector and prompt integration. Render backend, API routes, secrets and deployment settings remain unchanged.';a=m['android'];a.update({'version_code':158,'version_name':'8.5.58','target_version_name':'8.5.58','configured_version_name':'8.5.58'})
  for q in mpaths:q.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  gp=R/'android-wrapper/app/build.gradle.kts';g=gp.read_text(encoding='utf-8')
  if 'versionCode = 157' not in g or 'versionName = "8.5.57"' not in g:raise SystemExit('Gradle source is not Stage314 / 157')
