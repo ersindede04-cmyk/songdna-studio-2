@@ -48,6 +48,24 @@ pkg.update(package_stage=329,application_version='8.5.72',android_version_code=1
 pkg.setdefault('preserved',{}).update({'stage328_semantic_memory_active':True,'stage328_natural_language_guidance_preserved':True,'all_non_organic_rap_genre_presets_preserved':True,'additional_gemini_calls':0,'new_prompt_layers':0,'new_validator_or_filter':False,'backend_changed':False,'render_changed':False,'render_deployed':False})
 pkg.setdefault('verification',{}).update({'genre_routing_tests':'pending CI','android_debug_apk':'pending CI','real_gemini_quality':'requires matched live Organic Rap / Boom Bap generations','physical_device_install':'not tested'})
 (root/'BUILD_PACKAGE_MANIFEST_STAGE329.json').write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+# Retarget inherited release-identity assertions while preserving their behavioural coverage.
+for f in (root/'tests').glob('test-stage*.js'):
+    t=f.read_text(encoding='utf-8')
+    if not any(marker in t.lower() for marker in ['release identity','runtime mirrors','runtime copies']):
+        continue
+    t=t.replace('Stage328 release identity','Stage329 release identity')
+    t=t.replace('Stage328 is synchronized','Stage329 is synchronized')
+    t=t.replace('Stage328 release','Stage329 release')
+    t=t.replace('stage,328','stage,329').replace('stage, 328','stage, 329')
+    t=t.replace("version,'8.5.71'", "version,'8.5.72'")
+    t=t.replace('version_code,171','version_code,172').replace('version_code, 171','version_code, 172')
+    t=t.replace('versionCode = 171','versionCode = 172')
+    t=t.replace('8\\\\.5\\\\.71','8\\\\.5\\\\.72')
+    t=t.replace('8.5.71','8.5.72').replace('Build 171','Build 172')
+    t=t.replace('BUILD_PACKAGE_MANIFEST_STAGE328.json','BUILD_PACKAGE_MANIFEST_STAGE329.json')
+    t=t.replace('package_stage,328','package_stage,329').replace('android_version_code,171','android_version_code,172')
+    f.write_text(t,encoding='utf-8')
 mirrors=[root,root/'www',root/'android-wrapper/app/src/main/assets',root/'android-wrapper/app/src/main/assets/www',root/'android-wrapper/app/src/main/assets-runtime/www']
 for d in mirrors:
  if not d.is_dir(): raise SystemExit('Missing runtime mirror '+str(d))
