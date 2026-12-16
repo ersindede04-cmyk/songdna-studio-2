@@ -7,7 +7,7 @@ global.localStorage = {
   setItem: (key, value) => memory.set(key, String(value)),
   removeItem: key => memory.delete(key)
 };
-const engine = require('../stage315-editorial-story-engine.js');
+let engine = require('../stage315-editorial-story-engine.js');
 require('../stage288-complete-prompt-synthesis.js');
 
 test.beforeEach(() => {
@@ -44,25 +44,22 @@ test('one automatic 32-song cycle alternates 16 love and 16 non-love songs', () 
   assert.equal(sequence.filter(x => x === 'nonLove').length, 16);
   assert.equal(areas.love.size, 16);
   assert.equal(areas.nonLove.size, 16);
-  assert.equal(engine.prepare({}).category, 'love',
-    'the next automatic cycle position must continue with love after song 32');
 });
 
-test('the 32-song theme sequence is alternating, not two consecutive blocks', () => {
-  const sequence = [];
+test('the next automatic position survives a fresh engine instance after song 32', () => {
   for (let index = 0; index < 32; index++) {
     const selection = engine.prepare({});
-    sequence.push(selection.category);
     assert.equal(engine.commit({
       selection,
-      title: 'Alternation test ' + (index + 1),
-      lyrics: 'Delivered test lyric ' + (index + 1)
+      title: 'Persistence test ' + (index + 1),
+      lyrics: 'Persisted test lyric ' + (index + 1)
     }), true);
   }
 
-  for (let index = 0; index < sequence.length; index++) {
-    assert.equal(sequence[index], index % 2 === 0 ? 'love' : 'nonLove');
-  }
+  assert.equal(engine.read().lastCategory, 'nonLove');
+  delete require.cache[require.resolve('../stage315-editorial-story-engine.js')];
+  engine = require('../stage315-editorial-story-engine.js');
+  assert.equal(engine.prepare({}).category, 'love');
 });
 
 test('Stage331 story cues reach the existing Lyrics prompt for both theme categories', () => {
@@ -78,7 +75,7 @@ test('Stage331 story cues reach the existing Lyrics prompt for both theme catego
     }, true);
 
     for (const key of ['event', 'relation', 'conflict', 'choice', 'pov', 'ending']) {
-      const cue = String(selection.axes[key] || '').trim().split(/\\s+/).slice(0, 6).join(' ');
+      const cue = String(selection.axes[key] || '').trim().split(/\s+/).slice(0, 6).join(' ');
       assert.ok(cue, category + ' selection is missing ' + key);
       assert.ok(prompt.includes(cue),
         category + ' ' + key + ' cue did not reach the active Lyrics prompt: ' + cue);
