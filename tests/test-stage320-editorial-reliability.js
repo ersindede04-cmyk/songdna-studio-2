@@ -82,7 +82,7 @@ test('Stage323 release identity and five active runtime mirrors are synchronized
     for(const d of dirs.slice(1))assert.deepEqual(fs.readFileSync(path.join(root,d,file)),first,d+'/'+file);
   }
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
-  const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE322.json'),'utf8'));
+  const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE323.json'),'utf8'));
   const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
   assert.equal(manifest.stage,323);assert.equal(manifest.version,'8.5.66');assert.equal(manifest.android.version_code,166);
   assert.equal(pkg.package_stage,323);assert.equal(pkg.android_version_code,166);
