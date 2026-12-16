@@ -23,6 +23,9 @@
 - Dinleyicinin anlayabilmesi gereken temel bağlar: kim anlatıyor, ne istiyor, ne oldu veya ne değişti, bunun neden önemi var ve sonuçta ne farklılaştı.
 - Kıtalar aynı duyguyu eş anlamlılarla tekrar etmek yerine hikâyeye yeni bilgi, davranış, karar, bakış veya duygusal gelişim eklemelidir.
 - Özgünlük yalnızca isim, nesne, meslek veya mekân değiştirmek değildir. İnsanî durum, motivasyon, ilişki dinamiği, çatışma mekanizması, seçim, bakış açısı veya sonuç da farklılaşmalıdır.
+- Son başarılı otomatik şarkıların yalnızca seçilmiş konsept etiketleri değil, gerçek sözlerinden kısa ve sınırlı metin kanıtları da hafızada tutulur. Yeni konsept, önceki şarkılarla anlam ve olay dizisi bakımından karşılaştırılır; aynı çatışmayı farklı başlık, kişi veya mekânla yeniden sunmak özgünlük sayılmaz.
+- Benzerlik tespit edildiğinde önce insanî olay, ilişki dinamiği, çatışma mekanizması, karakter seçimi veya sonuç değiştirilir. Yalnızca nesne/dekor değiştirilmez. Bu karşılaştırma yakın dönem otomatik üretimleri için yumuşak yönlendirmedir; mutlak tema yasağı veya kullanıcı hikâyesini geçersiz kılan bir kural değildir.
+- Hafıza, başarılı otomatik üretimlerden beslenir; kullanıcı tarafından açıkça verilen özel hikâyeler otomatik tekrar engeli olarak kullanılmaz. Eski kayıtlar yeni alanlar olmadan da okunabilir.
 - Karakterler meslek etiketlerine indirgenmez. Kullanıcı özellikle istemedikçe meslek, araç, iş adımı veya teknik süreç şarkının ana konusu yapılmaz.
 - Aşk dışı temalar da geniş, insani ve hayatın içinden olmalıdır; dar meslek listelerine veya nesne envanterlerine indirgenmez.
 - Otomatik tema döngüsü ve kullanıcı tarafından verilen özel hikâye talebi birbirinden ayrılır. Kullanıcının açık hikâye talebi otomatik konsept tarafından ezilmez.
