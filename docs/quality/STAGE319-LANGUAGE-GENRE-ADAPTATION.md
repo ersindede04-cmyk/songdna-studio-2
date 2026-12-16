@@ -30,6 +30,9 @@ Stage270'in doğal dil ve anlam-önce standardını, Stage274/272/279/284'te kay
 - Tek mevcut Lyrics isteği korunur; ek Gemini çağrısı, planlayıcı veya puan engeli yoktur.
 - Stage252 backend/API/Render değişmez ve deploy edilmez.
 
+## Uygulama notu
+Stage319 yalnızca birincil Music DNA ve seçilen şarkı dili üzerinden mevcut prompta kısa yönlendirme ekler; hikâye seçim motorunun eksenlerini veya hafızasını değiştirmez.
+
 ## Doğrulama sınırı
 Otomatik testler prompt yönlendirmesini, dil/tür ayrımını, runtime kopyalarını ve sürüm kimliğini doğrular. Gerçek Gemini sözlerinin kalitesi otomatik testlerle kanıtlanmış sayılmaz. Türkçe/İngilizce/İspanyolca aynı brief karşılaştırması ve farklı türlerde gerçek şarkı değerlendirmeleri gereklidir.
 
