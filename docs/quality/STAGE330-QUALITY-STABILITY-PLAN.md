@@ -112,3 +112,23 @@ Tek bir yüksek puanlı örnek yeterli sayılmaz. Aynı yöndeki sonuç farklı 
 Bu Stage330 başlangıç commit'i yalnızca denetim planını kaydeder. İlk gerçek üretim yaması, aktif Gemini promptunun ve Stage327/328 hafıza akışının çalışma anındaki çıktısı doğrulandıktan sonra hazırlanacaktır. Mevcut kanıtlar doğal ifade ve olayın sözlere taşınması alanlarını ilk canlı inceleme önceliği yapar; henüz tek bir kök neden kanıtlanmış gibi davranılmaz.
 
 **Başarı tanımı:** Yalnızca ortalama puanın yükselmesi değil; doğal dil, hikâye, özgünlük, nakarat ve tür uyumunun farklı üretimlerde tutarlı kalması ve önceki güçlü örneklerin geriye gitmemesidir.
+
+
+## 8. Stage330 active-runtime audit
+
+The exact Stage329 source ZIP was downloaded from the successful Stage329 workflow artifact, checksum-verified, and inspected rather than relying only on repository helper tests.
+
+Verified runtime order and ownership:
+- `index.html` loads `stage302-human-story-engine.js` before `app.js`, then loads `stage287-compact-human-songwriting.js` and `stage288-complete-prompt-synthesis.js`.
+- Stage287 becomes the active global `makeLyricsPrompt` after `app.js` loads, and delegates editorial writing to Stage288. The existing lyrics request then passes that prompt through the Stage287-owned envelope, without a second selection snapshot.
+- The actual prompt assembled from this runtime path was 4,996 characters in a representative Turkish Emotional Trap context. The natural-language, story-cause, hook, story-progression and final-check sections each appeared exactly once.
+- The actual prompt included Stage325 phrase-level Turkish naturalness guidance, Stage326 causal story progression and the supplied story-memory guidance.
+- Stage328 semantic memory is read into the existing `storyDiversityGuidance` field and saved only after a successful automatic lyric result. This is local device memory, not a server-side semantic index.
+
+A separate risk is now marked for controlled testing: Stage315 selects some optional story axes independently. In a representative generated seed, a serious moral-choice premise was paired with the optional emotional register “Oyunbazlık ve mizah”. Stage315 labels these hints optional, but Stage288 should be checked to ensure Gemini treats narrative mode and emotional register as subordinate to the actual premise and believable character behaviour. This is a risk signal, not yet a confirmed cause of the recent lyric defects; no patch is applied until matched live outputs confirm it.
+
+## 9. Stage330 regression guard
+
+A new test file, `tests/test-stage330-quality-stability.js`, verifies the packaged HTML order, the actual Stage287-to-Stage288 prompt path, one-owner naturalness/story/hook sections, primary genre routing, user-story priority, real lyric evidence flowing through Stage327 memory, and the app's successful-generation memory wiring.
+
+The Stage330 CI workflow downloads and verifies the exact Stage329 source artifact, then runs the existing Stage320–329 suite plus the new active-path test. It does not modify runtime code, make a Gemini request, or build a new APK. This keeps the current release stable while adding a guard against testing a helper prompt that is not the packaged active prompt.
