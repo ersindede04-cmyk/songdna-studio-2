@@ -57,6 +57,7 @@ for f in (root/'tests').glob('test-stage*.js'):
     t=t.replace('Stage328 release identity','Stage329 release identity')
     t=t.replace('Stage328 is synchronized','Stage329 is synchronized')
     t=t.replace('Stage328 release','Stage329 release')
+    t=t.replace('Stage328 · Build','Stage329 · Build')
     t=t.replace('stage,328','stage,329').replace('stage, 328','stage, 329')
     t=t.replace("version,'8.5.71'", "version,'8.5.72'")
     t=t.replace('version_code,171','version_code,172').replace('version_code, 171','version_code, 172')
