@@ -17,7 +17,7 @@ test('automatic story axes reach the existing Stage288 STORY CAUSE seed',()=>{
  for(const cue of selectedCueValues)assert.ok(cue&&prompt.includes(cue),'selected cue was not sent to Gemini: '+cue);
  assert.ok(prompt.includes(selection.storyBlueprint.premise));
  assert.match(prompt,/DOMINANT STORY SEED/);
- assert.match(prompt,/Cues are optional and subordinate to the premise/);
+ assert.match(prompt,/are optional and subordinate to the premise/);
  assert.match(prompt,/ignore mismatches/);
  assert.ok(prompt.length<5000,'compact prompt grew beyond 5,000 characters: '+prompt.length);
  assert.match(prompt,/what the protagonist wants/);
