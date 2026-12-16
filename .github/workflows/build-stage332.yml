@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49899646355"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.73-STAGE331-STORY-CUE-ANDROID-DEBUG"
       BASE_SOURCE_NAME: "MELODYDNA_8_5_73_STAGE331_SOURCE.zip"
@@ -45,8 +45,8 @@ jobs:
               z.extractall(destination)
           PY
           mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage331-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
-          test "\${#SETTINGS[@]}" -eq 1
-          PROJECT_DIR="$(dirname "$(dirname "\${SETTINGS[0]}")")"
+          test "${#SETTINGS[@]}" -eq 1
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
       - name: Add Stage332 regression test
         shell: bash
