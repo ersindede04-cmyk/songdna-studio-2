@@ -69,7 +69,7 @@ jobs:
           cd "$PROJECT_DIR"
           node --check app.js
           node --check stage288-complete-prompt-synthesis.js
-          node --test --test-name-pattern='^(?!.*Stage328 release identity)(?!.*Stage328 is synchronized).*' tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage322-styles-core-prompt.js tests/test-stage323-audit-reuse.js tests/test-stage324-prompt-deduplication.js tests/test-stage325-natural-expression-governance.js tests/test-stage326-story-causality.js tests/test-stage327-cross-song-semantic-memory.js tests/test-stage328-lyric-quality-integration.js tests/test-stage329-organic-rap-repair.js
+          node --test tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage322-styles-core-prompt.js tests/test-stage323-audit-reuse.js tests/test-stage324-prompt-deduplication.js tests/test-stage325-natural-expression-governance.js tests/test-stage326-story-causality.js tests/test-stage327-cross-song-semantic-memory.js tests/test-stage328-lyric-quality-integration.js tests/test-stage329-organic-rap-repair.js
       - name: Verify runtime mirrors and release identity
         shell: bash
         run: |
