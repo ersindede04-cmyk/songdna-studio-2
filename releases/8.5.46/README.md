@@ -15,15 +15,15 @@
 - User-selected section editing remains available.
 - Render Stage252: unchanged; no deployment performed.
 
-## Verified GitHub Actions build
+## Verified build on main
 
-Run [49408152431](https://github.com/ersindede04-cmyk/songdna-studio-2/actions/runs/49408152431), artifact ID `16815919076`.
-
-The run completed successfully, including source recovery, Stage302/303 overlays, focused regression tests, runtime mirror checks, Android Debug APK build and artifact upload.
+- GitHub Actions run: [49811781730](https://github.com/ersindede04-cmyk/songdna-studio-2/actions/runs/49811781730) — completed successfully after the synchronization PR was merged.
+- Artifact ID: `17007342282`.
+- Main synchronization commit: `35ad009022cbe9ff09e4ca8ae5ead5b646dab655`.
 
 ## SHA-256
 
-- APK: `7939102d3bc062ef18f56cc7b73b0c52852952cad0c2d179aaebc791fa877c22`
-- Source ZIP: `1ce6e3a5f5275ee39f8b2e2f3341851db633338c99507d601110bf70df8935ed`
+- APK: `63fa6e880eb36a3a6304760fcdcc99e8fcf2cf5e6e3bd63b11660e66ebc02f05`
+- Source ZIP: `4a6b7a9b4f673bb905d6c8bc3255c14a18d48b0ba99aa1fb3ec554ef5199bd9c`
 
 The APK and complete source ZIP are preserved in the GitHub Actions artifact above. Passing implementation tests verifies technical integration, not improved real-world lyric quality; phone installation and matched lyric/listening tests remain outstanding.
