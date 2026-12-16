@@ -53,13 +53,20 @@ for d in dirs:
     if not p.is_file(): raise SystemExit("Missing prompt composer: "+str(p))
     s=p.read_text(encoding="utf-8")
     if "buildStage319LanguageGenreGuidance" in s: raise SystemExit("Stage319 already applied")
-    anchor="  function buildStage288CompletePromptSynthesis(context, automaticStoryMode) {"
-    if s.count(anchor)!=1: raise SystemExit("Expected one Stage288 composer anchor in "+str(p))
+    anchor="  function buildStage307OrderedPrompt(context, automaticStoryMode) {"
+    if s.count(anchor)!=1: raise SystemExit("Expected one active Stage307 ordered prompt anchor in "+str(p))
     s=s.replace(anchor,helper+"\n"+anchor,1)
-    pattern = r"return\s+lexical\s*\?\s*base\s*\+\s*(['\"])[\s\S]*?\1\s*\+\s*lexical\s*:\s*base;"
-    new = "const languageGenre = buildStage319LanguageGenreGuidance(c);\n    return [base, lexical, languageGenre].filter(Boolean).join('\\n\\n');"
-    s, count = re.subn(pattern, new, s, count=1)
-    if count != 1: raise SystemExit("Expected one Stage288 lexical return expression in "+str(p))
+    lexical_anchor="    const lexical=buildStage293LexicalGuidance(c);"
+    if s.count(lexical_anchor)!=1: raise SystemExit("Expected one active Stage307 lexical guidance anchor in "+str(p))
+    s=s.replace(lexical_anchor,lexical_anchor+"\n    const languageGenre=buildStage319LanguageGenreGuidance(c);",1)
+    insertion_anchor="    if(lexical) sections.splice(3,0,'LANGUAGE-SPECIFIC VOCABULARY SUPPORT: '+lexical);"
+    if s.count(insertion_anchor)!=1: raise SystemExit("Expected one active Stage307 section insertion anchor in "+str(p))
+    s=s.replace(insertion_anchor,"    if(languageGenre) sections.splice(7,0,languageGenre);\n"+insertion_anchor,1)
+    export="  root.buildStage293LexicalGuidance = buildStage293LexicalGuidance;"
+    if export not in s: raise SystemExit("Missing Stage293 export anchor")
+    s=s.replace(export,export+"\n  root.buildStage319LanguageGenreGuidance = buildStage319LanguageGenreGuidance;",1)
+    dpath=p
+    dpath.write_text(s,encoding="utf-8")
     export="  root.buildStage293LexicalGuidance = buildStage293LexicalGuidance;"
     if export not in s: raise SystemExit("Missing Stage293 export anchor")
     s=s.replace(export,export+"\n  root.buildStage319LanguageGenreGuidance = buildStage319LanguageGenreGuidance;",1)
