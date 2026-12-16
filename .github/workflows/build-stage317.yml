@@ -23,7 +23,7 @@ jobs:
       REPO: ${{ github.repository }}
       BASE_RUN_ID: "49689429000"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.59-STAGE316-PRESERVE-WRITING-CORE-ANDROID-DEBUG"
-      BASE_SOURCE_NAME: "MELODYDNA_8_5_60_STAGE317_SOURCE.zip"
+      BASE_SOURCE_NAME: "MELODYDNA_8_5_59_STAGE316_SOURCE.zip"
 
     steps:
       - name: Checkout Stage316 overlay
@@ -46,7 +46,7 @@ jobs:
           import pathlib, stat, sys, zipfile
           archive, destination = map(pathlib.Path, sys.argv[1:])
           with zipfile.ZipFile(archive) as z:
-              if z.testzip(): raise SystemExit("Stage315 source ZIP CRC failure")
+              if z.testzip(): raise SystemExit("Stage316 source ZIP CRC failure")
               for info in z.infolist():
                   p=pathlib.PurePosixPath(info.filename); mode=info.external_attr>>16
                   if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
