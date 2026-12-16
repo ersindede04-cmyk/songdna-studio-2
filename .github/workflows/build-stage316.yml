@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "Stage316: verify soft repetition-dampening guidance and Android package"
+          echo "Stage316: prioritize confirmed lyric memory and keep unconfirmed hints compact"
           cd "$PROJECT_DIR"
           node --check app.js
           node --check stage287-compact-human-songwriting.js
