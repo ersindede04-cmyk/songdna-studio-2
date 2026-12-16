@@ -33,7 +33,7 @@ for d in mirrors:
 # Retarget historical regression tests to the Stage327 release identity while
 # retaining their original Stage320–326 behavioral assertions.
 for n in range(320,327):
-    f=root/"tests"/f"test-stage{n}-"+({320:"editorial-reliability",321:"prompt-ownership",322:"styles-core-prompt",323:"audit-reuse",324:"prompt-deduplication",325:"natural-expression-governance",326:"story-causality"}[n])+".js"
+    f=root/"tests"/("test-stage"+str(n)+"-"+{320:"editorial-reliability",321:"prompt-ownership",322:"styles-core-prompt",323:"audit-reuse",324:"prompt-deduplication",325:"natural-expression-governance",326:"story-causality"}[n]+".js")
     if not f.is_file():
         raise SystemExit(f"Missing historical regression test: {f}")
     t=f.read_text()
