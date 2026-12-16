@@ -27,4 +27,6 @@ User-provided story requests remain authoritative and are not forced into the au
 
 ## Acceptance
 
+The CI job verifies the source ZIP with `sha256sum -c` before extraction and testing.
+
 The Stage320–Stage332 regression suite must pass against the verified Stage331 source artifact. This validates the cycle contract and prompt wiring; it does not claim a live Gemini lyric-quality improvement. Matched live generations remain the quality acceptance test.
