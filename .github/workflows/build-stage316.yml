@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "Stage316: prioritize confirmed lyric memory and keep unconfirmed hints compact"
+          echo "Stage316: validate concise hints after confirmed lyric memory"
           cd "$PROJECT_DIR"
           node --check app.js
           node --check stage287-compact-human-songwriting.js
