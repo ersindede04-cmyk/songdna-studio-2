@@ -89,19 +89,20 @@ def main():
  m=json.loads(MANIFESTS[0].read_text(encoding='utf-8'))
  if m.get('stage')!=302 or m.get('version')!='8.5.44' or m.get('android',{}).get('version_code')!=144 or m.get('android',{}).get('application_id')!='com.songdna.studio':
   raise SystemExit('Expected verified Stage302 release identity')
- m['stage']=303;m['version']='8.5.45'
- a=m['android'];a.update({'version_code':145,'version_name':'8.5.45','target_version_name':'8.5.45','configured_version_name':'8.5.45'})
+ m['stage']=303;m['version']='8.5.46'
+ a=m['android'];a.update({'version_code':146,'version_name':'8.5.46','target_version_name':'8.5.46','configured_version_name':'8.5.46'})
  m['render_target']='Stage303 refines local story diversity memory and lyric prompt guidance only. No Render service, branch, environment, backend, API or deployment setting is changed.'
  m.setdefault('changes',[]).append('Stage303: add semantic event/relationship/conflict/choice/outcome diversity scoring and soft cooldowns for repeated concrete motifs found in successfully delivered automatic lyrics.')
+ m['changes'].append('Stage303 policy cleanup: remove the legacy 9/10 delivery gate and motif-triggered full-song retry; scores are advisory and corrections remain user-controlled.')
  m['quality_policy_enforcement']={'canonical_document':'docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md','low_score_delivery_gate':False,'automatic_full_song_rewrite':False,'motif_triggered_retry':False,'manual_selected_section_editing':True}
  m['stage303_story_diversity']={'engine':ENGINE,'engine_version':2,'memory_key':'melodydna_stage302_story_concepts_v1','semantic_dimensions':['human event','relationship dynamic','conflict mechanism','character choice','outcome','narrative lens','human stakes','point of view'],'motif_cooldown':'advisory; only repeated motifs in recent delivered automatic lyrics','custom_user_story_preserved':True,'generation_api_calls_added':0}
  for p in MANIFESTS:p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  gp=R/'android-wrapper/app/build.gradle.kts';g=gp.read_text(encoding='utf-8')
  if 'versionCode = 144' not in g or 'versionName = "8.5.44"' not in g:raise SystemExit('Expected Stage302 Gradle identity')
- g=g.replace('versionCode = 144','versionCode = 145',1).replace('versionName = "8.5.44"','versionName = "8.5.45"',1);gp.write_text(g,encoding='utf-8')
+ g=g.replace('versionCode = 144','versionCode = 146',1).replace('versionName = "8.5.44"','versionName = "8.5.46"',1);gp.write_text(g,encoding='utf-8')
  for d in DIRS:
-  p=d/'index.html';t=p.read_text(encoding='utf-8').replace('8.5.44','8.5.45').replace('Stage302','Stage303').replace('Build 144','Build 145');p.write_text(t,encoding='utf-8')
- package={'package_stage':303,'application_version':'8.5.45','android_version_code':145,'application_id':'com.songdna.studio','source_base':{'stage':301,'workflow_run_id':49282851515,'source_zip_sha256':'47fbb5fd7c6548a979f34652c1e8573d6439cebf9d6c44559b2f1c542474423b'},'story_diversity':{'engine_file':ENGINE,'engine_version':2,'semantic_dimensions':['event','relationship','conflict','choice','outcome','lens','stakes','point of view'],'recent_motif_cooldown':'soft/advisory, based on successful automatic lyrics only','custom_story_route':'preserved','additional_generation_api_calls':0},'render_deployment':{'changed':False,'deployed':False}}
+  p=d/'index.html';t=p.read_text(encoding='utf-8').replace('8.5.44','8.5.46').replace('Stage302','Stage303').replace('Build 144','Build 146').replace('Build 145','Build 146');p.write_text(t,encoding='utf-8')
+ package={'package_stage':303,'application_version':'8.5.46','android_version_code':146,'application_id':'com.songdna.studio','source_base':{'stage':301,'workflow_run_id':49282851515,'source_zip_sha256':'47fbb5fd7c6548a979f34652c1e8573d6439cebf9d6c44559b2f1c542474423b'},'story_diversity':{'engine_file':ENGINE,'engine_version':2,'semantic_dimensions':['event','relationship','conflict','choice','outcome','lens','stakes','point of view'],'recent_motif_cooldown':'soft/advisory, based on successful automatic lyrics only','custom_story_route':'preserved','additional_generation_api_calls':0},'quality_policy_enforcement':{'canonical_document':'docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md','low_score_delivery_gate':False,'automatic_full_song_rewrite':False,'motif_triggered_retry':False,'manual_selected_section_editing':True},'render_deployment':{'changed':False,'deployed':False}}
  (R/'BUILD_PACKAGE_MANIFEST_STAGE303.json').write_text(json.dumps(package,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('PASS Stage303 semantic story diversity and canonical quality-policy enforcement; app/audit mirrors synchronized.')
 if __name__=='__main__':main()
