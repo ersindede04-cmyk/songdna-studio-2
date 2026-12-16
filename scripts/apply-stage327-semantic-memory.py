@@ -81,7 +81,7 @@ pkg.setdefault("verification",{}).update({
  "physical_device_install":"not tested"
 })
 package_files=[]
-for d in mirrors:
+for d in [*mirrors,root/"android-wrapper"]:
     f=d/"BUILD_PACKAGE_MANIFEST_STAGE327.json"
     f.write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+"\n")
     package_files.append(f)
