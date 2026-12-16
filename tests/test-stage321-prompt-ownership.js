@@ -48,9 +48,9 @@ test('all five runtime copies of app and active prompt files are identical',()=>
   for(const dir of mirrors)assert.equal(fs.readFileSync(path.join(root,dir,name),'utf8'),expected,dir+'/'+name);
  }
 });
-test('Stage323 release identity is synchronized',()=>{
+test('Stage324 release identity is synchronized',()=>{
  const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
- assert.equal(m.stage,323);assert.equal(m.version,'8.5.66');assert.equal(m.android.version_code,166);
+ assert.equal(m.stage,324);assert.equal(m.version,'8.5.67');assert.equal(m.android.version_code,167);
  const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
- assert.match(g,/versionCode = 166/);assert.match(g,/versionName = "8\.5\.66"/);
+ assert.match(g,/versionCode = 167/);assert.match(g,/versionName = "8\.5\.67"/);
 });
