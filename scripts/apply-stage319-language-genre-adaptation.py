@@ -56,11 +56,11 @@ for d in dirs:
     anchor="  function buildStage288CompletePromptSynthesis(context, automaticStoryMode) {"
     if s.count(anchor)!=1: raise SystemExit("Expected one Stage288 composer anchor in "+str(p))
     s=s.replace(anchor,helper+"\n"+anchor,1)
-    old="    return lexical ? base + '\\n\\n' + lexical : base;"
+    old = r"    return lexical ? base + '\n\n' + lexical : base;"
     if old not in s:
-        old="    return lexical ? base + '\\n\n' + lexical : base;"
+    old = r"    return lexical ? base + '\n\n' + lexical : base;"
     if old not in s: raise SystemExit("Expected Stage288 lexical return anchor in "+str(p))
-    new="    const languageGenre = buildStage319LanguageGenreGuidance(c);\n    return [base, lexical, languageGenre].filter(Boolean).join('\\n\\n');"
+    new = r"    const languageGenre = buildStage319LanguageGenreGuidance(c);\n    return [base, lexical, languageGenre].filter(Boolean).join('\n\n');"
     s=s.replace(old,new,1)
     export="  root.buildStage293LexicalGuidance = buildStage293LexicalGuidance;"
     if export not in s: raise SystemExit("Missing Stage293 export anchor")
