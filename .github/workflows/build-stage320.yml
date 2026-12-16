@@ -1,0 +1,123 @@
+name: MelodiDNA Stage320 Coherent Story Editorial Reliability
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - stage320-coherent-story-editorial
+  pull_request:
+    branches:
+      - stage319-language-genre-adaptation
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodidna-stage320-coherent-story-editorial
+  cancel-in-progress: true
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python and Node
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Apply Stage320 to the exact Stage319 source branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/apply-stage320-editorial-reliability.py .
+          python -m json.tool BUILD_MANIFEST.json >/dev/null
+          python -m json.tool BUILD_PACKAGE_MANIFEST_STAGE320.json >/dev/null
+
+      - name: Run Stage320 prompt, story-memory and integration tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check app.js
+          node --check stage315-editorial-story-engine.js
+          node --check stage287-compact-human-songwriting.js
+          node --check stage288-complete-prompt-synthesis.js
+          node --test tests/test-stage320-editorial-reliability.js
+          git diff --check
+
+      - name: Verify no backend or deployment changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --name-only HEAD^ HEAD | grep -E '(^|/)(backend|server\.js|render\.yaml)(/|$)'; then
+            echo "::error::Stage320 must not modify backend or Render deployment files."
+            exit 1
+          fi
+          grep -Fq '"additional_gemini_calls": 0' BUILD_PACKAGE_MANIFEST_STAGE320.json
+          grep -Fq '"render_deployed": false' BUILD_PACKAGE_MANIFEST_STAGE320.json
+
+      - name: Set up Java 17 and Android SDK 35
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build and verify Stage320 Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p android-wrapper clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          echo "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='163' versionName='8.5.63'" <<< "$BADGING"
+          unzip -l "$APK" | grep -Fq 'assets/www/stage315-editorial-story-engine.js'
+          unzip -l "$APK" | grep -Fq 'assets/www/stage288-complete-prompt-synthesis.js'
+          OUT="$RUNNER_TEMP/stage320-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_63_STAGE320_DEBUG.apk"
+          cp BUILD_MANIFEST.json "$OUT/BUILD_MANIFEST.json"
+          cp BUILD_PACKAGE_MANIFEST_STAGE320.json "$OUT/BUILD_PACKAGE_MANIFEST_STAGE320.json"
+          python scripts/package-stage301-source.py . "$OUT/MELODYDNA_8_5_63_STAGE320_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_63_STAGE320_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_63_STAGE320_DEBUG.apk MELODYDNA_8_5_63_STAGE320_SOURCE.zip > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"
+            echo "Stage: 320"
+            echo "Version: 8.5.63"
+            echo "Version Code: 163"
+            echo "Application ID: com.songdna.studio"
+            echo "Base: Stage319 branch 3713f045b40c7ce39bedf97db48dfefd8a6fca37"
+            echo "Story: one dominant coherent premise; actual lyric opening retained in recent memory"
+            echo "Editorial: natural language before genre recipe, hook, prosody and line-by-line final check"
+            echo "Additional Gemini calls: 0"
+            echo "Backend/API/Render: unchanged; not deployed"
+            echo "Physical-device installation: not tested"
+            echo "Real Gemini lyric quality: requires live controlled generation tests"
+            echo "SHA-256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.63-STAGE320-COHERENT-STORY-ANDROID-DEBUG
+          path: \${{ runner.temp }}/stage320-output/*
+          if-no-files-found: error
+          retention-days: 30
