@@ -69,6 +69,6 @@ test('runtime mirrors, release identity and Stage318 story engine remain synchro
   assert.equal(m.android.version_code,162);
   const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
   assert.match(gradle,/versionCode = 162/);assert.match(gradle,/versionName = "8\.5\.62"/);
-  const prompt=build({primaryMusicDNA:'Organic Afro House',language:'Turkish'},true);
+  const prompt=build({primaryMusicDna:'Organic Afro House',language:'Turkish'},true);
   assert.match(prompt,/STORY EDITORIAL DESIGN|OPTIONAL STORY LOOP/);
 });
