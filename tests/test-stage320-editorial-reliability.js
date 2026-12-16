@@ -45,16 +45,16 @@ test('the active Stage287-to-Stage288 prompt orders story, natural language, gen
     storyDiversityGuidance:'Recent planned premises and actual lyric openings: none'};
   const prompt=global.MelodyDNAStage287.makeLyricsPrompt(context);
   const storyAt=prompt.indexOf('2. COHERENT STORY BEFORE LYRICS');
-  const naturalAt=prompt.indexOf('3. NATURAL LANGUAGE IS NON-NEGOTIABLE');
-  const genreAt=prompt.indexOf('4. PRIMARY MUSIC DNA AND VERIFIED GENRE RECIPE');
-  const hookAt=prompt.indexOf('5. SONG FORM AND HOOK');
-  const finalAt=prompt.indexOf('8. FINAL LINE-BY-LINE EDITORIAL PASS');
+  const naturalAt=prompt.indexOf('3. LANGUAGE:');
+  const genreAt=prompt.indexOf('4. PRIMARY MUSIC DNA:');
+  const hookAt=prompt.indexOf('5. FORM AND HOOK:');
+  const finalAt=prompt.indexOf('8. FINAL CHECK');
   assert.ok(storyAt>0&&naturalAt>storyAt&&genreAt>naturalAt&&hookAt>genreAt&&finalAt>hookAt);
-  assert.match(prompt,/Meaning, grammar, idiom and emotional truth outrank rhyme/);
-  assert.match(prompt,/Never use inverted syntax, artificial suffixes/);
-  assert.match(prompt,/one specific, memorable central thought/);
-  assert.match(prompt,/different nouns do not make a different story/);
-  assert.match(prompt,/Silently read every line as both ordinary language and a sung line/);
+  assert.match(prompt,/Meaning and emotional truth outrank rhyme/);
+  assert.match(prompt,/never distort syntax, suffixes or word choice/);
+  assert.match(prompt,/one specific, memorable thought/);
+  assert.match(prompt,/same underlying conflict, action sequence or resolution/);
+  assert.match(prompt,/Verify narrator and tense consistency/);
   assert.equal((prompt.match(/LANGUAGE-SPECIFIC PROSODY/g)||[]).length,1);
   assert.ok(prompt.includes(context.editorialStory.storyBlueprint.premise));
   assert.equal((prompt.match(/DOMINANT STORY SEED/g)||[]).length,1);
@@ -75,17 +75,17 @@ test('verified genre recipes remain active for different primary Music DNA selec
   }
 });
 
-test('Stage323 release identity and five active runtime mirrors are synchronized',()=>{
+test('Stage324 release identity and five active runtime mirrors are synchronized',()=>{
   const dirs=['.','www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
-  for(const file of ['app.js','stage287-compact-human-songwriting.js','stage315-editorial-story-engine.js','stage288-complete-prompt-synthesis.js','stage322-style-prompt-composer.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE323.json']){
+  for(const file of ['app.js','stage287-compact-human-songwriting.js','stage315-editorial-story-engine.js','stage288-complete-prompt-synthesis.js','stage322-style-prompt-composer.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE324.json']){
     const first=fs.readFileSync(path.join(root,dirs[0],file));
     for(const d of dirs.slice(1))assert.deepEqual(fs.readFileSync(path.join(root,d,file)),first,d+'/'+file);
   }
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
   const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE323.json'),'utf8'));
   const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
-  assert.equal(manifest.stage,323);assert.equal(manifest.version,'8.5.66');assert.equal(manifest.android.version_code,166);
-  assert.equal(pkg.package_stage,323);assert.equal(pkg.android_version_code,166);
-  assert.match(gradle,/versionCode = 166/);assert.match(gradle,/versionName = "8\.5\.66"/);
-  for(const d of dirs){const html=fs.readFileSync(path.join(root,d,'index.html'),'utf8');assert.match(html,/8\.5\.66 · Stage323 · Build 166/);}
+  assert.equal(manifest.stage,324);assert.equal(manifest.version,'8.5.67');assert.equal(manifest.android.version_code,167);
+  assert.equal(pkg.package_stage,324);assert.equal(pkg.android_version_code,167);
+  assert.match(gradle,/versionCode = 167/);assert.match(gradle,/versionName = "8\.5\.67"/);
+  for(const d of dirs){const html=fs.readFileSync(path.join(root,d,'index.html'),'utf8');assert.match(html,/8\.5\.67 · Stage324 · Build 167/);}
 });
