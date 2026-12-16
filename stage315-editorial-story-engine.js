@@ -17,7 +17,38 @@
   pov:['Birinci tekil anlatıcı','İkinci kişiye doğrudan seslenen anlatıcı','Üçüncü kişi gözlemci','Olayın içindeki sınırlı tanık','İki karakter arasında dönüşümlü bakış','Topluluk içinden çoğul anlatıcı','Geçmişteki kendine seslenen anlatıcı','Olaydan sonra geriye bakan anlatıcı'],
   arc:['Meraktan kabullenişe','Öfkeden kararlılığa','Korkudan cesarete','Yanılgıdan farkındalığa','Güvenden kuşkuya veya yeniden güvene','Kayıptan yeni bir sorumluluğa','Gururdan kırılganlığa','Belirsizlikten net bir seçime','Neşeden buruk bir anlayışa','Yalnızlıktan dayanışmaya'],
   atmosphere:['Sıcak ve oyunbaz','Gerilimli ve belirsiz','Umutlu ama ölçülü','Öfkeli ve kararlı','Kırılgan ve içten','Gururlu ve meydan okuyan','Şefkatli ve sakin','Meraklı ve keşif duygulu','Özgürleştirici','Buruk ve ironik','Coşkulu ve ortak','Dingin ama duygusal açıdan yoğun'],
-  ending:['Çözülme ve yeni denge','Açık uçlu ama duygusu tamamlanan son','Kabulleniş','Yeni bir başlangıç','Seçimin bedelini üstlenme','Uzlaşma','Farklı yollara ayrılma','Gerçeği öğrenme','Yeni bir sorumluluk','Umudu bilinçli seçme','İlk sahnenin anlamını değiştiren kapanış','Küçük bir davranışla başlayan kalıcı değişim']
+  ending:['Çözülme ve yeni denge','Açık uçlu ama duygusu tamamlanan son','Kabulleniş','Yeni bir başlangıç','Seçimin bedelini üstlenme','Uzlaşma','Farklı yollara ayrılma','Gerçeği öğrenme','Yeni bir sorumluluk','Umudu bilinçli seçme','İlk sahnenin anlamını değiştiren kapanış','Küçük bir davranışla başlayan kalıcı değişim'],
+  mechanism:[]
+ };
+ const MECHANISMS={
+  love:[
+   'Bir fırsat iki kişinin gelecek planlarını aynı anda değiştirir; ikisi de diğerinin önceliğini varsaymak yerine ilk kez açıkça konuşur.',
+   'Aynı ortak anıyı iki kişi farklı hatırlar; anlaşmazlık, o günden beri ayrı ayrı taşıdıkları fedakârlıkları açığa çıkarır.',
+   'Birinin başarısı ilişkide görünmeyen emeği görünür kılar; takdir, kıskançlık ve ortaklık yeniden konuşulur.',
+   'Beklenmedik bir sorumluluk çiftin kurduğu planı bozar; mesele kimin haklı olduğu değil, yükün nasıl paylaşılacağıdır.',
+   'Bir sınır ilk kez açıkça dile getirilir; ilişkinin devamı, diğer kişinin bu sınıra davranışlarıyla saygı göstermesine bağlıdır.',
+   'Eski iki partner bir başkasına yardım etmek için aynı yerde buluşur; geçmişi tekrarlamak yerine bugünkü niyetlerini netleştirir.',
+   'Bir kutlama günü, başarıya ulaşmanın görünmeyen bedelini ortaya çıkarır; sevinç ile kırgınlık aynı anda yaşanır.',
+   'İki kişi aynı gelecek kararını birbirinden habersiz ertelemiştir; karşılaşınca fedakârlık değil, dürüst bir ortak plan seçerler.',
+   'Bir özür beklenirken beklenmedik bir soru sorulur; konuşmanın yönü suçlamadan gerçek ihtiyaca döner.',
+   'Bir davet, iki kişiyi artık istemedikleri eski rollere çağırır; birlikte görünmek yerine kendi koşullarını belirlerler.',
+   'Birinin sessiz desteği yanlış anlaşılır; niyet açıklanınca sevgi sözüyle değil, somut bir davranışla sınanır.',
+   'Yeniden başlama ihtimali doğar ama eski düzenin aynen dönmeyeceği kabul edilmeden karar verilemez.'
+  ],
+  nonLove:[
+   'Herkesin önünde başarı yanlış kişiye yazılır; bunu düzeltebilecek tek tanık susmakla konuşmak arasında seçim yapar.',
+   'Kardeşler ortak bir bakım sorumluluğunu paylaşmak zorunda kalır; eski roller yerine gerçek imkânlarını ilk kez masaya koyarlar.',
+   'Eski bir mentor bu kez yetiştirdiği kişiden yardım ister; güç dengesi değişince saygının neye dayandığı görünür olur.',
+   'Bir topluluk kuralı korumakla zor durumdaki bir kişiye istisna tanımak arasında kalır; kararın bedelini biri üstlenir.',
+   'Yıllar önce başkasının hatasını üstlenen biri, benzer bir olay tekrarlandığında gerçeği söylemeyi seçer.',
+   'Bir ekipte herkes aynı kişiden karar bekler; o kişi yetkiyi paylaşmadan sorunun çözülemeyeceğini fark eder.',
+   'Bir rakip başarısız olduğunda kazanan ona yardım teklif eder; teklifin merhamet mi, eşit ortaklık mı olduğu davranışla anlaşılır.',
+   'Yetişkin bir çocuk kendi kararını açıklar; ebeveynin sevgisi, kararı onaylamadan da yanında durabilip duramayacağıyla ölçülür.',
+   'Uzun süre ortada olmayan biri geri döner; açıklama yapmak yerine üstlendiği bir sorumlulukla güveni yeniden kurmaya çalışır.',
+   'Birinin emeği başkasının adıyla anılır; sessizce kabullenmek yerine hakkını ararken başkalarının emeğini de görünür kılar.',
+   'Bir lider ayrılmadan önce yetkisini tek kişiye bırakmak yerine ekibe dağıtır; kontrolü bırakmanın sonuçları ortaya çıkar.',
+   'İki eski dost yıllar önce verdikleri sözü bugünkü koşullara göre yeniden yorumlamak zorunda kalır.'
+  ]
  };
  const RELATIONS={love:['birbirine yaklaşan iki insan','romantik partnerler','eski partnerler','uzun süreli bir çift','yeni başlayan bir ilişki','gizli bir ilişki yaşayan iki insan','farklı yaşam koşullarındaki iki sevgili','yeniden güven kurmaya çalışan iki partner','birbirinin hayallerine alan açan iki insan','uzak mesafedeki bir çift','geç yaşta birbirini bulan iki insan','birbirini sevdiği hâlde farklı seçimlerle karşılaşan iki insan'],nonLove:['kardeşler','ebeveyn ve yetişkin çocuk','uzun süreli arkadaşlar','yeni tanışan iki insan','farklı kuşaklardan iki insan','bir ekip ve içindeki tek kişi','komşular veya aynı topluluktaki kişiler','bir insanın kendi iç çatışması','birbirine borçlu hisseden iki insan','bir topluluk ve tek bir tanık','usta ve yetişen genç','rakip iki insan']};
  const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9çğıöşü\s-]/gi,' ').replace(/\s+/g,' ').trim();
@@ -26,7 +57,13 @@
  function write(state){try{const value=JSON.stringify({version:VERSION,lastCategory:state.lastCategory,items:state.items.slice(-MAX)});root.localStorage?.setItem(KEY,value);return root.localStorage?.getItem(KEY)===value}catch(_){return false}}
  function classify(text){const t=norm(text);if(/ask disi|romantik olmayan|iliski disi|sevgiden bagimsiz|love free/.test(t))return 'nonLove';if(/ask|sevda|sevgili|sevgilim|iliski|romantik|asik|asigim|opucuk|kavus|ayril|kalbim|eski sevgili|partner|esim|esimle|esime|love|lover|romance/.test(t))return 'love';return 'nonLove'}
  function nextCategory(state){return state.lastCategory==='love'?'nonLove':'love'}
- function similarity(a,b){let same=0,total=0;for(const k of Object.keys(AXES)){total++;if(a?.axes?.[k]&&a.axes[k]===b?.axes?.[k])same++}if(a?.areaId&&a.areaId===b?.areaId){same+=1.5;total+=1.5}return same/Math.max(1,total)}
+ function similarity(a,b){
+  const weights={event:1,relation:1,conflict:1.5,choice:1.5,pov:1,arc:1,atmosphere:.5,ending:.6,mechanism:2.5};
+  let same=0,total=0;
+  for(const [k,w] of Object.entries(weights)){total+=w;if(a?.axes?.[k]&&a.axes[k]===b?.axes?.[k])same+=w}
+  if(a?.areaId&&a.areaId===b?.areaId){same+=1.5;total+=1.5}
+  return same/Math.max(1,total)
+ }
  function prepare({userRequest='',explicitCategory=''}={}){
   const state=read(),custom=!!String(userRequest||'').trim();
   const category=(explicitCategory==='love'||explicitCategory==='nonLove')?explicitCategory:(custom?classify(userRequest):nextCategory(state));
@@ -36,7 +73,7 @@
   const areaPool=unused.length?unused:areas;
   let chosen=null,best=Infinity;
   for(let i=0;i<100;i++){
-   let area=pick(areaPool);const axes={};for(const [k,v] of Object.entries(AXES))axes[k]=pick(k==='relation'?RELATIONS[category]:v);
+   let area=pick(areaPool);const axes={};for(const [k,v] of Object.entries(AXES))axes[k]=pick(k==='relation'?RELATIONS[category]:k==='mechanism'?MECHANISMS[category]:v);
    let score=0;for(const old of noveltyHistory){const s=similarity({areaId:area[0],axes},old);if(s>score)score=s}
    score+=Math.random()*0.015;
    if(score<best){best=score;chosen={area,axes}}
@@ -45,7 +82,7 @@
   const areaText=area?area[1]:'Kullanıcının kendi hikâye fikri';
   const writerBrief=custom
    ?'USER STORY OVERRIDE: Kullanıcının verdiği hikâye ve yaratıcı niyet tek otoritedir. Otomatik tema veya olay tasarımıyla değiştirme. Yalnızca kullanıcının fikrini doğal, tutarlı ve şarkıya uygun biçimde geliştir. Tema kategorisi: '+(category==='love'?'AŞK':'AŞK DIŞI')+'.'
-   :'THEME: '+(category==='love'?'AŞK':'AŞK DIŞI')+'. '+(category==='love'?'AŞK KURALI: Romantik ilişki hikâyenin merkezinde ve olayların nedenlerinden biri olmalı. ':'AŞK DIŞI KURALI: Romantik ilişki ana konuya dönüşmemeli; seçilen insan deneyimi merkezde kalmalı. ')+'CREATIVE TERRITORY: '+areaText+'. STORY MATERIAL (creative options, not a fixed plot): '+Object.entries(axes).map(([k,v])=>k.toUpperCase()+': '+v).join(' | ')+'. Invent the actual people, event, motives, dialogue, scenes and consequences yourself. Treat these as ingredients, not a checklist; choose only what naturally belongs together. Do not force every axis into the song.';
+   :'THEME: '+(category==='love'?'AŞK':'AŞK DIŞI')+'. '+(category==='love'?'AŞK KURALI: Romantik ilişki hikâyenin merkezinde ve olayların nedenlerinden biri olmalı. ':'AŞK DIŞI KURALI: Romantik ilişki ana konuya dönüşmemeli; seçilen insan deneyimi merkezde kalmalı. ')+'CREATIVE TERRITORY: '+areaText+'. STORY MATERIAL (creative options, not a fixed plot): '+Object.entries(axes).map(([k,v])=>k.toUpperCase()+': '+v).join(' | ')+'. The dramatic mechanism is only a possible causal spark: use it only if it fits the song naturally. Invent specific people, behavior, dialogue, scenes and consequences. Treat all material as options, not a checklist; do not force every axis or mechanism into the lyrics.';
   return {version:VERSION,category,themeType:category==='love'?'love':'non-love',areaId:area?.[0]||'user-defined',area:areaText,axes,custom,writerBrief,noveltyScore:Math.max(0,Math.min(100,Math.round((1-best)*100)))};
  }
  function commit({selection,title='',lyrics='',userRequest=''}={}){
@@ -53,8 +90,14 @@
   const state=read();const item={category:selection.category,areaId:selection.areaId,area:selection.area,axes:selection.axes||{},title:String(title||'').slice(0,120),brief:selection.writerBrief.slice(0,700),custom:!!userRequest,savedAt:Date.now()};
   state.items.push(item);state.items=state.items.slice(-MAX);state.lastCategory=selection.category;return write(state);
  }
- function guidance(selection){const s=selection||prepare({});const h=read().items.slice(-1);const axes=['event','relation','conflict','choice','pov','arc'];const labels={event:'olay',relation:'ilişki',conflict:'çatışma',choice:'seçim',pov:'bakış',arc:'duygu'};const recent=h.map(x=>{const values=axes.filter(k=>x.axes&&x.axes[k]).map(k=>labels[k]+': '+String(x.axes[k]).slice(0,20));return (x.category==='love'?'aşk':'aşk dışı')+' / '+String(x.area||x.title||'kullanıcı fikri').slice(0,22)+(values.length?' ['+values.join('; ')+']':'')}).filter(Boolean).join(' | ');return ('CURRENT: '+(s.category==='love'?'AŞK':'AŞK DIŞI')+'. SUGGESTED (use in lyrics unknown): '+(recent||'none')+'. Soft hint only; unused suggestions are not repetitions. Prefer fresh situations when natural; never force novelty, override the brief, ban objects, or reduce genre-required hook, motif or rhythmic repetition.').slice(0,480)}
+ function guidance(selection){
+  const s=selection||prepare({}),h=read().items.slice(-1);
+  const axes=['mechanism','event','relation','conflict','choice','pov','arc'];
+  const labels={mechanism:'mekanizma',event:'olay',relation:'ilişki',conflict:'çatışma',choice:'seçim',pov:'bakış',arc:'duygu'};
+  const recent=h.map(x=>{const values=axes.filter(k=>x.axes&&x.axes[k]).map(k=>labels[k]+': '+String(x.axes[k]).slice(0,k==='mechanism'?36:22));return (x.category==='love'?'aşk':'aşk dışı')+' / '+String(x.area||x.title||'kullanıcı fikri').slice(0,18)+(values.length?' ['+values.join('; ')+']':'')}).filter(Boolean).join(' | ');
+  return ('CURRENT: '+(s.category==='love'?'AŞK':'AŞK DIŞI')+'. Soft hint only; never force novelty, override the brief, ban objects, or reduce genre-required hook, motif or rhythmic repetition. SUGGESTED (use in lyrics unknown): '+(recent||'none')+'. unused suggestions are not repetitions.').slice(0,480)
+ }
  function reset(){try{root.localStorage?.removeItem(KEY);return true}catch(_){return false}}
- const api={version:VERSION,key:KEY,areas:AREAS,axes:AXES,read,write,prepare,commit,guidance,classify,nextCategory,reset,areaCounts:{love:AREAS.love.length,nonLove:AREAS.nonLove.length}};
+ const api={version:VERSION,key:KEY,areas:AREAS,axes:AXES,read,write,prepare,commit,guidance,classify,nextCategory,reset,areaCounts:{love:AREAS.love.length,nonLove:AREAS.nonLove.length},mechanismCounts:{love:MECHANISMS.love.length,nonLove:MECHANISMS.nonLove.length}};
  root.MelodyDnaEditorialStoryEngine=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
