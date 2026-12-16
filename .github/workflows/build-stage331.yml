@@ -1,0 +1,132 @@
+name: MelodiDNA Stage331 Story Cue Delivery
+on:
+  push:
+    branches: [stage331-story-cue-delivery]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: melodidna-stage331-story-cue-delivery
+  cancel-in-progress: false
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49859040785"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.72-STAGE329-ORGANIC-RAP-ANDROID-DEBUG"
+      BASE_SOURCE_NAME: "MELODYDNA_8_5_72_STAGE329_SOURCE.zip"
+      BASE_SOURCE_SHA256: "66149f505533f2d3530b8dddf9a6bfe6ff677e2e94584d31961f3ecb8604335f"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover and verify exact Stage329 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage329-artifact" "$RUNNER_TEMP/stage329-source"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage329-artifact"
+          cd "$RUNNER_TEMP/stage329-artifact"
+          test -s "$BASE_SOURCE_NAME" && test -s BUILD-INFO.txt && test -s SHA256SUMS.txt
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          grep -Fq "Stage: 329" BUILD-INFO.txt
+          grep -Fq "Version: 8.5.72" BUILD-INFO.txt
+          grep -Fq "Version Code: 172" BUILD-INFO.txt
+          python - "$BASE_SOURCE_NAME" "$RUNNER_TEMP/stage329-source" <<'PY'
+          import pathlib,stat,sys,zipfile
+          archive,destination=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("Stage329 source ZIP CRC failure")
+              for info in z.infolist():
+                  p=pathlib.PurePosixPath(info.filename);mode=info.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode): raise SystemExit("Unsafe source path")
+              z.extractall(destination)
+          PY
+          mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage329-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
+          test "${#SETTINGS[@]}" -eq 1
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - name: Apply the single-owner Stage331 prompt patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PROJECT_DIR/scripts" "$PROJECT_DIR/tests" "$PROJECT_DIR/docs"
+          cp "$GITHUB_WORKSPACE/scripts/apply-stage331-story-cue-delivery.py" "$PROJECT_DIR/scripts/"
+          cp "$GITHUB_WORKSPACE/tests/test-stage331-story-cue-delivery.js" "$PROJECT_DIR/tests/"
+          cp "$GITHUB_WORKSPACE/tests/test-stage330-quality-stability.js" "$PROJECT_DIR/tests/"
+          cp "$GITHUB_WORKSPACE/docs/STAGE331-STORY-CUE-DELIVERY.md" "$PROJECT_DIR/docs/"
+          python "$PROJECT_DIR/scripts/apply-stage331-story-cue-delivery.py" "$PROJECT_DIR"
+          python -m json.tool "$PROJECT_DIR/BUILD_MANIFEST.json" >/dev/null
+          python -m json.tool "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE331.json" >/dev/null
+      - name: Run complete Stage320-331 regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage288-complete-prompt-synthesis.js
+          node --test tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage322-styles-core-prompt.js tests/test-stage323-audit-reuse.js tests/test-stage324-prompt-deduplication.js tests/test-stage325-natural-expression-governance.js tests/test-stage326-story-causality.js tests/test-stage327-cross-song-semantic-memory.js tests/test-stage328-lyric-quality-integration.js tests/test-stage329-organic-rap-repair.js tests/test-stage330-quality-stability.js tests/test-stage331-story-cue-delivery.js
+      - name: Verify five runtime mirrors and release identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            for f in app.js index.html stage288-complete-prompt-synthesis.js stage302-human-story-engine.js BUILD_MANIFEST.json BUILD_PACKAGE_MANIFEST_STAGE331.json; do cmp "$f" "$d/$f"; done
+          done
+          grep -Fq 'versionCode = 173' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.73"' android-wrapper/app/build.gradle.kts
+          grep -Fq '8.5.73 · Stage331 · Build 173' index.html
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build Stage331 Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='173' versionName='8.5.73'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage331-output"; mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_73_STAGE331_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE331.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE331.json"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_73_STAGE331_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_73_STAGE331_SOURCE.zip" >/dev/null
+          cd "$OUT"
+          sha256sum MELODYDNA_8_5_73_STAGE331_DEBUG.apk MELODYDNA_8_5_73_STAGE331_SOURCE.zip > SHA256SUMS.txt
+          cat > BUILD-INFO.txt <<'EOF'
+          Product: MelodiDNA
+          Stage: 331
+          Version: 8.5.73
+          Version Code: 173
+          Package: com.songdna.studio
+          Base: verified Stage329 / 8.5.72 / 172
+          Scope: existing Stage315 story cues delivered to Stage288 STORY CAUSE
+          Backend/API/Render: unchanged
+          Build: Android Debug APK
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.73-STAGE331-STORY-CUE-ANDROID-DEBUG
+          path: |
+            ${{ runner.temp }}/stage331-output/MELODYDNA_8_5_73_STAGE331_DEBUG.apk
+            ${{ runner.temp }}/stage331-output/MELODYDNA_8_5_73_STAGE331_SOURCE.zip
+            ${{ runner.temp }}/stage331-output/BUILD_MANIFEST.json
+            ${{ runner.temp }}/stage331-output/BUILD_PACKAGE_MANIFEST_STAGE331.json
+            ${{ runner.temp }}/stage331-output/SHA256SUMS.txt
+            ${{ runner.temp }}/stage331-output/BUILD-INFO.txt
+          if-no-files-found: error
