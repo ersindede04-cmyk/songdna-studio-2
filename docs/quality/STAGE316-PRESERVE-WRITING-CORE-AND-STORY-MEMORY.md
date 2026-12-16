@@ -15,7 +15,7 @@ Stage270'in tam 13 maddelik eski protokolü tekrar eklenmez; doğrulanmış teme
 ## Stage316'da yapılan tek işlevsel değişiklik
 Stage315, son başarılı üretimlerin kategori/alan başlıklarını Gemini'ye gönderiyordu; ancak önceki hikâyelerin olay, ilişki, çatışma, karar, bakış açısı ve duygu hareketi birleşimleri görünür değildi. Stage316, son beş uygun geçmiş kayıttan bu eksenleri kısa bir anti-tekrar özeti olarak gönderir.
 
-- Geçmiş özeti en fazla 1.050 karakterdir.
+- Geçmiş özeti en fazla 750 karakterdir.
 - Bu özet konu veya olay örgüsü talimatı değildir; Gemini'ye yalnızca yakın dönem tekrarlarından kaçınma bağlamı verir.
 - Hiçbir nesne veya kelime yasaklanmaz.
 - Geçmiş sözler yeni hafıza katmanına kopyalanmaz.
