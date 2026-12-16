@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - stage322-styles-core-prompt
+      - stage323-unified-audit-reuse
   pull_request:
     branches:
       - stage322-styles-core-prompt
