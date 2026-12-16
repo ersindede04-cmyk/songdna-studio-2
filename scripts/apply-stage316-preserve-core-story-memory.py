@@ -69,10 +69,11 @@ package={
   "backend_changed":False,"render_deployed":False
  },
  "stage316_change":{
-  "recent_successful_story_axes_included_in_writer_guidance":True,
+  "recently_suggested_story_axes_included_as_unconfirmed_soft_hints":True,
+  "confirmed_lyric_derived_memory_priority":True,
   "history_dimensions":["event","relationship","conflict","choice","point of view","emotional arc"],
   "guidance_max_characters":480,
-  "guidance_role":"soft anti-repetition reference, not a plot checklist",
+  "guidance_role":"unconfirmed creative suggestion; weak dampening only; confirmed lyric-derived memory comes first",
   "lyrics_or_user_text_stored_in_new_memory":False
  }
 }
