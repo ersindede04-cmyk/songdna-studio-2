@@ -8,6 +8,13 @@
     "workflow_run_id": 49282851515,
     "source_zip_sha256": "47fbb5fd7c6548a979f34652c1e8573d6439cebf9d6c44559b2f1c542474423b"
   },
+  "verified_build": {
+    "workflow_run_id": 49811781730,
+    "artifact_id": 17007342282,
+    "main_sync_commit": "35ad009022cbe9ff09e4ca8ae5ead5b646dab655",
+    "apk_sha256": "63fa6e880eb36a3a6304760fcdcc99e8fcf2cf5e6e3bd63b11660e66ebc02f05",
+    "source_zip_sha256": "4a6b7a9b4f673bb905d6c8bc3255c14a18d48b0ba99aa1fb3ec554ef5199bd9c"
+  },
   "story_diversity": {
     "engine_file": "stage302-human-story-engine.js",
     "engine_version": 2,
