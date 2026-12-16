@@ -154,7 +154,7 @@ jobs:
             echo "Android SDK: 35"
             echo "Base: verified Stage315 run 49679246314 / artifact 16944448805"
             echo "Writing core: Stage270 principles preserved in compact Stage287/288 prompt; Stage285 genre recipes and Stage293/300 lexical libraries unchanged"
-            echo "Story memory: recent successful event/relationship/conflict/choice/POV/arc signatures sent as soft anti-repetition context"
+            echo "Story memory: one recent suggested event/relationship/conflict/choice/POV/arc hint (use in lyrics unknown); confirmed lyric-derived motif memory comes first; hint capped at 480 characters"
             echo "Gemini generation calls added: 0"
             echo "Render: unchanged / not deployed"
             echo "Physical-device install: not tested"
