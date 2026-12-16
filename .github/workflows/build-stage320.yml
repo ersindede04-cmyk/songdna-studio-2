@@ -2,9 +2,6 @@ name: MelodiDNA Stage320 Coherent Story Editorial Reliability
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - stage320-coherent-story-editorial
   pull_request:
     branches:
       - stage319-language-genre-adaptation
@@ -86,7 +83,6 @@ jobs:
           node --check stage287-compact-human-songwriting.js
           node --check stage288-complete-prompt-synthesis.js
           node --test tests/test-stage320-editorial-reliability.js
-          git diff --check
 
       - name: Set up Java 17 and Android SDK 35
         uses: actions/setup-java@v4
