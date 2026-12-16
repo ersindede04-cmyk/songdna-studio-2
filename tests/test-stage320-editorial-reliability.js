@@ -55,7 +55,9 @@ test('the active Stage287-to-Stage288 prompt orders story, natural language, gen
   assert.match(prompt,/one specific, memorable central thought/);
   assert.match(prompt,/different nouns do not make a different story/);
   assert.match(prompt,/Silently read every line as both ordinary language and a sung line/);
-  assert.equal((prompt.match(/LANGUAGE × PRIMARY-GENRE WRITING FIT/g)||[]).length,1);
+  assert.equal((prompt.match(/LANGUAGE-SPECIFIC PROSODY/g)||[]).length,1);
+  assert.ok(prompt.includes(context.editorialStory.storyBlueprint.premise));
+  assert.equal((prompt.match(/DOMINANT STORY SEED/g)||[]).length,1);
   const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
   assert.match(app,/postGemini\(['"]\/api\/lyrics['"],prompt\)/);
   assert.doesNotMatch(app,/postGemini\(\s*['"]\/api\/story-plan['"]/);
@@ -64,26 +66,26 @@ test('the active Stage287-to-Stage288 prompt orders story, natural language, gen
 test('verified genre recipes remain active for different primary Music DNA selections',()=>{
   for(const [dna,needle] of [
     ['Organic Afro House','concise, rhythmic and breathable'],
-    ['Melodic Trap','conversational and rhythmically shaped'],
+    ['Melodic Trap','clear melodic opening in the refrain'],
     ['Modern Trap / Drill','believable spoken thought'],
-    ['Turkish Pop','natural contemporary Turkish']
+    ['Turkish Pop','clear, accessible melodic topline']
   ]){
     const prompt=global.buildStage288CompletePromptSynthesis({dna,primaryMusicDna:dna,language:'Turkish'},true);
     assert.ok(prompt.includes(needle),dna);
   }
 });
 
-test('Stage320 release identity and five active runtime mirrors are synchronized',()=>{
+test('Stage321 release identity and five active runtime mirrors are synchronized',()=>{
   const dirs=['.','www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
-  for(const file of ['stage315-editorial-story-engine.js','stage288-complete-prompt-synthesis.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE320.json']){
+  for(const file of ['app.js','stage287-compact-human-songwriting.js','stage315-editorial-story-engine.js','stage288-complete-prompt-synthesis.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE321.json']){
     const first=fs.readFileSync(path.join(root,dirs[0],file));
     for(const d of dirs.slice(1))assert.deepEqual(fs.readFileSync(path.join(root,d,file)),first,d+'/'+file);
   }
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
-  const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE320.json'),'utf8'));
+  const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE321.json'),'utf8'));
   const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
-  assert.equal(manifest.stage,320);assert.equal(manifest.version,'8.5.63');assert.equal(manifest.android.version_code,163);
-  assert.equal(pkg.package_stage,320);assert.equal(pkg.android_version_code,163);
-  assert.match(gradle,/versionCode = 163/);assert.match(gradle,/versionName = "8\.5\.63"/);
-  for(const d of dirs){const html=fs.readFileSync(path.join(root,d,'index.html'),'utf8');assert.match(html,/8\.5\.63 · Stage320 · Build 163/);}
+  assert.equal(manifest.stage,321);assert.equal(manifest.version,'8.5.64');assert.equal(manifest.android.version_code,164);
+  assert.equal(pkg.package_stage,321);assert.equal(pkg.android_version_code,164);
+  assert.match(gradle,/versionCode = 164/);assert.match(gradle,/versionName = "8\.5\.64"/);
+  for(const d of dirs){const html=fs.readFileSync(path.join(root,d,'index.html'),'utf8');assert.match(html,/8\.5\.64 · Stage321 · Build 164/);}
 });
