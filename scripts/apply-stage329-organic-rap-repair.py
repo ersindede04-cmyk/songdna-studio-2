@@ -61,7 +61,7 @@ for f in (root/'tests').glob('test-stage*.js'):
     t=t.replace("version,'8.5.71'", "version,'8.5.72'")
     t=t.replace('version_code,171','version_code,172').replace('version_code, 171','version_code, 172')
     t=t.replace('versionCode = 171','versionCode = 172')
-    t=t.replace('8\\\\.5\\\\.71','8\\\\.5\\\\.72')
+    t=t.replace('8'+chr(92)+'.5'+chr(92)+'.71','8'+chr(92)+'.5'+chr(92)+'.72')
     t=t.replace('8.5.71','8.5.72').replace('Build 171','Build 172')
     t=t.replace('BUILD_PACKAGE_MANIFEST_STAGE328.json','BUILD_PACKAGE_MANIFEST_STAGE329.json')
     t=t.replace('package_stage,328','package_stage,329').replace('android_version_code,171','android_version_code,172')
