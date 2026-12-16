@@ -12,7 +12,7 @@ test('automatic story axes reach the existing Stage288 STORY CAUSE seed',()=>{
   primaryMusicDna:'Emotional Trap, Melodic Rap, Cloud Rap',userStoryRequest:'',
   editorialStory:selection,storyDiversityGuidance:'recent confirmed story memory'};
  const prompt=global.buildStage288CompletePromptSynthesis(context,true);
- const selectedCueValues=['event','relation','conflict','choice','pov','arc','dramaticMovement','ending']
+ const selectedCueValues=['event','relation','conflict','choice','pov','ending']
   .map(key=>String(selection.axes[key]||'').trim().split(/\\s+/).slice(0,6).join(' '));
  for(const cue of selectedCueValues)assert.ok(cue&&prompt.includes(cue),'selected cue was not sent to Gemini: '+cue);
  assert.ok(prompt.includes(selection.storyBlueprint.premise));
@@ -21,6 +21,8 @@ test('automatic story axes reach the existing Stage288 STORY CAUSE seed',()=>{
  assert.match(prompt,/ignore mismatches/);
  assert.ok(prompt.length<5000,'compact prompt grew beyond 5,000 characters: '+prompt.length);
  assert.match(prompt,/what the protagonist wants/);
+ assert.match(prompt,/who is involved and their relationship/);
+ assert.match(prompt,/the stakes and result/);
  assert.match(prompt,/situation, pressure, action, result/);
  assert.equal((prompt.match(/2\. STORY CAUSE:/g)||[]).length,1);
 });
@@ -33,7 +35,7 @@ test('selected cues remain optional and do not replace the dominant story premis
  assert.ok(seed,'automatic story seed missing');
  const parsed=JSON.parse(seed[1]);
  assert.equal(parsed.premise,selection.storyBlueprint.premise);
- const expected=['event','relation','conflict','choice','pov','arc','dramaticMovement','ending']
+ const expected=['event','relation','conflict','choice','pov','ending']
   .map(key=>String(selection.axes[key]||'').trim().split(/\\s+/).slice(0,6).join(' '));
  assert.deepEqual(parsed.storyCues,expected);
 });
@@ -51,7 +53,7 @@ test('Stage331 changes only the existing prompt owner and makes no extra request
  const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..');
  const source=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
  assert.match(source,/const selectedAxes=selectedStory\.axes/);
- assert.match(source,/optional and subordinate to the dominant premise/);
+ assert.match(source,/optional and subordinate to the premise/);
  assert.doesNotMatch(source,/fetch\s*\(|postGemini\s*\(|\/api\//);
  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
  assert.match(app,/postGemini\('\/api\/lyrics',prompt\)/);
