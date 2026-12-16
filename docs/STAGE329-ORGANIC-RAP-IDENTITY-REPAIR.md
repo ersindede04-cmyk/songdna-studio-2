@@ -18,3 +18,7 @@ No new prompt layer, Gemini call, validator, filter, score gate or automatic rew
 
 ## Validation
 Focused tests check Organic Rap routing, neighbouring genre presets, writing-only scope, runtime mirror equality and release identity. A successful build proves technical integrity, not lyric quality. Live matched Gemini generations for Organic Rap and Boom Bap are still required.
+
+
+## Regression note
+The inherited Stage320–328 release-identity assertions pin the base package to Stage328 / 8.5.71 / 171. Stage329 keeps their behavioural coverage but excludes those historical version-only assertions from the new run; Stage329 has its own explicit five-mirror and 8.5.72 / 172 identity test. Organic Rap routing tests include the exact descriptor string used by the Organic Rap Music DNA profile, even when the words Organic Rap are not present in the descriptor itself.
