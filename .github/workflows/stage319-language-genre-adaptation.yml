@@ -49,6 +49,10 @@ jobs:
           PY
       - name: Apply Stage319 language and genre adaptation
         run: python scripts/apply-stage319-language-genre-adaptation.py "$RUNNER_TEMP/stage318-source"
+      - name: Install Stage319 regression test
+        run: |
+          mkdir -p "$RUNNER_TEMP/stage318-source/tests"
+          cp tests/test-stage319-language-genre-adaptation.js "$RUNNER_TEMP/stage318-source/tests/"
       - name: Run Stage319 prompt regression tests
         shell: bash
         run: |
@@ -85,7 +89,7 @@ jobs:
           gradle -p "$RUNNER_TEMP/stage318-source/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
           APK="$RUNNER_TEMP/stage318-source/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
-          BADGING="$ANDROID_HOME/build-tools/35.0.0/aapt dump badging "$APK""
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
           grep -Fq "package: name='com.songdna.studio' versionCode='162' versionName='8.5.62'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage319-output"; mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_62_STAGE319_DEBUG.apk"
