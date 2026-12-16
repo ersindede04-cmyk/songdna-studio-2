@@ -1,0 +1,45 @@
+# Stage331 — Story Cue Delivery Repair
+
+**Base:** verified Stage329 / 8.5.72 / versionCode 172 source artifact  
+**Target:** 8.5.73 / versionCode 173  
+**Scope:** One targeted repair inside the existing Stage288 STORY CAUSE section.
+
+## 1. Confirmed runtime finding
+
+The Stage329 APK's exact source artifact was downloaded and inspected. The production path is:
+
+1. Stage315 selects an automatic story area and a set of axes: event, relationship, conflict, choice, POV, character arc, atmosphere, ending, mechanism, narrative mode, emotional register and dramatic movement.
+2. Stage315 creates a detailed `writerBrief` that explicitly establishes the five story questions and says optional cues must remain subordinate to the dominant premise.
+3. Stage321's active Stage288 prompt builder reads `editorialStory.storyBlueprint`, but its `storySeed` includes only the mechanism premise, area, narrative mode and emotional register.
+4. The selected event, relationship, conflict, choice, POV, arc and ending axes are therefore available in the runtime context and stored after successful generation, but are not all passed to the current Gemini Lyrics prompt. The detailed Stage315 `writerBrief` is not included in the final Stage288 prompt.
+
+This is a verified prompt-data omission. It does not by itself prove that it caused every recent quality regression, but it is a concrete gap between the existing story design and the information Gemini receives.
+
+## 2. Minimal repair
+
+Pass the already-selected Stage315 cues into the existing Stage288 `STORY CAUSE` seed:
+- event
+- relationship
+- conflict
+- choice
+- point of view
+- character arc
+- dramatic movement
+- ending
+
+Keep the dominant premise authoritative. The existing STORY CAUSE instruction explicitly says cues are optional, subordinate to the premise, and mismatched cues must be ignored. The five-question story standard remains in the same section.
+
+## 3. Explicitly unchanged
+
+- No new prompt layer or prompt owner.
+- No new Gemini request, retry, story engine, API or backend change.
+- No automatic full-song rewrite or score gate.
+- No changes to language naturalness, genre recipes, primary Music DNA, Styles, memory storage or UI.
+- No Render deployment.
+- The change is limited to the data already selected by Stage315 and its delivery to the existing prompt.
+
+## 4. Validation
+
+The Stage331 regression test checks that each selected axis reaches the actual Stage288 prompt, that optional cues remain subordinate to the premise, that user-provided stories do not receive an automatic seed, and that all five WebView prompt copies and the release identity are synchronized.
+
+Technical tests and a debug APK establish integration integrity only. A matched live lyric comparison is still required before claiming a quality improvement.
