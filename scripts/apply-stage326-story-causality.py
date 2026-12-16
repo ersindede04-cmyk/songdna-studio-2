@@ -60,17 +60,21 @@ identity_files = [
 for rel in identity_files:
     f = root / rel
     s = f.read_text()
+    s = s.replace("manifest.stage,324", "manifest.stage,326").replace("m.stage,324", "m.stage,326")
     s = s.replace("manifest.stage,325", "manifest.stage,326").replace("m.stage,325", "m.stage,326")
+    s = s.replace("manifest.version,'8.5.67'", "manifest.version,'8.5.69'").replace("m.version,'8.5.67'", "m.version,'8.5.69'")
     s = s.replace("manifest.version,'8.5.68'", "manifest.version,'8.5.69'").replace("m.version,'8.5.68'", "m.version,'8.5.69'")
+    s = s.replace("manifest.android.version_code,167", "manifest.android.version_code,169").replace("m.android.version_code,167", "m.android.version_code,169")
     s = s.replace("manifest.android.version_code,168", "manifest.android.version_code,169").replace("m.android.version_code,168", "m.android.version_code,169")
-    s = s.replace("versionCode = 168", "versionCode = 169")
-    s = s.replace('versionName = "8\\.5\\.68"', 'versionName = "8\\.5\\.69"')
-    s = s.replace("Stage325 release identity", "Stage326 release identity")
+    s = s.replace("versionCode = 167", "versionCode = 169").replace("versionCode = 168", "versionCode = 169")
+    s = s.replace('versionName = "8\\.5\\.67"', 'versionName = "8\\.5\\.69"').replace('versionName = "8\\.5\\.68"', 'versionName = "8\\.5\\.69"')
+    s = s.replace("Stage324 release identity", "Stage326 release identity").replace("Stage325 release identity", "Stage326 release identity")
     if rel.endswith("test-stage320-editorial-reliability.js"):
         s = s.replace("2. COHERENT STORY BEFORE LYRICS", "2. STORY CAUSE")
         s = s.replace("same underlying conflict, action sequence or resolution", "avoid default reconciliation, self-liberation or new-start arcs")
         s = s.replace("Verify narrator and tense consistency", "Check point of view, pronouns, time and cause/effect")
         s = s.replace("assert.match(prompt,/Check point of view, pronouns, time and cause/effect/);", "assert.ok(prompt.includes('Check point of view, pronouns, time and cause/effect'));")
+        s = s.replace("8\\.5\\.67 · Stage324 · Build 167", "8\\.5\\.69 · Stage326 · Build 169")
         s = s.replace("8\\.5\\.68 · Stage325 · Build 168", "8\\.5\\.69 · Stage326 · Build 169")
     if rel.endswith("test-stage324-prompt-deduplication.js"):
         s = s.replace("6. STORY AND DETAIL:", "6. STORY PROGRESSION:")
