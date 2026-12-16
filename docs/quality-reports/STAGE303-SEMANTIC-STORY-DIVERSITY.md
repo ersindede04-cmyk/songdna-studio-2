@@ -13,12 +13,29 @@ Stage302 added event-first instructions and a successful-song memory, but its me
 - Requires each verse to add a new fact, action, decision or changed understanding.
 - Preserves natural Turkish, semantic clarity, singability, genre-specific expression, primary Music DNA, independent editorial scoring, calibrated Music Fit and the existing selected-section Gemini workflow.
 
+## Canonical quality policy and legacy cleanup
+- `docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md` is the binding repository-wide standard for every current and future stage.
+- Removed the legacy 9/10 delivery gate and automatic repair-pass instructions from active LYRICMIND audit prompts.
+- Removed motif-triggered second Gemini calls and automatic full-song rewrite behavior.
+- Scores are advisory; initial lyrics are not blocked by low scores. Natural word substitution and user-selected-section Gemini editing remain user-controlled.
+- Historical reports and benchmarks remain evidence, not active prompt rules.
+
 ## Safety and compatibility
 - Existing 16 non-love / 16 paired-love cycle remains authoritative.
 - Custom story requests remain separate from automatic story planning.
 - No additional Gemini/API calls, new generation gate, low-score rejection or full-song automatic rewrite.
 - No backend, API contract, Render service, environment or deployment changes.
-- Android application ID remains `com.songdna.studio`; release identity is 8.5.45 / versionCode 145.
+- Android application ID remains `com.songdna.studio`.
+- Final Android release identity: **8.5.46 / versionCode 146**.
 
-## Validation target
-The Stage303 workflow runs the Stage302 architecture tests plus checks for semantic signature dimensions, successful-only motif memory, soft cooldown behavior, repeated-story guidance, runtime mirror equality, backend hash preservation and Android Debug APK packaging. Passing those tests verifies implementation integrity; it does not by itself prove better real-world lyrics. Matched generations across different Music DNA profiles and user listening review remain necessary.
+## Verified build and tests
+- GitHub Actions run: [49408152431](https://github.com/ersindede04-cmyk/songdna-studio-2/actions/runs/49408152431) — completed successfully.
+- Java 17, Android SDK 35, Gradle 8.9, Android Debug APK build and artifact upload all passed.
+- Independent source-package syntax checks passed.
+- Focused story and quality regression suite: **23/23 tests passed** on repeat verification. The Stage252 coherence test is randomized; one initial run failed its weak-seed assertion, then five consecutive isolated runs and the complete suite passed.
+- APK SHA-256: `7939102d3bc062ef18f56cc7b73b0c52852952cad0c2d179aaebc791fa877c22`.
+- Source ZIP SHA-256: `1ce6e3a5f5275ee39f8b2e2f3341851db633338c99507d601110bf70df8935ed`.
+- APK and source ZIP archives passed integrity checks; embedded checksums match the computed file hashes.
+- Render Stage252 was not changed or deployed.
+
+Passing implementation tests verifies technical integration, not improved real-world lyric quality. Matched generations across different Music DNA profiles, actual phone installation and user listening review are still required.
