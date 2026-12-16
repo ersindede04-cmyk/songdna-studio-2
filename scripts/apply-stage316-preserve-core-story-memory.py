@@ -32,7 +32,7 @@ for d in dirs:
 
 m["stage"]=316
 m["version"]="8.5.59"
-m["phase_label"]="Preserve proven songwriting core; expose recent story-axis memory without adding prompt layers"
+m["phase_label"]="Stage316 — preserve proven songwriting core; expose recent story-axis memory without adding prompt layers"
 m["render_target"]="Stage316 client-side story-history guidance only. Backend, API, Render and deployment settings remain unchanged."
 m.setdefault("android",{}).update({"version_code":159,"version_name":"8.5.59","target_version_name":"8.5.59","configured_version_name":"8.5.59"})
 for d in dirs:
@@ -62,7 +62,7 @@ package={
  "stage316_change":{
   "recent_successful_story_axes_included_in_writer_guidance":True,
   "history_dimensions":["event","relationship","conflict","choice","point of view","emotional arc"],
-  "guidance_max_characters":1050,
+  "guidance_max_characters":750,
   "guidance_role":"soft anti-repetition reference, not a plot checklist",
   "lyrics_or_user_text_stored_in_new_memory":False
  }
