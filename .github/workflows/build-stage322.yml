@@ -7,7 +7,7 @@ on:
       - stage322-styles-core-prompt
   pull_request:
     branches:
-      - stage322-styles-core-prompt
+      - stage321-prompt-ownership-cleanup
 
 permissions:
   contents: read
@@ -141,7 +141,7 @@ jobs:
             echo "Additional Gemini calls: 0"
             echo "Backend Stage254 remains separate; no Render deployment"
             echo "Physical-device installation: not tested"
-            echo "Real Gemini lyric quality: requires live controlled generation tests"
+            echo "Real Gemini Lyrics/Styles quality: requires live controlled generation tests"
             echo "SHA-256:"
             cat "$OUT/SHA256SUMS.txt"
           } > "$OUT/BUILD-INFO.txt"
