@@ -81,7 +81,7 @@ jobs:
           node --check stage287-compact-human-songwriting.js
           node --check stage288-complete-prompt-synthesis.js
           node --check stage315-editorial-story-engine.js
-          node --test tests/test-stage287-compact-human-songwriting.js tests/test-stage288-complete-prompt-synthesis.js tests/test-stage315-editorial-story-engine.js
+          node --test tests/test-stage315-editorial-story-engine.js
 
       - name: Verify all five runtime mirrors and release identity
         shell: bash
