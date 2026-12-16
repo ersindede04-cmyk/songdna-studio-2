@@ -8,7 +8,7 @@ require(path.join(root,'stage288-complete-prompt-synthesis.js'));
 function context(){return {dna:'Turkish Pop',primaryMusicDna:'Turkish Pop',style:'Turkish Pop',language:'Turkish',bpm:105,energy:'emotional and accessible',mainVoice:'Turkish lead vocals',back:'male-female call-and-response backing vocals',adlib:'tasteful varied ad-libs',adlibPlacement:'section-aware',vocalDelivery:'natural dry vocals',fusion:'none',theme:'',userStoryRequest:'',notes:'',exclude:'',editorialStory:global.MelodyDnaEditorialStoryEngine.prepare({explicitCategory:'nonLove'}),storyDiversityGuidance:JSON.stringify({recentOriginalStories:[],recentPlannedPremises:[],repeatedMotifFamilies:[]})};}
 test('Stage325 strengthens the existing language owner with phrase-level naturalness',()=>{
  const p=global.MelodyDNAStage287.makeLyricsPrompt(context());
- assert.equal((p.match(/3\\. LANGUAGE:/g)||[]).length,1);
+ assert.equal((p.match(/3\. LANGUAGE:/g)||[]).length,1);
  assert.match(p,/grammatically possible line can still be unnatural/);
  assert.match(p,/judge the complete phrase and sentence, not isolated words/);
  assert.match(p,/rewrite the whole phrase or sentence rather than patching one word/);
@@ -27,7 +27,7 @@ test('selected language, primary Music DNA and story seed remain in the same pro
 });
 test('Stage325 adds no Gemini call, endpoint or separate delivery gate',()=>{
  const s=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
- assert.doesNotMatch(s,/postGemini\\s*\\(|fetch\\s*\\(|\\/api\\//);
+ assert.doesNotMatch(s,/postGemini\s*\(|fetch\s*\(|\/api\//);
  assert.doesNotMatch(s,/new Gemini call|additional Gemini call|delivery gate/i);
 });
 test('Stage325 release identity and all runtime mirrors are synchronized',()=>{
@@ -38,5 +38,5 @@ test('Stage325 release identity and all runtime mirrors are synchronized',()=>{
  const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
  assert.equal(m.stage,325);assert.equal(m.version,'8.5.68');assert.equal(m.android.version_code,168);
  const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
- assert.match(g,/versionCode = 168/);assert.match(g,/versionName = "8\\.5\\.68"/);
+ assert.match(g,/versionCode = 168/);assert.match(g,/versionName = "8\.5\.68"/);
 });
