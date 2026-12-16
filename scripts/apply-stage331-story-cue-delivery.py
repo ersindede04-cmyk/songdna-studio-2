@@ -26,9 +26,9 @@ old2="""      '2. STORY CAUSE: '+(storySeed?'DOMINANT STORY SEED: '+JSON.stringi
 new2="""      '2. STORY CAUSE: '+(storySeed?'DOMINANT STORY SEED: '+JSON.stringify(storySeed)+'. ':'No automatic seed. ')+'Cues (event, relationship, conflict, choice, POV, ending) are optional and subordinate to the premise; ignore mismatches. Show who is involved and their relationship, what the protagonist wants, the obstacle, the turning event or choice, the stakes and result. Show the chain—situation, pressure, action, result—in the lyrics. Do not force plots onto portraits, dance vocals or emotional moments.',"""
 if s.count(old2)!=1: raise SystemExit(f"Expected one STORY CAUSE owner, found {s.count(old2)}")
 s=s.replace(old2,new2,1)
-old3="Meaning must be clear without explanation; rewrite the whole phrase or sentence rather than patching one word and rewrite the whole defective line."
-new3="Meaning must be clear without explanation; repair the whole defective line."
-if s.count(old3)!=1: raise SystemExit("Expected one duplicated Turkish phrase-repair instruction")
+old3="TURKISH PHRASE CHECK: Use natural contemporary Turkish; reject invented collocations, broken idioms, dangling phrases and rhyme-driven inversions. Meaning must be clear without explanation; rewrite the whole phrase or sentence rather than patching one word and rewrite the whole defective line."
+new3="TURKISH PHRASE CHECK: Use natural contemporary Turkish; reject invented collocations, broken idioms, dangling phrases and rhyme-driven inversions. Meaning must be clear without explanation; repair the whole defective line."
+if s.count(old3)!=1: raise SystemExit("Expected one Turkish phrase-repair instruction")
 s=s.replace(old3,new3,1)
 p.write_text(s,encoding="utf-8")
 g=root/"android-wrapper/app/build.gradle.kts";gs=g.read_text(encoding="utf-8")
