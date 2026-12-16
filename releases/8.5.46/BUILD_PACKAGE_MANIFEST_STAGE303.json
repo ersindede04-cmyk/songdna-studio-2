@@ -1,0 +1,39 @@
+{
+  "package_stage": 303,
+  "application_version": "8.5.46",
+  "android_version_code": 146,
+  "application_id": "com.songdna.studio",
+  "source_base": {
+    "stage": 301,
+    "workflow_run_id": 49282851515,
+    "source_zip_sha256": "47fbb5fd7c6548a979f34652c1e8573d6439cebf9d6c44559b2f1c542474423b"
+  },
+  "story_diversity": {
+    "engine_file": "stage302-human-story-engine.js",
+    "engine_version": 2,
+    "semantic_dimensions": [
+      "event",
+      "relationship",
+      "conflict",
+      "choice",
+      "outcome",
+      "lens",
+      "stakes",
+      "point of view"
+    ],
+    "recent_motif_cooldown": "soft/advisory, based on successful automatic lyrics only",
+    "custom_story_route": "preserved",
+    "additional_generation_api_calls": 0
+  },
+  "quality_policy_enforcement": {
+    "canonical_document": "docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md",
+    "low_score_delivery_gate": false,
+    "automatic_full_song_rewrite": false,
+    "motif_triggered_retry": false,
+    "manual_selected_section_editing": true
+  },
+  "render_deployment": {
+    "changed": false,
+    "deployed": false
+  }
+}
