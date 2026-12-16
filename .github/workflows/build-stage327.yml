@@ -1,0 +1,154 @@
+name: MelodiDNA Stage327 Semantic Memory Android Build
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - stage327-cross-song-semantic-memory
+  pull_request:
+    branches:
+      - stage326-story-causality-natural-expression
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: melodidna-stage327-semantic-memory
+  cancel-in-progress: false
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49823711261"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.69-STAGE326-STORY-CAUSALITY-ANDROID-DEBUG"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover and verify Stage326 source artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage326-artifact" "$RUNNER_TEMP/stage326-source"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage326-artifact"
+          cd "$RUNNER_TEMP/stage326-artifact"
+          test -s SHA256SUMS.txt && test -s BUILD-INFO.txt
+          sha256sum -c SHA256SUMS.txt
+          grep -Fq "Stage: 326" BUILD-INFO.txt
+          grep -Fq "Version: 8.5.69" BUILD-INFO.txt
+          grep -Fq "Version Code: 169" BUILD-INFO.txt
+          mapfile -t SOURCES < <(find . -maxdepth 1 -type f -name '*STAGE326_SOURCE.zip' -print)
+          if [ "${#SOURCES[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one Stage326 source ZIP"
+            exit 1
+          fi
+          python - "${SOURCES[0]}" "$RUNNER_TEMP/stage326-source" <<'PY'
+          import pathlib, stat, sys, zipfile
+          archive, destination = map(pathlib.Path, sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("Stage326 source ZIP CRC failure")
+              for info in z.infolist():
+                  p=pathlib.PurePosixPath(info.filename); mode=info.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe source path: "+info.filename)
+              z.extractall(destination)
+          PY
+          mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage326-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then
+            echo "::error::Expected one Stage326 project root; found ${#SETTINGS[@]}"
+            exit 1
+          fi
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - name: Install Stage327 semantic-memory overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PROJECT_DIR/scripts" "$PROJECT_DIR/tests" "$PROJECT_DIR/docs" "$PROJECT_DIR/.github/workflows"
+          cp scripts/apply-stage327-semantic-memory.py "$PROJECT_DIR/scripts/"
+          cp stage302-human-story-engine.js "$PROJECT_DIR/"
+          cp tests/test-stage327-cross-song-semantic-memory.js "$PROJECT_DIR/tests/"
+          cp docs/GENERAL-SONGWRITING-AND-EDITORIAL-QUALITY-STANDARD.md "$PROJECT_DIR/docs/"
+          cp .github/workflows/build-stage327.yml "$PROJECT_DIR/.github/workflows/"
+          python "$PROJECT_DIR/scripts/apply-stage327-semantic-memory.py" "$PROJECT_DIR"
+          python -m json.tool "$PROJECT_DIR/BUILD_MANIFEST.json" >/dev/null
+          python -m json.tool "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE327.json" >/dev/null
+      - name: Run Stage320–327 regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage288-complete-prompt-synthesis.js
+          node --check stage302-human-story-engine.js
+          node --test tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage322-styles-core-prompt.js tests/test-stage323-audit-reuse.js tests/test-stage324-prompt-deduplication.js tests/test-stage325-natural-expression-governance.js tests/test-stage326-story-causality.js tests/test-stage327-cross-song-semantic-memory.js
+      - name: Verify all runtime mirrors and release identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            cmp stage288-complete-prompt-synthesis.js "$d/stage288-complete-prompt-synthesis.js"
+            cmp stage302-human-story-engine.js "$d/stage302-human-story-engine.js"
+            cmp index.html "$d/index.html"
+            cmp BUILD_MANIFEST.json "$d/BUILD_MANIFEST.json"
+            cmp BUILD_PACKAGE_MANIFEST_STAGE327.json "$d/BUILD_PACKAGE_MANIFEST_STAGE327.json"
+          done
+          grep -Fq 'versionCode = 170' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.70"' android-wrapper/app/build.gradle.kts
+      - name: Set up Java 17 and Android SDK 35
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build and verify Stage327 Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='170' versionName='8.5.70'" <<< "$BADGING"
+          unzip -l "$APK" | grep -Fq 'assets/www/stage302-human-story-engine.js'
+          OUT="$RUNNER_TEMP/stage327-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_70_STAGE327_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE327.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE327.json"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_70_STAGE327_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_70_STAGE327_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_70_STAGE327_DEBUG.apk MELODYDNA_8_5_70_STAGE327_SOURCE.zip > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"
+            echo "Stage: 327"
+            echo "Version: 8.5.70"
+            echo "Version Code: 170"
+            echo "Application ID: com.songdna.studio"
+            echo "Base: verified Stage326 artifact run 49823711261"
+            echo "Story memory: compact actual lyric evidence from successful automatic generations"
+            echo "Memory: existing Stage302 storage key preserved; legacy records supported"
+            echo "Gemini calls added: 0"
+            echo "New prompt layers: 0"
+            echo "Backend: unchanged"
+            echo "Render: unchanged / not deployed"
+            echo "Physical-device installation: not tested"
+            echo "Real Gemini lyric quality: requires matched live tests"
+            echo "SHA-256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.70-STAGE327-SEMANTIC-MEMORY-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage327-output/*
+          if-no-files-found: error
+          retention-days: 30

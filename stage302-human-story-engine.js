@@ -1,6 +1,6 @@
 /* MelodiDNA Stage302 — event-first human story architecture. */
 (function(root){'use strict';
-const VERSION=1,KEY='melodydna_stage302_story_concepts_v1',MAX=64,RECENT=32;
+const VERSION=2,KEY='melodydna_stage302_story_concepts_v1',MAX=64,RECENT=32;
 const N=[
 ['family','Aile ve kuşaklar','Bir ailede yıllardır herkesin başka türlü anlattığı bir karar, bugün yaşayanların sorumluluğunu değiştirir. Olay, hatıra eşyası değil aile üyelerinin bugünkü davranışları üzerinden ilerler.'],
 ['friendship','Dostluk ve dayanışma','Herkesin güvendiği bir arkadaş ilk kez yardıma ihtiyaç duyar; çevresindekiler dostluğun tek yönlü olmadığını davranışlarıyla göstermek zorundadır.'],
@@ -88,20 +88,45 @@ function create({seed={},domain='modern'}={}){
 ].join('\\n\\n');
  return c
 }
+function extractEvidence(lyrics){
+ const lines=String(lyrics||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean);
+ const blocks={verse1:[],verse2:[],chorus:[]};let active='';
+ for(const line of lines){
+  const tag=line.replace(/[()\[\]]/g,'').trim().toLowerCase();
+  if(/^verse\s*1/.test(tag)){active='verse1';continue}
+  if(/^verse\s*2/.test(tag)){active='verse2';continue}
+  if(/^chorus|^nakarat/.test(tag)){active='chorus';continue}
+  if(/^(bridge|köprü|outro|intro|pre-chorus)/.test(tag)){active='';continue}
+  if(active&&!/^\(.*\)$/.test(line))blocks[active].push(line);
+ }
+ const take=(key,n)=>blocks[key].slice(0,n).join(' ').replace(/\s+/g,' ').slice(0,145);
+ return ['V1 '+take('verse1',2),'V2 '+take('verse2',2),'HOOK '+take('chorus',1)].filter(x=>x.length>3).join(' | ').slice(0,460);
+}
 function guidance(){
  const h=read().slice(-12),counts=new Map();
  for(const x of h){const lyric=norm(x.lyricsSignature||'');for(const motif of MOTIFS){const m=norm(motif);if(m&&lyric.includes(m))counts.set(motif,(counts.get(motif)||0)+1)}}
  const repeated=[...counts.entries()].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([m,n])=>m+' ('+n+')');
- const recent=h.slice(-8).map(x=>[x.eventId,x.relation,x.conflict,x.choice].filter(Boolean).join(' / ')).filter(Boolean);
- return ['STAGE303 CROSS-SONG MEMORY: '+h.length+' recent successful automatic songs are stored.','RECENT STORY PATTERNS: '+(recent.join(' || ')||'none')+'. Do not reproduce the same event-conflict-choice combination by changing only names or locations.','REPEATED CONCRETE MOTIFS IN RECENT SONGS: '+(repeated.join(', ')||'none detected')+'. Treat these as soft cooldowns, not absolute bans; use only when causally necessary and specific to the story.','Choose a different human action, relationship dynamic or decision before choosing scenery. Do not add substitute props merely to create novelty.'].join('\n')
+ const recent=h.slice(-8).map(x=>[x.eventId,x.relation,x.conflict,x.choice,x.outcome].filter(Boolean).join(' / ')).filter(Boolean);
+ const evidence=h.slice(-5).map(x=>{
+  const excerpt=String(x.storyEvidence||x.lyricsSignature||'').slice(0,260);
+  return (x.title?x.title+': ':'')+excerpt;
+ }).filter(Boolean);
+ return [
+  'STAGE303 CROSS-SONG MEMORY: '+h.length+' recent successful automatic songs are stored.',
+  'RECENT STORY PATTERNS: '+(recent.join(' || ')||'none')+'. Treat these as actual prior concepts, not a template. Do not reproduce the same human situation, relationship dynamic, conflict, choice or consequence under a new title or location.',
+  'RECENT ACTUAL LYRIC EVIDENCE: '+(evidence.join(' || ')||'none available')+'. Compare the meaning and event sequence, not just repeated words or props. If the new premise resembles any example, change the human event and decision mechanism rather than swapping scenery.',
+  'REPEATED CONCRETE MOTIFS IN RECENT SONGS: '+(repeated.join(', ')||'none detected')+'. These are soft cooldowns, not bans; use a motif only when it is causally necessary.',
+  'Choose a genuinely different human action, relationship dynamic, conflict mechanism and consequence before choosing scenery. Do not add substitute props merely to create novelty.'
+ ].join('\n')
 }
 function remember({concept,lyrics,title=''}={}){
  if(!concept||!String(lyrics||'').trim())return false;
  let a=read();
  if(a.some(x=>x.signature===concept.signature&&x.title===title))return true;
- a.push({signature:concept.signature,cardId:concept.cardId,eventId:concept.eventId,relation:concept.relationship,conflict:concept.conflict,choice:concept.choice,outcome:concept.outcome,lensId:concept.lensId,stake:concept.stake,pov:concept.pov,themeType:concept.themeType,theme:concept.theme,title:String(title||'').slice(0,120),lyricsSignature:norm(String(lyrics).slice(0,5000)).slice(0,1200),savedAt:Date.now()});
+ const text=String(lyrics);
+ a.push({memorySchemaVersion:2,signature:concept.signature,cardId:concept.cardId,eventId:concept.eventId,relation:concept.relationship,conflict:concept.conflict,choice:concept.choice,outcome:concept.outcome,lensId:concept.lensId,stake:concept.stake,pov:concept.pov,themeType:concept.themeType,theme:concept.theme,title:String(title||'').slice(0,120),storyEvidence:extractEvidence(text),lyricsSignature:norm(text.slice(0,7000)).slice(0,1800),savedAt:Date.now()});
  return write(a)
 }
 function clear(){try{root.localStorage?.removeItem(KEY);return true}catch(_){return false}}
-root.MelodyDnaStage302StoryEngine={version:VERSION,key:KEY,create,read,write,remember,guidance,clear,nonLoveCardCount:N.length,loveCardCount:L.length,lensCount:F.length,eventCount:EVENTS.length,motifCount:MOTIFS.length};if(typeof module!=='undefined'&&module.exports)module.exports=root.MelodyDnaStage302StoryEngine;
+root.MelodyDnaStage302StoryEngine={version:VERSION,key:KEY,create,read,write,remember,guidance,extractEvidence,clear,nonLoveCardCount:N.length,loveCardCount:L.length,lensCount:F.length,eventCount:EVENTS.length,motifCount:MOTIFS.length};if(typeof module!=='undefined'&&module.exports)module.exports=root.MelodyDnaStage302StoryEngine;
 })(typeof window!=='undefined'?window:globalThis);
