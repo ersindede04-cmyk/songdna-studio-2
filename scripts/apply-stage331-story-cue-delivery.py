@@ -56,6 +56,6 @@ for name in ["test-stage320-editorial-reliability.js","test-stage321-prompt-owne
  t=t.replace("versionCode = 172","versionCode = 173").replace(r"8\.5\.72",r"8\.5\.73").replace(r"8\.5\.72 · Stage329 · Build 172",r"8\.5\.73 · Stage331 · Build 173")
  q.write_text(t,encoding="utf-8")
 test=root/"tests/test-stage329-organic-rap-repair.js";ts=test.read_text(encoding="utf-8")
-ts=ts.replace("m.stage,329","m.stage,331").replace("m.version,'8.5.72'","m.version,'8.5.73'").replace("m.android.version_code,172","m.android.version_code,173").replace("versionCode = 172","versionCode = 173").replace('versionName = "8.5.72"','versionName = "8.5.73'")
+ts=ts.replace("m.stage,329","m.stage,331").replace("m.version,'8.5.72'","m.version,'8.5.73'").replace("m.android.version_code,172","m.android.version_code,173").replace("versionCode = 172","versionCode = 173")
 test.write_text(ts,encoding="utf-8")
 print("PASS Stage331 compact story cues added to the existing prompt owner; release identities and five mirrors updated.")
