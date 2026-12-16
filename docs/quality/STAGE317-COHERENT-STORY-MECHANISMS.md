@@ -1,7 +1,7 @@
 # MelodiDNA Stage317 — Tutarlı Hikâye Mekanizmaları
 
 ## Amaç
-Stage270'in doğal Türkçe, anlamın kafiyeden önce gelmesi ve zorlanmış uyak kullanmama ilkeleri; Stage287'nin kompakt yazım çekirdeği; Stage288'in tek birincil Music DNA rehberi ve Stage315'in hikâye alanı çeşitliliği korunur. Yeni bir yazarlık prompt katmanı eklenmez.
+Stage270'in doğal Türkçe, anlamın kafiyeden önce gelmesi ve zorlanmış uyak kullanmama ilkeleri; Stage287'nin kompakt yazım çekirdeği; Stage285'in başarılı tür tarifleri, Stage288'in tek birincil Music DNA rehberi ve Stage315'in hikâye alanı çeşitliliği korunur. Yeni bir yazarlık prompt katmanı eklenmez.
 
 ## Üretim sırası
 1. Kullanıcının açık hikâye isteği, dili ve seçtiği birincil Music DNA.
