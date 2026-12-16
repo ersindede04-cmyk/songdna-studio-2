@@ -18,6 +18,15 @@ for d in dirs:
     if not d.is_dir(): raise SystemExit("Missing runtime mirror: "+str(d))
     if d!=R: shutil.copy2(engine,d/engine.name)
 
+app=R/"app.js"
+app_text=app.read_text(encoding="utf-8")
+old_memory_order="currentContext.storyDiversityGuidance=[globalThis.MelodyDnaEditorialStoryEngine?.guidance(currentContext.editorialStory)||'',globalThis.MelodyDnaOriginalStoryMemory?.guidance({userRequest:userStoryRequest})||'']"
+new_memory_order="currentContext.storyDiversityGuidance=[globalThis.MelodyDnaOriginalStoryMemory?.guidance({userRequest:userStoryRequest})||'',globalThis.MelodyDnaEditorialStoryEngine?.guidance(currentContext.editorialStory)||'']"
+if old_memory_order not in app_text: raise SystemExit("Missing Stage315 story-memory order")
+app.write_text(app_text.replace(old_memory_order,new_memory_order,1),encoding="utf-8")
+for d in dirs:
+    if d!=R: shutil.copy2(app,d/"app.js")
+
 for d in dirs:
     p=d/"index.html"
     s=p.read_text(encoding="utf-8")
