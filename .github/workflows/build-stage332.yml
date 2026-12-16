@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      GH_TOKEN: ${{ github.token }}
-      REPO: ${{ github.repository }}
+      GH_TOKEN: \${{ github.token }}
+      REPO: \${{ github.repository }}
       BASE_RUN_ID: "49899646355"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.73-STAGE331-STORY-CUE-ANDROID-DEBUG"
       BASE_SOURCE_NAME: "MELODYDNA_8_5_73_STAGE331_SOURCE.zip"
@@ -30,7 +30,7 @@ jobs:
           gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage331-artifact"
           cd "$RUNNER_TEMP/stage331-artifact"
           test -s "$BASE_SOURCE_NAME" && test -s BUILD-INFO.txt && test -s SHA256SUMS.txt
-          printf '%s  %s\\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
           grep -Fq "Stage: 331" BUILD-INFO.txt
           grep -Fq "Version: 8.5.73" BUILD-INFO.txt
           grep -Fq "Version Code: 173" BUILD-INFO.txt
@@ -45,8 +45,8 @@ jobs:
               z.extractall(destination)
           PY
           mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage331-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
-          test "${#SETTINGS[@]}" -eq 1
-          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
+          test "\${#SETTINGS[@]}" -eq 1
+          PROJECT_DIR="$(dirname "$(dirname "\${SETTINGS[0]}")")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
       - name: Add Stage332 regression test
         shell: bash
