@@ -22,8 +22,8 @@ for d in dirs:
     p=d/"index.html"
     s=p.read_text(encoding="utf-8")
     pairs=[
-      ("MelodiDNA 8.5.58 · Stage315","MelodiDNA 8.5.59 · Stage316"),
-      ("8.5.58 · Stage315 · Build 158","8.5.59 · Stage316 · Build 159")
+      ("8.5.58 · Stage315 · Build 158","8.5.59 · Stage316 · Build 159"),
+      ("MelodiDNA 8.5.58 · Stage315","MelodiDNA 8.5.59 · Stage316")
     ]
     for old,new in pairs:
         if old not in s: raise SystemExit("Missing Stage315 identity in "+str(p)+": "+old)
