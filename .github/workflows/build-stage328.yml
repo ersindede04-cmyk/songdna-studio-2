@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49829316646"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.70-STAGE327-SEMANTIC-MEMORY-ANDROID-DEBUG"
 
@@ -42,11 +42,11 @@ jobs:
           grep -Fq "Version: 8.5.70" BUILD-INFO.txt
           grep -Fq "Version Code: 170" BUILD-INFO.txt
           mapfile -t SOURCES < <(find . -maxdepth 1 -type f -name '*STAGE327_SOURCE.zip' -print)
-          if [ "\${#SOURCES[@]}" -ne 1 ]; then
+          if [ "${#SOURCES[@]}" -ne 1 ]; then
             echo "::error::Expected exactly one Stage327 source ZIP"
             exit 1
           fi
-          python - "\${SOURCES[0]}" "$RUNNER_TEMP/stage327-source" <<'PY'
+          python - "${SOURCES[0]}" "$RUNNER_TEMP/stage327-source" <<'PY'
           import pathlib, stat, sys, zipfile
           archive, destination = map(pathlib.Path, sys.argv[1:])
           with zipfile.ZipFile(archive) as z:
@@ -58,11 +58,11 @@ jobs:
               z.extractall(destination)
           PY
           mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage327-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
-          if [ "\${#SETTINGS[@]}" -ne 1 ]; then
-            echo "::error::Expected one Stage327 project root; found \${#SETTINGS[@]}"
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then
+            echo "::error::Expected one Stage327 project root; found ${#SETTINGS[@]}"
             exit 1
           fi
-          PROJECT_DIR="$(dirname "$(dirname "\${SETTINGS[0]}")")"
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Install Stage328 quality and memory overlay
@@ -86,16 +86,7 @@ jobs:
           node --check app.js
           node --check stage288-complete-prompt-synthesis.js
           node --check stage302-human-story-engine.js
-          node --test \
-            tests/test-stage320-editorial-reliability.js \
-            tests/test-stage321-prompt-ownership.js \
-            tests/test-stage322-styles-core-prompt.js \
-            tests/test-stage323-audit-reuse.js \
-            tests/test-stage324-prompt-deduplication.js \
-            tests/test-stage325-natural-expression-governance.js \
-            tests/test-stage326-story-causality.js \
-            tests/test-stage327-cross-song-semantic-memory.js \
-            tests/test-stage328-lyric-quality-integration.js
+          node --test tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage322-styles-core-prompt.js tests/test-stage323-audit-reuse.js tests/test-stage324-prompt-deduplication.js tests/test-stage325-natural-expression-governance.js tests/test-stage326-story-causality.js tests/test-stage327-cross-song-semantic-memory.js tests/test-stage328-lyric-quality-integration.js
 
       - name: Verify runtime mirrors and release identity
         shell: bash
@@ -170,6 +161,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.71-STAGE328-LYRIC-QUALITY-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage328-output/*
+          path: ${{ runner.temp }}/stage328-output/*
           if-no-files-found: error
           retention-days: 30
