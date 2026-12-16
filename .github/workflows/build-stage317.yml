@@ -1,4 +1,5 @@
 name: MelodiDNA Stage317 Coherent Story Mechanisms
+# Production validation: preserve compact writing core; refine causal story variety.
 
 on:
   workflow_dispatch:
