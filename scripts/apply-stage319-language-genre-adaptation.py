@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply Stage319 language-aware, genre-specific lyric phrasing to verified Stage318 source."""
 from pathlib import Path
-import json, shutil, sys
+import json, re, shutil, sys
 
 root = Path(sys.argv[1]).resolve()
 manifest = json.loads((root / "BUILD_MANIFEST.json").read_text(encoding="utf-8"))
@@ -56,10 +56,10 @@ for d in dirs:
     anchor="  function buildStage288CompletePromptSynthesis(context, automaticStoryMode) {"
     if s.count(anchor)!=1: raise SystemExit("Expected one Stage288 composer anchor in "+str(p))
     s=s.replace(anchor,helper+"\n"+anchor,1)
-    old = r"    return lexical ? base + '\n\n' + lexical : base;"
-    if old not in s: raise SystemExit("Expected Stage288 lexical return anchor in "+str(p))
-    new = r"    const languageGenre = buildStage319LanguageGenreGuidance(c);\n    return [base, lexical, languageGenre].filter(Boolean).join('\n\n');"
-    s=s.replace(old,new,1)
+    pattern = r"return\s+lexical\s*\?\s*base\s*\+\s*(['\"])[\s\S]*?\1\s*\+\s*lexical\s*:\s*base;"
+    new = "const languageGenre = buildStage319LanguageGenreGuidance(c);\n    return [base, lexical, languageGenre].filter(Boolean).join('\\n\\n');"
+    s, count = re.subn(pattern, new, s, count=1)
+    if count != 1: raise SystemExit("Expected one Stage288 lexical return expression in "+str(p))
     export="  root.buildStage293LexicalGuidance = buildStage293LexicalGuidance;"
     if export not in s: raise SystemExit("Missing Stage293 export anchor")
     s=s.replace(export,export+"\n  root.buildStage319LanguageGenreGuidance = buildStage319LanguageGenreGuidance;",1)
