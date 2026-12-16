@@ -39,7 +39,7 @@ jobs:
           gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage324-artifact"
           cd "$RUNNER_TEMP/stage324-artifact"
           test -s "$BASE_SOURCE_NAME" && test -s SHA256SUMS.txt && test -s BUILD-INFO.txt
-          printf '%s  %s\\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
           grep -Fq "Stage: 324" BUILD-INFO.txt
           grep -Fq "Version: 8.5.67" BUILD-INFO.txt
           grep -Fq "Version Code: 167" BUILD-INFO.txt
