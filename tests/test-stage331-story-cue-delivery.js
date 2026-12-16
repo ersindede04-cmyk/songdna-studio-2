@@ -12,12 +12,14 @@ test('automatic story axes reach the existing Stage288 STORY CAUSE seed',()=>{
   primaryMusicDna:'Emotional Trap, Melodic Rap, Cloud Rap',userStoryRequest:'',
   editorialStory:selection,storyDiversityGuidance:'recent confirmed story memory'};
  const prompt=global.buildStage288CompletePromptSynthesis(context,true);
- for(const key of ['event','relation','conflict','choice','pov','arc','dramaticMovement','ending'])
-  assert.ok(selection.axes[key]&&prompt.includes(selection.axes[key]),key+' was selected but not sent to Gemini');
+ const selectedCueValues=['event','relation','conflict','choice','pov','arc','dramaticMovement','ending']
+  .map(key=>String(selection.axes[key]||'').trim().split(/\\s+/).slice(0,6).join(' '));
+ for(const cue of selectedCueValues)assert.ok(cue&&prompt.includes(cue),'selected cue was not sent to Gemini: '+cue);
  assert.ok(prompt.includes(selection.storyBlueprint.premise));
  assert.match(prompt,/DOMINANT STORY SEED/);
- assert.match(prompt,/optional and subordinate to the dominant premise/);
- assert.match(prompt,/ignore any mismatch/);
+ assert.match(prompt,/Cues are optional and subordinate to the premise/);
+ assert.match(prompt,/ignore mismatches/);
+ assert.ok(prompt.length<5000,'compact prompt grew beyond 5,000 characters: '+prompt.length);
  assert.match(prompt,/what the protagonist wants/);
  assert.match(prompt,/situation, pressure, action, result/);
  assert.equal((prompt.match(/2\. STORY CAUSE:/g)||[]).length,1);
@@ -31,14 +33,9 @@ test('selected cues remain optional and do not replace the dominant story premis
  assert.ok(seed,'automatic story seed missing');
  const parsed=JSON.parse(seed[1]);
  assert.equal(parsed.premise,selection.storyBlueprint.premise);
- assert.equal(parsed.event,selection.axes.event);
- assert.equal(parsed.relationship,selection.axes.relation);
- assert.equal(parsed.conflict,selection.axes.conflict);
- assert.equal(parsed.choice,selection.axes.choice);
- assert.equal(parsed.pointOfView,selection.axes.pov);
- assert.equal(parsed.characterArc,selection.axes.arc);
- assert.equal(parsed.dramaticMovement,selection.axes.dramaticMovement);
- assert.equal(parsed.ending,selection.axes.ending);
+ const expected=['event','relation','conflict','choice','pov','arc','dramaticMovement','ending']
+  .map(key=>String(selection.axes[key]||'').trim().split(/\\s+/).slice(0,6).join(' '));
+ assert.deepEqual(parsed.storyCues,expected);
 });
 
 test('user-provided story remains authoritative and receives no automatic story seed',()=>{
