@@ -132,3 +132,10 @@ A separate risk is now marked for controlled testing: Stage315 selects some opti
 A new test file, `tests/test-stage330-quality-stability.js`, verifies the packaged HTML order, the actual Stage287-to-Stage288 prompt path, one-owner naturalness/story/hook sections, primary genre routing, user-story priority, real lyric evidence flowing through Stage327 memory, and the app's successful-generation memory wiring.
 
 The Stage330 CI workflow downloads and verifies the exact Stage329 source artifact, then runs the existing Stage320–329 suite plus the new active-path test. It does not modify runtime code, make a Gemini request, or build a new APK. This keeps the current release stable while adding a guard against testing a helper prompt that is not the packaged active prompt.
+
+
+### Stage330 CI result
+
+The Stage330 workflow recovered the exact Stage329 source artifact, verified its SHA-256, and ran the complete Stage320–330 regression set: **73 tests passed, 0 failed**. This confirms prompt-path wiring, memory flow, existing regression coverage and release-source integrity. It does not claim a live Gemini lyric-quality improvement; that remains the next controlled validation step.
+
+Workflow: https://github.com/ersindede04-cmyk/songdna-studio-2/actions/runs/49892530116
