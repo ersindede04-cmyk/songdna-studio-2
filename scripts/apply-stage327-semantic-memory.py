@@ -39,6 +39,7 @@ for n in range(320,327):
     t=f.read_text()
     t=t.replace(",326",",327").replace(", 326",", 327")
     t=t.replace("'8.5.69'","'8.5.70'").replace('"8.5.69"','"8.5.70"')
+    t=t.replace("8\\.5\\.69","8\\.5\\.70").replace("8\\.5\\.68","8\\.5\\.70")
     t=t.replace("versionCode = 169","versionCode = 170")
     t=t.replace("version_code,169","version_code,170").replace("version_code, 169","version_code, 170")
     t=t.replace("BUILD_PACKAGE_MANIFEST_STAGE326.json","BUILD_PACKAGE_MANIFEST_STAGE327.json")
