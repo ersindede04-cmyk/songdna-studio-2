@@ -2,6 +2,9 @@ name: MelodiDNA Stage321 Single-owner Lyrics Prompt Cleanup
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - stage321-prompt-ownership-cleanup
   pull_request:
     branches:
       - stage320-coherent-story-editorial
