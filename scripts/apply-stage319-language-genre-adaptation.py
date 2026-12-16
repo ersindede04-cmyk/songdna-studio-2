@@ -67,11 +67,6 @@ for d in dirs:
     s=s.replace(export,export+"\n  root.buildStage319LanguageGenreGuidance = buildStage319LanguageGenreGuidance;",1)
     dpath=p
     dpath.write_text(s,encoding="utf-8")
-    export="  root.buildStage293LexicalGuidance = buildStage293LexicalGuidance;"
-    if export not in s: raise SystemExit("Missing Stage293 export anchor")
-    s=s.replace(export,export+"\n  root.buildStage319LanguageGenreGuidance = buildStage319LanguageGenreGuidance;",1)
-    dpath=p
-    dpath.write_text(s,encoding="utf-8")
 
 if len({(d/"stage288-complete-prompt-synthesis.js").read_bytes() for d in dirs}) != 1:
     raise SystemExit("Prompt runtime mirrors diverged")
