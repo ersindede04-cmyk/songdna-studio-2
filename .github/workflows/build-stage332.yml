@@ -1,0 +1,76 @@
+name: MelodiDNA Stage332 32-song Alternation Guard
+on:
+  push:
+    branches: [stage332-32-song-alternation-guard]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: melodidna-stage332-32-song-guard
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49899646355"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.73-STAGE331-STORY-CUE-ANDROID-DEBUG"
+      BASE_SOURCE_NAME: "MELODYDNA_8_5_73_STAGE331_SOURCE.zip"
+      BASE_SOURCE_SHA256: "730526953f644703a7cd3227535e4b4ade000f15fc8fcebdb04675da08cc0169"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover and verify exact Stage331 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage331-artifact" "$RUNNER_TEMP/stage331-source"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage331-artifact"
+          cd "$RUNNER_TEMP/stage331-artifact"
+          test -s "$BASE_SOURCE_NAME" && test -s BUILD-INFO.txt && test -s SHA256SUMS.txt
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          grep -Fq "Stage: 331" BUILD-INFO.txt
+          grep -Fq "Version: 8.5.73" BUILD-INFO.txt
+          grep -Fq "Version Code: 173" BUILD-INFO.txt
+          python - "$BASE_SOURCE_NAME" "$RUNNER_TEMP/stage331-source" <<'PY'
+          import pathlib,stat,sys,zipfile
+          archive,destination=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("Stage331 source ZIP CRC failure")
+              for info in z.infolist():
+                  p=pathlib.PurePosixPath(info.filename);mode=info.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode): raise SystemExit("Unsafe source path")
+              z.extractall(destination)
+          PY
+          mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage331-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
+          test "${#SETTINGS[@]}" -eq 1
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - name: Add Stage332 regression test
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PROJECT_DIR/tests" "$PROJECT_DIR/docs"
+          cp "$GITHUB_WORKSPACE/tests/test-stage332-32-song-cycle.js" "$PROJECT_DIR/tests/"
+          cp "$GITHUB_WORKSPACE/docs/STAGE332-32-SONG-CYCLE.md" "$PROJECT_DIR/docs/"
+      - name: Run Stage320–Stage332 regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage288-complete-prompt-synthesis.js
+          node --test tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage322-styles-core-prompt.js tests/test-stage323-audit-reuse.js tests/test-stage324-prompt-deduplication.js tests/test-stage325-natural-expression-governance.js tests/test-stage326-story-causality.js tests/test-stage327-cross-song-semantic-memory.js tests/test-stage328-lyric-quality-integration.js tests/test-stage329-organic-rap-repair.js tests/test-stage330-quality-stability.js tests/test-stage331-story-cue-delivery.js tests/test-stage332-32-song-cycle.js
+      - name: Verify Stage331 runtime mirrors remain unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            for f in app.js index.html stage288-complete-prompt-synthesis.js stage315-editorial-story-engine.js BUILD_MANIFEST.json; do cmp "$f" "$d/$f"; done
+          done
+          grep -Fq 'versionCode = 173' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.73"' android-wrapper/app/build.gradle.kts
+          grep -Fq '8.5.73 · Stage331 · Build 173' index.html
