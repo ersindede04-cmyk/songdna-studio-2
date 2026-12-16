@@ -36,7 +36,7 @@ test('selected cues remain optional and do not replace the dominant story premis
  const parsed=JSON.parse(seed[1]);
  assert.equal(parsed.premise,selection.storyBlueprint.premise);
  const expected=['event','relation','conflict','choice','pov','ending']
-  .map(key=>String(selection.axes[key]||'').trim().split(/\\s+/).slice(0,6).join(' '));
+  .map(key=>String(selection.axes[key]||'').trim().split(/\s+/).slice(0,6).join(' '));
  assert.deepEqual(parsed.storyCues,expected);
 });
 
