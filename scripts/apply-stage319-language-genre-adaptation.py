@@ -57,8 +57,6 @@ for d in dirs:
     if s.count(anchor)!=1: raise SystemExit("Expected one Stage288 composer anchor in "+str(p))
     s=s.replace(anchor,helper+"\n"+anchor,1)
     old = r"    return lexical ? base + '\n\n' + lexical : base;"
-    if old not in s:
-    old = r"    return lexical ? base + '\n\n' + lexical : base;"
     if old not in s: raise SystemExit("Expected Stage288 lexical return anchor in "+str(p))
     new = r"    const languageGenre = buildStage319LanguageGenreGuidance(c);\n    return [base, lexical, languageGenre].filter(Boolean).join('\n\n');"
     s=s.replace(old,new,1)
