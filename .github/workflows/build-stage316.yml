@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "Stage316: validate concise hints after confirmed lyric memory"
+          echo "Stage316: run final story-memory and APK validation"
           cd "$PROJECT_DIR"
           node --check app.js
           node --check stage287-compact-human-songwriting.js
