@@ -152,6 +152,11 @@ for rel,pairs in test_rewrites.items():
     for a,b in pairs:
         if a not in t: raise SystemExit("Missing test update in "+rel+": "+a)
         t=t.replace(a,b,1)
+    # Normalize version assertions even if an older test fixture uses spacing variants.
+    t=t.replace("pkg.package_stage,323","pkg.package_stage,324")
+    t=t.replace("manifest.stage,323","manifest.stage,324")
+    t=t.replace("manifest.version,'8.5.66'","manifest.version,'8.5.67'")
+    t=t.replace("manifest.android.version_code,166","manifest.android.version_code,167")
     p.write_text(t)
 
 # Release identity and manifests.
