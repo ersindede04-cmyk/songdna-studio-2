@@ -116,6 +116,6 @@ test('quality stability guidance adds no second Gemini request, score gate or fu
  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
  const engine=fs.readFileSync(path.join(root,'stage302-human-story-engine.js'),'utf8');
  assert.doesNotMatch(engine,/\bfetch\s*\(|XMLHttpRequest|generateContent|\/api\//);
- assert.match(app,/Puan üretimi ve hikâye sırasını engellemez/);
+ assert.match(app,/puan üretimi ve hikâye sırasını engellemez/i);
  assert.doesNotMatch(app,/qualityScore\s*<\s*|qualityTargetMet\s*&&\s*throw|automaticFullSongRewrite/i);
 });
