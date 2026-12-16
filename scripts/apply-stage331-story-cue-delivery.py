@@ -25,7 +25,12 @@ s=s.replace(old,new,1)
 old2="""      '2. STORY CAUSE: '+(storySeed?'DOMINANT STORY SEED: '+JSON.stringify(storySeed)+'. ':'No automatic seed. ')+'For story-led songs, clarify who is involved and their relationship, what the protagonist wants, the obstacle, the event or choice that changes things, the stakes and result. Show the chain—situation, pressure, action, result—in the lyrics. Keep motives clear; preserve user facts. No unexplained return or convenient resolution. Do not force plots onto portraits, dance vocals or emotional moments.',"""
 new2="""      '2. STORY CAUSE: '+(storySeed?'DOMINANT STORY SEED: '+JSON.stringify(storySeed)+'. ':'No automatic seed. ')+'Cues (event, relationship, conflict, choice, POV, ending) are optional and subordinate to the premise; ignore mismatches. Show who is involved and their relationship, what the protagonist wants, the obstacle, the turning event or choice, the stakes and result. Show the chain—situation, pressure, action, result—in the lyrics. Do not force plots onto portraits, dance vocals or emotional moments.',"""
 if s.count(old2)!=1: raise SystemExit(f"Expected one STORY CAUSE owner, found {s.count(old2)}")
-s=s.replace(old2,new2,1);p.write_text(s,encoding="utf-8")
+s=s.replace(old2,new2,1)
+old3="Meaning must be clear without explanation; rewrite the whole phrase or sentence rather than patching one word and rewrite the whole defective line."
+new3="Meaning must be clear without explanation; repair the whole defective line."
+if s.count(old3)!=1: raise SystemExit("Expected one duplicated Turkish phrase-repair instruction")
+s=s.replace(old3,new3,1)
+p.write_text(s,encoding="utf-8")
 g=root/"android-wrapper/app/build.gradle.kts";gs=g.read_text(encoding="utf-8")
 if gs.count("versionCode = 172")!=1 or gs.count('versionName = "8.5.72"')!=1: raise SystemExit("Expected exact Stage329 Gradle identity")
 g.write_text(gs.replace("versionCode = 172","versionCode = 173",1).replace('versionName = "8.5.72"','versionName = "8.5.73"',1),encoding="utf-8")
