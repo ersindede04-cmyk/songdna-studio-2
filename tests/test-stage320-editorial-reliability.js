@@ -75,17 +75,17 @@ test('verified genre recipes remain active for different primary Music DNA selec
   }
 });
 
-test('Stage321 release identity and five active runtime mirrors are synchronized',()=>{
+test('Stage322 release identity and five active runtime mirrors are synchronized',()=>{
   const dirs=['.','www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
-  for(const file of ['app.js','stage287-compact-human-songwriting.js','stage315-editorial-story-engine.js','stage288-complete-prompt-synthesis.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE321.json']){
+  for(const file of ['app.js','stage287-compact-human-songwriting.js','stage315-editorial-story-engine.js','stage288-complete-prompt-synthesis.js','stage322-style-prompt-composer.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE322.json']){
     const first=fs.readFileSync(path.join(root,dirs[0],file));
     for(const d of dirs.slice(1))assert.deepEqual(fs.readFileSync(path.join(root,d,file)),first,d+'/'+file);
   }
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
-  const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE321.json'),'utf8'));
+  const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE322.json'),'utf8'));
   const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
-  assert.equal(manifest.stage,321);assert.equal(manifest.version,'8.5.64');assert.equal(manifest.android.version_code,164);
-  assert.equal(pkg.package_stage,321);assert.equal(pkg.android_version_code,164);
-  assert.match(gradle,/versionCode = 164/);assert.match(gradle,/versionName = "8\.5\.64"/);
-  for(const d of dirs){const html=fs.readFileSync(path.join(root,d,'index.html'),'utf8');assert.match(html,/8\.5\.64 · Stage321 · Build 164/);}
+  assert.equal(manifest.stage,322);assert.equal(manifest.version,'8.5.65');assert.equal(manifest.android.version_code,165);
+  assert.equal(pkg.package_stage,322);assert.equal(pkg.android_version_code,165);
+  assert.match(gradle,/versionCode = 165/);assert.match(gradle,/versionName = "8\.5\.65"/);
+  for(const d of dirs){const html=fs.readFileSync(path.join(root,d,'index.html'),'utf8');assert.match(html,/8\.5\.65 · Stage322 · Build 165/);}
 });
