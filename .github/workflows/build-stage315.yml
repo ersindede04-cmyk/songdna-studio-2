@@ -11,7 +11,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: melodidna-stage315-editorial-story
+  group: melodidna-stage315-editorial-story-release-identity-fix
   cancel-in-progress: true
 
 jobs:
