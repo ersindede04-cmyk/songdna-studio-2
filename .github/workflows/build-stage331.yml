@@ -2,8 +2,6 @@ name: MelodiDNA Stage331 Story Cue Delivery
 on:
   push:
     branches: [stage331-story-cue-delivery]
-  pull_request:
-    branches: [stage329-organic-rap-identity-repair-release]
   workflow_dispatch:
 permissions:
   contents: read
