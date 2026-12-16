@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "Stage316: run final story-memory and APK validation"
+          echo "Stage316: validate compact suggestion fields and package candidate"
           cd "$PROJECT_DIR"
           node --check app.js
           node --check stage287-compact-human-songwriting.js
