@@ -1,6 +1,6 @@
-/* MelodiDNA Stage315 — alternating love/non-love editorial story selector. */
+/* MelodiDNA Stage318 — unified story loop with narrative-form and emotional-register diversity. */
 (function(root){'use strict';
- const KEY='melodydna_stage315_editorial_story_v1',VERSION=1,MAX=64;
+ const KEY='melodydna_stage315_editorial_story_v1',VERSION=2,MAX=64;
  const AREAS={
   love:[
    ['first-meeting','İlk karşılaşma ve merak'],['mutual-love','Karşılıklı sevgi ve yakınlık'],['passion','Tutku ve çekim'],['reunion','Kavuşma ve yeniden buluşma'],['distance','Uzak mesafe ve zaman'],['separation','Ayrılık ve kopuş'],['trust','Güven ve sadakat'],['jealousy','Kıskançlık ve güvensizlik'],['forbidden','İmkânsız veya engellenmiş aşk'],['secret-love','Gizli aşk ve söylenemeyenler'],['unrequited','Karşılıksız sevgi'],['wrong-time','Yanlış zaman ve kaçırılmış fırsat'],['forgiveness','Barışma ve affetme'],['relationship-growth','İlişkide dönüşüm ve olgunlaşma'],['shared-life','Birlikte büyümek ve ortak hayat'],['commitment','Evlilik ve bağlılık'],['love-freedom','Aşk ve özgürlük dengesi'],['family-pressure','Aile ve çevrenin etkisi'],['generational-love','Kuşaklar arası aşk hikâyeleri'],['love-after-loss','Yas ve kayıp sonrası sevgi'],['later-life-love','İkinci bahar ve geç yaşta aşk'],['digital-intimacy','Dijital çağda yakınlık'],['power-imbalance','Güç dengesi ve eşitsizlik'],['sacrifice','Fedakârlık ve bedel'],['love-triangle','Aşk üçgeni ve rekabet'],['second-chance','Yeniden başlayan ilişki'],['identity-after-love','Aşkın bitişinden sonra kimlik'],['lonely-together','Birlikteyken yalnız hissetmek'],['turning-moment','İlişkiyi değiştiren küçük dönüm anları'],['moral-choice','Aşk ve ahlaki seçim'],['cross-cultural-love','Kültürler ve yaşam tarzları arasında aşk'],['playful-love','Aşkın neşesi, oyunu ve hafifliği']
@@ -18,7 +18,10 @@
   arc:['Meraktan kabullenişe','Öfkeden kararlılığa','Korkudan cesarete','Yanılgıdan farkındalığa','Güvenden kuşkuya veya yeniden güvene','Kayıptan yeni bir sorumluluğa','Gururdan kırılganlığa','Belirsizlikten net bir seçime','Neşeden buruk bir anlayışa','Yalnızlıktan dayanışmaya'],
   atmosphere:['Sıcak ve oyunbaz','Gerilimli ve belirsiz','Umutlu ama ölçülü','Öfkeli ve kararlı','Kırılgan ve içten','Gururlu ve meydan okuyan','Şefkatli ve sakin','Meraklı ve keşif duygulu','Özgürleştirici','Buruk ve ironik','Coşkulu ve ortak','Dingin ama duygusal açıdan yoğun'],
   ending:['Çözülme ve yeni denge','Açık uçlu ama duygusu tamamlanan son','Kabulleniş','Yeni bir başlangıç','Seçimin bedelini üstlenme','Uzlaşma','Farklı yollara ayrılma','Gerçeği öğrenme','Yeni bir sorumluluk','Umudu bilinçli seçme','İlk sahnenin anlamını değiştiren kapanış','Küçük bir davranışla başlayan kalıcı değişim'],
-  mechanism:[]
+  mechanism:[],
+  narrativeMode:['Olayın içinden ilerleyen sahne anlatımı','Bir karakteri davranışlarıyla tanıtan portre','Ahlaki ikilem ve zor seçim','Beklenmedik bilgiyle yön değiştiren anlatı','Yolculuk veya geçiş anı','Diyalog ve karşılıklı yüzleşme','Bir topluluğun içinden çoğul anlatım','Mizah veya küçük bir ters köşe','Ortak bir başarının çevresindeki insan hikâyesi','Tek bir ana odaklanan şiirsel kesit','Bir sözün veya kararın sonuçlarını izleyen anlatı','Gözlemci anlatıcıyla açılan gündelik hayat sahnesi'],
+  emotionalRegister:['Merak ve keşif','Neşe ve hafiflik','Oyunbazlık ve mizah','Şefkat ve yakınlık','Gurur ve özsaygı','Cesaret ve kararlılık','Dayanışma ve güven','Hayret ve hayranlık','Öfke ve adalet duygusu','Hüzün ve özlem','Buruk mizah ve kabulleniş','Sakinlik ve iç huzur'],
+  dramaticMovement:['Bir gerçeğin fark edilmesi','Bir beklentinin tersine dönmesi','Bir kararın uygulanması','Bir ilişkinin yeni koşullarla kurulması','Bir sorumluluğun paylaşılması','Bir engelin birlikte aşılması','Bir yanlışın telafi edilmesi','Bir başarının bedelinin görülmesi','Bir çatışmanın beklenmedik biçimde çözülmesi','Bir karakterin fikrini değiştirmesi','Bir anın giderek büyümesi','Sonucu açık bırakılan anlamlı bir seçim']
  };
  const MECHANISMS={
   love:[
@@ -58,7 +61,7 @@
  function classify(text){const t=norm(text);if(/ask disi|romantik olmayan|iliski disi|sevgiden bagimsiz|love free/.test(t))return 'nonLove';if(/ask|sevda|sevgili|sevgilim|iliski|romantik|asik|asigim|opucuk|kavus|ayril|kalbim|eski sevgili|partner|esim|esimle|esime|love|lover|romance/.test(t))return 'love';return 'nonLove'}
  function nextCategory(state){return state.lastCategory==='love'?'nonLove':'love'}
  function similarity(a,b){
-  const weights={event:1,relation:1,conflict:1.5,choice:1.5,pov:1,arc:1,atmosphere:.5,ending:.6,mechanism:2.5};
+  const weights={event:1,relation:1,conflict:1.5,choice:1.5,pov:1,arc:1,atmosphere:.5,ending:.8,mechanism:2.5,narrativeMode:2.2,emotionalRegister:1.6,dramaticMovement:1.7};
   let same=0,total=0;
   for(const [k,w] of Object.entries(weights)){total+=w;if(a?.axes?.[k]&&a.axes[k]===b?.axes?.[k])same+=w}
   if(a?.areaId&&a.areaId===b?.areaId){same+=1.5;total+=1.5}
@@ -72,8 +75,17 @@
   const unused=areas.filter(x=>!used.has(x[0]));
   const areaPool=unused.length?unused:areas;
   let chosen=null,best=Infinity;
+  const loopCooldown=recent.slice(-5);
+  const loopAxes=new Set(['narrativeMode','emotionalRegister','dramaticMovement']);
   for(let i=0;i<100;i++){
-   let area=pick(areaPool);const axes={};for(const [k,v] of Object.entries(AXES))axes[k]=pick(k==='relation'?RELATIONS[category]:k==='mechanism'?MECHANISMS[category]:v);
+   let area=pick(areaPool);const axes={};for(const [k,v] of Object.entries(AXES)){
+    const pool=k==='relation'?RELATIONS[category]:k==='mechanism'?MECHANISMS[category]:v;
+    if(loopAxes.has(k)){
+     const used=new Set(loopCooldown.map(item=>item.axes&&item.axes[k]).filter(Boolean));
+     const fresh=pool.filter(value=>!used.has(value));
+     axes[k]=pick(fresh.length?fresh:pool);
+    }else axes[k]=pick(pool);
+   }
    let score=0;for(const old of noveltyHistory){const s=similarity({areaId:area[0],axes},old);if(s>score)score=s}
    score+=Math.random()*0.015;
    if(score<best){best=score;chosen={area,axes}}
@@ -81,8 +93,8 @@
   const area=custom?null:chosen.area,axes=custom?{}:chosen.axes;
   const areaText=area?area[1]:'Kullanıcının kendi hikâye fikri';
   const writerBrief=custom
-   ?'USER STORY OVERRIDE: Kullanıcının verdiği hikâye ve yaratıcı niyet tek otoritedir. Otomatik tema veya olay tasarımıyla değiştirme. Yalnızca kullanıcının fikrini doğal, tutarlı ve şarkıya uygun biçimde geliştir. Tema kategorisi: '+(category==='love'?'AŞK':'AŞK DIŞI')+'.'
-   :'THEME: '+(category==='love'?'AŞK':'AŞK DIŞI')+'. '+(category==='love'?'AŞK KURALI: Romantik ilişki hikâyenin merkezinde ve olayların nedenlerinden biri olmalı. ':'AŞK DIŞI KURALI: Romantik ilişki ana konuya dönüşmemeli; seçilen insan deneyimi merkezde kalmalı. ')+'CREATIVE TERRITORY: '+areaText+'. STORY MATERIAL (creative options, not a fixed plot): '+Object.entries(axes).map(([k,v])=>k.toUpperCase()+': '+v).join(' | ')+'. The dramatic mechanism is only a possible causal spark: use it only if it fits the song naturally. Invent specific people, behavior, dialogue, scenes and consequences. Treat all material as options, not a checklist; do not force every axis or mechanism into the lyrics.';
+   ?'USER STORY OVERRIDE: Kullanıcının verdiği hikâye ve yaratıcı niyet tek otoritedir. Otomatik tema, anlatım biçimi veya olay tasarımıyla değiştirme. Yalnızca kullanıcının fikrini doğal, tutarlı ve şarkıya uygun biçimde geliştir. Tema kategorisi: '+(category==='love'?'AŞK':'AŞK DIŞI')+'.'
+   :'THEME: '+(category==='love'?'AŞK':'AŞK DIŞI')+'. '+(category==='love'?'AŞK KURALI: Romantik ilişki hikâyenin merkezinde ve olayların nedenlerinden biri olmalı. ':'AŞK DIŞI KURALI: Romantik ilişki ana konuya dönüşmemeli; seçilen insan deneyimi merkezde kalmalı. ')+'CREATIVE TERRITORY: '+areaText+'. OPTIONAL STORY LOOP: FORM: '+axes.narrativeMode+' | FEELING: '+axes.emotionalRegister+' | MOVEMENT: '+axes.dramaticMovement+'. STORY MATERIAL: EVENT: '+axes.event+' | RELATION: '+axes.relation+' | CONFLICT: '+axes.conflict+' | CHOICE: '+axes.choice+' | POV: '+axes.pov+' | ARC: '+axes.arc+' | MECHANISM: '+axes.mechanism+'. These are brief creative cues, not a checklist or fixed plot. Choose only what genuinely fits; invent specific people and believable behaviour. Do not default to silence, distance, regret, separation or acceptance when another emotional movement fits better.';
   return {version:VERSION,category,themeType:category==='love'?'love':'non-love',areaId:area?.[0]||'user-defined',area:areaText,axes,custom,writerBrief,noveltyScore:Math.max(0,Math.min(100,Math.round((1-best)*100)))};
  }
  function commit({selection,title='',lyrics='',userRequest=''}={}){
@@ -91,13 +103,15 @@
   state.items.push(item);state.items=state.items.slice(-MAX);state.lastCategory=selection.category;return write(state);
  }
  function guidance(selection){
-  const s=selection||prepare({}),h=read().items.slice(-1);
-  const axes=['mechanism','event','relation','conflict','choice','pov','arc'];
-  const labels={mechanism:'mekanizma',event:'olay',relation:'ilişki',conflict:'çatışma',choice:'seçim',pov:'bakış',arc:'duygu'};
-  const recent=h.map(x=>{const values=axes.filter(k=>x.axes&&x.axes[k]).map(k=>labels[k]+': '+String(x.axes[k]).slice(0,k==='mechanism'?36:22));return (x.category==='love'?'aşk':'aşk dışı')+' / '+String(x.area||x.title||'kullanıcı fikri').slice(0,18)+(values.length?' ['+values.join('; ')+']':'')}).filter(Boolean).join(' | ');
-  return ('CURRENT: '+(s.category==='love'?'AŞK':'AŞK DIŞI')+'. Soft hint only; never force novelty, override the brief, ban objects, or reduce genre-required hook, motif or rhythmic repetition. SUGGESTED (use in lyrics unknown): '+(recent||'none')+'. unused suggestions are not repetitions.').slice(0,480)
+  const s=selection||prepare({}),h=read().items.slice(-3);
+  const recent=h.map((x,i)=>{
+   const a=x.axes||{};
+   const parts=[a.narrativeMode&&('form='+String(a.narrativeMode).slice(0,18)),a.emotionalRegister&&('feel='+String(a.emotionalRegister).slice(0,14)),a.dramaticMovement&&('move='+String(a.dramaticMovement).slice(0,18))].filter(Boolean);
+   return (i+1)+') '+(x.category==='love'?'love':'non-love')+' '+parts.join(', ');
+  }).filter(Boolean).join(' | ');
+  return ('CURRENT: '+(s.category==='love'?'LOVE':'NON-LOVE')+'. Soft hint; recent selected directions (lyric use unknown): '+(recent||'none')+'. Vary form and feeling, not props. Never force novelty, override the brief or ban objects; preserve genre-required hooks and repetition. Unused suggestions are not confirmed repetitions.').slice(0,480)
  }
  function reset(){try{root.localStorage?.removeItem(KEY);return true}catch(_){return false}}
- const api={version:VERSION,key:KEY,areas:AREAS,axes:AXES,read,write,prepare,commit,guidance,classify,nextCategory,reset,areaCounts:{love:AREAS.love.length,nonLove:AREAS.nonLove.length},mechanismCounts:{love:MECHANISMS.love.length,nonLove:MECHANISMS.nonLove.length}};
+ const api={version:VERSION,key:KEY,areas:AREAS,axes:AXES,read,write,prepare,commit,guidance,classify,nextCategory,similarity,reset,areaCounts:{love:AREAS.love.length,nonLove:AREAS.nonLove.length},mechanismCounts:{love:MECHANISMS.love.length,nonLove:MECHANISMS.nonLove.length},storyLoopAxes:['narrativeMode','emotionalRegister','dramaticMovement'],storyLoopCooldown:5};
  root.MelodyDnaEditorialStoryEngine=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
