@@ -13,7 +13,7 @@ test('automatic story axes reach the existing Stage288 STORY CAUSE seed',()=>{
   editorialStory:selection,storyDiversityGuidance:'recent confirmed story memory'};
  const prompt=global.buildStage288CompletePromptSynthesis(context,true);
  const selectedCueValues=['event','relation','conflict','choice','pov','ending']
-  .map(key=>String(selection.axes[key]||'').trim().split(/\\s+/).slice(0,6).join(' '));
+  .map(key=>String(selection.axes[key]||'').trim().split(/\s+/).slice(0,6).join(' '));
  for(const cue of selectedCueValues)assert.ok(cue&&prompt.includes(cue),'selected cue was not sent to Gemini: '+cue);
  assert.ok(prompt.includes(selection.storyBlueprint.premise));
  assert.match(prompt,/DOMINANT STORY SEED/);
