@@ -30,6 +30,22 @@ if not all(p.is_dir() for p in mirrors):
 for d in mirrors:
     (d/"stage302-human-story-engine.js").write_text(engine)
 
+# Retarget historical regression tests to the Stage327 release identity while
+# retaining their original Stage320–326 behavioral assertions.
+for n in range(320,327):
+    f=root/"tests"/f"test-stage{n}-"+({320:"editorial-reliability",321:"prompt-ownership",322:"styles-core-prompt",323:"audit-reuse",324:"prompt-deduplication",325:"natural-expression-governance",326:"story-causality"}[n])+".js"
+    if not f.is_file():
+        raise SystemExit(f"Missing historical regression test: {f}")
+    t=f.read_text()
+    t=t.replace(",326",",327").replace(", 326",", 327")
+    t=t.replace("'8.5.69'","'8.5.70'").replace('"8.5.69"','"8.5.70"')
+    t=t.replace("versionCode = 169","versionCode = 170")
+    t=t.replace("version_code,169","version_code,170").replace("version_code, 169","version_code, 170")
+    t=t.replace("BUILD_PACKAGE_MANIFEST_STAGE326.json","BUILD_PACKAGE_MANIFEST_STAGE327.json")
+    t=t.replace("8.5.69 · Stage326 · Build 169","8.5.70 · Stage327 · Build 170")
+    t=t.replace("Stage326 release identity","Stage327 release identity")
+    f.write_text(t)
+
 # Update all build manifests, including mirrors, without changing unrelated metadata.
 manifest_files=list(root.rglob("BUILD_MANIFEST.json"))
 for f in manifest_files:
