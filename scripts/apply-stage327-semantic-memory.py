@@ -45,6 +45,7 @@ for n in range(320,327):
     t=t.replace("BUILD_PACKAGE_MANIFEST_STAGE326.json","BUILD_PACKAGE_MANIFEST_STAGE327.json")
     t=t.replace("8.5.69 · Stage326 · Build 169","8.5.70 · Stage327 · Build 170")
     t=t.replace("Stage326 release identity","Stage327 release identity")
+    t=t.replace("Stage326","Stage327").replace("Build 169","Build 170")
     f.write_text(t)
 
 # Update all build manifests, including mirrors, without changing unrelated metadata.
