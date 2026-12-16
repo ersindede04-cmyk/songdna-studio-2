@@ -76,6 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "Stage316: compact unconfirmed suggestions, no writing-core or backend changes"
           cd "$PROJECT_DIR"
           node --check app.js
           node --check stage287-compact-human-songwriting.js
