@@ -1,0 +1,22 @@
+name: MelodiDNA Stage327 Semantic Story Memory
+on:
+  push:
+    branches:
+      - stage327-cross-song-semantic-memory
+  pull_request:
+    branches:
+      - stage326-story-causality-natural-expression
+permissions:
+  contents: read
+jobs:
+  semantic-memory-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check
+        run: node --check stage302-human-story-engine.js
+      - name: Run Stage327 cross-song memory tests
+        run: node --test tests/test-stage327-cross-song-semantic-memory.js
