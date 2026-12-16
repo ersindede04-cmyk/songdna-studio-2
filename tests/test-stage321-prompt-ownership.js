@@ -43,14 +43,14 @@ test('story memory is passed as compact evidence data, not duplicated instructio
 });
 test('all five runtime copies of app and active prompt files are identical',()=>{
  const mirrors=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
- for(const name of ['app.js','stage287-compact-human-songwriting.js','stage288-complete-prompt-synthesis.js']){
+ for(const name of ['app.js','stage287-compact-human-songwriting.js','stage288-complete-prompt-synthesis.js','stage322-style-prompt-composer.js']){
   const expected=fs.readFileSync(path.join(root,name),'utf8');
   for(const dir of mirrors)assert.equal(fs.readFileSync(path.join(root,dir,name),'utf8'),expected,dir+'/'+name);
  }
 });
-test('Stage321 release identity is synchronized',()=>{
+test('Stage322 release identity is synchronized',()=>{
  const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
  assert.equal(m.stage,321);assert.equal(m.version,'8.5.64');assert.equal(m.android.version_code,164);
  const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
- assert.match(g,/versionCode = 164/);assert.match(g,/versionName = "8\.5\.64"/);
+ assert.match(g,/versionCode = 165/);assert.match(g,/versionName = "8\.5\.65"/);
 });
