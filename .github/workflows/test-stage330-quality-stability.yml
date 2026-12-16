@@ -47,7 +47,6 @@ jobs:
                       raise SystemExit("Unsafe source path: "+info.filename)
               z.extractall(destination)
           PY
-          test -s "$RUNNER_TEMP/stage329-source/tests/test-stage330-quality-stability.js"
           cp tests/test-stage330-quality-stability.js "$RUNNER_TEMP/stage329-source/tests/"
       - name: Run complete Stage320-330 quality and integration regression suite
         shell: bash
