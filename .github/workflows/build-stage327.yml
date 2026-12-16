@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "49823711261"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.69-STAGE326-STORY-CAUSALITY-ANDROID-DEBUG"
     steps:
@@ -37,11 +37,11 @@ jobs:
           grep -Fq "Version: 8.5.69" BUILD-INFO.txt
           grep -Fq "Version Code: 169" BUILD-INFO.txt
           mapfile -t SOURCES < <(find . -maxdepth 1 -type f -name '*STAGE326_SOURCE.zip' -print)
-          if [ "\${#SOURCES[@]}" -ne 1 ]; then
+          if [ "${#SOURCES[@]}" -ne 1 ]; then
             echo "::error::Expected exactly one Stage326 source ZIP"
             exit 1
           fi
-          python - "\${SOURCES[0]}" "$RUNNER_TEMP/stage326-source" <<'PY'
+          python - "${SOURCES[0]}" "$RUNNER_TEMP/stage326-source" <<'PY'
           import pathlib, stat, sys, zipfile
           archive, destination = map(pathlib.Path, sys.argv[1:])
           with zipfile.ZipFile(archive) as z:
@@ -53,11 +53,11 @@ jobs:
               z.extractall(destination)
           PY
           mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage326-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
-          if [ "\${#SETTINGS[@]}" -ne 1 ]; then
-            echo "::error::Expected one Stage326 project root; found \${#SETTINGS[@]}"
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then
+            echo "::error::Expected one Stage326 project root; found ${#SETTINGS[@]}"
             exit 1
           fi
-          PROJECT_DIR="$(dirname "$(dirname "\${SETTINGS[0]}")")"
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
       - name: Install Stage327 semantic-memory overlay
         shell: bash
@@ -149,6 +149,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.70-STAGE327-SEMANTIC-MEMORY-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage327-output/*
+          path: ${{ runner.temp }}/stage327-output/*
           if-no-files-found: error
           retention-days: 30
