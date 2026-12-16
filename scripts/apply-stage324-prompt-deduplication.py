@@ -111,54 +111,6 @@ for d in dirs[1:]:
     for name in ["stage287-compact-human-songwriting.js","stage288-complete-prompt-synthesis.js","stage322-style-prompt-composer.js"]:
         shutil.copy2(root/name,d/name)
 
-# Update legacy tests to assert the new compact single-owner contract.
-test_rewrites={
-"tests/test-stage320-editorial-reliability.js":[
-("3. NATURAL LANGUAGE IS NON-NEGOTIABLE","3. LANGUAGE:"),
-("4. PRIMARY MUSIC DNA AND VERIFIED GENRE RECIPE","4. PRIMARY MUSIC DNA:"),
-("5. SONG FORM AND HOOK","5. FORM AND HOOK:"),
-("8. FINAL LINE-BY-LINE EDITORIAL PASS","8. FINAL CHECK"),
-("Meaning, grammar, idiom and emotional truth outrank rhyme","Meaning and emotional truth outrank rhyme"),
-("Never use inverted syntax, artificial suffixes","never distort syntax, suffixes or word choice"),
-("one specific, memorable central thought","one specific, memorable thought"),
-("different nouns do not make a different story","same underlying conflict, action sequence or resolution"),
-("Silently read every line as both ordinary language and a sung line","Verify narrator and tense consistency"),
-("Stage323 release identity","Stage324 release identity"),
-("BUILD_PACKAGE_MANIFEST_STAGE323.json","BUILD_PACKAGE_MANIFEST_STAGE324.json"),
-("assert.equal(manifest.stage,323);assert.equal(manifest.version,'8.5.66');assert.equal(manifest.android.version_code,166);","assert.equal(manifest.stage,324);assert.equal(manifest.version,'8.5.67');assert.equal(manifest.android.version_code,167);"),
-("assert.equal(pkg.package_stage,323);assert.equal(pkg.android_version_code,166);","assert.equal(pkg.package_stage,324);assert.equal(pkg.android_version_code,167);"),
-("versionCode = 166","versionCode = 167"),
-("versionName = \"8\\.5\\.66\"","versionName = \"8\\.5\\.67\""),
-("8\\.5\\.66 · Stage323 · Build 166","8\\.5\\.67 · Stage324 · Build 167")
-],
-"tests/test-stage321-prompt-ownership.js":[
-("Stage323 release identity","Stage324 release identity"),
-("assert.equal(m.stage,323);assert.equal(m.version,'8.5.66');assert.equal(m.android.version_code,166);","assert.equal(m.stage,324);assert.equal(m.version,'8.5.67');assert.equal(m.android.version_code,167);"),
-("versionCode = 166","versionCode = 167"),("versionName = \"8\\.5\\.66\"","versionName = \"8\\.5\\.67\"")
-],
-"tests/test-stage322-styles-core-prompt.js":[
-("assert.match(p,/SINGLE LYRICS REQUEST/);assert.ok(p.includes('BASE_LYRICS_PROMPT'));","assert.equal(p,'BASE_LYRICS_PROMPT');assert.doesNotMatch(p,/SINGLE LYRICS REQUEST/);"),
-("Stage323 release identity","Stage324 release identity"),
-("assert.equal(m.stage,323);assert.equal(m.version,'8.5.66');assert.equal(m.android.version_code,166);","assert.equal(m.stage,324);assert.equal(m.version,'8.5.67');assert.equal(m.android.version_code,167);"),
-("versionCode = 166","versionCode = 167"),("versionName = \"8\\.5\\.66\"","versionName = \"8\\.5\\.67\"")
-],
-"tests/test-stage323-audit-reuse.js":[
-("Stage323 release identity","Stage324 release identity"),
-("assert.equal(m.stage,323);assert.equal(m.version,'8.5.66');assert.equal(m.android.version_code,166);","assert.equal(m.stage,324);assert.equal(m.version,'8.5.67');assert.equal(m.android.version_code,167);"),
-("versionCode = 166","versionCode = 167"),("versionName = \"8\\.5\\.66\"","versionName = \"8\\.5\\.67\"")
-]}
-for rel,pairs in test_rewrites.items():
-    p=root/rel; t=p.read_text()
-    for a,b in pairs:
-        if a not in t: raise SystemExit("Missing test update in "+rel+": "+a)
-        t=t.replace(a,b,1)
-    # Normalize version assertions even if an older test fixture uses spacing variants.
-    t=t.replace("pkg.package_stage,323","pkg.package_stage,324")
-    t=t.replace("manifest.stage,323","manifest.stage,324")
-    t=t.replace("manifest.version,'8.5.66'","manifest.version,'8.5.67'")
-    t=t.replace("manifest.android.version_code,166","manifest.android.version_code,167")
-    p.write_text(t)
-
 # Release identity and manifests.
 g=root/"android-wrapper/app/build.gradle.kts"; gs=g.read_text()
 if 'versionCode = 166' not in gs or 'versionName = "8.5.66"' not in gs: raise SystemExit("Gradle Stage323 identity missing")
