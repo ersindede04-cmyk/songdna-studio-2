@@ -50,7 +50,7 @@ Technical tests and a debug APK establish integration integrity only. A matched 
 - Stage320–331 regression suite: **78 tests passed, 0 failed**.
 - Five runtime mirrors and Stage331 release identity: passed.
 - Android Debug APK built successfully: **8.5.73 / versionCode 173 / package `com.songdna.studio`**.
-- APK SHA-256: `0864f86e0ea25179231a39222b7612cc13b09c0d5036bea50ce5464991f2a831`.
+- APK SHA-256: `da72797eb5d911345a7abff85834f5d130df94232e90543c00e8cfec599ee5d2`.
 - Source ZIP SHA-256: `730526953f644703a7cd3227535e4b4ade000f15fc8fcebdb04675da08cc0169`.
 
 This is an experimental test APK. No production deployment or live Gemini quality claim is made. The next acceptance step is matched lyric generation using the same prompts and Music DNA before and after this patch.
