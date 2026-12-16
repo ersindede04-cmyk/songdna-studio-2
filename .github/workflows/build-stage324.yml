@@ -90,6 +90,22 @@ jobs:
           node --check stage322-style-prompt-composer.js
           node --test tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage322-styles-core-prompt.js tests/test-stage323-audit-reuse.js tests/test-stage324-prompt-deduplication.js
 
+      - name: Set up Java 17 and Android SDK 35
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
       - name: Build and verify Stage324 Android Debug APK
         shell: bash
         run: |
