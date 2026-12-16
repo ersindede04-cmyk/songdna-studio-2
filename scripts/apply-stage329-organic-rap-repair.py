@@ -6,7 +6,7 @@ p=root/'stage288-complete-prompt-synthesis.js'
 s=p.read_text(encoding='utf-8')
 old="""    }else if(/boom bap|soul hip.?hop/.test(key)){
       selected='STAGE274 — BOOM BAP / SOUL HIP-HOP:"""
-new="""    }else if(/organic rap/.test(key)){
+new="""    }else if(/organic rap/.test(key)||(/boom bap/.test(key)&&/soul hip.?hop/.test(key)&&/organic drums/.test(key)&&/warm bass/.test(key)&&/melodic rap/.test(key))){
       selected='STAGE329 — ORGANIC RAP: Write with a grounded, conversational rap voice over the selected organic Boom Bap / Soul Hip-Hop identity. Keep the flow rhythmically alive but unforced; use natural spoken phrasing, purposeful internal rhythm and clear thought progression. Let observations, choices and human tensions carry the verse. Keep the vocal writing rap-led and warm, not automatically sung or emotionally inflated. Do not drift into Drill aggression, trap bravado, cloud-rap abstraction or dense melodic-trap phrasing unless the user explicitly selects those elements. Rhyme must never bend grammar or meaning.';
     }else if(/boom bap|soul hip.?hop/.test(key)){
       selected='STAGE274 — BOOM BAP / SOUL HIP-HOP:"""
@@ -14,7 +14,7 @@ if s.count(old)!=1: raise SystemExit('Organic Rap recipe insertion anchor mismat
 s=s.replace(old,new,1)
 old="""    if (/boom bap|soul hip hop/.test(p)) return 'boomBap';
     if (/melodic rap|organic rap|dark rap|turkish rap|hip hop|hiphop|turkish r b|r b/.test(p)) return 'rap';"""
-new="""    if (/organic rap/.test(p)) return 'organicRap';
+new="""    if (/organic rap/.test(p)||(/boom bap/.test(p)&&/soul hip hop/.test(p)&&/organic drums/.test(p)&&/warm bass/.test(p)&&/melodic rap/.test(p))) return 'organicRap';
     if (/boom bap|soul hip hop/.test(p)) return 'boomBap';
     if (/melodic rap|dark rap|turkish rap|hip hop|hiphop|turkish r b|r b/.test(p)) return 'rap';"""
 if s.count(old)!=1: raise SystemExit('Classifier insertion anchor mismatch')
