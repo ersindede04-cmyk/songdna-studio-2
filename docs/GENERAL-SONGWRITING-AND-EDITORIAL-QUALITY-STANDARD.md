@@ -15,6 +15,7 @@
 7. Bu dil standardı desteklenen bütün içerik dillerinde zorunludur. Her dil kendi ana dili dilbilgisi, sözdizimi, morfolojisi, deyimleri, doğal kelime birliktelikleri, yazımı, vurgu/prozodisi ve şarkı yazarlığı geleneğiyle değerlendirilir; Türkçe veya İngilizce kuralları başka dillere aktarılmaz.
 8. Sözler seçilen dilde doğrudan oluşturulur; başka bir dilden taslak hazırlayıp çeviri yapılmaz. Bölgesel çeşit, lehçe ve yazı sistemi yalnızca kullanıcı seçimi veya güvenilir bağlamla kullanılır; yapay argo/lehçe uydurulmaz.
 9. Dil profili rehberliği, ana dili seviyesinde doğrulama kanıtı değildir. Ana dili doğallığı, lehçe özgünlüğü veya nihai söylenebilirlik konusunda kesin iddia için ilgili dilde yetkin ana dili konuşuru incelemesi gerekir. Güven yetersizse motor kesin düzeltme uydurmak yerine belirsizliği belirtir.
+10. Doğal ifade yalnızca dilbilgisi doğruluğu değildir. Kelimelerin bir araya geliş biçimi, cümlenin anlamı, bağlamı ve gerçek bir insanın o duyguyu o şekilde ifade edip etmeyeceği de denetlenir.
 
 ## 2. Hikâye ve özgünlük
 
@@ -25,6 +26,7 @@
 - Karakterler meslek etiketlerine indirgenmez. Kullanıcı özellikle istemedikçe meslek, araç, iş adımı veya teknik süreç şarkının ana konusu yapılmaz.
 - Aşk dışı temalar da geniş, insani ve hayatın içinden olmalıdır; dar meslek listelerine veya nesne envanterlerine indirgenmez.
 - Otomatik tema döngüsü ve kullanıcı tarafından verilen özel hikâye talebi birbirinden ayrılır. Kullanıcının açık hikâye talebi otomatik konsept tarafından ezilmez.
+- Beş temel hikâye sorusu planlama iskeletidir, kalite garantisi değildir: karakter kim, ne istiyor, engeli ne, hangi olay durumu değiştiriyor, sonunda ne anlıyor/seçiyor/yapıyor? Karar, yaşanmış veya anlamlı bir olaydan doğmalı; yalnızca tema cümlesi olarak ilan edilmemelidir.
 
 ## 3. Nesne, mekân ve imge kullanımı
 
@@ -95,9 +97,59 @@ Bu kalite standardı bütün hikâye motorları, tema döngüleri ve gelecek Sta
 - Bir kural kaldırılmadan önce nerede kullanıldığı ve çalışan kod/test bağımlılıkları aranır. Eski test beklentileri yeni standarda aykırıysa testler güncellenir; çalışan üretim davranışı körlemesine silinmez.
 - Her yeni Stage, bu dosyayı kalite kaynağı olarak kullanmalı ve regresyon testleriyle korumalıdır.
 
-
 ## 10. Evrensel çok dilli kalite uygulaması
 
 Bu standardın dil doğallığı ilkesi desteklenen 28 şarkı/içerik dilinin tamamında aynı ciddiyetle uygulanır; ancak tek tip dilbilgisi veya tek tip şiirsel kalıp anlamına gelmez. Her dil kendi doğal söz dizimi, morfoloji, deyim, kelime birlikteliği, register, yazı sistemi, vurgu ve müzikal prozodisiyle değerlendirilir. Arapçanın MSA/Mısır/Levant, Portekizcenin Brezilya/Avrupa, Kürtçenin Kurmancî/Soranî, Pencapçanın seçilen bölgesel çeşit ve yazı sistemi gibi ayrımları birbirinin yerine kullanılamaz.
 
 Seçilen Music DNA, dilin doğal kullanımını bozmaz; yalnızca o dilin içinde şiirsellik, kelime seçimi, cümle yoğunluğu, tekrar ve vokal akışını yönlendirir. Kafiye, ölçü, hece sayısı veya tür beklentisi hiçbir dilde anlamı ve doğal ifadeyi ezemez. Otomatik denetim profilleri yardımcı rehberdir; ana dili konuşuru doğrulaması olmadan native-level kalite iddiası oluşturmaz.
+
+## 11. Zorlamasız doğal ifade — zorunlu satır denetimi
+
+Bu bölüm, doğal dil ilkesini üretimde uygulanabilir ve denetlenebilir hâle getirir.
+
+### 11.1 Kesin kural
+
+Gerçek bir insanın seçilen dilde, o bağlamda doğal biçimde söylemeyeceği kelime birlikteliklerini, tamlamaları veya cümleleri kullanma. Bir ifade sırf şiirsel, çarpıcı, kafiyeli veya ritme uygun göründüğü için korunamaz. Anlamı, bağlamı ve doğal kullanım biçimi birlikte çalışmıyorsa ifade yeniden kurulmalıdır.
+
+Bu kural kelime düzeyinde değil, **kelime birlikteliği, ifade ve cümle düzeyinde** uygulanır. Tek bir kelimeyi değiştirmek cümlenin yapaylığını gidermiyorsa cümlenin tamamı yeniden yazılır.
+
+### 11.2 Zorunlu düzeltme işaretleri
+
+Aşağıdaki kusurlardan biri varsa satır düzeltilmelidir:
+
+- Ana dili konuşurunun doğal kullanmayacağı yapay kelime birlikteliği veya tamlama.
+- Dilbilgisel olarak mümkün görünse de anlam bakımından doğal olmayan cümle.
+- Birbiriyle uyuşmayan metafor öğeleri veya ne anlattığı belirsiz imge.
+- Duyguyu taşımak yerine anlamı örten gösterişli/soyut ifade.
+- Sırf kafiye veya ölçü için bozulmuş söz dizimi.
+- Ritmi doldurmak için eklenmiş gereksiz kelime, yapay tekrar veya yarım cümle.
+- Karakterin sesine uymayan slogan, genel öğüt veya açıklama cümlesi.
+- Dinleyicinin anlaması için yazarın açıklamasına ihtiyaç duyan ifade.
+
+### 11.3 Yasak olmayan sanatsal tercihler
+
+Metafor, şiirsellik, devrik cümle, lehçe, konuşma dili veya alışılmadık imge kategorik olarak yasak değildir. Bir ifade alışılmadık olsa bile anlamı açık, bağlam içinde kazanılmış, karaktere uygun ve seçilen türün sanatsal dilinde inandırıcıysa korunabilir. Amaç her şarkıyı düz günlük konuşmaya çevirmek değil; yapay ifadeyi elemek ve doğal anlatımı korumaktır.
+
+### 11.4 Her satır için zorunlu altı soru
+
+1. Ana dili konuşuru bu düşünceyi bu bağlamda gerçekten böyle ifade edebilir mi?
+2. Dizenin anlamı, yazarın özel açıklaması olmadan anlaşılabiliyor mu?
+3. Kullanılan kelimeler doğal biçimde bir araya geliyor mu?
+4. Metafor veya imge kendi içinde tutarlı mı?
+5. Dize karaktere, hikâyeye, duyguya, nakarata veya müzikal ifadeye hizmet ediyor mu?
+6. Kafiye veya ritim, cümlenin anlamını ya da doğal söz dizimini bozmuş mu?
+
+Yapay kelime birlikteliği, anlamsal belirsizlik veya kafiye kaynaklı bozulma varsa satırı teslimden önce düzelt. Kontrolden geçen özgün satırları sırf farklılaştırmak için değiştirme; tüm şarkıyı gereksiz yere yeniden yazma.
+
+### 11.5 Üretim ve maliyet sınırı
+
+Bu denetim mümkün olduğunca mevcut Gemini üretim/editoryal çağrısının içinde uygulanır. Yalnızca aynı kontrolü tekrarlamak için yeni Gemini çağrısı eklenmez. Yeni teslim kapısı, düşük puan nedeniyle ret, motif tetiklemeli yeniden deneme veya otomatik tam şarkı yeniden yazımı oluşturulmaz. Puanlar teşhis ve iyileştirme rehberidir; ilk söz üretimini engellemez.
+
+### 11.6 Örnek kalibrasyon
+
+- “Zirve soğukmuş baba, yanında sen yoksan” — şiirsel ama anlamı açık ve doğal; korunabilir.
+- “Ben şimdi başka bir yarındayım” — bağlamda ne anlama geldiği belirsiz ve yapay; yeniden kurulmalı.
+- “Dürüstlüğün ağırlığı, en büyük kazancım, bittim” — cümle ilişkisi ve anlam akışı bozuk; yalnızca tek kelime değiştirmek yerine yeniden yazılmalı.
+- “Güvenin düğümleri nasıl çözüldü böyle?” — metaforun anlamı ve doğal kullanımı kontrol edilmeli; yapaylık varsa daha açık ifade seçilmeli.
+
+Bu örnekler Türkçe için kalibrasyondur; diğer dillere kelimesi kelimesine aktarılmaz.
