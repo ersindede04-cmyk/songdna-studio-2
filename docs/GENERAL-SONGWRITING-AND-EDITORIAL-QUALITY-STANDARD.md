@@ -72,7 +72,7 @@ Music Fit gerçekçi ve sıkı kalibre edilir; otomatik olarak yüksek puan veri
 
 ## 7. Bağımsız motorlar, çelişki çözümü ve puan güvenilirliği
 
-- LYRICMIND, bağımsız ikinci görüş, Music Fit ve Cultural DNA Fit kendi ölçütleriyle ayrı ayrı değerlendirme yapar. Kültürel kaynak/profil yoksa Cultural DNA Fit puan uydurmaz; alanı uygulanamaz veya referans yetersiz olarak gösterir.
+- LYRICMIND, bağımsız ikinci görüş, Music Fit ve Cultural DNA Fit kendi ölçütleriyle ayrı ayrı değerlendirme yapar. Bağımsız ikinci görüş; nedensel tutarlılık, olay ilerleyişi, çatışma gelişimi, karakter motivasyonu, duygusal yay, çözüm gücü ve özgünlük için yedi boyutlu ayrı bir puanlama rubriği kullanır. Kültürel kaynak/profil yoksa Cultural DNA Fit puan uydurmaz; alanı uygulanamaz veya referans yetersiz olarak gösterir.
 - Her motor yalnızca kendi uzmanlık alanını puanlar. Bir motorun yüksek puanı başka motorun düşük puanını yükseltemez. Puanların ortalaması, ağırlıklı toplamı veya çoğunluk oyu kalite puanı olarak kullanılmaz.
 - Her puan, o motorun kendi boyut puanları, kapsamı, somut kanıtları ve doğrulanmış kusurlarıyla gerekçelendirilir. Yüksek genel puan, kritik satır hatalarını gizleyemez.
 - Motorlar aynı ifadeyi farklı değerlendirirse Final Gemini, tam sözleri ve motorların kriter bazlı gerekçelerini karşılaştırır. Bir motorun sessiz kalması, ifadeyi onayladığı anlamına gelmez. Gerçek çelişki, farklı uzmanlık alanları, kanıt eksikliği ve çözülemeyen durumlar ayrı etiketlenir. Final Gemini uzman puanlarını değiştiremez.
