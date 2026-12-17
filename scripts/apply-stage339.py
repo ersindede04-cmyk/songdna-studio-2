@@ -35,7 +35,7 @@ app=app.replace(old_note,new_note,1)
 
 a=app.index("function attachTwoStepPhraseCorrection("); b=app.index("function renderLyricsCoherenceReport(",a)
 block=app[a:b]
-block=block.replace(" let accepted=false,activeSource=String(sourceText||''),activeIssue={...issue};", " let accepted=false,activeSource=String(sourceText||''),activeIssue={...issue};\\n button.type='button';", 1)
+block=block.replace(" let accepted=false,activeSource=String(sourceText||''),activeIssue={...issue};", " let accepted=false,activeSource=String(sourceText||''),activeIssue={...issue};\n button.type='button';", 1)
 block=block.replace("button.addEventListener('click',()=>{","button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();",1)
 block=block.replace("save.addEventListener('click',()=>{","save.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();",1)
 app=app[:a]+block+app[b:]
