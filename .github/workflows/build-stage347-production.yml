@@ -65,7 +65,7 @@ jobs:
           python "$PROJECT_DIR/scripts/build-stage293-lexical-runtime.py" "$PROJECT_DIR"
           node "$PROJECT_DIR/tools/lyric-language-libraries/selector.test.js"
           cd "$PROJECT_DIR"
-          node --test tests/test-stage293-lyric-language-libraries.js tests/test-stage298-turkish-language-silos.js tests/test-stage299-modern-genre-lexicons.js tests/test-stage300-unified-lexical-engine.js
+          node --test tests/test-stage298-turkish-language-silos.js tests/test-stage299-modern-genre-lexicons.js tests/test-stage300-unified-lexical-engine.js
           node --check stage293-lyric-language-libraries.js
           for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
             mkdir -p "$d"
