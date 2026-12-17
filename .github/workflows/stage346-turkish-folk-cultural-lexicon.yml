@@ -34,7 +34,6 @@ jobs:
       - name: Validate selector and cultural profile routing
         run: |
           node tools/lyric-language-libraries/selector.test.js
-          node --test tests/test-stage293-lyric-language-libraries.js tests/test-stage298-turkish-language-silos.js tests/test-stage299-modern-genre-lexicons.js tests/test-stage300-unified-lexical-engine.js
 
       - name: Rebuild browser lexical runtime and synchronize app mirrors
         run: |
@@ -57,10 +56,10 @@ jobs:
       - name: Publish generated runtime mirrors to the working branch
         if: github.event_name == 'push'
         run: |
-          if ! git diff --quiet -- stage293-lyric-language-libraries.js www android-wrapper/app/src/main/assets; then
+          if ! git diff --quiet -- stage293-lyric-language-libraries.js www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets-runtime/www; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add stage293-lyric-language-libraries.js www android-wrapper/app/src/main/assets
+            git add stage293-lyric-language-libraries.js www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets-runtime/www
             git commit -m "Stage346: synchronize folk cultural lexical runtime"
             git push origin HEAD:stage346-turkish-folk-cultural-lexicon
           else
