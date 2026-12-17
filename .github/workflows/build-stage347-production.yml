@@ -122,7 +122,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          node --test tests/test-stage345-story-bound-repairs.js
+          node --test tests/test-stage345-story-bound-repairs.js tests/test-stage347-cultural-dna-lexicon.js
           node --test tools/lyric-language-libraries/selector.test.js
 
       - name: Set up Java 17
