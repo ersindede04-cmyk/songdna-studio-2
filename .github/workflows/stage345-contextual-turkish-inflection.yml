@@ -65,8 +65,8 @@ jobs:
           test -n "$SOURCE_ZIP"
           mkdir -p "$RUNNER_TEMP/stage343-source"
           unzip -q "$SOURCE_ZIP" -d "$RUNNER_TEMP/stage343-source"
-          PROJECT="$(find "$RUNNER_TEMP/stage343-source" -type f -name lyrics-coherence-engine.js -print -quit | xargs dirname)"
-          test -n "$PROJECT"
+          PROJECT="$RUNNER_TEMP/stage343-source"
+          test -f "$PROJECT/lyrics-coherence-engine.js"
           echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
       - name: Apply Stage345 story-bound repair to the verified source
         run: |
