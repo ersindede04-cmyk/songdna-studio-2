@@ -60,17 +60,17 @@
 ### F. Stage348 sürümleme ve APK
 - [x] Stage348 / 8.5.87 / versionCode 187 kimliğini tüm manifestlere, Gradle ve UI kopyalarına uygula.
 - [x] Kaynak/asset eşitliği, release kimliği, statik güvenlik ve kalite mimarisi testlerini yerelde çalıştır.
-- [ ] Android Debug APK üret ve AAPT ile paket/versiyon kimliğini doğrula.
-- [ ] APK + tam kaynak ZIP + SHA-256 + build raporunu tek artifact olarak yayımla.
+- [x] Android Debug APK üret ve AAPT ile paket/versiyon kimliğini doğrula (GitHub Actions run #22 başarılı).
+- [x] APK + tam kaynak ZIP + SHA-256 + build raporunu tek artifact olarak yayımla; iki dosyanın SHA-256 doğrulaması ve kaynak ZIP CRC testi başarılı.
 - [ ] Build başarısızsa APK'yı başarılı diye sunma; hatayı düzeltip yeniden çalıştır.
 - [ ] Son kullanıcı cihazında kurulum ve gerçek üretim kabulü tamamlanmadan Production Ready etiketi verme.
 
 ## Şu ana kadarki test sonucu
 - Stage335–Stage341, Stage345, Stage347 ve Stage348 odaklı yerel regresyon: 65 PASS, 0 FAIL, 1 SKIP. Stage348'e özel 9/9 test başarılı (4 release-integrity + 5 genre-aware form).
 - Tüm tarihsel test dosyalarını tek seferde çalıştırma denemesi eski sürüm kimliklerine sabitlenmiş kontroller nedeniyle başarısız oldu; bu testler Stage348 kabul paketi olarak kullanılmayacak. Başarısız testler sessizce silinmeyecek; tarihsel/aktif sınıflandırması raporlanacak.
-- Stage347 CI kendi kapsamındaki kontrolleri başarılı bildirmiştir. Stage348 GitHub Actions workflow'u, yeni kalite regresyonu ve stage288 runtime eşitliği kontrolleriyle güncellendi; uzaktaki çalıştırma henüz doğrulanmadı.
-- Canlı Gemini kalite matrisi, cihaz kurulumu, üretim maliyeti, Stage348 uzak APK derlemesi ve imzalı mağaza paketi henüz doğrulanmış değildir.
-- Stage348 kod yaması: story-led nedensel anlatı korunur; groove/refrain-led ve non-narrative formlara pop hikâye yapısı zorlanmaz. Ek Gemini isteği: 0; denetim motoru değişikliği: yok; backend değişikliği: yok.
+- Stage347 CI kendi kapsamındaki kontrolleri başarılı bildirmiştir. Stage348 GitHub Actions run #22 (50185619672) başarılı: referans kurtarma, kalite regresyonu, güvenlik taraması, Android Debug APK derlemesi, AAPT paket/versiyon doğrulaması ve artifact yüklemesi tamamlandı.
+- Canlı Gemini kalite matrisi, gerçek cihaz kurulumu, üretim maliyeti ve imzalı mağaza paketi henüz doğrulanmış değildir.
+- Stage348 kod yaması: story-led nedensel anlatı korunur; groove/refrain-led ve non-narrative formlara pop hikâye yapısı zorlanmaz. Ek Gemini isteği: 0; denetim motoru değişikliği: yok; backend değişikliği: yok.\n- APK SHA-256: `b55598ce6feb762a1a80819a2f8ea075e00b238bfed6b2b692c38866f47b8d30`.\n- Kaynak ZIP SHA-256: `fa3af2da129b41d960695422452189618884312bd9bcb3f7f74221e832e994cf`.
 
 ## Kabul kararı
 Stage348 Debug APK yalnızca derleme ve otomatik test kapıları geçerse oluşturulur. Ticari lansman kararı; canlı kalite matrisi, fiziksel cihaz, maliyet, güvenlik ve dağıtım kapıları tamamlandıktan sonra ayrı verilir.
