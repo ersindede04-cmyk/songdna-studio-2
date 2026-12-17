@@ -15,6 +15,8 @@ const RAW_LIBRARIES = {
   "turk-halk-mahzuni-toplumsal-dil.json": require("./turk-halk-mahzuni-toplumsal-dil.json"),
   "turk-halk-modern-turku-dili.json": require("./turk-halk-modern-turku-dili.json"),
   "turk-halk-yoresel-agiz-sozvarligi.json": require("./turk-halk-yoresel-agiz-sozvarligi.json"),
+  "turk-halk-hatayi-soz-varligi.json": require("./turk-halk-hatayi-soz-varligi.json"),
+  "turk-halk-pir-sultan-abdal-sozvarligi.json": require("./turk-halk-pir-sultan-abdal-sozvarligi.json"),
   "turk-arabesk-duygu-ek-kutuphanesi.json": require("./turk-arabesk-duygu-ek-kutuphanesi.json"),
   "turk-sanat-muzigi-gufte-ek-kutuphanesi.json": require("./turk-sanat-muzigi-gufte-ek-kutuphanesi.json"),
   "turk-modern-pop-sozluk.json": require("./turk-modern-pop-sozluk.json"),
@@ -118,7 +120,9 @@ function detectGenre(musicDNA, requestText) {
 }
 function detectFolkProfile(tradition="", requestText="", region="") {
   const text = normalize([tradition, requestText, region].join(" "));
-  if (/alevi|bektasi|bektaşi|hatayi|hatayi|pir sultan|deyis|nefes|semah|cem/.test(text)) return "aleviBektasi";
+  if (/hatayi/.test(text)) return "hatayi";
+  if (/pir sultan/.test(text)) return "pirSultan";
+  if (/alevi|bektasi|deyis|nefes|semah|cem/.test(text)) return "aleviBektasi";
   if (/karacaoglan/.test(text)) return "karacaoglan";
   if (/mahzuni|mahzunî/.test(text)) return "mahzuni";
   if (/modern turku|modern folk|cagdas turku|çağdaş türkü/.test(text)) return "modernTurku";
@@ -128,6 +132,8 @@ function detectFolkProfile(tradition="", requestText="", region="") {
 const FOLK_PROFILE_GROUPS = {
   karacaoglan:["turk-halk-karacaoglan-profili.json"],
   aleviBektasi:["turk-halk-alevi-bektasi-deyis.json"],
+  hatayi:["turk-halk-alevi-bektasi-deyis.json","turk-halk-hatayi-soz-varligi.json"],
+  pirSultan:["turk-halk-alevi-bektasi-deyis.json","turk-halk-pir-sultan-abdal-sozvarligi.json"],
   mahzuni:["turk-halk-mahzuni-toplumsal-dil.json"],
   modernTurku:["turk-halk-modern-turku-dili.json"],
   regional:["turk-halk-yoresel-agiz-sozvarligi.json"]
