@@ -231,7 +231,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Gerçek kırılma varsa kullan."
+      "usageGuidance": "Gerçek kırılma varsa kullan.",
+      "emotion": [
+        "dönüm noktası",
+        "aşk",
+        "karar"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-pop-sozluk-002",
@@ -249,7 +260,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Neyin iyi geldiğini özgünleştir."
+      "usageGuidance": "Neyin iyi geldiğini özgünleştir.",
+      "emotion": [
+        "iyileşme",
+        "yakınlık",
+        "özsaygı"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-pop-sozluk-003",
@@ -267,7 +289,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Yaygın kalıbı yeni sahneyle tazele."
+      "usageGuidance": "Yaygın kalıbı yeni sahneyle tazele.",
+      "emotion": [
+        "aşk",
+        "özlem",
+        "çekim"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-pop-sozluk-004",
@@ -285,7 +318,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Hangi yönde adım atıldığını göster."
+      "usageGuidance": "Hangi yönde adım atıldığını göster.",
+      "emotion": [
+        "umut",
+        "yakınlık",
+        "karar"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-pop-sozluk-005",
@@ -303,7 +347,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Kişisel dönüşümü somutlaştır."
+      "usageGuidance": "Kişisel dönüşümü somutlaştır.",
+      "emotion": [
+        "kimlik",
+        "aşk",
+        "farkındalık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-pop-sozluk-006",
@@ -321,7 +376,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "İlişkide kabul temasına uygunsa kullan."
+      "usageGuidance": "İlişkide kabul temasına uygunsa kullan.",
+      "emotion": [
+        "kabul",
+        "yakınlık",
+        "samimiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-pop-sozluk-007",
@@ -339,7 +405,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Slogana dönüştürmeden gerçek değişikliği anlat."
+      "usageGuidance": "Slogana dönüştürmeden gerçek değişikliği anlat.",
+      "emotion": [
+        "yenilik",
+        "ilişki",
+        "umut"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-pop-sozluk-008",
@@ -357,7 +434,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Hangi görüntünün kaldığını belirt."
+      "usageGuidance": "Hangi görüntünün kaldığını belirt.",
+      "emotion": [
+        "hatıra",
+        "özlem",
+        "şaşkınlık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
