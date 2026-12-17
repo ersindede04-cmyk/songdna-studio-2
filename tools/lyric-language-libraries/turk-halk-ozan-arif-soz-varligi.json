@@ -1,0 +1,216 @@
+{
+  "libraryId": "turk-halk-ozan-arif",
+  "title": "Türk Halk Müziği – Ozan Arif Kültürel Dil Profili",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "ozan-arif"
+  ],
+  "description": "Ozan Arif'in destan, gurbet, memleket, tarih, kimlik ve toplumsal hitabet ekseninde tanımlanan şiir dünyasından hareketle hazırlanmış, doğrudan eser alıntısı ve ideolojik slogan içermeyen özgün söz varlığı adayları.",
+  "researchBasis": [
+    "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.",
+    "Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.",
+    "Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi."
+  ],
+  "records": [
+    {
+      "id": "arif-memleket",
+      "expression": "memleket",
+      "meaning": "İnsanın kendini ait hissettiği yurt ve toplumsal çevre.",
+      "themes": [
+        "aidiyet",
+        "yurt",
+        "gurbet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Sadece coğrafi slogan olarak değil, insanın yaşantısı ve bağı üzerinden anlat."
+    },
+    {
+      "id": "arif-gurbet",
+      "expression": "gurbet",
+      "meaning": "Yurdundan ve yakınlarından uzakta yaşamanın getirdiği yabancılık ve özlem.",
+      "themes": [
+        "hasret",
+        "uzaklık",
+        "aidiyet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Gurbetin somut duygusal bedelini anlat; otomatik olarak vatan söylemine bağlama."
+    },
+    {
+      "id": "arif-destan",
+      "expression": "destan",
+      "meaning": "Toplumsal hafızada yer eden olayları güçlü, anlatısal ve geniş ölçekte aktaran şiir biçimi.",
+      "themes": [
+        "tarih",
+        "hafıza",
+        "anlatı"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Destan dilini her şarkıya taşıma; geniş toplumsal olay veya tarihsel anlatı varsa kullan."
+    },
+    {
+      "id": "arif-tarih-suur",
+      "expression": "tarih şuuru",
+      "meaning": "Geçmiş olayların ve ortak hafızanın bugünkü kimlik üzerindeki etkisini kavrama.",
+      "themes": [
+        "hafıza",
+        "kimlik",
+        "geçmiş"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Geçmişi romantize etmeden, bugünkü karakterin düşüncesiyle ilişkilendir."
+    },
+    {
+      "id": "arif-yurt",
+      "expression": "yurt",
+      "meaning": "İnsanın yaşadığı, kök saldığı veya ortak aidiyet duyduğu ülke/toprak.",
+      "themes": [
+        "aidiyet",
+        "toplum",
+        "memleket"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Siyasi slogan olarak değil, kişisel veya toplumsal bağlamda kullan."
+    },
+    {
+      "id": "arif-hasret",
+      "expression": "hasret",
+      "meaning": "Uzakta kalınan kişiye, yere veya geçmişe duyulan güçlü özlem.",
+      "themes": [
+        "özlem",
+        "gurbet",
+        "sevgi"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Özlemin nesnesini ve nedenini netleştir."
+    },
+    {
+      "id": "arif-cile",
+      "expression": "çile",
+      "meaning": "İnanç, düşünce, gurbet veya hayat mücadelesi uğruna katlanılan zorluk.",
+      "themes": [
+        "mücadele",
+        "dayanıklılık",
+        "gurbet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Kahramanlık gösterisine çevirmeden, insanî bedelini göster."
+    },
+    {
+      "id": "arif-hitap",
+      "expression": "sesleniş",
+      "meaning": "Dinleyiciye doğrudan yönelen, topluluk önünde konuşma etkisi taşıyan anlatım biçimi.",
+      "themes": [
+        "hitabet",
+        "toplum",
+        "çağrı"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Nakaratta doğal bir çağrı olabilir; sürekli yüksek perdeden söyleyişe dönüşmesin."
+    },
+    {
+      "id": "arif-hafiza",
+      "expression": "ortak hafıza",
+      "meaning": "Bir topluluğun geçmiş deneyimlerini ve anlatılarını birlikte hatırlaması.",
+      "themes": [
+        "tarih",
+        "toplum",
+        "aidiyet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Kolektif hafızayı kişisel hikâyeyle ilişkilendir; soyut slogan dizme."
+    },
+    {
+      "id": "arif-durus",
+      "expression": "duruş",
+      "meaning": "Kişinin değerleri ve kararları karşısında tutarlı tavır alması.",
+      "themes": [
+        "kimlik",
+        "karar",
+        "karakter"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Siyasi etiket veya slogan yerine karakterin seçimiyle göster."
+    },
+    {
+      "id": "arif-millet",
+      "expression": "millet",
+      "meaning": "Ortak tarih, dil, kültür ve aidiyet bağları etrafında tanımlanan topluluk.",
+      "themes": [
+        "toplum",
+        "kimlik",
+        "aidiyet"
+      ],
+      "traditions": [
+        "folk",
+        "ozan-arif"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Ozan Arif (Arif Şirin) maddesi; Emine Çakır, 2019, güncelleme 2020.; Cumali Yardım (2023), Ozan Arif'in Hayatı, Sanatı ve Eserleri, Giresun Üniversitesi Yüksek Lisans Tezi.; Saim Sakaoğlu ve A. B. Alptekin (2008), Türk Saz Şiiri Antolojisi.",
+      "usageGuidance": "Yalnızca seçilmiş tarihî/toplumsal bağlamda kullan; başka halk profillerine karıştırma."
+    }
+  ]
+}
