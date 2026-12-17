@@ -19,7 +19,7 @@ replace_once(prompt,
  'Stage307 hook/chorus upgrade')
 replace_once(prompt,
  "'8. FINAL CHECK: Check POV, time, cause/effect, meaning and singable flow. Repair only supported gaps; open endings are valid. Return lyrics only.'",
- "'8. FINAL CHECK: STAGE341 — read aloud naturally; identify one repeatable hook; check stress, density and breath against BPM/primary DNA. Vary lines; no fixed syllable/rhyme quota. Preserve POV/cause; open endings valid. Return lyrics only.'",
+ "'8. FINAL CHECK: STAGE341 — read aloud; identify one repeatable hook; fit stress, density and breath to BPM/primary DNA. No fixed syllable/rhyme quota. Preserve POV/cause; open endings valid.'",
  'Stage307 final language hook and flow gates')
 
 lyric='lyrics-coherence-engine.js'
@@ -170,7 +170,7 @@ require(path.join(root,'stage315-editorial-story-engine.js'));
 require(path.join(root,'stage287-compact-human-songwriting.js'));
 test('active writer prompt contains natural spoken-language and song-specific hook gates',()=>{
  const p=W.buildStage307OrderedPrompt({language:'Turkish',primaryMusicDna:'Emotional Trap, Melodic Rap, Cloud Rap',bpm:105});
- assert.match(p,/STAGE341 — read aloud naturally/);assert.match(p,/identify one repeatable hook/);assert.match(p,/stress, density and breath against BPM/);
+ assert.match(p,/STAGE341 — read aloud/);assert.match(p,/identify one repeatable hook/);assert.match(p,/fit stress, density and breath to BPM/);
  assert.match(p,/one song-specific, memorable, singable anchor/);assert.match(p,/avoid generic slogans/);
 });
 test('LYRICMIND checks read-aloud naturalness and exact chorus anchor',()=>{
