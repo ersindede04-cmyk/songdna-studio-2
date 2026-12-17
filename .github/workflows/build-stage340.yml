@@ -74,9 +74,9 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/stage340-overlay"
           python - <<'PY'
-          import base64, hashlib, io, pathlib, tarfile
+          import base64, hashlib, io, os, pathlib, tarfile
           source = pathlib.Path("overlays/stage340-overlay.tar.gz.b64")
-          target = pathlib.Path("$RUNNER_TEMP/stage340-overlay")
+          target = pathlib.Path(os.environ["RUNNER_TEMP"]) / "stage340-overlay"
           encoded = "".join(source.read_text().split())
           expected = {
               "scripts/apply-stage340.py": "9a9c3e8caa54ec21900ee94428eebf66d50ed9ffbabca3bcae62ee309a68b0a5",
