@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-modern-rock",
   "title": "Türkçe Modern Rock Söz Varlığı ve İfade Kütüphanesi",
-  "version": "1.0.0",
-  "status": "researched-curated-starter",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "language": "tr",
   "genreProfiles": [
     "rock",
@@ -216,6 +216,140 @@
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
       "usageGuidance": "İngilizce cümle kısa ve anlaşılır olsun; Türkçe anlatıma bağla."
+    },
+    {
+      "id": "stage343-modern-rock-sozluk-001",
+      "expression": "duvarı çatlatan ses",
+      "meaning": "Baskıyı veya suskunluğu bozan güçlü ifade.",
+      "themes": [
+        "isyan",
+        "özgürlük",
+        "ses"
+      ],
+      "traditions": [
+        "rock",
+        "alternative-rock",
+        "indie-rock"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Gerçek çatışmaya bağla."
+    },
+    {
+      "id": "stage343-modern-rock-sozluk-002",
+      "expression": "alışılmış düzenin dışı",
+      "meaning": "Mevcut kuralları sorgulayan bakış.",
+      "themes": [
+        "başkaldırı",
+        "değişim",
+        "özgürlük"
+      ],
+      "traditions": [
+        "rock",
+        "alternative-rock",
+        "indie-rock"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Hangi düzenin sorgulandığını belirt."
+    },
+    {
+      "id": "stage343-modern-rock-sozluk-003",
+      "expression": "sesimi kısmam",
+      "meaning": "Baskıya rağmen kendini ifade etmeyi sürdürmek.",
+      "themes": [
+        "ifade",
+        "direniş",
+        "kimlik"
+      ],
+      "traditions": [
+        "rock",
+        "alternative-rock",
+        "indie-rock"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Anlatıcının neye karşı çıktığını netleştir."
+    },
+    {
+      "id": "stage343-modern-rock-sozluk-004",
+      "expression": "paslı zincir",
+      "meaning": "Eski ve yıpranmış kısıtlamanın imgesi.",
+      "themes": [
+        "baskı",
+        "özgürlük",
+        "geçmiş"
+      ],
+      "traditions": [
+        "rock",
+        "alternative-rock",
+        "indie-rock"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Zincir metaforunu klişeye dönüştürme."
+    },
+    {
+      "id": "stage343-modern-rock-sozluk-005",
+      "expression": "yerimde durmam",
+      "meaning": "Harekete geçme ve değişim isteği.",
+      "themes": [
+        "enerji",
+        "özgürlük",
+        "karar"
+      ],
+      "traditions": [
+        "rock",
+        "alternative-rock",
+        "indie-rock"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Hareketin hedefini göster."
+    },
+    {
+      "id": "stage343-modern-rock-sozluk-006",
+      "expression": "sahte yüzler",
+      "meaning": "Samimiyetsiz veya ikiyüzlü davranışlar.",
+      "themes": [
+        "güven",
+        "toplum",
+        "hayal kırıklığı"
+      ],
+      "traditions": [
+        "rock",
+        "alternative-rock",
+        "indie-rock"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Genel suçlama yerine davranışı anlat."
+    },
+    {
+      "id": "stage343-modern-rock-sozluk-007",
+      "expression": "kendi sesini bulmak",
+      "meaning": "Bağımsız kimlik ve ifade biçimi geliştirmek.",
+      "themes": [
+        "kimlik",
+        "özgünlük",
+        "özgürlük"
+      ],
+      "traditions": [
+        "rock",
+        "alternative-rock",
+        "indie-rock"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Dönüşümü seçimlerle göster."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
