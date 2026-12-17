@@ -9,7 +9,7 @@ old_label="8.5.86 · Stage347 · Build 186"
 new_label="8.5.87 · Stage348 · Build 187"
 
 def replace_once(text, old, new, label):
-    if new in text and old not in text:
+    if new in text:
         return text
     count=text.count(old)
     if count!=1:
