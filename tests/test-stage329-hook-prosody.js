@@ -14,7 +14,7 @@ test('existing prompt owner contains song-specific memorable hook guidance', () 
 test('existing prompt owner checks tempo-aware stress, breath and syllable density without fixed meter', () => {
   const prompt = fs.readFileSync(path.join(root, 'stage288-complete-prompt-synthesis.js'), 'utf8');
   assert.match(prompt, /5A\. FLOW/);
-  assert.match(prompt, /check stress, syllable density and breath/);
+  assert.match(prompt, /check stress, syllables and breath/);
   assert.match(prompt, /no fixed meter or rhyme quota/);
   assert.match(prompt, /At '\+\(tempo\|\|/);
 });
