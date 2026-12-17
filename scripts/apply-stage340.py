@@ -170,7 +170,9 @@ p.write_text(t, encoding='utf-8')
 
 # Copy the two Stage340 regression suites from the overlay checkout into the package source.
 for name in ['test-stage340-api-config-guard.js','test-stage340-natural-turkish-register.js']:
-    shutil.copy2(Path(__file__).resolve().parents[1] / 'tests' / name, root / 'tests' / name)
+    source=Path(__file__).resolve().parents[1] / 'tests' / name
+    destination=root / 'tests' / name
+    if source.resolve()!=destination.resolve(): shutil.copy2(source,destination)
 
 # 8) Documentation.
 doc='''# MelodiDNA Stage340 — Preserve Stage339, protect API settings, improve everyday Turkish
