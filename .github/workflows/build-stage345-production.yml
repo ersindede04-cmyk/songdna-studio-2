@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - stage342-release-identity-853
+  pull_request:
+    branches:
+      - stage342-release-identity-853
   workflow_dispatch:
 
 permissions:
