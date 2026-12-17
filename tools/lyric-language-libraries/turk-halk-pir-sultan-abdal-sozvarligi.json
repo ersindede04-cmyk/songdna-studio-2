@@ -1,0 +1,259 @@
+{
+  "libraryId": "turk-halk-pir-sultan-abdal-sozvarligi",
+  "title": "Türk Halk Müziği – Pir Sultan Abdal Geleneği: Hak, Adalet ve Direnç Dili",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "pir-sultan-abdal",
+    "alevi-bektasi",
+    "deyis"
+  ],
+  "description": "Pir Sultan Abdal'a atfedilen şiirleri kopyalamadan; halk şiiri ve Alevi deyiş geleneğinde hak, adalet, direnç, vicdan ve topluluk temalarını işleyen özgün dil adayları.",
+  "researchBasis": [
+    "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+    "Türk Kültürü ve Hacı Bektaş Veli Araştırma Dergisi, semah/deyiş araştırmaları."
+  ],
+  "records": [
+    {
+      "id": "pir-hak-arayisi",
+      "expression": "hakkını aramak",
+      "meaning": "Bir kişinin veya topluluğun adil payı ve hakkı için çaba göstermesi.",
+      "themes": [
+        "adalet",
+        "hak",
+        "mücadele"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-zulme-karsi",
+      "expression": "zulme karşı durmak",
+      "meaning": "Baskı ve haksızlığa boyun eğmemek.",
+      "themes": [
+        "direniş",
+        "adalet",
+        "cesaret"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-yolundan-donmemek",
+      "expression": "yolundan dönmemek",
+      "meaning": "İnandığı ilke ve değerlerden vazgeçmemek.",
+      "themes": [
+        "sadakat",
+        "direnç",
+        "inanç"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-sozunun-arkasinda",
+      "expression": "sözünün arkasında durmak",
+      "meaning": "Verdiği söz ve benimsediği ilkeyi sürdürmek.",
+      "themes": [
+        "onur",
+        "güven",
+        "kararlılık"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-vicdan",
+      "expression": "vicdanın sesi",
+      "meaning": "Haksızlık karşısında insanın içsel ahlaki uyarısı.",
+      "themes": [
+        "vicdan",
+        "adalet",
+        "itiraz"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-halkin-sesi",
+      "expression": "halkın sesi",
+      "meaning": "Toplumun ortak derdini ve talebini dile getiren anlatıcı konumu.",
+      "themes": [
+        "toplum",
+        "temsil",
+        "dayanışma"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-mazlum",
+      "expression": "mazlum",
+      "meaning": "Haksızlığa uğramış, güçsüz bırakılmış kişi.",
+      "themes": [
+        "adalet",
+        "merhamet",
+        "eşitsizlik"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-zalim",
+      "expression": "zalim",
+      "meaning": "Gücünü başkasına haksızlık etmek için kullanan kişi.",
+      "themes": [
+        "adalet",
+        "baskı",
+        "eleştiri"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-ikrarina-sadik",
+      "expression": "ikrara sadık kalmak",
+      "meaning": "Alevi-Bektaşi yol bağlamında verilen bağlılık sözünü sürdürmek.",
+      "themes": [
+        "yol",
+        "bağlılık",
+        "inanç"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-meydana-cikmak",
+      "expression": "meydana çıkmak",
+      "meaning": "Sözünü saklamadan topluluk önünde ifade etmek; bağlama göre geleneksel çağrışım taşır.",
+      "themes": [
+        "cesaret",
+        "ifade",
+        "topluluk"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-el-ele",
+      "expression": "el ele vermek",
+      "meaning": "Bir güçlüğü birlikte aşmak için dayanışmak.",
+      "themes": [
+        "dayanışma",
+        "birlik",
+        "mücadele"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-hesap-sormak",
+      "expression": "hesap sormak",
+      "meaning": "Haksız bir davranışın sorumluluğunu sorgulamak.",
+      "themes": [
+        "adalet",
+        "sorumluluk",
+        "itiraz"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    }
+  ]
+}
