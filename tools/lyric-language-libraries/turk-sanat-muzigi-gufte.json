@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-sanat-muzigi-gufte",
   "title": "Türk Sanat Müziği Güfte Kütüphanesi",
-  "version": "1.0.0",
-  "status": "curated-starter-lexicon",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "records": [
     {
       "id": "cannan",
@@ -231,6 +231,143 @@
       "provenance": "curated-guidance",
       "source": "Mehmet Sait Halim Gençoğlu (2018), Türk Mûsikîsi’nde Güfte–Beste Münâsebeti, Konservatoriya 4(42).",
       "usageGuidance": "Kelimeleri yalnız hece sayısına göre dizme; Türkçe vurgu, açık-kapalı hece, anlam vurgusu ve melodik akışı birlikte gözet."
+    },
+    {
+      "id": "research-exp-sanat-muzigi-gufte-001",
+      "expression": "dil-i nâlân",
+      "meaning": "İnleyen, kederli gönül.",
+      "themes": [
+        "keder",
+        "özlem",
+        "aşk"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Klasik Türk şiiri/güfte araştırmaları; Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; editoryal araştırma.",
+      "usageGuidance": "Klasik üslup açıkça seçildiyse kullan; güncel pop diline taşımayı zorlama."
+    },
+    {
+      "id": "research-exp-sanat-muzigi-gufte-002",
+      "expression": "şeb-i hicrân",
+      "meaning": "Ayrılık gecesi.",
+      "themes": [
+        "ayrılık",
+        "hasret",
+        "gece"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Klasik Türk şiiri/güfte araştırmaları; Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; editoryal araştırma.",
+      "usageGuidance": "Klasik şiir bağlamında ve seyrek kullan."
+    },
+    {
+      "id": "research-exp-sanat-muzigi-gufte-003",
+      "expression": "bezm-i yârân",
+      "meaning": "Dostların bir araya geldiği meclis.",
+      "themes": [
+        "dostluk",
+        "sohbet",
+        "hatıra"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Klasik Türk şiiri/güfte araştırmaları; Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; editoryal araştırma.",
+      "usageGuidance": "Tarihî/toplumsal meclis bağlamında kullan; gündelik buluşmayı yapay biçimde adlandırma."
+    },
+    {
+      "id": "research-exp-sanat-muzigi-gufte-004",
+      "expression": "nâz u niyaz",
+      "meaning": "Nazlanma ile içten yakarış arasındaki hâl.",
+      "themes": [
+        "aşk",
+        "çekim",
+        "sitem"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Klasik Türk şiiri/güfte araştırmaları; Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; editoryal araştırma.",
+      "usageGuidance": "İlişkinin karşılıklı inceliği varsa kullan; anlamı açıklamadan yığma."
+    },
+    {
+      "id": "research-exp-sanat-muzigi-gufte-005",
+      "expression": "hâl-i perişân",
+      "meaning": "Dağınık, kederli veya gönülce yıkılmış durum.",
+      "themes": [
+        "keder",
+        "çaresizlik",
+        "aşk"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Klasik Türk şiiri/güfte araştırmaları; Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; editoryal araştırma.",
+      "usageGuidance": "Klasik dilde; anlatıcının sesine uygunsa seç."
+    },
+    {
+      "id": "research-exp-sanat-muzigi-gufte-006",
+      "expression": "vuslat arzusu",
+      "meaning": "Sevilen kişiye kavuşma isteği.",
+      "themes": [
+        "kavuşma",
+        "hasret",
+        "aşk"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Klasik Türk şiiri/güfte araştırmaları; Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; editoryal araştırma.",
+      "usageGuidance": "Kavuşma teması gerçekse kullan; her özlemi vuslat diye adlandırma."
+    },
+    {
+      "id": "research-exp-sanat-muzigi-gufte-007",
+      "expression": "sükût-ı dil",
+      "meaning": "Gönlün susması, duygunun dile getirilememesi.",
+      "themes": [
+        "suskunluk",
+        "kırgınlık",
+        "iç çatışma"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Klasik Türk şiiri/güfte araştırmaları; Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; editoryal araştırma.",
+      "usageGuidance": "Klasik anlatım tercihi varsa kullan; modern günlük dilde daha sade karşılık seçilebilir."
+    },
+    {
+      "id": "research-exp-sanat-muzigi-gufte-008",
+      "expression": "rûz u şeb",
+      "meaning": "Gece gündüz, her vakit.",
+      "themes": [
+        "süreklilik",
+        "özlem",
+        "sadakat"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Klasik Türk şiiri/güfte araştırmaları; Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; editoryal araştırma.",
+      "usageGuidance": "Klasik söz varlığı içinde; yalnızca ölçü veya kafiye için ekleme."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. These are editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
