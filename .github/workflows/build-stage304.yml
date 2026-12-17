@@ -1,0 +1,177 @@
+name: MelodiDNA Stage304 Independent Editorial Review
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage304-independent-editorial]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodidna-stage304-independent-editorial
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49811781730"
+      BASE_ARTIFACT_NAME: "MELODYDNA-8.5.46-STAGE303-QUALITY-POLICY-CLEANUP-ANDROID-DEBUG"
+      BASE_SOURCE_NAME: "MELODYDNA_8_5_46_STAGE303_SOURCE.zip"
+      BASE_SOURCE_SHA256: "4a6b7a9b4f673bb905d6c8bc3255c14a18d48b0ba99aa1fb3ec554ef5199bd9c"
+
+    steps:
+      - uses: actions/checkout@v4
+        name: Checkout Stage304 overlay
+
+      - name: Recover verified Stage303 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage303-artifact" "$RUNNER_TEMP/stage303-source"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT_NAME" --dir "$RUNNER_TEMP/stage303-artifact"
+          cd "$RUNNER_TEMP/stage303-artifact"
+          test -s "$BASE_SOURCE_NAME"
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          grep -Fq "Stage: 303" BUILD-INFO.txt
+          grep -Fq "Version: 8.5.46" BUILD-INFO.txt
+          unzip -t "$BASE_SOURCE_NAME"
+          python - "$BASE_SOURCE_NAME" "$RUNNER_TEMP/stage303-source" <<'PY'
+          import pathlib,stat,sys,zipfile
+          archive,destination=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("Stage303 source ZIP CRC failure")
+              for info in z.infolist():
+                  p=pathlib.PurePosixPath(info.filename); mode=info.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode): raise SystemExit("Unsafe source path: "+info.filename)
+              z.extractall(destination)
+          PY
+
+      - name: Decode and apply Stage304 overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat overlays/stage304-overlay.part00 overlays/stage304-overlay.part01 overlays/stage304-overlay.part02 overlays/stage304-overlay.part03 overlays/stage304-overlay.part04a overlays/stage304-overlay.part04b1 overlays/stage304-overlay.part04b2a overlays/stage304-overlay.part04b2b > "$RUNNER_TEMP/stage304-overlay.b64"
+          test "$(wc -c < "$RUNNER_TEMP/stage304-overlay.b64")" -eq 16460
+          base64 -d "$RUNNER_TEMP/stage304-overlay.b64" > "$RUNNER_TEMP/stage304-overlay.zip"
+          unzip -t "$RUNNER_TEMP/stage304-overlay.zip"
+          mkdir -p "$RUNNER_TEMP/stage304-overlay"
+          unzip -q "$RUNNER_TEMP/stage304-overlay.zip" -d "$RUNNER_TEMP/stage304-overlay"
+          mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage303-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then echo "::error::Expected one Stage303 project root"; exit 1; fi
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
+          cp "$RUNNER_TEMP/stage304-overlay/scripts/apply-stage304-independent-editorial.py" "$PROJECT_DIR/scripts/"
+          cp "$RUNNER_TEMP/stage304-overlay/tests/test-stage304-independent-editorial.js" "$PROJECT_DIR/tests/"
+          cp "$RUNNER_TEMP/stage304-overlay/docs/quality-reports/STAGE304-INDEPENDENT-EDITORIAL-REVIEW.md" "$PROJECT_DIR/docs/quality-reports/"
+          python "$PROJECT_DIR/scripts/apply-stage304-independent-editorial.py" "$PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Run editorial and story regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          for f in app.js lyrics-coherence-engine.js music-fit-engine.js score-calibration-engine.js unified-creative-intelligence.js; do node --check "$f"; done
+          node --test \
+            tests/test-stage304-independent-editorial.js \
+            tests/test-independent-score-calibration.js \
+            tests/test-specialist-engine-parsers.js \
+            tests/test-stage241-editorial-gate.js \
+            tests/test-stage302-human-story-architecture.js \
+            tests/test-stage190-story-diversity.js \
+            tests/test-stage197-story-component-cooldown.js \
+            tests/test-stage252-story-coherence.js \
+            tests/test-stage252-story-fidelity.js \
+            tests/test-stage258-causal-story.js \
+            tests/test-stage765-story-dna.js \
+            tests/test-stage768-adaptive-story-diversity.js
+          python tests/test-stage301-source-packaging.py
+          test "$(sha256sum backend/server.js | cut -d' ' -f1)" = "7c8e5420c95d36c8f031508e3018445ab4916b0f5ee6a236ee3fecf0cc9cffe6"
+
+      - name: Verify runtime mirrors and release identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            for f in app.js index.html unified-creative-intelligence.js score-calibration-engine.js music-fit-engine.js; do cmp "$f" "$d/$f"; done
+          done
+          for f in lyrics-coherence-engine.js www/lyrics-coherence-engine.js android-wrapper/app/src/main/assets/lyrics-coherence-engine.js android-wrapper/app/src/main/assets/www/lyrics-coherence-engine.js; do cmp lyrics-coherence-engine.js "$f"; done
+          for f in BUILD_MANIFEST.json www/BUILD_MANIFEST.json android-wrapper/BUILD_MANIFEST.json android-wrapper/app/src/main/assets/BUILD_MANIFEST.json android-wrapper/app/src/main/assets/www/BUILD_MANIFEST.json android-wrapper/app/src/main/assets-runtime/www/BUILD_MANIFEST.json; do
+            grep -Fq '"stage": 304' "$f"
+            grep -Fq '"version": "8.5.47"' "$f"
+          done
+          grep -Fq 'applicationId = "com.songdna.studio"' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionCode = 147' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.47"' android-wrapper/app/build.gradle.kts
+          grep -Fq '"package_stage": 304' BUILD_PACKAGE_MANIFEST_STAGE304.json
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+        name: Set up Android SDK 35
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        name: Set up Gradle 8.9
+        with:
+          gradle-version: "8.9"
+
+      - name: Build and verify Stage304 Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='147' versionName='8.5.47'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage304-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_47_STAGE304_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE304.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE304.json"
+          cp "$PROJECT_DIR/docs/quality-reports/STAGE304-INDEPENDENT-EDITORIAL-REVIEW.md" "$OUT/STAGE304-INDEPENDENT-EDITORIAL-REVIEW.md"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_47_STAGE304_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_47_STAGE304_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_47_STAGE304_DEBUG.apk MELODYDNA_8_5_47_STAGE304_SOURCE.zip > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"
+            echo "Stage: 304"
+            echo "Version: 8.5.47"
+            echo "Version Code: 147"
+            echo "Application ID: com.songdna.studio"
+            echo "Build: Android Debug APK"
+            echo "Gradle: 8.9"
+            echo "Android SDK: 35"
+            echo "Base: verified Stage303 run 49811781730"
+            echo "Editorial: four independent specialist scores; no averaging; evidence-based conflict reconciliation; post-edit full re-review"
+            echo "Render: unchanged / not deployed"
+            echo "SHA-256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+
+      - uses: actions/upload-artifact@v4
+        name: Upload Stage304 APK, source and checksums
+        with:
+          name: MELODYDNA-8.5.47-STAGE304-INDEPENDENT-EDITORIAL-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage304-output/*
+          if-no-files-found: error
+          retention-days: 30
