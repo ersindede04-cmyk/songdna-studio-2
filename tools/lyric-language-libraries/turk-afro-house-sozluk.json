@@ -299,8 +299,8 @@
     },
     {
       "id": "stage343-turk-afro-house-sozl-004",
-      "expression": "dönüşe bırak kendini",
-      "meaning": "Ritmik harekete kontrollü biçimde teslim olma çağrısı.",
+      "expression": "ritme bırak kendini",
+      "meaning": "Kendini müziğin ritmine bırakma çağrısı.",
       "themes": [
         "dans",
         "özgürlük",
@@ -327,8 +327,8 @@
     },
     {
       "id": "stage343-turk-afro-house-sozl-005",
-      "expression": "kalabalıkta tek his",
-      "meaning": "Topluluk içinde ortak duygu yaşamak.",
+      "expression": "kalabalıkta aynı duyguda buluşmak",
+      "meaning": "Bir topluluğun ortak bir duygu yaşaması.",
       "themes": [
         "aidiyet",
         "birlik",
@@ -383,8 +383,8 @@
     },
     {
       "id": "stage343-turk-afro-house-sozl-007",
-      "expression": "yavaşça yükselen enerji",
-      "meaning": "Düzenlemenin ve duygunun kademeli artışı.",
+      "expression": "tempo yavaşça yükseliyor",
+      "meaning": "Müziğin veya duygunun kademeli biçimde yoğunlaşması.",
       "themes": [
         "build-up",
         "coşku",
@@ -396,7 +396,7 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Sözde müzikal talimat gibi durmamasına dikkat et.",
+      "usageGuidance": "Sözde teknik düzenleme notu gibi değil, anlatıcının yaşadığı bir değişim olarak kullan.",
       "emotion": [
         "build-up",
         "coşku",
