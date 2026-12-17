@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 test('existing prompt owner contains song-specific memorable hook guidance', () => {
   const prompt = fs.readFileSync(path.join(root, 'stage288-complete-prompt-synthesis.js'), 'utf8');
   assert.match(prompt, /one specific, memorable thought that is singable and song-specific/);
-  assert.match(prompt, /repeat it only when the primary genre benefits/);
+  assert.match(prompt, /Keep the hook concise enough to remember/);
 });
 
 test('existing prompt owner checks tempo-aware stress, breath and syllable density without fixed meter', () => {
