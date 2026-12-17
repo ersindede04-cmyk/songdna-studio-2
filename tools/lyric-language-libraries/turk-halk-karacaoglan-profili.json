@@ -227,6 +227,46 @@
       "provenance": "curated-guidance",
       "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
       "usageGuidance": "Kişiye özgü gerçek bir ayrıntıysa kullan; katalog güzellemesi yapma."
+    },
+    {
+      "id": "karac-yemeni",
+      "expression": "yemeni",
+      "meaning": "Yöreye göre farklı nesneleri karşılayabilen yerel kelime; bazı bölgelerde baş örtüsü, başka bir bölgede ayakkabı türü anlamında kullanılabilir.",
+      "themes": [
+        "yöre",
+        "gündelik yaşam",
+        "kültür"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan",
+        "regional-folk"
+      ],
+      "register": "regional",
+      "provenance": "source-attested-with-regional-variation",
+      "source": "Sıtkı Soylu, “Karacaoğlan Sözlüğü ve Metin Bozuklukları Üzerine Düşünceler”; Çukurova Üniversitesi Türkoloji.",
+      "usageGuidance": "Yöre doğrulanmadan tek bir anlam seçme. Aynı kelimenin farklı bölgelerde farklı nesneleri gösterebildiğini hesaba kat; sözlere yalnızca hikâyenin yöresi belliyse yerleştir.",
+      "confidence": "regional-meaning-requires-local-source"
+    },
+    {
+      "id": "karac-keles",
+      "expression": "keleş",
+      "meaning": "Yöreye göre eşkıya, kel, çirkin veya güzel anlamlarında kullanılabildiği belirtilen çok anlamlı halk kelimesi.",
+      "themes": [
+        "yöre",
+        "kimlik",
+        "güzellik"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan",
+        "regional-folk"
+      ],
+      "register": "regional",
+      "provenance": "source-attested-with-regional-variation",
+      "source": "Sıtkı Soylu, “Karacaoğlan Sözlüğü ve Metin Bozuklukları Üzerine Düşünceler”; Çukurova Üniversitesi Türkoloji.",
+      "usageGuidance": "Anlamı bölge ve cümle bağlamıyla kesinleştir. Sistem kelimeyi otomatik olarak 'yakışıklı' veya 'çirkin' diye yorumlamamalı.",
+      "confidence": "regional-meaning-requires-local-source"
     }
   ]
 }
