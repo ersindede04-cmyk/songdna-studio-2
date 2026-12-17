@@ -1,0 +1,55 @@
+name: Stage344 Contextual Lexical Quality Validation
+
+on:
+  push:
+    branches:
+      - stage344-context-lexical-quality
+
+permissions:
+  contents: write
+
+jobs:
+  contextual-lexical-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout contextual lexical refinement
+        uses: actions/checkout@v4
+        with:
+          ref: stage344-context-lexical-quality
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run existing selector and lexical regression suites
+        run: |
+          node tools/lyric-language-libraries/selector.test.js
+          node --test tests/test-stage293-lyric-language-libraries.js tests/test-stage298-turkish-language-silos.js tests/test-stage299-modern-genre-lexicons.js tests/test-stage300-unified-lexical-engine.js
+
+      - name: Rebuild the existing browser lexical bundle
+        run: python scripts/build-stage293-lexical-runtime.py .
+
+      - name: Publish reproducible browser bundle
+        run: |
+          if ! git diff --quiet -- stage293-lyric-language-libraries.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add stage293-lyric-language-libraries.js
+            git commit -m "Stage344: rebuild contextual lexical browser bundle"
+            git push origin HEAD:stage344-context-lexical-quality
+          else
+            echo "Browser lexical bundle already matches the selector and 402 source records."
+          fi
+
+      - name: Verify browser bundle and clean generation
+        run: |
+          node --check stage293-lyric-language-libraries.js
+          python scripts/build-stage293-lexical-runtime.py .
+          git diff --exit-code -- stage293-lyric-language-libraries.js
