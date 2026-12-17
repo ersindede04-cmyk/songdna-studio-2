@@ -22,3 +22,17 @@ Stage340 story causality, human-first writing, object neutrality, API guards, tw
 - Android versionCode: 182
 - Application ID: com.songdna.studio
 - Render: unchanged / not deployed
+
+## Additional P1 — Context-Locked Editorial Suggestions
+
+A fluent replacement is not a good correction when it belongs to another subject or scene. Every suggestion must be checked against the actual topic, story plan, protagonist, relationships, conflict, point of view, chronology, setting, atmosphere, emotional progression and adjacent lines.
+
+- LYRICMIND preserves the same local semantic role and song-specific vocabulary field.
+- Independent Story Editor cannot introduce a new prop, character, place, event, motive or unsupported resolution.
+- Music Fit may improve cadence and breath, but cannot change the subject, action, scene or story meaning.
+- Cultural DNA Fit cannot inject unsupported dialect, regional words or decorative tradition markers.
+- Final Gemini receives the topic/scene/mood/atmosphere/story-plan context and rejects semantically drifting suggestions, even if they are fluent.
+- The active writer chooses words from the actual topic and story arc; interchangeable filler is not accepted.
+- If no clearly better, context-faithful replacement exists, the engine leaves the suggestion empty rather than inventing one.
+
+This is an editorial constraint, not a fifth score or a new Gemini generation call. Four specialist scores remain independent; Final Gemini remains non-scoring.
