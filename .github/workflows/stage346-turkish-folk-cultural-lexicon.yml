@@ -1,0 +1,67 @@
+name: Stage346 Turkish Folk Cultural Lexicon
+
+on:
+  push:
+    branches:
+      - stage346-turkish-folk-cultural-lexicon
+  pull_request:
+    branches:
+      - stage345-contextual-turkish-inflection-repair
+
+permissions:
+  contents: write
+
+jobs:
+  folk-lexicon-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout proposed source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate selector and cultural profile routing
+        run: |
+          node tools/lyric-language-libraries/selector.test.js
+
+      - name: Rebuild browser lexical runtime and synchronize app mirrors
+        run: |
+          python -m py_compile scripts/build-stage293-lexical-runtime.py
+          python scripts/build-stage293-lexical-runtime.py .
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            mkdir -p "$d"
+            cp stage293-lyric-language-libraries.js "$d/stage293-lyric-language-libraries.js"
+          done
+          node --check stage293-lyric-language-libraries.js
+          for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            cmp stage293-lyric-language-libraries.js "$d/stage293-lyric-language-libraries.js"
+          done
+
+      - name: Re-run selector tests against generated browser bundle
+        run: |
+          node tools/lyric-language-libraries/selector.test.js
+          node --test tests/test-stage293-lyric-language-libraries.js tests/test-stage300-unified-lexical-engine.js
+
+      - name: Publish generated runtime mirrors to the working branch
+        if: github.event_name == 'push'
+        run: |
+          git add stage293-lyric-language-libraries.js www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets-runtime/www
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Stage346: synchronize folk cultural lexical runtime"
+            git push origin HEAD:stage346-turkish-folk-cultural-lexicon
+          else
+            echo "All lexical runtime mirrors are already synchronized."
+          fi
