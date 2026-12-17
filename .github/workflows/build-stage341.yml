@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "50093256299"
       BASE_ARTIFACT_NAME: "MELODYDNA-8.5.81-STAGE340-ACTIVE-WRITER-ANDROID-DEBUG"
       BASE_SOURCE_NAME: "MELODYDNA_8_5_81_STAGE340_SOURCE.zip"
@@ -62,11 +62,11 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t SETTINGS < <(find "$RUNNER_TEMP/stage340-source" -type f -path '*/android-wrapper/settings.gradle.kts' -print)
-          if [ "\${#SETTINGS[@]}" -ne 1 ]; then
-            echo "::error::Expected one Stage340 project root; found \${#SETTINGS[@]}"
+          if [ "${#SETTINGS[@]}" -ne 1 ]; then
+            echo "::error::Expected one Stage340 project root; found ${#SETTINGS[@]}"
             exit 1
           fi
-          PROJECT_DIR="$(dirname "$(dirname "\${SETTINGS[0]}")")"
+          PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Apply Stage341 quality overlay
@@ -215,6 +215,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.82-STAGE341-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage341-output/*
+          path: ${{ runner.temp }}/stage341-output/*
           if-no-files-found: error
           retention-days: 30
