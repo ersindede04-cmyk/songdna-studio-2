@@ -78,6 +78,8 @@ jobs:
         run: |
           set -euo pipefail
           python -m py_compile scripts/apply-stage347-ui-production.py scripts/apply-stage347-release-identity.py
+          cp scripts/apply-stage347-release-identity.py "$PROJECT_DIR/scripts/"
+          cp tests/test-stage347-cultural-dna-lexicon.js "$PROJECT_DIR/tests/"
           python scripts/apply-stage347-ui-production.py "$PROJECT_DIR"
           node --check "$PROJECT_DIR/app.js"
           node --check "$PROJECT_DIR/www/app.js"
