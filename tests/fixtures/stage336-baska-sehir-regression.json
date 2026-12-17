@@ -1,0 +1,20 @@
+{
+  "case_id": "baska-sehir-natural-language-and-story-regression",
+  "purpose": "Regression prompts for unnatural Turkish collocations, unsupported metaphors, weak character decision, incomplete line grammar and unsupported story resolution.",
+  "phrases": [
+    "en büyük engel dolu",
+    "düzenin örülü duvar gibi",
+    "senin adına karar verip, içten içe tükenmek",
+    "benim teklifim, senin çekincen tartıda",
+    "ağır yük, ikimiz yüklenip",
+    "gerçeklerle yürür ikimiz"
+  ],
+  "expected_checks": [
+    "native-language naturalness and collocation",
+    "subject-predicate and semantic relation",
+    "story causality and character motivation",
+    "decision versus intention",
+    "line grammar after correction",
+    "ending evidence and thematic resolution"
+  ]
+}
