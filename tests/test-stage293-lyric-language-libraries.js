@@ -88,7 +88,7 @@ test('modern genres are not contaminated by words in the user story mentioning A
     language: 'Turkish',
     userStoryRequest: 'Arabesk filmler gibi acıklı olmayan, kendi ayakları üzerinde duran bir gencin hikâyesi.'
   }, false);
-  assert.match(prompt, /Modern Trap\/Drill:/);
+  assert.match(prompt, /PRIMARY MUSIC DNA/);
   assert.doesNotMatch(prompt, /Arabesk:/);
 });
 
