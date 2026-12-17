@@ -234,7 +234,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Ses yankısı ile anı yankısını karıştırmadan kullan."
+      "usageGuidance": "Ses yankısı ile anı yankısını karıştırmadan kullan.",
+      "emotion": [
+        "hatıra",
+        "zaman",
+        "özlem"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-elektronik-muzi-002",
@@ -253,7 +264,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Işık metaforunu tek görsel kaynağa indirgeme."
+      "usageGuidance": "Işık metaforunu tek görsel kaynağa indirgeme.",
+      "emotion": [
+        "dönüşüm",
+        "gece",
+        "atmosfer"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-elektronik-muzi-003",
@@ -272,7 +294,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Güncel mecaz; karakterin ağzında doğal duyulmalı."
+      "usageGuidance": "Güncel mecaz; karakterin ağzında doğal duyulmalı.",
+      "emotion": [
+        "uyum",
+        "çekim",
+        "aidiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-elektronik-muzi-004",
@@ -291,7 +324,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Soyutluğu bir olayla somutlaştır."
+      "usageGuidance": "Soyutluğu bir olayla somutlaştır.",
+      "emotion": [
+        "özgürlük",
+        "dönüşüm",
+        "yakınlık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-elektronik-muzi-005",
@@ -310,7 +354,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Aşırı şiirsel tınlayabilir; vokal akışına göre seç."
+      "usageGuidance": "Aşırı şiirsel tınlayabilir; vokal akışına göre seç.",
+      "emotion": [
+        "hayranlık",
+        "aşk",
+        "zaman"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-elektronik-muzi-006",
@@ -329,7 +384,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Sesin kaynağını hikâyede belirginleştir."
+      "usageGuidance": "Sesin kaynağını hikâyede belirginleştir.",
+      "emotion": [
+        "merak",
+        "özlem",
+        "yolculuk"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-elektronik-muzi-007",
@@ -348,7 +414,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Gerçek kararsızlık varsa kullan."
+      "usageGuidance": "Gerçek kararsızlık varsa kullan.",
+      "emotion": [
+        "belirsizlik",
+        "kaygı",
+        "bekleyiş"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-elektronik-muzi-008",
@@ -367,7 +444,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Buyurgan ifade yerine karakterin eylemiyle destekle."
+      "usageGuidance": "Buyurgan ifade yerine karakterin eylemiyle destekle.",
+      "emotion": [
+        "yenilenme",
+        "kimlik",
+        "umut"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
