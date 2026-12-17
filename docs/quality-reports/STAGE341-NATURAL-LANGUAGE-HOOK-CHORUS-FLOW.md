@@ -36,3 +36,5 @@ A fluent replacement is not a good correction when it belongs to another subject
 - If no clearly better, context-faithful replacement exists, the engine leaves the suggestion empty rather than inventing one.
 
 This is an editorial constraint, not a fifth score or a new Gemini generation call. Four specialist scores remain independent; Final Gemini remains non-scoring.
+
+Validation note: the active writer prompt remains within the inherited 5,000-character budget; the focused and inherited regression suite passes locally.
