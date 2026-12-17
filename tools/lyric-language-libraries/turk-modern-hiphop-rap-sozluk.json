@@ -234,7 +234,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Punchline öncesi veya anlatıda doğal kullan."
+      "usageGuidance": "Punchline öncesi veya anlatıda doğal kullan.",
+      "emotion": [
+        "dürüstlük",
+        "özgüven",
+        "çatışma"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-hiphop-rap--002",
@@ -252,7 +263,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Gerçek bir bedel veya sonuçla ilişkilendir."
+      "usageGuidance": "Gerçek bir bedel veya sonuçla ilişkilendir.",
+      "emotion": [
+        "sorumluluk",
+        "öz eleştiri",
+        "karar"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-hiphop-rap--003",
@@ -270,7 +292,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Karakterin somut kararını göster."
+      "usageGuidance": "Karakterin somut kararını göster.",
+      "emotion": [
+        "özsaygı",
+        "özgürlük",
+        "kimlik"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-hiphop-rap--004",
@@ -288,7 +321,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Slogan değil, olayın sonucu olarak kur."
+      "usageGuidance": "Slogan değil, olayın sonucu olarak kur.",
+      "emotion": [
+        "eylem",
+        "güven",
+        "hesaplaşma"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-hiphop-rap--005",
@@ -306,7 +350,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Anlatıcıya gerçek bir gözlem kazandır."
+      "usageGuidance": "Anlatıcıya gerçek bir gözlem kazandır.",
+      "emotion": [
+        "farkındalık",
+        "strateji",
+        "adalet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-hiphop-rap--006",
@@ -324,7 +379,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Tehdit değil, karakter sınırı olarak kullan."
+      "usageGuidance": "Tehdit değil, karakter sınırı olarak kullan.",
+      "emotion": [
+        "sınır",
+        "özsaygı",
+        "çatışma"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
