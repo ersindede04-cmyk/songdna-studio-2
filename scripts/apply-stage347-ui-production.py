@@ -37,7 +37,7 @@ new=""" function selectedProfile(context){
   const c=context||{};
   const traditionText=clean([c.tradition,c.selectedTradition,c.worldRegion,c.subregion].join(' ')).toLocaleLowerCase('tr');
   const folkMaps=[
-   ['asik_veysel',/aşık veysel|asik veysel/,'turk-halk-asik-veysel-soz-varligi.json','Âşık Veysel'],
+   ['asik_veysel',/âşık veysel|aşık veysel|asik veysel/,'turk-halk-asik-veysel-soz-varligi.json','Âşık Veysel'],
    ['abdullah_papur',/abdullah papur|papur/,'turk-halk-abdullah-papur-soz-varligi.json','Abdullah Papur'],
    ['ozan_arif',/ozan arif|arif şirin|arif sirin/,'turk-halk-ozan-arif-soz-varligi.json','Ozan Arif'],
    ['karacaoglan',/karacaoğlan|karacaoglan/,'turk-halk-karacaoglan-profili.json','Karacaoğlan'],
