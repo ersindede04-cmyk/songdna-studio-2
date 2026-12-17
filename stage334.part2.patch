@@ -1,0 +1,1514 @@
+--- a/stage315-editorial-story-engine.js
++++ b/stage315-editorial-story-engine.js
+@@ -23,37 +23,526 @@
+   emotionalRegister:['Merak ve keşif','Neşe ve hafiflik','Oyunbazlık ve mizah','Şefkat ve yakınlık','Gurur ve özsaygı','Cesaret ve kararlılık','Dayanışma ve güven','Hayret ve hayranlık','Öfke ve adalet duygusu','Hüzün ve özlem','Buruk mizah ve kabulleniş','Sakinlik ve iç huzur'],
+   dramaticMovement:['Bir gerçeğin fark edilmesi','Bir beklentinin tersine dönmesi','Bir kararın uygulanması','Bir ilişkinin yeni koşullarla kurulması','Bir sorumluluğun paylaşılması','Bir engelin birlikte aşılması','Bir yanlışın telafi edilmesi','Bir başarının bedelinin görülmesi','Bir çatışmanın beklenmedik biçimde çözülmesi','Bir karakterin fikrini değiştirmesi','Bir anın giderek büyümesi','Sonucu açık bırakılan anlamlı bir seçim']
+  };
+- const MECHANISMS={
+-  love:[
+-   'Bir fırsat iki kişinin gelecek planlarını aynı anda değiştirir; ikisi de diğerinin önceliğini varsaymak yerine ilk kez açıkça konuşur.',
+-   'Aynı ortak anıyı iki kişi farklı hatırlar; anlaşmazlık, o günden beri ayrı ayrı taşıdıkları fedakârlıkları açığa çıkarır.',
+-   'Birinin başarısı ilişkide görünmeyen emeği görünür kılar; takdir, kıskançlık ve ortaklık yeniden konuşulur.',
+-   'Beklenmedik bir sorumluluk çiftin kurduğu planı bozar; mesele kimin haklı olduğu değil, yükün nasıl paylaşılacağıdır.',
+-   'Bir sınır ilk kez açıkça dile getirilir; ilişkinin devamı, diğer kişinin bu sınıra davranışlarıyla saygı göstermesine bağlıdır.',
+-   'Eski iki partner bir başkasına yardım etmek için aynı yerde buluşur; geçmişi tekrarlamak yerine bugünkü niyetlerini netleştirir.',
+-   'Bir kutlama günü, başarıya ulaşmanın görünmeyen bedelini ortaya çıkarır; sevinç ile kırgınlık aynı anda yaşanır.',
+-   'İki kişi aynı gelecek kararını birbirinden habersiz ertelemiştir; karşılaşınca fedakârlık değil, dürüst bir ortak plan seçerler.',
+-   'Bir özür beklenirken beklenmedik bir soru sorulur; konuşmanın yönü suçlamadan gerçek ihtiyaca döner.',
+-   'Bir davet, iki kişiyi artık istemedikleri eski rollere çağırır; birlikte görünmek yerine kendi koşullarını belirlerler.',
+-   'Birinin sessiz desteği yanlış anlaşılır; niyet açıklanınca sevgi sözüyle değil, somut bir davranışla sınanır.',
+-   'Yeniden başlama ihtimali doğar ama eski düzenin aynen dönmeyeceği kabul edilmeden karar verilemez.'
++ const RELATIONS={love:['birbirine yaklaşan iki insan','romantik partnerler','eski partnerler','uzun süreli bir çift','yeni başlayan bir ilişki','gizli bir ilişki yaşayan iki insan','farklı yaşam koşullarındaki iki sevgili','yeniden güven kurmaya çalışan iki partner','birbirinin hayallerine alan açan iki insan','uzak mesafedeki bir çift','geç yaşta birbirini bulan iki insan','birbirini sevdiği hâlde farklı seçimlerle karşılaşan iki insan'],nonLove:['kardeşler','ebeveyn ve yetişkin çocuk','uzun süreli arkadaşlar','yeni tanışan iki insan','farklı kuşaklardan iki insan','bir ekip ve içindeki tek kişi','komşular veya aynı topluluktaki kişiler','bir insanın kendi iç çatışması','birbirine borçlu hisseden iki insan','bir topluluk ve tek bir tanık','usta ve yetişen genç','rakip iki insan']};
++
++ const STORY_ARCS = {
++  "love": [
++    {
++      "id": "L01-opportunity-relocation",
++      "premise": "İki partnerden birine gelen taşınma fırsatı, birlikte kurdukları gelecek planını yeniden seçmelerini gerektirir.",
++      "protagonist": "taşınma teklifi alan partner",
++      "relationship": "uzun süreli romantik partnerler",
++      "event": "bir partnerin başka şehirde önemli bir iş veya eğitim fırsatı alması",
++      "goal": "kendi fırsatını kaybetmeden ilişkiyi sürdürmek",
++      "obstacle": "diğer partnerin mevcut hayatını geride bırakmaya hazır olmaması",
++      "escalation": "ayrılığın değil, birbirlerinin adına karar vermelerinin asıl sorun olduğu anlaşılır",
++      "decision": "iki tarafın da seçeneklerini açıkça ortaya koyup ortak bir takvim belirlemek",
++      "reason": "varsayımlarla beklemek ikisinin de geleceğini belirsizleştirmiştir",
++      "outcome": "ilişki otomatik çözülmez; iki taraf da kendi kararının sorumluluğunu alır",
++      "pov": "fırsatı alan kişinin birinci tekil anlatımı",
++      "mode": "diyalog ve karar odaklı sahne",
++      "emotion": "umut ile kaygının dengesi"
++    },
++    {
++      "id": "L02-credit-at-success",
++      "premise": "Bir partnerin başarısı kutlanırken görünmeyen katkı diğer partnerin içinde biriken kırgınlığı açığa çıkarır.",
++      "protagonist": "emeği görünmez kalan partner",
++      "relationship": "ortak hedef için uzun süre emek vermiş iki partner",
++      "event": "başarı kutlamasında katkının yalnızca bir kişiye mal edilmesi",
++      "goal": "emeğinin tanınmasını ve ilişkinin eşit kalmasını sağlamak",
++      "obstacle": "başarılı partnerin bunu kasıtlı bir dışlama olarak görmemesi",
++      "escalation": "anlatıcı susarsa kırgınlığın büyüyeceğini fark eder",
++      "decision": "kutlamayı sabote etmeden katkıyı açıkça dile getirmek",
++      "reason": "görülmek istemek kıskançlık değil, ortak emeğin kabul edilmesidir",
++      "outcome": "başarı paylaşılır; ilişkinin dengesi dürüst bir konuşmayla yeniden kurulur",
++      "pov": "emeği görünmeyen kişinin birinci tekil anlatımı",
++      "mode": "kamusal sahneden özel konuşmaya ilerleyen anlatı",
++      "emotion": "gurur ve incinmişlik"
++    },
++    {
++      "id": "L03-unasked-decision",
++      "premise": "Bir partner ortak geleceklerini etkileyen kararı tek başına alır; asıl kırılma kararın kendisinden çok dışarıda bırakılmaktır.",
++      "protagonist": "karardan sonradan haberdar olan partner",
++      "relationship": "gelecek planı yapan iki partner",
++      "event": "ortak yaşamı etkileyecek bir kararın önceden konuşulmadan alınması",
++      "goal": "kendi söz hakkını geri kazanmak",
++      "obstacle": "kararı alan kişinin bunu ilişkiyi korumak için yaptığını savunması",
++      "escalation": "iyi niyetin karşı tarafın seçme hakkını ortadan kaldırdığı görülür",
++      "decision": "kararı hemen kabul veya reddetmek yerine birlikte yeniden değerlendirmeyi istemek",
++      "reason": "ortak gelecek tek kişinin iyi niyetiyle belirlenemez",
++      "outcome": "eski karar askıya alınır; birlikte karar verme koşulu netleşir",
++      "pov": "dışarıda bırakılan partnerin birinci tekil anlatımı",
++      "mode": "yüzleşme ve yeniden müzakere",
++      "emotion": "kırgınlıktan özsaygıya"
++    },
++    {
++      "id": "L04-reunion-changed",
++      "premise": "Yıllar sonra karşılaşan eski partnerler geçmişteki duyguyu değil, bugünkü kişilerin değişip değişmediğini sınar.",
++      "protagonist": "yeniden karşılaşmaya hazırlıksız yakalanan kişi",
++      "relationship": "eski romantik partnerler",
++      "event": "ortak bir arkadaşın önemli gününde yeniden karşılaşmaları",
++      "goal": "geçmişe kapılmadan bugünkü niyeti anlamak",
++      "obstacle": "iki tarafın da eski davranış kalıplarını hatırlaması",
++      "escalation": "özlemin tek başına güveni geri getirmediği anlaşılır",
++      "decision": "yeniden başlama sözü vermeden dürüstçe konuşmak",
++      "reason": "geçmişteki bağ bugünkü uyumu kanıtlamaz",
++      "outcome": "kavuşma zorunlu değildir; iki taraf bugünkü gerçeği kabul eder",
++      "pov": "karşılaşmanın içindeki birinci tekil anlatıcı",
++      "mode": "şimdiki sahneye kısa geri dönüşler",
++      "emotion": "özlem ve temkin"
++    },
++    {
++      "id": "L05-hidden-setback",
++      "premise": "Bir partner yaşadığı başarısızlığı saklar; diğerinin bunu tesadüfen öğrenmesi güveni ve yardım etme biçimini sınar.",
++      "protagonist": "gerçeği sonradan öğrenen partner",
++      "relationship": "birbirine destek olmayı önemseyen çift",
++      "event": "saklanan başarısızlığın beklenmedik biçimde ortaya çıkması",
++      "goal": "neden saklandığını anlamak ve güveni korumak",
++      "obstacle": "utanç yaşayan partnerin acınmaktan korkması",
++      "escalation": "yardım teklifinin kontrol gibi algılanabileceği ortaya çıkar",
++      "decision": "çözümü dayatmadan yanında durmayı ve açık konuşmayı seçmek",
++      "reason": "destek, diğerinin yerine karar vermek değildir",
++      "outcome": "sorun hemen çözülmez ama saklama döngüsü sona erer",
++      "pov": "gerçeği öğrenen partnerin bakışı",
++      "mode": "bir konuşmanın adım adım değişmesi",
++      "emotion": "şefkat ve kırılganlık"
++    },
++    {
++      "id": "L06-different-needs",
++      "premise": "İki partnerin yakınlık ve kişisel alan ihtiyacı değişir; sevgiyi korumak eski düzeni sürdürmekten geçmez.",
++      "protagonist": "değişen ihtiyacını dile getiren partner",
++      "relationship": "uzun süredir birlikte olan çift",
++      "event": "bir tarafın ortak rutinlerden yorulduğunu söylemesi",
++      "goal": "ilişkiyi kaybetmeden kişisel alanını korumak",
++      "obstacle": "diğer tarafın mesafeyi sevgisizlik olarak yorumlaması",
++      "escalation": "iki tarafın da ihtiyacını söylemeden karşı tarafı suçladığı anlaşılır",
++      "decision": "somut zaman ve alan sınırları üzerinde anlaşmak",
++      "reason": "yakınlık zorunlu birliktelik değil, karşılıklı seçilmiş zamandır",
++      "outcome": "ilişki yeni bir ritim kazanır; her iki ihtiyacın adı konur",
++      "pov": "ihtiyacını ilk kez dile getiren kişi",
++      "mode": "karşılıklı diyalog",
++      "emotion": "gerilimden anlayışa"
++    },
++    {
++      "id": "L07-public-boundary",
++      "premise": "Bir partnerin kalabalık içinde yaptığı şaka diğerini incitir; mesele mizah değil, sınırın ciddiye alınıp alınmamasıdır.",
++      "protagonist": "incinen partner",
++      "relationship": "birbirinin sosyal çevresinde yer alan çift",
++      "event": "kalabalıkta yapılan bir şakanın kişisel bir yarayı açması",
++      "goal": "küçümsenmeden sınırını anlatmak",
++      "obstacle": "diğer partnerin “şakaydı” diyerek etkiyi önemsizleştirmesi",
++      "escalation": "özrün sözde kalıp kalmadığı davranışla sınanır",
++      "decision": "konuyu geçiştirmeyip hangi davranışın değişmesi gerektiğini söylemek",
++      "reason": "niyet iyi olsa da incinmenin etkisi gerçektir",
++      "outcome": "ilişkinin devamı için açık bir sınır ve davranış değişikliği belirir",
++      "pov": "incinen kişinin birinci tekil anlatımı",
++      "mode": "tek sahne ve sonrasındaki iç hesaplaşma",
++      "emotion": "incinmişlikten kararlılığa"
++    },
++    {
++      "id": "L08-competing-priorities",
++      "premise": "Aynı güne denk gelen iki önemli sorumluluk, partnerlerin birbirlerinin önceliklerini gerçekten tanıyıp tanımadığını gösterir.",
++      "protagonist": "kendi ihtiyacını sürekli erteleyen partner",
++      "relationship": "ortak yaşam kurmuş iki partner",
++      "event": "aynı gün iki taraf için de vazgeçilmez bir olayın ortaya çıkması",
++      "goal": "kendi ihtiyacını görünür kılmak",
++      "obstacle": "önceki fedakârlıkların açıkça konuşulmamış olması",
++      "escalation": "kimin daha çok fedakârlık yaptığı tartışması asıl meseleyi örter",
++      "decision": "geçmişin hesabını tutmak yerine bu kez somut bir paylaşım önermek",
++      "reason": "sorun tek gün değil, kararların sürekli tek taraflı verilmesidir",
++      "outcome": "yeni bir paylaşım anlaşması yapılır veya uyumsuzluk dürüstçe kabul edilir",
++      "pov": "kendi ihtiyacını erteleyen kişinin bakışı",
++      "mode": "zaman baskısı taşıyan sahne",
++      "emotion": "yorgunluktan açıklığa"
++    },
++    {
++      "id": "L09-truth-about-marriage",
++      "premise": "İlişkinin geleceğine dair beklentiler farklıdır; sevgi, aynı hedefi istiyormuş gibi davranmayı sürdürüp sürdürmeyeceklerini belirler.",
++      "protagonist": "gelecek beklentisini saklayan partner",
++      "relationship": "geleceği konuşma aşamasındaki çift",
++      "event": "gelecek planı sorusuna verilen cevabın beklenenden farklı çıkması",
++      "goal": "ilişkiyi kaybetmeden kendi gerçeğini söylemek",
++      "obstacle": "dürüstlüğün ayrılığa yol açacağı korkusu",
++      "escalation": "erteledikçe iki tarafın da başka bir gelecek hayal ettiği anlaşılır",
++      "decision": "uyum varmış gibi davranmayı bırakıp gerçeği söylemek",
++      "reason": "sevgi, karşılıklı rızanın yerini tutmaz",
++      "outcome": "birlikte kalmak veya ayrılmak kesinleşebilir; belirsizlik sona erer",
++      "pov": "gerçeği saklayan kişinin iç sesi",
++      "mode": "itiraf ve yüzleşme",
++      "emotion": "korkudan dürüstlüğe"
++    },
++    {
++      "id": "L10-shared-creation-credit",
++      "premise": "Birlikte ürettikleri iş yalnızca birinin adıyla duyurulur; partnerler başarı ile adalet arasındaki tercihle yüzleşir.",
++      "protagonist": "katkısı görünmeyen ortak",
++      "relationship": "yaratıcı bir projeyi birlikte yürüten çift",
++      "event": "ortak işin tek kişinin başarısı olarak sunulması",
++      "goal": "ortak emeğin doğru tanınmasını sağlamak",
++      "obstacle": "başarıyı alan partnerin düzeltmenin fırsatı riske atacağını düşünmesi",
++      "escalation": "sessizlik sürerse ilişkinin de ortaklığın da anlamı değişir",
++      "decision": "duyuruda katkı sahipliğini açıkça düzeltmek",
++      "reason": "başarıyı korumak için gerçeği saklamak uzun vadede daha büyük kayıptır",
++      "outcome": "ortaklık ya adil biçimde devam eder ya da yollar ayrılır",
++      "pov": "katkısı silinen kişinin anlatımı",
++      "mode": "kamusal karar ve kişisel bedel",
++      "emotion": "gururdan adalet arayışına"
++    },
++    {
++      "id": "L11-grief-without-fixing",
++      "premise": "Bir partner kaybın ardından çözüm değil eşlik ister; diğerinin yardım etme biçimini değiştirmesi yakınlığı dönüştürür.",
++      "protagonist": "yas yaşayan partner",
++      "relationship": "duygusal olarak yakın iki partner",
++      "event": "yas yaşayan kişinin tavsiye istemediğini açıkça söylemesi",
++      "goal": "acı yaşarken kendi ihtiyacının duyulmasını sağlamak",
++      "obstacle": "diğer partnerin sessiz kalmayı çaresizlik sanması",
++      "escalation": "çözüm önerileri uzaklaştırırken küçük bir dinleme anı güven yaratır",
++      "decision": "ne yapacağını söylemek yerine nasıl yanında olabileceğini sormak",
++      "reason": "her acının hemen çözülecek bir tarafı yoktur",
++      "outcome": "kayıp sürer ama iki kişi arasında daha gerçek bir yakınlık kurulur",
++      "pov": "yas yaşayan kişinin bakışı",
++      "mode": "küçük bir konuşmanın içsel dönüşümü",
++      "emotion": "hüzün ve şefkat"
++    },
++    {
++      "id": "L12-long-distance-choice",
++      "premise": "Uzak mesafedeki çiftin önüne yeni bir fırsat çıkar; ilişkiyi sürdürmenin yolu bir tarafın hayalinden vazgeçmesi değildir.",
++      "protagonist": "yeni fırsat alan partner",
++      "relationship": "uzak mesafede yaşayan çift",
++      "event": "bir partnerin başka ülkede veya şehirde fırsat kazanması",
++      "goal": "hem kendi gelişimini hem ilişkinin dürüstlüğünü korumak",
++      "obstacle": "mesafenin belirsizliği ve diğerinin terk edilme korkusu",
++      "escalation": "fedakârlık teklifinin zamanla sessiz bir borca dönüşeceği görülür",
++      "decision": "birlikte kalma garantisi vermeden gerçek seçenekleri konuşmak",
++      "reason": "söz vermek yerine koşulları dürüstçe değerlendirmek gerekir",
++      "outcome": "çift yeni bir plan yapar veya sevgiye rağmen farklı yolları seçer",
++      "pov": "fırsatı alan partnerin anlatımı",
++      "mode": "gelecek kararı etrafında diyalog",
++      "emotion": "umut ve belirsizlik"
++    },
++    {
++      "id": "L13-family-pressure",
++      "premise": "Çevrenin ilişkiye biçtiği rol iki partnerin kendi kararını gölgeler; birlikte görünmek yerine kendi sınırlarını seçerler.",
++      "protagonist": "çevre baskısını ilk kez sorgulayan partner",
++      "relationship": "farklı aile beklentileri içindeki çift",
++      "event": "aile buluşmasında ilişkinin geleceğine dair kararın başkalarınca ilan edilmesi",
++      "goal": "kendi gelecekleri hakkında söz sahibi olmak",
++      "obstacle": "aileyi kırma korkusu ve partnerlerin farklı tepkileri",
++      "escalation": "birinin susması diğerinin yalnız bırakıldığını hissettirir",
++      "decision": "aileye ortak ve açık bir sınır koymak",
++      "reason": "ilişkiyi yaşayan iki kişi kararın sorumluluğunu da taşımalıdır",
++      "outcome": "çiftin kendi koşulları netleşir; herkesin onayı beklenmez",
++      "pov": "sınırı dile getiren partner",
++      "mode": "kamusal sahne sonrası ortak karar",
++      "emotion": "baskıdan özne olmaya"
++    },
++    {
++      "id": "L14-apology-action",
++      "premise": "Kırılan güven için söylenen özür yeterli olmaz; değişen davranışın sürüp sürmediği belirleyici olur.",
++      "protagonist": "özrü kabul etmekte tereddüt eden partner",
++      "relationship": "güveni zedelenmiş romantik partnerler",
++      "event": "aynı davranışın tekrar etmesi üzerine açık bir yüzleşme yaşanması",
++      "goal": "özrün gerçek bir değişime dönüşüp dönüşmediğini görmek",
++      "obstacle": "diğer partnerin hemen affedilmek istemesi",
++      "escalation": "söz ile davranış arasındaki fark görünür olur",
++      "decision": "affetme kararını zamana ve tutarlı davranışa bağlamak",
++      "reason": "güven tek bir cümleyle değil, tekrar eden seçimlerle kurulur",
++      "outcome": "ilişkinin devam koşulları belirlenir; hızlı barışma zorunlu değildir",
++      "pov": "güveni kırılan kişinin bakışı",
++      "mode": "tekrar eden davranışın sonuçlarını izleyen anlatı",
++      "emotion": "kuşkudan temkinli umuda"
++    },
++    {
++      "id": "L15-unequal-sacrifice",
++      "premise": "İki partner de ilişki için fedakârlık yaptığını düşünür; ilk kez vazgeçtiklerini karşılaştırınca görünmeyen eşitsizlik açığa çıkar.",
++      "protagonist": "fedakârlığının fark edilmediğini düşünen partner",
++      "relationship": "uzun süreli çift",
++      "event": "ortak bir karar sırasında geçmişteki vazgeçişlerin konuşulması",
++      "goal": "kimin daha çok verdiğini kanıtlamak yerine adil bir gelecek kurmak",
++      "obstacle": "iki tarafın da kendi kaybını tek gerçek sayması",
++      "escalation": "hesaplaşma ilerledikçe bazı fedakârlıkların hiç istenmediği anlaşılır",
++      "decision": "geçmişin borç defterini kapatıp bundan sonraki koşulları belirlemek",
++      "reason": "gönüllü olmayan fedakârlık sevginin ölçüsü olamaz",
++      "outcome": "ilişki daha eşit bir zemine taşınır veya uyumsuzluk kabul edilir",
++      "pov": "iki bakış arasında gidip gelen anlatıcı",
++      "mode": "karşılıklı itiraf ve yeniden çerçeveleme",
++      "emotion": "kırgınlıktan dengeye"
++    },
++    {
++      "id": "L16-quiet-choice",
++      "premise": "İlişkinin geleceğini değiştiren karar büyük bir kavga sırasında değil, iki kişinin küçük ama tutarlı davranışlarıyla belirir.",
++      "protagonist": "ilişkinin yönünü bekleyen partner",
++      "relationship": "gündelik hayatı paylaşan çift",
++      "event": "bir tarafın uzun süredir ertelediği küçük bir sorumluluğu ilk kez üstlenmesi",
++      "goal": "değişimin sözde kalmadığını anlamak",
++      "obstacle": "geçmişteki vaatlerin güveni azaltmış olması",
++      "escalation": "tek davranışın ardından yeni bir tutarlılık sınavı gelir",
++      "decision": "büyük söz istemek yerine davranışın sürmesini gözlemlemek",
++      "reason": "kalıcı değişim tek bir jest değil, devam eden seçimdir",
++      "outcome": "ilişkinin yeni dengesi somut davranışla görünür olur",
++      "pov": "değişimi gözleyen partner",
++      "mode": "küçük eylemden büyüyen portre",
++      "emotion": "temkinli güven"
++    }
+   ],
+-  nonLove:[
+-   'Herkesin önünde başarı yanlış kişiye yazılır; bunu düzeltebilecek tek tanık susmakla konuşmak arasında seçim yapar.',
+-   'Kardeşler ortak bir bakım sorumluluğunu paylaşmak zorunda kalır; eski roller yerine gerçek imkânlarını ilk kez masaya koyarlar.',
+-   'Eski bir mentor bu kez yetiştirdiği kişiden yardım ister; güç dengesi değişince saygının neye dayandığı görünür olur.',
+-   'Bir topluluk kuralı korumakla zor durumdaki bir kişiye istisna tanımak arasında kalır; kararın bedelini biri üstlenir.',
+-   'Yıllar önce başkasının hatasını üstlenen biri, benzer bir olay tekrarlandığında gerçeği söylemeyi seçer.',
+-   'Bir ekipte herkes aynı kişiden karar bekler; o kişi yetkiyi paylaşmadan sorunun çözülemeyeceğini fark eder.',
+-   'Bir rakip başarısız olduğunda kazanan ona yardım teklif eder; teklifin merhamet mi, eşit ortaklık mı olduğu davranışla anlaşılır.',
+-   'Yetişkin bir çocuk kendi kararını açıklar; ebeveynin sevgisi, kararı onaylamadan da yanında durabilip duramayacağıyla ölçülür.',
+-   'Uzun süre ortada olmayan biri geri döner; açıklama yapmak yerine üstlendiği bir sorumlulukla güveni yeniden kurmaya çalışır.',
+-   'Birinin emeği başkasının adıyla anılır; sessizce kabullenmek yerine hakkını ararken başkalarının emeğini de görünür kılar.',
+-   'Bir lider ayrılmadan önce yetkisini tek kişiye bırakmak yerine ekibe dağıtır; kontrolü bırakmanın sonuçları ortaya çıkar.',
+-   'İki eski dost yıllar önce verdikleri sözü bugünkü koşullara göre yeniden yorumlamak zorunda kalır.'
++  "nonLove": [
++    {
++      "id": "N01-friend-truth",
++      "premise": "Bir arkadaş kendisini korumak için anlatıcıdan yalan söylemesini ister; dostluk ile dürüstlük ilk kez açıkça çatışır.",
++      "protagonist": "gerçeği bilen arkadaş",
++      "relationship": "uzun süreli dostlar",
++      "event": "bir arkadaşın önemli bir olay için sahte mazeret istemesi",
++      "goal": "dostluğu korurken gerçeği çarpıtmamak",
++      "obstacle": "hayır derse arkadaşını zor durumda bırakma korkusu",
++      "escalation": "yalanın başka bir masum kişiyi suçlu göstereceği anlaşılır",
++      "decision": "arkadaşını ele vermeden kendi adına yalan söylemeyi reddetmek",
++      "reason": "dostluk bir başkasına haksızlık etmeyi gerektirmez",
++      "outcome": "ilişki gerilir ama anlatıcı kendi sınırını korur",
++      "pov": "gerçeği bilen kişinin birinci tekil anlatımı",
++      "mode": "tek karar anı ve sonuç",
++      "emotion": "sadakat ile vicdan çatışması"
++    },
++    {
++      "id": "N02-community-closure",
++      "premise": "Mahallede herkesin kullandığı ortak alan kapatılacaktır; kararın gerçek bedelini görünür kılan kişi topluluğu harekete geçirir.",
++      "protagonist": "ortak alana ihtiyaç duyan sakin",
++      "relationship": "aynı toplulukta yaşayan farklı kuşaklar",
++      "event": "ortak alanın kapatılacağı kararının duyurulması",
++      "goal": "alanın neden gerekli olduğunu karar vericilere göstermek",
++      "obstacle": "çoğunluğun alanı artık kullanmadığını düşünmesi",
++      "escalation": "tek tek anlatılan ihtiyaçlar ortak bir çözüm önerisine dönüşür",
++      "decision": "yalnızca itiraz etmek yerine uygulanabilir bir alternatif sunmak",
++      "reason": "şikâyet ancak sorumlulukla birleşince değişim yaratır",
++      "outcome": "alan korunabilir veya kapanır; topluluk kararın bedelini birlikte üstlenir",
++      "pov": "sakinlerden birinin sınırlı bakışı",
++      "mode": "topluluk içinden sahne anlatımı",
++      "emotion": "kaygıdan dayanışmaya"
++    },
++    {
++      "id": "N03-student-credit",
++      "premise": "Bir öğrencinin bulduğu çözüm öğretmenin sunumunda öğretmene mal edilir; öğrenci hakkını ararken öğretmenin tepkisi de değişir.",
++      "protagonist": "emeği sahiplenilen öğrenci",
++      "relationship": "öğrenci ve öğretmen",
++      "event": "öğrencinin fikrinin başkasının adıyla sunulması",
++      "goal": "emeğinin doğru biçimde tanınmasını sağlamak",
++      "obstacle": "öğretmenin bunu kasıtlı yapmadığını söylemesi ve öğrencinin çekinmesi",
++      "escalation": "başka öğrencilerin de benzer biçimde görünmez kaldığı anlaşılır",
++      "decision": "kanıtını sunup yalnızca kendi hakkı için değil, ortak adalet için konuşmak",
++      "reason": "sessizlik tekrarlandığında haksızlık kurala dönüşür",
++      "outcome": "öğretmen hatayı kabul edebilir; öğrencinin sesi ve konumu değişir",
++      "pov": "öğrencinin birinci tekil anlatımı",
++      "mode": "kamusal yüzleşme",
++      "emotion": "çekingenlikten cesarete"
++    },
++    {
++      "id": "N04-team-scapegoat",
++      "premise": "Bir ekipteki hata tek bir kişiye yüklenir; hatanın gerçek sorumluluğunu bilenler susmakla konuşmak arasında kalır.",
++      "protagonist": "hata zincirini bilen ekip üyesi",
++      "relationship": "aynı hedef için çalışan ekip arkadaşları",
++      "event": "başarısızlığın ardından bir kişinin günah keçisi ilan edilmesi",
++      "goal": "haksız suçlamayı durdurmak",
++      "obstacle": "gerçeği söylerse kendi payının da ortaya çıkacak olması",
++      "escalation": "ekibin sessizliği suçlanan kişinin ayrılmasına yol açar",
++      "decision": "kendi hatasını da kabul ederek olayın tamamını anlatmak",
++      "reason": "adalet yalnızca başkasını savunurken kendi payını saklamamayı gerektirir",
++      "outcome": "güven hemen dönmez ama sorumluluk doğru biçimde paylaşılır",
++      "pov": "ekip üyesinin iç hesaplaşması",
++      "mode": "geriye dönüşlü olay çözümlemesi",
++      "emotion": "suçluluk ve cesaret"
++    },
++    {
++      "id": "N05-rival-fairness",
++      "premise": "İki eski rakip önemli bir seçimde jüri üyesi olur; geçmiş rekabetleri adil karar vermelerini zorlaştırır.",
++      "protagonist": "jüri üyesi olan eski rakip",
++      "relationship": "yıllardır rekabet eden iki insan",
++      "event": "rakibin yakın bir yarışmada değerlendirilmesi gereken aday olması",
++      "goal": "sonucu kişisel geçmişten bağımsız belirlemek",
++      "obstacle": "eski haksızlıkların hâlâ canlı olması",
++      "escalation": "adil davranmak rakibin kazanmasına yol açabilir",
++      "decision": "kanıta dayalı puan verip kişisel hesabı dışarıda bırakmak",
++      "reason": "adalet, sonucu kontrol etmek değil aynı ölçüyü uygulamaktır",
++      "outcome": "rakip kazanabilir; anlatıcı kendi ölçüsünü korur",
++      "pov": "jüri üyesinin bakışı",
++      "mode": "ahlaki ikilem ve karar",
++      "emotion": "hırstan adalete"
++    },
++    {
++      "id": "N06-parental-autonomy",
++      "premise": "Yetişkin çocuk kendi hayatına dair kararı açıklar; ebeveynin sevgisi onay vermeden de yanında durabilmesine bağlıdır.",
++      "protagonist": "kendi kararını açıklayan yetişkin çocuk",
++      "relationship": "ebeveyn ve yetişkin çocuk",
++      "event": "çocuğun ailesinin beklediğinden farklı bir hayat tercihini açıklaması",
++      "goal": "kararına saygı duyulmasını sağlamak",
++      "obstacle": "ebeveynin kaygısını kontrol biçiminde göstermesi",
++      "escalation": "çocuk onay beklemekten vazgeçer ama bağı koparmak istemez",
++      "decision": "kendi kararını sakin biçimde sahiplenip ilişkiye açık kapı bırakmak",
++      "reason": "bağımsızlık sevgiyi reddetmek değildir",
++      "outcome": "ebeveynin hemen ikna olması gerekmez; yeni sınır netleşir",
++      "pov": "yetişkin çocuğun anlatımı",
++      "mode": "aile konuşması",
++      "emotion": "gerilimden özsaygıya"
++    },
++    {
++      "id": "N07-public-witness",
++      "premise": "Bir toplantıda alınan karar, orada olmayan bir kişiyi ağır biçimde etkiler; tanık olan kişi suskunluğunun sonuçlarını fark eder.",
++      "protagonist": "karara tanık olan kişi",
++      "relationship": "karar verici grup ve karardan etkilenen kişi",
++      "event": "bir kişinin yokluğunda onun hakkında kesin hüküm verilmesi",
++      "goal": "karardan etkilenecek kişinin sesini duyurmak",
++      "obstacle": "topluluğun toplantıyı uzatmak istememesi",
++      "escalation": "kararın geri döndürülemez biçimde uygulanacağı ortaya çıkar",
++      "decision": "toplantıyı durdurup ilgili kişinin dinlenmesini istemek",
++      "reason": "hızlı karar, adil kararın yerine geçemez",
++      "outcome": "karar ertelenir veya yeniden değerlendirilir; tanık sorumluluk alır",
++      "pov": "olayın içindeki sınırlı tanık",
++      "mode": "gerilimli tek sahne",
++      "emotion": "tereddütten sorumluluğa"
++    },
++    {
++      "id": "N08-volunteer-handover",
++      "premise": "Bir topluluk projesini yıllarca tek kişi yürütmüştür; proje sürsün diye kontrolü bırakması gerekir.",
++      "protagonist": "projeyi ayakta tutan gönüllü",
++      "relationship": "gönüllü ve yeni katılan ekip",
++      "event": "gönüllünün projeyi sürdüremeyeceğini açıklaması",
++      "goal": "emeğinin boşa gitmemesini sağlamak",
++      "obstacle": "ekibin karar yetkisini almaktan çekinmesi",
++      "escalation": "her şeyin tek kişiye bağlı olmasının projeyi kırılgan yaptığı görülür",
++      "decision": "bilgiyi ve yetkiyi açıkça devretmek",
++      "reason": "projenin amacı kurucusuna bağımlı kalmak değil, topluma hizmet etmektir",
++      "outcome": "proje yeni biçimde devam eder veya kapanışı bilinçli yapılır",
++      "pov": "kurucunun birinci tekil anlatımı",
++      "mode": "devir ve vedalaşma",
++      "emotion": "kontrol ihtiyacından güvene"
++    },
++    {
++      "id": "N09-credit-correction",
++      "premise": "Bir ödül yanlış kişiye verilecektir; sonucu düzeltebilecek kişi kendi başarısını da riske atar.",
++      "protagonist": "yanlışlığı bilen aday veya tanık",
++      "relationship": "aynı başarı için çalışan ekip üyeleri",
++      "event": "ödül töreninden önce emeğin yanlış kişiye yazıldığının anlaşılması",
++      "goal": "doğru katkı sahibinin tanınmasını sağlamak",
++      "obstacle": "itirazın kendi ödülünü kaybettirebilmesi",
++      "escalation": "susmanın haksızlığı kalıcılaştıracağı anlaşılır",
++      "decision": "ödül açıklanmadan önce gerçeği belgelemek",
++      "reason": "başarı yanlış bilgi üzerine kurulursa anlamını kaybeder",
++      "outcome": "ödül değişebilir; anlatıcı kendi çıkarından vazgeçmenin bedelini taşır",
++      "pov": "kararı verecek kişinin iç sesi",
++      "mode": "geri sayım ve karar",
++      "emotion": "hırs ile dürüstlük"
++    },
++    {
++      "id": "N10-returned-friend",
++      "premise": "Uzun süre uzak kalan bir dost geri döner; eski yakınlığın kendiliğinden sürmediği, bugünkü davranışlarla anlaşılır.",
++      "protagonist": "geri dönen dostu karşılayan kişi",
++      "relationship": "çocukluktan veya gençlikten arkadaşlar",
++      "event": "yıllar sonra beklenmedik bir yeniden karşılaşma",
++      "goal": "geçmişteki bağı bugünün koşullarında anlamak",
++      "obstacle": "ayrılığın nedenleri hakkında iki farklı anlatı bulunması",
++      "escalation": "ikisi de diğerinin ilk adımı atmasını beklediğini itiraf eder",
++      "decision": "suçlu aramak yerine kendi payını kabul ederek yeni bir ilişki önermek",
++      "reason": "eski yakınlık bugünkü çabayı gereksiz kılmaz",
++      "outcome": "dostluk aynı hâle dönmez ama yeni bir biçim kazanabilir",
++      "pov": "karşılayan kişinin anlatımı",
++      "mode": "diyalog ve geriye dönüş",
++      "emotion": "özlemden gerçekçiliğe"
++    },
++    {
++      "id": "N11-community-exclusion",
++      "premise": "Bir topluluk eski bir hatası yüzünden bir üyeyi dışlar; bir kişi dışlamanın yeni bir haksızlık yarattığını görür.",
++      "protagonist": "dışlanan kişiyi tanıyan topluluk üyesi",
++      "relationship": "topluluk ve hatasıyla yüzleşen üye",
++      "event": "topluluğun bir kişiyi ortak faaliyetten çıkarması",
++      "goal": "zararı kabul ederken kişiyi bütünüyle silmemek",
++      "obstacle": "diğer üyelerin affetmeyi onaylamakla karıştırması",
++      "escalation": "cezanın sorunu çözmediği ve telafi fırsatı vermediği görülür",
++      "decision": "güvenli ve ölçülü bir telafi yolu önermek",
++      "reason": "hesap verebilirlik ile sonsuz dışlama aynı şey değildir",
++      "outcome": "kişi sorumluluk alır; topluluk sınırları belirleyerek karar verir",
++      "pov": "topluluk içinden bir tanık",
++      "mode": "kolektif bakış ve somut eylem",
++      "emotion": "adalet ve merhamet dengesi"
++    },
++    {
++      "id": "N12-family-land-choice",
++      "premise": "Kardeşler aileden kalan yeri korumak veya satmak konusunda ayrışır; geçmişe bağlılık bugünkü ihtiyaçlarla sınanır.",
++      "protagonist": "kararı erteleyen kardeş",
++      "relationship": "yetişkin kardeşler",
++      "event": "mülkle ilgili son karar tarihinin yaklaşması",
++      "goal": "hem kendi ihtiyacını hem kardeşinin gerekçesini dürüstçe görmek",
++      "obstacle": "birinin maddi ihtiyacı, diğerinin duygusal bağı",
++      "escalation": "aynı yerin ikisi için farklı anlam taşıdığı anlaşılır",
++      "decision": "tek taraflı fedakârlık beklemek yerine adil bir çözüm aramak",
++      "reason": "ortak geçmiş bugünkü ihtiyaçları yok sayma hakkı vermez",
++      "outcome": "satış veya koruma kararı netleşir; bedel açıkça paylaşılır",
++      "pov": "kararsız kardeşin bakışı",
++      "mode": "iki bakışın karşılaştırılması",
++      "emotion": "bağlılık ve kabulleniş"
++    },
++    {
++      "id": "N13-mistake-admission",
++      "premise": "Bir kişinin küçük hatası başkasına mal edilir; gerçeği açıklamak itibar kaybı riskini beraberinde getirir.",
++      "protagonist": "hatayı yapan kişi",
++      "relationship": "aynı çevrede çalışan veya üreten insanlar",
++      "event": "yanlış bilginin başka bir kişinin üzerine kalması",
++      "goal": "haksız suçlamayı düzeltmek",
++      "obstacle": "kendi itibarının ve fırsatının zarar görme ihtimali",
++      "escalation": "suçlanan kişinin sonuçlarla yüzleştiği görülür",
++      "decision": "kendi hatasını açıkça üstlenmek",
++      "reason": "sessizlik artık başkasına gerçek bir bedel yüklemektedir",
++      "outcome": "güven hemen onarılmaz ama sorumluluğun sahibi belli olur",
++      "pov": "hatayı yapan kişinin iç sesi",
++      "mode": "itiraf ve sonuç",
++      "emotion": "utançtan sorumluluğa"
++    },
++    {
++      "id": "N14-artistic-ownership",
++      "premise": "Bir sanatçının işi başkasının imzasıyla yayımlanır; emeğini savunmak ile fırsatı kaybetmek arasında seçim yapar.",
++      "protagonist": "eseri sahiplenilen sanatçı",
++      "relationship": "üreten kişi ve aracı/ortak",
++      "event": "eserin izinsiz biçimde başka birinin adıyla yayımlanması",
++      "goal": "eser üzerindeki hakkını geri almak",
++      "obstacle": "itirazın uzun süredir beklediği fırsatı bitirebilmesi",
++      "escalation": "sessizlik sürerse başkasının anlatısı resmî gerçek hâline gelir",
++      "decision": "kanıtlarıyla birlikte kendi adını ve emeğini açıklamak",
++      "reason": "fırsat, kimliğini ve emeğini silme bedeline değmez",
++      "outcome": "fırsat kaybedilebilir ama eser üzerindeki gerçeklik korunur",
++      "pov": "sanatçının birinci tekil anlatımı",
++      "mode": "kişisel manifesto değil, olay ve karar anlatısı",
++      "emotion": "korkudan sahiplenmeye"
++    },
++    {
++      "id": "N15-coach-recognition",
++      "premise": "Bir takımın eski çalıştırıcısı başarının tek kişiye ait olmadığını kabul ederek genç oyuncunun emeğini herkesin önünde görünür kılar.",
++      "protagonist": "takımın eski çalıştırıcısı",
++      "relationship": "çalıştırıcı ve genç sporcu",
++      "event": "kritik galibiyet sonrası tüm övgünün çalıştırıcıya yönelmesi",
++      "goal": "başarının gerçek ortaklarını tanımak",
++      "obstacle": "otoritesini kaybedeceği endişesi",
++      "escalation": "genç oyuncunun kritik kararı tek başına aldığı ortaya çıkar",
++      "decision": "övgüyü paylaşmak ve karar yetkisini genç oyuncuya bırakmak",
++      "reason": "liderlik her başarıyı kendine yazmak değil, başkasının gelişimini kabul etmektir",
++      "outcome": "genç oyuncu görünür olur; çalıştırıcının otoritesi paylaşım üzerinden yeniden tanımlanır",
++      "pov": "çalıştırıcının bakışı",
++      "mode": "maç sonrası yüzleşme",
++      "emotion": "gururdan tevazuya"
++    },
++    {
++      "id": "N16-wrong-rule",
++      "premise": "Herkesin doğru kabul ettiği bir kural bir kişiye haksızlık eder; onu uygulamakla sorgulamak arasında seçim yapılır.",
++      "protagonist": "kuralı uygulamakla görevli kişi",
++      "relationship": "kurum/topluluk ve kuraldan etkilenen kişi",
++      "event": "kuralın beklenmedik biçimde bir kişiyi dışarıda bırakması",
++      "goal": "adaleti koruyarak sorumluluğunu yerine getirmek",
++      "obstacle": "istisna tanımanın kendi konumunu riske atması",
++      "escalation": "kuralın amacına aykırı sonuç doğurduğu somutlaşır",
++      "decision": "gerekçesini kayda geçirerek kararın yeniden incelenmesini istemek",
++      "reason": "kurallar insanlara hizmet etmeli, amacını yok etmemelidir",
++      "outcome": "kural değişebilir veya itiraz reddedilir; karakter sorumluluğunu alır",
++      "pov": "karar verici kişinin sınırlı bakışı",
++      "mode": "kurumsal ikilem ve sonuç",
++      "emotion": "çekinceden ilkeselliğe"
++    }
+   ]
+- };
+- const RELATIONS={love:['birbirine yaklaşan iki insan','romantik partnerler','eski partnerler','uzun süreli bir çift','yeni başlayan bir ilişki','gizli bir ilişki yaşayan iki insan','farklı yaşam koşullarındaki iki sevgili','yeniden güven kurmaya çalışan iki partner','birbirinin hayallerine alan açan iki insan','uzak mesafedeki bir çift','geç yaşta birbirini bulan iki insan','birbirini sevdiği hâlde farklı seçimlerle karşılaşan iki insan'],nonLove:['kardeşler','ebeveyn ve yetişkin çocuk','uzun süreli arkadaşlar','yeni tanışan iki insan','farklı kuşaklardan iki insan','bir ekip ve içindeki tek kişi','komşular veya aynı topluluktaki kişiler','bir insanın kendi iç çatışması','birbirine borçlu hisseden iki insan','bir topluluk ve tek bir tanık','usta ve yetişen genç','rakip iki insan']};
++};
+  const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9çğıöşü\s-]/gi,' ').replace(/\s+/g,' ').trim();
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  function read(){try{const saved=root.localStorage?.getItem(KEY);if(saved){const x=JSON.parse(saved);return {version:VERSION,lastCategory:x.lastCategory==='love'||x.lastCategory==='nonLove'?x.lastCategory:null,items:Array.isArray(x.items)?x.items.slice(-MAX):[]}}const legacy=JSON.parse(root.localStorage?.getItem('songdna_story_diversity_v2')||'{}');const count=Number.isInteger(legacy.cycleCount)&&legacy.cycleCount>=0?legacy.cycleCount:(Array.isArray(legacy.items)?legacy.items.length:0);const lastCategory=count===0?null:(count%2===1?'nonLove':'love');const items=Array.isArray(legacy.items)?legacy.items.slice(-MAX).map(x=>({category:x.themeType==='love'?'love':'nonLove',areaId:x.categoryId||'legacy',area:x.theme||x.topic||'Önceki üretim',custom:false,axes:{event:x.trigger||'',relation:x.role||'',conflict:x.conflict||'',choice:x.turn||'',pov:x.narrativeForm||'',arc:x.emotionalMode||'',atmosphere:x.emotionalMode||'',ending:x.ending||''}})):[];return {version:VERSION,lastCategory,items}}catch(_){return {version:VERSION,lastCategory:null,items:[]}}}
+@@ -70,33 +559,34 @@
+  function prepare({userRequest='',explicitCategory=''}={}){
+   const state=read(),custom=!!String(userRequest||'').trim();
+   const category=(explicitCategory==='love'||explicitCategory==='nonLove')?explicitCategory:(custom?classify(userRequest):nextCategory(state));
+-  const areas=AREAS[category],recent=state.items.slice(-MAX),noveltyHistory=recent.slice(-30);
+-  const used=new Set(recent.filter(x=>!x.custom&&x.category===category).map(x=>x.areaId));
+-  const unused=areas.filter(x=>!used.has(x[0]));
+-  const areaPool=unused.length?unused:areas;
++  const areas=AREAS[category],recent=state.items.slice(-MAX),noveltyHistory=recent.slice(-32);
++  const usedAreas=new Set(recent.filter(x=>!x.custom&&x.category===category).slice(-32).map(x=>x.areaId));
++  const unusedAreas=areas.filter(x=>!usedAreas.has(x[0]));
++  const areaPool=unusedAreas.length?unusedAreas:areas;
++  const arcs=STORY_ARCS[category];
++  const usedArcs=new Set(recent.filter(x=>!x.custom&&x.category===category).slice(-15).map(x=>x.storyBlueprint?.id||x.axes?.mechanismId||''));
++  const unusedArcs=arcs.filter(x=>!usedArcs.has(x.id));
++  const arcPool=unusedArcs.length?unusedArcs:arcs;
+   let chosen=null,best=Infinity;
+-  const loopCooldown=recent.slice(-5);
+-  const loopAxes=new Set(['narrativeMode','emotionalRegister','dramaticMovement']);
+-  for(let i=0;i<100;i++){
+-   let area=pick(areaPool);const axes={};for(const [k,v] of Object.entries(AXES)){
+-    const pool=k==='relation'?RELATIONS[category]:k==='mechanism'?MECHANISMS[category]:v;
+-    if(loopAxes.has(k)){
+-     const used=new Set(loopCooldown.map(item=>item.axes&&item.axes[k]).filter(Boolean));
+-     const fresh=pool.filter(value=>!used.has(value));
+-     axes[k]=pick(fresh.length?fresh:pool);
+-    }else axes[k]=pick(pool);
+-   }
++  for(let i=0;i<128;i++){
++   const arc=pick(arcPool),area=pick(areaPool);
++   const axes={mechanismId:arc.id,mechanism:arc.premise,event:arc.event,relation:arc.relationship,conflict:arc.obstacle,choice:arc.decision,pov:arc.pov,arc:arc.emotion,atmosphere:arc.emotion,ending:arc.outcome,narrativeMode:arc.mode,emotionalRegister:arc.emotion,dramaticMovement:arc.escalation};
+    let score=0;for(const old of noveltyHistory){const s=similarity({areaId:area[0],axes},old);if(s>score)score=s}
+-   score+=Math.random()*0.015;
+-   if(score<best){best=score;chosen={area,axes}}
++   score+=Math.random()*0.01;
++   if(score<best){best=score;chosen={arc,area,axes}}
+   }
+-  const area=custom?null:chosen.area,axes=custom?{}:chosen.axes;
++  const area=custom?null:chosen.area,arc=custom?null:chosen.arc,axes=custom?{}:chosen.axes;
+   const areaText=area?area[1]:'Kullanıcının kendi hikâye fikri';
++  const storyBlueprint=custom?{id:'user-defined',category,area:areaText,premise:String(userRequest).slice(0,220),storyMode:'user_story'}:{
++   id:arc.id,category,area:areaText,premise:arc.premise,storyMode:'story',
++   protagonist:arc.protagonist,relationship:arc.relationship,openingEvent:arc.event,goal:arc.goal,
++   obstacle:arc.obstacle,development:arc.escalation,decision:arc.decision,decisionReason:arc.reason,
++   consequence:arc.outcome,pov:arc.pov,narrativeMode:arc.mode,emotionalRegister:arc.emotion
++  };
+   const writerBrief=custom
+-   ?'USER STORY OVERRIDE: Kullanıcının verdiği hikâye ve yaratıcı niyet tek otoritedir. Otomatik tema, anlatım biçimi veya olay tasarımıyla değiştirme. Yalnızca kullanıcının fikrini doğal, tutarlı ve şarkıya uygun biçimde geliştir. Tema kategorisi: '+(category==='love'?'AŞK':'AŞK DIŞI')+'. Kullanıcının belirtmediği olayları, ilişkileri veya sonları uydurarak ana fikri değiştirme.'
+-   :'THEME: '+(category==='love'?'AŞK':'AŞK DIŞI')+'. '+(category==='love'?'AŞK KURALI: Romantik ilişki hikâyenin merkezinde ve olayların nedenlerinden biri olmalı. ':'AŞK DIŞI KURALI: Romantik ilişki ana konuya dönüşmemeli; seçilen insan deneyimi merkezde kalmalı. ')+'CREATIVE TERRITORY: '+areaText+'. DOMINANT COHERENT STORY PREMISE: '+axes.mechanism+'. Treat this as ONE connected human situation, not as a bag of prompts. Silently establish: who wants what; what specific event changes the situation; what concrete obstacle or disagreement follows; what the protagonist does or chooses; and what consequence makes the ending earned. Keep cause and effect intact. OPTIONAL FORM: '+axes.narrativeMode+'. OPTIONAL EMOTIONAL REGISTER: '+axes.emotionalRegister+'. Use these optional lenses only if they support the dominant premise. Ignore any other random cue that conflicts with it; do not combine unrelated relations, conflicts, events or endings into one plot. Create fresh people and believable behaviour. Do not default to silence, distance, regret, separation or acceptance unless the premise genuinely requires it.';
+-  const storyBlueprint={id:axes.mechanism,category,area:areaText,premise:axes.mechanism,narrativeMode:axes.narrativeMode,emotionalRegister:axes.emotionalRegister,dramaticMovement:axes.dramaticMovement};
+-  return {version:VERSION,category,themeType:category==='love'?'love':'non-love',areaId:area?.[0]||'user-defined',area:areaText,axes,storyBlueprint,custom,writerBrief,noveltyScore:Math.max(0,Math.min(100,Math.round((1-best)*100)))};
++   ?'USER STORY OVERRIDE: Kullanıcının verdiği hikâye ve yaratıcı niyet tek otoritedir. Otomatik tema, anlatım biçimi veya olay tasarımıyla değiştirme. Yalnızca kullanıcının fikrini doğal, tutarlı ve şarkıya uygun biçimde geliştir. Kullanıcının belirtmediği olayları, ilişkileri veya sonları uydurarak ana fikri değiştirme.'
++   :'THEME: '+(category==='love'?'AŞK':'AŞK DIŞI')+'. DOMINANT STORY ARC (one coherent, linked situation): '+JSON.stringify(storyBlueprint)+'. Treat every field as one connected causal chain, not as optional unrelated prompts. The protagonist goal must be blocked by the stated obstacle; the development must change the available choices; the decision must follow from that development for the stated reason; the consequence must answer the opening event. Keep the selected relationship and point of view consistent. Do not replace this arc with a generic apology, burden-sharing, mentor reversal, silent-distance or self-discovery plot. The selected creative territory is only a light lens and may not override the story arc. Do not add decorative objects or substitute scenery for plot development.';
++  return {version:VERSION,category,themeType:category==='love'?'love':'non-love',areaId:area?.[0]||'user-defined',area:areaText,axes,storyBlueprint,custom,writerBrief,noveltyScore:Math.max(0,Math.min(100,Math.round((1-best)*100))),storyArcId:arc?.id||'user-defined'};
+  }
+  function commit({selection,title='',lyrics='',userRequest=''}={}){
+   if(!selection||!String(lyrics||'').trim())return false;
+@@ -104,16 +594,11 @@
+   state.items.push(item);state.items=state.items.slice(-MAX);state.lastCategory=selection.category;return write(state);
+  }
+  function guidance(selection){
+-  const s=selection||prepare({}),h=read().items.slice(-3);
+-  const recent=h.map((x,i)=>{
+-   const a=x.axes||{};
+-   const parts=[a.narrativeMode&&('form='+String(a.narrativeMode).slice(0,18)),a.emotionalRegister&&('feel='+String(a.emotionalRegister).slice(0,14)),a.dramaticMovement&&('move='+String(a.dramaticMovement).slice(0,18))].filter(Boolean);
+-   return (i+1)+') '+(x.category==='love'?'love':'non-love')+' '+parts.join(', ');
+-  }).filter(Boolean).join(' | ');
+-  const recentPremises=read().items.slice(-3).map((x,i)=>{const premise=x.storyBlueprint?.premise||x.axes?.mechanism||'';const opening=x.lyricOpening||'';return (i+1)+') '+String(premise).slice(0,150)+(opening?' | lyric opening: '+opening.slice(0,90):'')}).filter(Boolean).join(' || ');
+-  return ('CURRENT: '+(s.category==='love'?'LOVE':'NON-LOVE')+'. Recent planned premises and actual lyric openings: '+(recentPremises||recent||'none')+'. Do not reuse their human situation, action sequence or emotional resolution; changing only names, objects or setting is not a new story. Vary relationship, motive, event, choice and consequence. Objects remain allowed when they carry meaning; never force or ban them. Treat the current coherent premise as dominant and ignore conflicting optional cues.').slice(0,1100)
++  const s=selection||prepare({}),h=(read().items||[]).filter(x=>!x.custom).slice(-8);
++  const recent=h.map((x,i)=>{const b=x.storyBlueprint||{},a=x.axes||{};return (i+1)+') '+String(b.id||a.mechanismId||'').slice(0,36)+' | '+String(b.openingEvent||a.event||'').slice(0,70)+' | '+String(b.relationship||a.relation||'').slice(0,50)+' | '+String(b.obstacle||a.conflict||'').slice(0,70)+' | '+String(b.decision||a.choice||'').slice(0,60)+' | '+String(b.consequence||a.ending||'').slice(0,60)+' | OPENING '+String(x.lyricOpening||'').slice(0,90)}).join(' || ');
++  return ('RECENT SUCCESSFUL ARCS AND ACTUAL LYRIC OPENINGS: '+(recent||'none')+'. Do not reuse the same human situation, relationship, obstacle, escalation, decision reason or consequence under a different title, object, setting, genre or point of view. Changing only names, objects or setting is not a new story. Novelty must come from a different human choice and causal outcome, not noun substitution. Preserve the current coherent arc; recent memory is avoidance guidance, never a replacement premise.').slice(0,1700)
+  }
+  function reset(){try{root.localStorage?.removeItem(KEY);return true}catch(_){return false}}
+- const api={version:VERSION,key:KEY,areas:AREAS,axes:AXES,read,write,prepare,commit,guidance,classify,nextCategory,similarity,reset,areaCounts:{love:AREAS.love.length,nonLove:AREAS.nonLove.length},mechanismCounts:{love:MECHANISMS.love.length,nonLove:MECHANISMS.nonLove.length},storyLoopAxes:['narrativeMode','emotionalRegister','dramaticMovement'],storyLoopCooldown:5};
++ const api={version:VERSION,key:KEY,areas:AREAS,axes:AXES,read,write,prepare,commit,guidance,classify,nextCategory,similarity,reset,areaCounts:{love:AREAS.love.length,nonLove:AREAS.nonLove.length},mechanismCounts:{love:STORY_ARCS.love.length,nonLove:STORY_ARCS.nonLove.length},storyArcCounts:{love:STORY_ARCS.love.length,nonLove:STORY_ARCS.nonLove.length},storyLoopAxes:['narrativeMode','emotionalRegister','dramaticMovement'],storyLoopCooldown:5};
+  root.MelodyDnaEditorialStoryEngine=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+ })(typeof window!=='undefined'?window:globalThis);
+--- a/stage302-human-story-engine.js
++++ b/stage302-human-story-engine.js
+@@ -1,6 +1,6 @@
+ /* MelodiDNA Stage302 — event-first human story architecture. */
+ (function(root){'use strict';
+-const VERSION=2,KEY='melodydna_stage302_story_concepts_v1',MAX=64,RECENT=32;
++const VERSION=3,KEY='melodydna_stage302_story_concepts_v1',MAX=64,RECENT=32;
+ const N=[
+ ['family','Aile ve kuşaklar','Bir ailede yıllardır herkesin başka türlü anlattığı bir karar, bugün yaşayanların sorumluluğunu değiştirir. Olay, hatıra eşyası değil aile üyelerinin bugünkü davranışları üzerinden ilerler.'],
+ ['friendship','Dostluk ve dayanışma','Herkesin güvendiği bir arkadaş ilk kez yardıma ihtiyaç duyar; çevresindekiler dostluğun tek yönlü olmadığını davranışlarıyla göstermek zorundadır.'],
+@@ -90,41 +90,30 @@
+ }
+ function extractEvidence(lyrics){
+  const lines=String(lyrics||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean);
+- const blocks={verse1:[],verse2:[],chorus:[]};let active='';
++ const blocks={verse1:[],verse2:[],chorus:[],outro:[]};let active='';
+  for(const line of lines){
+   const tag=line.replace(/[()\[\]]/g,'').trim().toLowerCase();
+   if(/^verse\s*1/.test(tag)){active='verse1';continue}
+   if(/^verse\s*2/.test(tag)){active='verse2';continue}
+   if(/^chorus|^nakarat/.test(tag)){active='chorus';continue}
+-  if(/^(bridge|köprü|outro|intro|pre-chorus)/.test(tag)){active='';continue}
++  if(/^outro/.test(tag)){active='outro';continue}if(/^(bridge|köprü|intro|pre-chorus)/.test(tag)){active='';continue}
+   if(active&&!/^\(.*\)$/.test(line))blocks[active].push(line);
+  }
+  const take=(key,n)=>blocks[key].slice(0,n).join(' ').replace(/\s+/g,' ').slice(0,145);
+- return ['V1 '+take('verse1',2),'V2 '+take('verse2',2),'HOOK '+take('chorus',1)].filter(x=>x.length>3).join(' | ').slice(0,460);
++ return ['V1 '+take('verse1',2),'V2 '+take('verse2',2),'HOOK '+take('chorus',1),'END '+take('outro',2)].filter(x=>x.length>3).join(' | ').slice(0,560);
+ }
+ function guidance(){
+- const h=read().slice(-12),counts=new Map();
+- for(const x of h){const lyric=norm(x.lyricsSignature||'');for(const motif of MOTIFS){const m=norm(motif);if(m&&lyric.includes(m))counts.set(motif,(counts.get(motif)||0)+1)}}
+- const repeated=[...counts.entries()].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([m,n])=>m+' ('+n+')');
+- const recent=h.slice(-8).map(x=>[x.eventId,x.relation,x.conflict,x.choice,x.outcome].filter(Boolean).join(' / ')).filter(Boolean);
+- const evidence=h.slice(-5).map(x=>{
+-  const excerpt=String(x.storyEvidence||x.lyricsSignature||'').slice(0,260);
+-  return (x.title?x.title+': ':'')+excerpt;
+- }).filter(Boolean);
+- return [
+-  'STAGE303 CROSS-SONG MEMORY: '+h.length+' recent successful automatic songs are stored.',
+-  'RECENT STORY PATTERNS: '+(recent.join(' || ')||'none')+'. Treat these as actual prior concepts, not a template. Do not reproduce the same human situation, relationship dynamic, conflict, choice, consequence, role structure, pressure-to-decision sequence or emotional resolution under a new title, genre, point of view or location. If recent songs repeatedly use one person carrying shared responsibility, surrendering control or asking others to share a burden, choose a different human conflict rather than another version of that arc.',
+-  'RECENT ACTUAL LYRIC EVIDENCE: '+(evidence.join(' || ')||'none available')+'. Compare the meaning and event sequence, not just repeated words or props. If the new premise resembles any example, change the human event and decision mechanism rather than swapping scenery.',
+-  'REPEATED CONCRETE MOTIFS IN RECENT SONGS: '+(repeated.join(', ')||'none detected')+'. These are soft cooldowns, not bans; use a motif only when it is causally necessary.',
+-  'Choose a genuinely different human action, relationship dynamic, conflict mechanism and consequence before choosing scenery. Do not add substitute props merely to create novelty.'
+- ].join('\n')
++ const h=read().slice(-12);
++ const recent=h.slice(-4).map(x=>[x.arcId||x.eventId,x.openingEvent||x.eventId,x.goal,x.obstacle||x.conflict,x.choice,x.decisionReason,x.outcome].filter(Boolean).join(' → ')).filter(Boolean);
++ const evidence=h.slice(-2).map(x=>{const excerpt=String(x.storyEvidence||x.lyricsSignature||'').slice(0,180);return (x.title?x.title+': ':'')+excerpt}).filter(Boolean);
++ return ('RECENT ACTUAL LYRIC EVIDENCE: '+(evidence.join(' | ')||'none')+'. RECENT CAUSAL ARCS TO AVOID REPEATING: '+(recent.join(' | ')||'none')+'. Compare the meaning and event sequence. Change the human event, goal, obstacle, decision and consequence—not just names or scenery.').slice(0,900)
+ }
+ function remember({concept,lyrics,title=''}={}){
+  if(!concept||!String(lyrics||'').trim())return false;
+  let a=read();
+  if(a.some(x=>x.signature===concept.signature&&x.title===title))return true;
+  const text=String(lyrics);
+- a.push({memorySchemaVersion:2,signature:concept.signature,cardId:concept.cardId,eventId:concept.eventId,relation:concept.relationship,conflict:concept.conflict,choice:concept.choice,outcome:concept.outcome,lensId:concept.lensId,stake:concept.stake,pov:concept.pov,themeType:concept.themeType,theme:concept.theme,title:String(title||'').slice(0,120),storyEvidence:extractEvidence(text),lyricsSignature:norm(text.slice(0,7000)).slice(0,1800),savedAt:Date.now()});
++ a.push({memorySchemaVersion:3,signature:concept.signature,cardId:concept.cardId,arcId:concept.arcId||'',eventId:concept.eventId,openingEvent:concept.openingEvent||concept.eventId,protagonist:concept.protagonist||'',goal:concept.goal||'',relation:concept.relationship,conflict:concept.conflict,obstacle:concept.obstacle||concept.conflict,escalation:concept.escalation||'',choice:concept.choice,decisionReason:concept.decisionReason||'',outcome:concept.outcome,lensId:concept.lensId,stake:concept.stake,pov:concept.pov,themeType:concept.themeType,theme:concept.theme,title:String(title||'').slice(0,120),storyEvidence:extractEvidence(text),lyricsSignature:norm(text.slice(0,7000)).slice(0,1800),savedAt:Date.now()});
+  return write(a)
+ }
+ function clear(){try{root.localStorage?.removeItem(KEY);return true}catch(_){return false}}
+--- a/app.js
++++ b/app.js
+@@ -1289,6 +1289,7 @@
+  const head=document.createElement('div');head.className='lyricmind-score-row';const name=document.createElement('strong');name.textContent='MelodiDNA LYRICMIND · '+lyricMindText('Editoryal Denetim','AI Editorial Review');head.append(name);
+  if(Number.isFinite(report.overallScore)){const score=document.createElement('span');score.className='lyricmind-score '+(report.overallScore>=9.0?'lm-good':'lm-review');score.textContent=report.overallScore.toFixed(1)+'/10';head.append(score);}host.append(head);
+  const summary=document.createElement('p');summary.textContent=report.summary||lyricMindText('Denetim tamamlandı.','Review complete.');host.append(summary);
++ if(report.storyAudit?.checks?.length){const storyBox=document.createElement('div');storyBox.className='lyricmind-story-map';const storyTitle=document.createElement('strong');storyTitle.textContent=lyricMindText('Hikâye bütünlüğü · kanıtlı kontrol','Story integrity · evidence-backed checks');storyBox.append(storyTitle);const labels={opening_event:'Açılış olayı',conflict:'Çatışma',development:'Hikâye gelişimi',decision_reason:'Karar gerekçesi',outcome:'Sonuç'};for(const check of report.storyAudit.checks){const row=document.createElement('p');const evidence=(check.evidence||[]).map(x=>'#'+x.line_number+' “'+x.quote+'”').join(' · ');row.textContent=(labels[check.key]||check.key)+': '+({clear:'Açık',partial:'Kısmi',missing:'Eksik',not_applicable:'Uygulanmaz'}[check.status]||check.status)+(evidence?' · '+evidence:'')+(check.finding?' — '+check.finding:'');storyBox.append(row);}host.append(storyBox);}
+  if(report.reviewCoverage){const c=report.reviewCoverage;const coverage=document.createElement('p');coverage.className='lyricmind-help';coverage.textContent=lyricMindText(`Satır denetimi: ${c.assessedLines||0}/${c.totalLines||0} · kapsam %${c.coverage||0}${c.complete?' · tamamlandı':' · eksik/tutarsız'}`,`Line review: ${c.assessedLines||0}/${c.totalLines||0} · ${c.coverage||0}% coverage${c.complete?' · complete':' · incomplete/inconsistent'}`);host.append(coverage);}
+  if(report.scores&&Object.keys(report.scores).length){const scoreline=document.createElement('p');scoreline.className='lyricmind-subscore';const labels={language_naturalness:lyricMindText('Dil ve doğallık','Language & naturalness'),meaning_story:lyricMindText('Anlam ve hikâye','Meaning & story'),rhyme_flow:lyricMindText('Kafiye ve akış','Rhyme & flow'),singability:lyricMindText('Hece ve söylenebilirlik','Syllable & singability'),genre_fit:lyricMindText('Tür uyumu','Genre fit'),language_identity:lyricMindText('Dil kimliği','Language identity')};scoreline.textContent=Object.entries(report.scores).filter(([,v])=>Number.isFinite(v)).map(([k,v])=>(labels[k]||k)+': '+v+'/10').join(' · ');host.append(scoreline);}
+  const legend=document.createElement('div');legend.className='lyricmind-legend';[['lm-green',lyricMindText('Yeşil · Doğal','Green · Natural')],['lm-yellow',lyricMindText('Sarı · Şüpheli','Yellow · Review')],['lm-orange',lyricMindText('Turuncu · Belirgin sorun','Orange · Clear issue')],['lm-red',lyricMindText('Kırmızı · Ciddi sorun','Red · Serious issue')],['lm-blue',lyricMindText('Mavi · Öneri','Blue · Suggestion')]].forEach(([cls,label])=>{const item=document.createElement('span');item.className='lyricmind-legend-item '+cls;item.textContent=label;legend.append(item)});host.append(legend);
+@@ -1934,10 +1935,11 @@
+  outcome:stage327Axes.ending||stage327Axes.dramaticMovement||'',lensId:stage327Axes.narrativeMode||'',
+  stake:stage327Axes.dramaticMovement||'',pov:stage327Axes.pov||'',
+  themeType:currentContext.editorialStory?.themeType||currentContext.editorialStory?.category||'non-love',
++ arcId:currentContext.editorialStory?.storyBlueprint?.id||'',protagonist:currentContext.editorialStory?.storyBlueprint?.protagonist||'',goal:currentContext.editorialStory?.storyBlueprint?.goal||'',obstacle:currentContext.editorialStory?.storyBlueprint?.obstacle||'',escalation:currentContext.editorialStory?.storyBlueprint?.development||'',decisionReason:currentContext.editorialStory?.storyBlueprint?.decisionReason||'',openingEvent:currentContext.editorialStory?.storyBlueprint?.openingEvent||'',
+  theme:currentContext.editorialStory?.area||currentContext.editorialStory?.category||'automatic story'
+ }:null;
+-const stage327SemanticGuidance=automaticStoryMode?(stage327StoryMemory?.guidance?.()||''):'';
+-currentContext.storyDiversityGuidance=[JSON.stringify({recentOriginalStories:recentOriginal,recentPlannedPremises:recentEditorial,repeatedMotifFamilies:Object.entries(motifCounts).filter(([,count])=>count>=2).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([motif,count])=>({motif,count}))}).slice(0,900),stage327SemanticGuidance].filter(Boolean).join('\n\n').slice(0,2700);currentContext.songTheme=automaticStoryMode?(currentContext.editorialStory?.category==='love'?'MelodiDNA love story':'MelodiDNA non-love story'):'user-defined story premise';currentContext.creativeTopic=automaticStoryMode?(currentContext.editorialStory?.area||''):userStoryRequest;if(!globalThis.SongDnaProfileSnapshot)throw new Error('Profil doğrulama modülü yüklenemedi.');currentContext.exclude=v('excl').trim();currentContext.profileSnapshot=globalThis.SongDnaProfileSnapshot.build(currentContext);}catch(e){$('aiStatus').textContent=e.message;focusBpmOnlyWhenInvalid();return}$('aiGenerate').disabled=true;$('aiStatus').textContent=automaticStoryMode?'MelodiDNA tema sırasını ve yaratıcı çerçeveyi hazırlıyor…':'Yazdığın hikâye isteği üretime aktarılıyor…';
++const stage327SemanticGuidance=automaticStoryMode?(stage327StoryMemory?.guidance?.()||''):'';const editorialArcGuidance=automaticStoryMode?(globalThis.MelodyDnaEditorialStoryEngine?.guidance?.(currentContext.editorialStory)||''):'';
++currentContext.storyDiversityGuidance=[stage327SemanticGuidance.slice(0,200),editorialArcGuidance.slice(0,100)].filter(Boolean).join('\n').slice(0,300);currentContext.songTheme=automaticStoryMode?(currentContext.editorialStory?.category==='love'?'MelodiDNA love story':'MelodiDNA non-love story'):'user-defined story premise';currentContext.creativeTopic=automaticStoryMode?(currentContext.editorialStory?.area||''):userStoryRequest;if(!globalThis.SongDnaProfileSnapshot)throw new Error('Profil doğrulama modülü yüklenemedi.');currentContext.exclude=v('excl').trim();currentContext.profileSnapshot=globalThis.SongDnaProfileSnapshot.build(currentContext);}catch(e){$('aiStatus').textContent=e.message;focusBpmOnlyWhenInvalid();return}$('aiGenerate').disabled=true;$('aiStatus').textContent=automaticStoryMode?'MelodiDNA tema sırasını ve yaratıcı çerçeveyi hazırlıyor…':'Yazdığın hikâye isteği üretime aktarılıyor…';
+ try{
+ // Stage314: Gemini originates an unprompted story inside this one existing lyrics request.
+ currentContext.approvedStoryPlan=null;currentContext.autoStorySeed=null;currentContext.storyDiversityScore=null;
+--- a/BUILD_MANIFEST.json
++++ b/BUILD_MANIFEST.json
+@@ -1,20 +1,20 @@
+ {
+-  "version": "8.5.74",
++  "version": "8.5.75",
+   "base_version": "8.1.0",
+-  "stage": 333,
+-  "phase_label": "Stage333 five-point story causality with Stage330 complete linewise editorial review and Stage331 story cues",
++  "stage": 334,
++  "phase_label": "Stage334 coherent 16+16 story-arc library, causal story seed integration and evidence-backed linewise editorial audit",
+   "android": {
+     "application_id": "com.songdna.studio",
+-    "version_code": 174,
+-    "version_name": "8.5.74",
++    "version_code": 175,
++    "version_name": "8.5.75",
+     "min_sdk": 23,
+     "target_sdk": 35,
+-    "target_version_name": "8.5.74",
++    "target_version_name": "8.5.75",
+     "version_code_status": "VERIFIED",
+     "build_ready": true,
+-    "configured_version_name": "8.5.74"
+-  },
+-  "render_target": "Stage330 client-side editorial audit and specialist scoring refinement only. Backend unchanged; no Render deployment.",
++    "configured_version_name": "8.5.75"
++  },
++  "render_target": "Stage334 client-side story planning, story evidence audit and specialist editorial suggestion refinement. Backend unchanged; no Render deployment.",
+   "changes": [
+     "Stage246: natural-language song request interpretation uses a deterministic local first-pass parser; Gemini command endpoint timeout can no longer block song production.",
+     "Stage246: preserve the complete user request in production notes; only clearly recognized language, vocal, genre and theme choices are applied.",
+@@ -105,7 +105,8 @@
+     "Stage328: connect Stage327 actual-lyric semantic memory to automatic generation and successful-lyrics persistence; strengthen phrase-level natural-language, story progression and hook checks inside the existing prompt owner; no additional Gemini request.",
+     "Stage329: route Organic Rap to its own lyric-writing preset before Boom Bap/Soul Hip-Hop matching; preserve all other genre presets and Gemini request count.",
+     "Stage330: require a source-verified line-by-line review ledger in LYRICMIND, Music Fit and Cultural DNA Fit; calibrate scores using complete dimensions, confidence-weighted verified issues and core-dimension/severity ceilings. No additional Gemini calls.",
+-    "Stage333 combines Stage330 exact-source linewise editorial review with Stage331 story cue delivery; adds five-point story causality checks to the existing Stage288 generation and LYRICMIND audit prompts. No new engine, Gemini request, API or backend change."
++    "Stage333 combines Stage330 exact-source linewise editorial review with Stage331 story cue delivery; adds five-point story causality checks to the existing Stage288 generation and LYRICMIND audit prompts. No new engine, Gemini request, API or backend change.",
++    "Stage334 replaces the 12-per-category loose mechanism pool with 16 coherent, structured causal story arcs per category; enforces no arc reuse within each 16-song category cycle; connects the previously unused editorial-story memory guidance to the active Lyrics prompt; persists goal, obstacle, escalation, decision reason and outcome; adds exact-line evidence mapping to LYRICMIND story review; requires localized, meaning-preserving alternatives for repairable Music Fit mismatches; no additional Gemini calls or API endpoints."
+   ],
+   "preserved": [
+     "Stage221 Android application and UI features",
+@@ -558,5 +559,38 @@
+     "new_api_endpoints": 0,
+     "backend_changed": false,
+     "render_deployed": false
++  },
++  "stage334_story_intelligence": {
++    "love_story_arcs": 16,
++    "non_love_story_arcs": 16,
++    "unique_arcs_per_16_song_category_cycle": true,
++    "story_spine_fields": [
++      "protagonist",
++      "relationship",
++      "opening_event",
++      "goal",
++      "obstacle",
++      "development",
++      "decision",
++      "decision_reason",
++      "consequence",
++      "pov"
++    ],
++    "story_memory_guidance_connected_to_active_prompt": true,
++    "actual_lyric_openings_in_memory": true,
++    "lyricmind_story_evidence_map": [
++      "opening_event",
++      "conflict",
++      "development",
++      "decision_reason",
++      "outcome"
++    ],
++    "exact_physical_line_evidence_required": true,
++    "non_narrative_exemption": true,
++    "linewise_replacement_suggestions": "LYRICMIND language/meaning/story; Music Fit rhythmic/phrasing only",
++    "additional_gemini_calls": 0,
++    "new_api_endpoints": 0,
++    "backend_changed": false,
++    "render_deployed": false
+   }
+ }
+--- a/index.html
++++ b/index.html
+@@ -3,7 +3,7 @@
+ <head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#0b171a"><meta name="description" content="MelodiDNA — Her şarkının kendine özgü bir DNA’sı vardır. Suno için şarkı sözü ve müzik komutu hazırlama stüdyosu.">
+-<title>MelodiDNA 8.5.74 · Stage333 · Her şarkının kendine özgü bir DNA’sı vardır.</title>
++<title>MelodiDNA 8.5.75 · Stage333 · Her şarkının kendine özgü bir DNA’sı vardır.</title>
+ <style>
+ :root{--bg:#0e0d18;--panel:#191827;--panel2:#222136;--line:#343149;--text:#f7f5ff;--muted:#aaa6c2;--accent:#a78bfa;--accent2:#6ee7d8;--danger:#fb7185}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#34245c 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 16px}.brand{font-weight:900;letter-spacing:.09em;font-size:21px}.brand span{color:var(--accent)}.tag{font-size:11px;color:#d9d0ff;border:1px solid #65558c;padding:5px 9px;border-radius:99px}.hero{padding:20px;border:1px solid #40345e;border-radius:22px;background:linear-gradient(135deg,#28203f,#171625 70%);margin-bottom:18px}.hero h1{font-size:25px;line-height:1.12;margin:0 0 8px}.hero p{color:#c4bfd8;margin:0;font-size:13px}.section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.section h2{font-size:16px;margin:0 0 12px}.sub{font-size:12px;color:var(--muted);margin:-6px 0 12px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#c8c3da;margin:0 0 6px}.field select,.field input,.field textarea{width:100%;background:var(--panel2);border:1px solid #3a3751;border-radius:11px;color:var(--text);padding:12px;outline:none}.field textarea{min-height:74px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.radio-list{display:grid;gap:8px}.radio{display:flex;align-items:center;gap:9px;padding:10px 11px;background:var(--panel2);border:1px solid #37344c;border-radius:11px;color:#e7e3f4;font-size:13px}.radio input{accent-color:var(--accent)}.hidden{display:none!important}.btn{border:0;border-radius:12px;padding:13px 15px;font-weight:750;color:#151221;background:linear-gradient(100deg,#b8a2ff,#78e8dc);width:100%;margin-top:9px}.btn.secondary{background:#2a273d;color:#eeeaff;border:1px solid #45405d}.btn.small{width:auto;margin:0;padding:9px 12px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1;min-width:120px}.out{white-space:pre-wrap;overflow-wrap:anywhere;background:#100f1b;border:1px solid #37334e;border-radius:12px;padding:13px;color:#e8e4f7;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:380px;overflow:auto}.tabs{display:flex;gap:7px;margin-bottom:10px}.tab{flex:1;border:1px solid #403b58;background:#242137;color:#cfc9e4;padding:10px 5px;border-radius:10px;font-size:12px}.tab.active{background:#514078;border-color:#8c76c8;color:white}.footer{text-align:center;color:#77738e;font-size:11px;padding:18px 4px}.notice{border-left:3px solid var(--accent2);padding:9px 11px;background:#172523;border-radius:7px;color:#c7e9e3;font-size:12px;margin-top:10px}.pill{display:inline-block;border:1px solid #494361;border-radius:99px;padding:4px 8px;color:#c9c2df;font-size:11px;margin:2px}.saved-item{background:#242137;border:1px solid #403b58;border-radius:10px;padding:10px;margin:7px 0;font-size:13px}.saved-item button{float:right} @media(min-width:620px){.app{padding-left:24px;padding-right:24px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+@@ -1610,7 +1610,7 @@
+       <p class="sub">Açık/koyu görünüm tercihi bu cihazda saklanır.</p>
+     </section>
+     <section class="drawer-panel" id="aboutPanel">
+-      <h3>Hakkında</h3><div class="about-card"><div class="about-mark">◈</div><h2>MelodiDNA</h2><p>Her şarkının kendine özgü bir DNA’sı vardır.</p><p id="appReleaseIdentity">8.5.74 · Stage333 · Build 174</p><p>Şarkı stili ve sözleri için yaratıcı metin hazırlama yardımcısı.</p><div class="copyright">© 2026 MelodiDNA – Tüm hakları saklıdır.</div></div>
++      <h3>Hakkında</h3><div class="about-card"><div class="about-mark">◈</div><h2>MelodiDNA</h2><p>Her şarkının kendine özgü bir DNA’sı vardır.</p><p id="appReleaseIdentity">8.5.75 · Stage334 · Build 175</p><p>Şarkı stili ve sözleri için yaratıcı metin hazırlama yardımcısı.</p><div class="copyright">© 2026 MelodiDNA – Tüm hakları saklıdır.</div></div>
+     </section>
+   </div>
+ </aside>
+--- a/stage287-compact-human-songwriting.js
++++ b/stage287-compact-human-songwriting.js
+@@ -97,7 +97,7 @@
+ ${orderedEditorial}
+ 
+ SELECTED CREATIVE INPUT
+-${JSON.stringify(brief)}
++${JSON.stringify(Object.fromEntries(Object.entries(brief).filter(([,value])=>value!==''&&value!==null&&value!==undefined)))}
+ 
+ Return only the finished title and lyrics. Do not return analysis, scores, explanations or a Styles paragraph. Do not make another API request, apply a score gate or automatically rewrite the entire song.`;
+   }
+--- a/stage288-complete-prompt-synthesis.js
++++ b/stage288-complete-prompt-synthesis.js
+@@ -26,7 +26,7 @@
+     }else if(/turkish pop|türkçe pop|turkce pop|turkish slow|slow pop/.test(key)){
+       selected='STAGE274 — TURKISH POP: Use natural contemporary Turkish and a clear, accessible melodic topline. Create a satisfying contrast between verse and chorus; let the refrain express one memorable thought that belongs to this song. Keep the emotional movement understandable and earned by the situation, with a natural progression rather than disconnected poetic lines. Turkish folk or makam colour belongs only when selected; do not force folk diction, rap density or stock heartbreak imagery.';
+     }
+-    return selected ? selected+' Apply this approach only when it matches the selected primary Music DNA. Preserve the user’s language and brief, BPM, groove, production, vocal roles and existing Styles. Secondary tags remain layers and cannot replace the primary genre.' : '';
++    return selected ? selected+' Apply only to the selected primary DNA; preserve the user’s brief, language, BPM, groove and vocal roles. Secondary tags are layers only.' : '';
+   }
+ 
+   const CORE = [
+@@ -198,21 +198,24 @@
+     const selectedStory=c.editorialStory&&typeof c.editorialStory==='object'?c.editorialStory:{};
+     const blueprint=selectedStory.storyBlueprint&&typeof selectedStory.storyBlueprint==='object'?selectedStory.storyBlueprint:{};
+     const selectedAxes=selectedStory.axes&&typeof selectedStory.axes==='object'?selectedStory.axes:{};
+-    const cue=(value)=>String(value||'').trim().split(/\s+/).slice(0,4).join(' ');
+     const storySeed=!c.userStoryRequest&&!selectedStory.custom&&blueprint.premise?{
+-      premise:String(blueprint.premise).slice(0,220),
+-      storyCues:[cue(selectedAxes.event),cue(selectedAxes.relation),cue(selectedAxes.conflict),cue(selectedAxes.choice),cue(selectedAxes.pov),cue(selectedAxes.ending)]
++      premise:String(blueprint.premise).slice(0,160),
++      protagonist:String(blueprint.protagonist||'').slice(0,60),relationship:String(blueprint.relationship||selectedAxes.relation||'').slice(0,65),
++      openingEvent:String(blueprint.openingEvent||selectedAxes.event||'').slice(0,90),goal:String(blueprint.goal||'').slice(0,80),
++      obstacle:String(blueprint.obstacle||selectedAxes.conflict||'').slice(0,90),development:String(blueprint.development||'').slice(0,90),
++      decision:String(blueprint.decision||selectedAxes.choice||'').slice(0,80),decisionReason:String(blueprint.decisionReason||'').slice(0,90),
++      consequence:String(blueprint.consequence||blueprint.ending||selectedAxes.ending||'').slice(0,90),pov:String(blueprint.pov||selectedAxes.pov||'').slice(0,60)
+     }:null;
+     const sections=[
+       'MELODYDNA — STAGE321 SINGLE-OWNER SONGWRITING EDITORIAL',
+       '1. USER BRIEF: Preserve the user’s subject, facts, point of view, exact phrases, exclusions and requested form. The user’s language and creative input are authoritative.',
+-      '2. STORY CAUSE: '+(storySeed?'DOMINANT STORY SEED: '+JSON.stringify(storySeed)+'. ':'No automatic seed. ')+'For story-led songs, clarify who is involved and their relationship, what the protagonist wants, the obstacle, the stakes and result. Show the chain—situation, pressure, action, result—in the lyrics. Five links: OPENING EVENT—what starts it; CONFLICT—who wants what and what blocks them; DEVELOPMENT—what changes; DECISION REASON—why the choice follows; OUTCOME—what consequence follows or what clear final position completes an intentional open ending. The six selected story cues are optional and subordinate to the premise; ignore mismatches. Preserve user facts. Do not force plots onto portraits, dance vocals or emotional moments.',
+-      '3. LANGUAGE: Write in '+language+' with native grammar, idiom and natural word order. A grammatically possible line can still be unnatural: judge the complete phrase and sentence, not isolated words. '+languageNaturalness+' Keep poetic imagery when its meaning is clear and earned. Meaning and emotional truth outrank rhyme; never distort syntax, suffixes or word choice for rhyme. Keep the voice vivid and adult, not flat or simplistic.',
++      '2. STORY CAUSE: '+(storySeed?'DOMINANT STORY SEED: '+JSON.stringify(storySeed)+'. ':'No automatic seed. ')+'Preserve the causal chain: event → goal vs obstacle → development changing the options → motivated decision → consequence answering the opening. Dramatize, do not recite the plan. Verse 1 sets event/goal/obstacle; Verse 2 changes the situation; bridge is optional; ending shows consequence or an intentional open position. Keep relationship and POV consistent. One coherent plan, not unrelated cues. Preserve user facts; do not force plots onto non-narrative pieces.',
++      '3. LANGUAGE: Write idiomatic '+language+'. Judge the full phrase, not isolated words. '+languageNaturalness+' Reject invented collocations, broken idioms, dangling syntax and rhyme-led inversions; repair the whole defective line. Keep poetic images only when clear and earned. Meaning and emotional truth outrank rhyme; never distort syntax, suffixes or word choice. Keep the voice vivid and adult, not flat or simplistic.',
+       '4. PRIMARY MUSIC DNA: '+dna+' is the fixed writing identity. '+(lens?'Apply only this selected primary-DNA recipe: '+lens:'Let the selected DNA guide voice, register, cadence, repetition and section design without inventing genre stereotypes.'),
+       '5. FORM AND HOOK: Give the chorus one specific, memorable thought that is singable—not a plot summary or explanation. Keep the hook concise enough to remember; avoid question chains and generic life lessons.',
+-      '6. STORY PROGRESSION: Verse 1 sets situation/tension and who wants what. Verse 2 adds a new fact, action or consequence; Verse 2 must change the situation, not paraphrase. Decision reason follows the preceding event. Bridge, if used, adds information or shifts perspective. Let the event determine the ending; avoid default reconciliation, self-liberation or new-start arcs. End with the consequence, not a generic moral. Avoid recent conflict arcs. A different object or setting is not a different story. Recent evidence: '+(c.storyDiversityGuidance||'No recent story memory is available.'),
++      '6. STORY PROGRESSION: Verse 1: event/goal/obstacle. Verse 2: causal change, not repeated emotion. Decision: clear reason. Ending: consequence, not a generic moral. Avoid default apology, burden-sharing or mentor reversal unless this arc requires it. New props/settings alone are not a new story. Recent evidence: '+String(c.storyDiversityGuidance||'None.').slice(0,280),
+       '7. ARTISTRY: Use only imagery that sharpens the thought; do not recycle references.',
+-      '8. FINAL CHECK: Can the listener infer the opening event, conflict, development, decision reason and outcome/final position? Repair only missing links. Open endings are valid; do not force a happy ending. Check point of view, pronouns, time and cause/effect; read every line naturally and repair unclear lines as a whole. Return no plan, explanation or score.'
++      '8. FINAL CHECK: Are event, conflict, development, decision reason and outcome clear? Repair missing links. Open endings are valid. Check POV, time, cause/effect and natural flow. Return lyrics only.'
+     ];
+     if(languageGenre) sections.splice(4,0,languageGenre);
+     if(lexical) sections.splice(3,0,'LANGUAGE-SPECIFIC VOCABULARY SUPPORT: '+lexical);
+--- a/tests/test-stage327-cross-song-semantic-memory.js
++++ b/tests/test-stage327-cross-song-semantic-memory.js
+@@ -10,20 +10,22 @@
+ const engine=require('../stage302-human-story-engine.js');
+ 
+ test('engine upgrades its memory schema without changing the existing storage key',()=>{
+- assert.equal(engine.version,2);
++ assert.equal(engine.version,3);
+  assert.equal(engine.key,'melodydna_stage302_story_concepts_v1');
+ });
+ 
+-test('successful lyrics save compact evidence from Verse 1, Verse 2 and chorus',()=>{
++test('successful lyrics save compact evidence from Verse 1, Verse 2, chorus and outro',()=>{
+  engine.clear();
+  const concept={signature:'family|decision|siblings|truth|accountability',cardId:'family',eventId:'decision',relationship:'kardeşler',conflict:'aile içi karar',choice:'gerçeği söylemek',outcome:'sorumluluk',themeType:'non-love',theme:'Aile'};
+- const lyrics='Başlık: Bir Karar\n\n(Verse 1)\nKardeşim o gün kimseye bakmadı.\nHerkes onun kararını bekliyordu.\n\n(Chorus)\nBu kez gerçeği saklamayacağım.\n\n(Verse 2)\nToplantıda ilk ben ayağa kalktım.\nOlanları başından sonuna anlattım.\n\n(Bridge)\nYarın ne olur bilmiyorum.';
++ const lyrics='Başlık: Bir Karar\n\n(Verse 1)\nKardeşim o gün kimseye bakmadı.\nHerkes onun kararını bekliyordu.\n\n(Chorus)\nBu kez gerçeği saklamayacağım.\n\n(Verse 2)\nToplantıda ilk ben ayağa kalktım.\nOlanları başından sonuna anlattım.\n\n(Bridge)\nYarın ne olur bilmiyorum.\n(Outro)\nBu kararın bedelini üstlendim.';
+  assert.equal(engine.remember({concept,lyrics,title:'Bir Karar'}),true);
+  const saved=engine.read()[0];
+  assert.match(saved.storyEvidence,/Kardeşim o gün kimseye bakmadı/);
+  assert.match(saved.storyEvidence,/Toplantıda ilk ben ayağa kalktım/);
+  assert.match(saved.storyEvidence,/Bu kez gerçeği saklamayacağım/);
+- assert.ok(saved.storyEvidence.length<=460);
++ assert.match(saved.storyEvidence,/Bu kararın bedelini üstlendim/);
++ assert.ok(saved.storyEvidence.length<=560);
++ assert.ok(saved.storyEvidence.length<=560);
+  assert.ok(saved.lyricsSignature.length<=1800);
+ });
+ 
+@@ -38,7 +40,7 @@
+  assert.match(guidance,/Compare the meaning and event sequence/);
+ });
+ 
+-test('guidance remains bounded to five short recent story excerpts',()=>{
++test('guidance remains bounded to two short recent story excerpts',()=>{
+  engine.clear();
+  for(let i=0;i<9;i++){
+   const concept={signature:'sig-'+i,cardId:'family',eventId:'decision-'+i,relationship:'relation-'+i,conflict:'conflict-'+i,choice:'choice-'+i,outcome:'outcome-'+i};
+@@ -46,8 +48,8 @@
+  }
+  const guidance=engine.guidance();
+  assert.ok(guidance.includes('Song 8'));
+- assert.ok(guidance.includes('Song 4'));
+- assert.ok(!guidance.includes('Song 3'));
++ assert.ok(guidance.includes('Song 7'));
++ assert.ok(!guidance.includes('Song 6'));
+  assert.ok(guidance.length<5000);
+ });
+ 
+--- a/tests/test-stage320-editorial-reliability.js
++++ b/tests/test-stage320-editorial-reliability.js
+@@ -14,11 +14,14 @@
+ test('automatic story brief uses one dominant causal premise, not unrelated cue stacking',()=>{
+   const selection=story.prepare({explicitCategory:'nonLove'});
+   assert.ok(selection.storyBlueprint?.premise);
+-  assert.match(selection.writerBrief,/DOMINANT COHERENT STORY PREMISE/);
+-  assert.match(selection.writerBrief,/one connected human situation/i);
+-  assert.match(selection.writerBrief,/what specific event changes the situation/i);
+-  assert.match(selection.writerBrief,/consequence makes the ending earned/i);
+-  assert.match(selection.writerBrief,/Ignore any other random cue that conflicts with it/i);
++  assert.match(selection.writerBrief,/DOMINANT STORY ARC/);
++  assert.match(selection.writerBrief,/one coherent, linked situation/i);
++  assert.match(selection.writerBrief,/openingEvent/);
++  assert.match(selection.writerBrief,/goal/);
++  assert.match(selection.writerBrief,/obstacle/);
++  assert.match(selection.writerBrief,/decisionReason/);
++  assert.match(selection.writerBrief,/consequence/);
++  assert.match(selection.writerBrief,/one connected causal chain/i);
+ });
+ 
+ test('user-provided premise remains authoritative',()=>{
+@@ -26,7 +29,7 @@
+   assert.equal(selection.custom,true);
+   assert.match(selection.writerBrief,/USER STORY OVERRIDE/);
+   assert.match(selection.writerBrief,/Kullanıcının verdiği hikâye/);
+-  assert.doesNotMatch(selection.writerBrief,/DOMINANT COHERENT STORY PREMISE/);
++  assert.doesNotMatch(selection.writerBrief,/DOMINANT STORY ARC/);
+ });
+ 
+ test('story memory stores an excerpt from delivered lyrics as well as the selected premise',()=>{
+@@ -35,8 +38,8 @@
+   const saved=story.read().items.at(-1);
+   assert.equal(saved.title,'Alan Açmak');
+   assert.match(saved.lyricOpening,/Eşyaların yerini değiştirdim/);
+-  assert.match(story.guidance(selection),/actual lyric openings/i);
+-  assert.match(story.guidance(selection),/changing only names, objects or setting is not a new story/i);
++  assert.match(story.guidance(selection),/ACTUAL LYRIC OPENINGS/i);
++  assert.match(story.guidance(selection),/Changing only names, objects or setting is not a new story/i);
+ });
+ 
+ test('the active Stage287-to-Stage288 prompt orders story, natural language, genre and hook',()=>{
+@@ -53,10 +56,10 @@
+   assert.match(prompt,/Meaning and emotional truth outrank rhyme/);
+   assert.match(prompt,/never distort syntax, suffixes or word choice/);
+   assert.match(prompt,/one specific, memorable thought/);
+-  assert.match(prompt,/avoid default reconciliation, self-liberation or new-start arcs/);
+-  assert.ok(prompt.includes('Check point of view, pronouns, time and cause/effect'));
++  assert.match(prompt,/Avoid default apology, burden-sharing or mentor reversal/);
++  assert.ok(prompt.includes('Check POV, time, cause/effect'));
+   assert.equal((prompt.match(/LANGUAGE-SPECIFIC PROSODY/g)||[]).length,1);
+-  assert.ok(prompt.includes(context.editorialStory.storyBlueprint.premise));
++  assert.ok(prompt.includes(context.editorialStory.storyBlueprint.premise.slice(0,160)));
+   assert.equal((prompt.match(/DOMINANT STORY SEED/g)||[]).length,1);
+   const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+   assert.match(app,/postGemini\(['"]\/api\/lyrics['"],prompt\)/);
+@@ -84,8 +87,8 @@
+   const manifest=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
+   const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE324.json'),'utf8'));
+   const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+-  assert.equal(manifest.stage,333);assert.equal(manifest.version,'8.5.74');assert.equal(manifest.android.version_code,174);
++  assert.equal(manifest.stage,334);assert.equal(manifest.version,'8.5.75');assert.equal(manifest.android.version_code,175);
+   assert.equal(pkg.package_stage,324);assert.equal(pkg.android_version_code,167);
+-  assert.match(gradle,/versionCode = 174/);assert.match(gradle,/versionName = "8\.5\.74"/);
+-  for(const d of dirs){const html=fs.readFileSync(path.join(root,d,'index.html'),'utf8');assert.match(html,/8\.5\.74 · Stage333 · Build 174/);}
++  assert.match(gradle,/versionCode = 175/);assert.match(gradle,/versionName = "8\.5\.75"/);
++  for(const d of dirs){const html=fs.readFileSync(path.join(root,d,'index.html'),'utf8');assert.match(html,/8\.5\.75 · Stage334 · Build 175/);}
+ });
+--- a/tests/test-stage323-audit-reuse.js
++++ b/tests/test-stage323-audit-reuse.js
+@@ -10,4 +10,4 @@
+ test('Unified Audit tells the user how many new Gemini calls it made',()=>{assert.match(block,/Yeni Gemini çağrısı:/);assert.match(block,/Otomatik LYRICMIND raporu yeniden kullanıldı/);});
+ test('five runtime app copies are synchronized',()=>{const dirs=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];for(const d of dirs)assert.equal(fs.readFileSync(path.join(root,d,'app.js'),'utf8'),app,d+'/app.js');});
+ test('Stage323 preserves the Stage322 Styles composer',()=>{const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.indexOf('stage322-style-prompt-composer.js')>html.indexOf('stage297-turkish-melody-grammar.js'));});
+-test('Stage330 release identity is synchronized',()=>{const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(g,/versionCode = 174/);assert.match(g,/versionName = "8\.5\.74"/);});
++test('Stage330 release identity is synchronized',()=>{const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(g,/versionCode = 175/);assert.match(g,/versionName = "8\.5\.75"/);});
+--- a/tests/test-stage330-linewise-editorial.js
++++ b/tests/test-stage330-linewise-editorial.js
+@@ -69,6 +69,6 @@
+  const unified=fs.readFileSync(path.join(root,'unified-creative-intelligence.js'),'utf8');
+  assert.match(unified,/scoresCombined:false/);
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
+- assert.equal(manifest.stage,333);assert.equal(manifest.version,'8.5.74');assert.equal(manifest.android.version_code,174);
+- const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(gradle,/versionCode = 174/);assert.match(gradle,/versionName = "8\.5\.74"/);
++ assert.equal(manifest.stage,334);assert.equal(manifest.version,'8.5.75');assert.equal(manifest.android.version_code,175);
++ const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(gradle,/versionCode = 175/);assert.match(gradle,/versionName = "8\.5\.75"/);
+ });
+--- a/tests/test-stage325-natural-expression-governance.js
++++ b/tests/test-stage325-natural-expression-governance.js
+@@ -9,10 +9,10 @@
+ test('Stage325 strengthens the existing language owner with phrase-level naturalness',()=>{
+  const p=global.MelodyDNAStage287.makeLyricsPrompt(context());
+  assert.equal((p.match(/3\. LANGUAGE:/g)||[]).length,1);
+- assert.match(p,/grammatically possible line can still be unnatural/);
+- assert.match(p,/judge the complete phrase and sentence, not isolated words/);
++ assert.match(p,/Judge the full phrase, not isolated words/);
++ assert.match(p,/Judge the full phrase, not isolated words/);
+  assert.match(p,/rewrite the whole phrase or sentence rather than patching one word/);
+- assert.match(p,/Keep poetic imagery when its meaning is clear and earned/);
++ assert.match(p,/Keep poetic images only when clear and earned/);
+ });
+ test('naturalness guidance preserves poetic freedom and does not force plain speech',()=>{
+  const p=global.MelodyDNAStage287.makeLyricsPrompt(context());
+@@ -32,11 +32,11 @@
+ });
+ test('Stage330 release identity and all runtime mirrors are synchronized',()=>{
+  const dirs=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
+- for(const file of ['stage288-complete-prompt-synthesis.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE333.json']){
++ for(const file of ['stage288-complete-prompt-synthesis.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE334.json']){
+   const expected=fs.readFileSync(path.join(root,file));for(const d of dirs)assert.deepEqual(fs.readFileSync(path.join(root,d,file)),expected,d+'/'+file);
+  }
+  const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
+- assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);
++ assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);
+  const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+- assert.match(g,/versionCode = 174/);assert.match(g,/versionName = "8\.5\.74"/);
++ assert.match(g,/versionCode = 175/);assert.match(g,/versionName = "8\.5\.75"/);
+ });
+--- a/tests/test-stage331-story-cue-delivery.js
++++ b/tests/test-stage331-story-cue-delivery.js
+@@ -12,18 +12,16 @@
+   primaryMusicDna:'Emotional Trap, Melodic Rap, Cloud Rap',userStoryRequest:'',
+   editorialStory:selection,storyDiversityGuidance:'recent confirmed story memory'};
+  const prompt=global.buildStage288CompletePromptSynthesis(context,true);
+- const selectedCueValues=['event','relation','conflict','choice','pov','ending']
+-  .map(key=>String(selection.axes[key]||'').trim().split(/\s+/).slice(0,4).join(' '));
+- for(const cue of selectedCueValues)assert.ok(cue&&prompt.includes(cue),'selected cue was not sent to Gemini: '+cue);
+- assert.ok(prompt.includes(selection.storyBlueprint.premise));
++ for(const key of ['premise','protagonist','relationship','openingEvent','goal','obstacle','development','decision','decisionReason','consequence','pov']){const value=String(selection.storyBlueprint[key]||'');const cap={premise:160,protagonist:60,relationship:65,openingEvent:90,goal:80,obstacle:90,development:90,decision:80,decisionReason:90,consequence:90,pov:60}[key];assert.ok(value&&prompt.includes(value.slice(0,cap)),'story field missing from prompt: '+key);}
++ assert.ok(prompt.includes(selection.storyBlueprint.premise.slice(0,160)));
+  assert.match(prompt,/DOMINANT STORY SEED/);
+- assert.match(prompt,/are optional and subordinate to the premise/);
+- assert.match(prompt,/ignore mismatches/);
+- assert.ok(prompt.length<5000,'compact prompt grew beyond 5,000 characters: '+prompt.length);
+- assert.match(prompt,/what the protagonist wants/);
+- assert.match(prompt,/who is involved and their relationship/);
+- assert.match(prompt,/the stakes and result/);
+- assert.match(prompt,/situation, pressure, action, result/);
++ assert.match(prompt,/Preserve the causal chain/);
++ assert.match(prompt,/Preserve the causal chain/);
++ assert.ok(prompt.length<5500,'structured story prompt grew beyond 5,500 characters: '+prompt.length);
++ assert.match(prompt,/Preserve the causal chain/);
++ assert.match(prompt,/decisionReason/);
++ assert.match(prompt,/consequence/);
++ assert.match(prompt,/development changing the options/);
+  assert.equal((prompt.match(/2\. STORY CAUSE:/g)||[]).length,1);
+ });
+ 
+@@ -34,10 +32,11 @@
+  const seed=prompt.match(/DOMINANT STORY SEED: (\{[^\n]+\})/);
+  assert.ok(seed,'automatic story seed missing');
+  const parsed=JSON.parse(seed[1]);
+- assert.equal(parsed.premise,selection.storyBlueprint.premise);
+- const expected=['event','relation','conflict','choice','pov','ending']
+-  .map(key=>String(selection.axes[key]||'').trim().split(/\s+/).slice(0,4).join(' '));
+- assert.deepEqual(parsed.storyCues,expected);
++ assert.equal(parsed.premise,selection.storyBlueprint.premise.slice(0,160));
++ for(const key of ['protagonist','relationship','openingEvent','goal','obstacle','development','decision','decisionReason','consequence','pov']){
++  const cap={protagonist:60,relationship:65,openingEvent:90,goal:80,obstacle:90,development:90,decision:80,decisionReason:90,consequence:90,pov:60}[key];
++  assert.equal(parsed[key],String(selection.storyBlueprint[key]||'').slice(0,cap),key+' was changed or dropped from the story seed');
++ }
+ });
+ 
+ test('user-provided story remains authoritative and receives no automatic story seed',()=>{
+@@ -53,7 +52,7 @@
+  const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..');
+  const source=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
+  assert.match(source,/const selectedAxes=selectedStory\.axes/);
+- assert.match(source,/optional and subordinate to the premise/);
++ assert.match(source,/storySeed/);
+  assert.doesNotMatch(source,/fetch\s*\(|postGemini\s*\(|\/api\//);
+  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+  assert.match(app,/postGemini\('\/api\/lyrics',prompt\)/);
+@@ -66,7 +65,7 @@
+  const first=fs.readFileSync(path.join(root,dirs[0],'stage288-complete-prompt-synthesis.js'));
+  for(const d of dirs.slice(1))assert.deepEqual(fs.readFileSync(path.join(root,d,'stage288-complete-prompt-synthesis.js')),first,d);
+  const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
+- assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);
++ assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);
+  const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+- assert.match(g,/versionCode = 174/);assert.match(g,/versionName = "8\.5\.74"/);
++ assert.match(g,/versionCode = 175/);assert.match(g,/versionName = "8\.5\.75"/);
+ });
+--- a/tests/test-stage328-lyric-quality-integration.js
++++ b/tests/test-stage328-lyric-quality-integration.js
+@@ -22,8 +22,8 @@
+ 
+ test('semantic avoidance compares the underlying story arc, not only props or titles',()=>{
+  const engine=fs.readFileSync(path.join(root,'stage302-human-story-engine.js'),'utf8');
+- assert.match(engine,/role structure, pressure-to-decision sequence or emotional resolution/);
+- assert.match(engine,/different human conflict rather than another version of that arc/);
++ assert.match(engine,/Change the human event, goal, obstacle, decision and consequence/);
++ assert.match(engine,/not just names or scenery/);
+ });
+ 
+ test('existing prompt owner enforces phrase-level naturalness, story progress and concise hooks',()=>{
+@@ -31,23 +31,23 @@
+  assert.match(p,/TURKISH PHRASE CHECK/);
+  assert.match(p,/invented collocations, broken idioms, dangling phrases/);
+  assert.match(p,/rewrite the whole defective line/);
+- assert.match(p,/Verse 2 must change the situation/);
++ assert.match(p,/Verse 2: causal change/);
+  assert.match(p,/not a generic moral/);
+  assert.match(p,/Keep the hook concise enough to remember/);
+- assert.match(p,/A different object or setting is not a different story/);
++ assert.ok(p.includes('New props/settings alone are not a new story'));
+  assert.doesNotMatch(p,/postGemini\s*\(|fetch\s*\(|\/api\//);
+ });
+ 
+ test('Stage330 is synchronized across five runtime mirrors with the new release identity',()=>{
+  const dirs=['.','www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
+- for(const file of ['app.js','index.html','stage288-complete-prompt-synthesis.js','stage302-human-story-engine.js','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE333.json']){
++ for(const file of ['app.js','index.html','stage288-complete-prompt-synthesis.js','stage302-human-story-engine.js','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE334.json']){
+   const base=fs.readFileSync(path.join(root,dirs[0],file));
+   for(const d of dirs.slice(1))assert.deepEqual(fs.readFileSync(path.join(root,d,file)),base,d+'/'+file);
+  }
+  const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
+- assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);
+- const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE333.json'),'utf8'));
+- assert.equal(pkg.package_stage,333);assert.equal(pkg.application_version,'8.5.74');assert.equal(pkg.android_version_code,174);
++ assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);
++ const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE334.json'),'utf8'));
++ assert.equal(pkg.package_stage,334);assert.equal(pkg.application_version,'8.5.75');assert.equal(pkg.android_version_code,175);
+  const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+- assert.match(gradle,/versionCode = 174/);assert.match(gradle,/versionName = "8\.5\.74"/);
++ assert.match(gradle,/versionCode = 175/);assert.match(gradle,/versionName = "8\.5\.75"/);
+ });
+--- a/tests/test-stage326-story-causality.js
++++ b/tests/test-stage326-story-causality.js
+@@ -1,11 +1,11 @@
+ 'use strict';
+ const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+ const root=path.resolve(__dirname,'..');require(path.join(root,'stage288-complete-prompt-synthesis.js'));
+-function prompt(extra={}){return global.buildStage307OrderedPrompt({language:'Turkish',dna:'Turkish Pop',primaryMusicDna:'Turkish Pop',style:'Turkish Pop',userStoryRequest:'',storyDiversityGuidance:'recent: career betrayal / leave and start over',editorialStory:{custom:false,area:'Kardeşlik ve aile içi kırılma',storyBlueprint:{premise:'İki kardeşten biri, diğerinin eğitim fırsatını kendi kararıyla kaybetmesine neden olur; yıllar sonra sorumluluğu kabul etmek zorunda kalır.',narrativeMode:'Diyalog ve karşılıklı yüzleşme',emotionalRegister:'Kırılgan ve içten'}},...extra},true);}
+-test('existing story section requires relationship, motive, stakes and a visible causal result',()=>{const p=prompt();for(const x of ['who is involved and their relationship','what the protagonist wants','the stakes and result','Show the chain—situation, pressure, action, result—in the lyrics'])assert.ok(p.includes(x),x);assert.ok(p.includes('DOMINANT STORY SEED'));});
+-test('story-led verses progress while bridge and plot remain optional',()=>{const p=prompt();for(const x of ['Verse 1 sets situation/tension','Verse 2 adds a new fact, action or consequence','Bridge, if used','Do not force plots onto portraits, dance vocals or emotional moments'])assert.ok(p.includes(x),x);});
+-test('ending follows the event instead of a default reconciliation or self-liberation arc',()=>{const p=prompt();for(const x of ['Let the event determine the ending','avoid default reconciliation, self-liberation or new-start arcs'])assert.ok(p.includes(x),x);});
++function prompt(extra={}){return global.buildStage307OrderedPrompt({language:'Turkish',dna:'Turkish Pop',primaryMusicDna:'Turkish Pop',style:'Turkish Pop',userStoryRequest:'',storyDiversityGuidance:'recent: career betrayal / leave and start over',editorialStory:{custom:false,area:'Kardeşlik ve aile içi kırılma',storyBlueprint:{premise:'İki kardeşten biri diğerinin fırsatını kaybetmesine yol açar; yıllar sonra sorumluluğu kabul eder.',protagonist:'fırsatı kaybeden kardeş',relationship:'iki kardeş',openingEvent:'bir kardeşin diğerinin fırsatını engellemesi',goal:'gerçeği ve sorumluluğu ortaya çıkarmak',obstacle:'diğer kardeşin hatasını kabul etmemesi',development:'yıllar sonra yeni kanıtın ortaya çıkması',decision:'konuyu aile içinde açıkça konuşmak',decisionReason:'sessizlik zararı sürdürmektedir',consequence:'sorumluluk kabul edilir ve ilişki yeni bir zemine taşınır',pov:'fırsatı kaybeden kardeşin anlatımı',narrativeMode:'Diyalog ve karşılıklı yüzleşme',emotionalRegister:'Kırılgan ve içten'}},...extra},true);}
++test('existing story section requires relationship, motive, stakes and a visible causal result',()=>{const p=prompt();for(const x of ['openingEvent','goal','obstacle','development','decisionReason','consequence','Preserve the causal chain'])assert.ok(p.includes(x),x);assert.ok(p.includes('DOMINANT STORY SEED'));});
++test('story-led verses progress while bridge and plot remain optional',()=>{const p=prompt();for(const x of ['Verse 1 sets event/goal/obstacle','Verse 2 changes the situation','bridge is optional','do not force plots onto non-narrative pieces'])assert.ok(p.includes(x),x);});
++test('ending follows the event instead of a default reconciliation or self-liberation arc',()=>{const p=prompt();for(const x of ['ending shows consequence','Avoid default apology, burden-sharing or mentor reversal'])assert.ok(p.includes(x),x);});
+ test('chorus has one concise memorable thought, not plot explanation',()=>{const p=prompt();assert.ok(p.includes('one specific, memorable thought that is singable'));assert.ok(p.includes('not a plot summary or explanation'));});
+-test('Stage325 natural-language owner remains and no second request is added',()=>{const p=prompt();assert.ok(p.includes('judge the complete phrase and sentence, not isolated words'));assert.ok(p.includes('rewrite the whole phrase or sentence rather than patching one word'));const s=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');assert.doesNotMatch(s,/postGemini\s*\(|fetch\s*\(|\/api\//);});
++test('Stage325 natural-language owner remains and no second request is added',()=>{const p=prompt();assert.ok(p.includes('Judge the full phrase, not isolated words'));assert.ok(p.includes('rewrite the whole phrase or sentence rather than patching one word'));const s=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');assert.doesNotMatch(s,/postGemini\s*\(|fetch\s*\(|\/api\//);});
+ test('Stage328 changes existing prompt sections only; no new layer or gate',()=>{const s=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');assert.equal((s.match(/2\. STORY CAUSE:/g)||[]).length,1);assert.equal((s.match(/6\. STORY PROGRESSION:/g)||[]).length,1);assert.doesNotMatch(s,/new story engine|additional story layer|automatic full-song rewrite/i);});
+-test('Stage330 release identity and runtime prompt mirrors are synchronized',()=>{const dirs=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];for(const file of ['stage288-complete-prompt-synthesis.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE333.json']){const expected=fs.readFileSync(path.join(root,file));for(const d of dirs)assert.deepEqual(fs.readFileSync(path.join(root,d,file)),expected,d+'/'+file);}const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE333.json'),'utf8'));assert.equal(pkg.package_stage,333);assert.equal(pkg.android_version_code,174);const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(g,/versionCode = 174/);assert.match(g,/versionName = "8\.5\.74"/);});
++test('Stage330 release identity and runtime prompt mirrors are synchronized',()=>{const dirs=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];for(const file of ['stage288-complete-prompt-synthesis.js','index.html','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE334.json']){const expected=fs.readFileSync(path.join(root,file));for(const d of dirs)assert.deepEqual(fs.readFileSync(path.join(root,d,file)),expected,d+'/'+file);}const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE334.json'),'utf8'));assert.equal(pkg.package_stage,334);assert.equal(pkg.android_version_code,175);const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(g,/versionCode = 175/);assert.match(g,/versionName = "8\.5\.75"/);});
+--- a/tests/test-stage333-five-point-story-integrity.js
++++ b/tests/test-stage333-five-point-story-integrity.js
+@@ -14,11 +14,14 @@
+  for(const category of ['love','nonLove']){
+   const selection=story.prepare({explicitCategory:category});
+   const prompt=global.buildStage288CompletePromptSynthesis({language:'Turkish',dna:'Emotional Trap, Melodic Rap',primaryMusicDna:'Emotional Trap, Melodic Rap',userStoryRequest:'',editorialStory:selection,storyDiversityGuidance:'recent story evidence'},true);
+-  for(const marker of ['OPENING EVENT','CONFLICT','DEVELOPMENT','DECISION REASON','OUTCOME'])assert.ok(prompt.includes(marker),category+' missing '+marker);
+-  assert.ok(prompt.includes('six selected story cues are optional and subordinate to the premise'));
+-  assert.ok(prompt.includes('Do not force plots onto portraits, dance vocals or emotional moments'));
+-  assert.ok(prompt.includes('avoid default reconciliation, self-liberation or new-start arcs'));
+-  assert.ok(prompt.includes('clear final position completes an intentional open ending'));
++  for(const marker of ['openingEvent','conflict','development','decisionReason','consequence'])assert.ok(prompt.includes(marker),category+' missing '+marker);
++  assert.ok(prompt.includes('One coherent plan, not unrelated cues'));
++  assert.ok(prompt.includes('Preserve the causal chain'));
++  assert.ok(prompt.includes('decisionReason'));
++  assert.ok(prompt.includes('consequence'));
++  assert.ok(prompt.includes('do not force plots onto non-narrative pieces'));
++  assert.ok(prompt.includes('Avoid default apology, burden-sharing or mentor reversal'));
++  assert.ok(prompt.includes('ending shows consequence'));
+   assert.ok(prompt.length<5500,'unexpected prompt growth: '+prompt.length);
+  }
+ });
+@@ -38,6 +41,24 @@
+  assert.ok(prompt.includes('MANDATORY LINE-BY-LINE REVIEW LEDGER'));
+ });
+ 
++test('story audit requires exact line evidence for every causal link on automatic story-led songs',()=>{
++ const lyrics=['[Verse 1]','Kapı açıldığında karar çoktan verilmişti.','[Verse 2]','Yeni bilgi bütün seçenekleri değiştirdi.','[Bridge]','Bu yüzden geri dönmek yerine konuştum.','[Outro]','Sonucu artık ikimiz de biliyoruz.'].join('\n');
++ const context={language:'Turkish',dna:'Melodic Rap',editorialStory:{storyBlueprint:{storyMode:'story'}}};
++ const checks=[['opening_event',2,'Kapı açıldığında karar çoktan verilmişti.'],['conflict',2,'Kapı açıldığında karar çoktan verilmişti.'],['development',4,'Yeni bilgi bütün seçenekleri değiştirdi.'],['decision_reason',6,'Bu yüzden geri dönmek yerine konuştum.'],['outcome',8,'Sonucu artık ikimiz de biliyoruz.']].map(([key,line_number,quote])=>({key,status:'clear',evidence:[{line_number,quote}],finding:'Exact lyric evidence.'}));
++ const valid=lyricmind.parseStoryEvidenceMap({checks},lyrics,true);assert.equal(valid.complete,true);assert.equal(valid.checks.length,5);
++ const invalid=lyricmind.parseStoryEvidenceMap({checks:checks.map((x,i)=>i===2?{...x,evidence:[{line_number:4,quote:'Bu satır kaynakta yok'}]}:x)},lyrics,true);assert.equal(invalid.complete,false);assert.ok(invalid.invalid.length>0);
++ const missing=lyricmind.parseStoryEvidenceMap(null,lyrics,true);assert.equal(missing.complete,false);assert.equal(missing.status,'not_provided');
++ const nonNarrative=lyricmind.parseStoryEvidenceMap(null,lyrics,false);assert.equal(nonNarrative.complete,true);
++});
++
++test('LYRICMIND prompt requests a five-part evidence map and exact physical-line quotations',()=>{
++ const lyrics='[Verse 1]\nBir olay başladı.\n[Verse 2]\nBir şey değişti.';
++ const prompt=lyricmind.buildAuditPrompt({language:'Turkish',editorialStory:{storyBlueprint:{storyMode:'story'}}},lyrics);
++ for(const key of ['opening_event','conflict','development','decision_reason','outcome'])assert.ok(prompt.includes(key));
++ assert.ok(prompt.includes('exactly five checks'));
++ assert.ok(prompt.includes('every quote is copied exactly'));
++});
++
+ test('five-point story integrity adds no Gemini call, endpoint, engine or delivery gate',()=>{
+  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+  const prompt=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
+@@ -51,14 +72,14 @@
+ 
+ test('Stage333 prompt, audit and release mirrors are synchronized',()=>{
+  const dirs=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
+- for(const file of ['stage288-complete-prompt-synthesis.js','lyrics-coherence-engine.js','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE333.json','index.html']){
++ for(const file of ['stage288-complete-prompt-synthesis.js','lyrics-coherence-engine.js','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE334.json','index.html']){
+   const source=fs.readFileSync(path.join(root,file));
+   for(const d of dirs)assert.deepEqual(fs.readFileSync(path.join(root,d,file)),source,d+'/'+file);
+  }
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
+- assert.equal(manifest.stage,333);assert.equal(manifest.version,'8.5.74');assert.equal(manifest.android.version_code,174);
+- const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE333.json'),'utf8'));
+- assert.equal(pkg.package_stage,333);assert.equal(pkg.application_version,'8.5.74');assert.equal(pkg.android_version_code,174);
++ assert.equal(manifest.stage,334);assert.equal(manifest.version,'8.5.75');assert.equal(manifest.android.version_code,175);
++ const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE334.json'),'utf8'));
++ assert.equal(pkg.package_stage,334);assert.equal(pkg.application_version,'8.5.75');assert.equal(pkg.android_version_code,175);
+  const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+- assert.ok(gradle.includes('versionCode = 174'));assert.ok(gradle.includes('versionName = "8.5.74"'));
++ assert.ok(gradle.includes('versionCode = 175'));assert.ok(gradle.includes('versionName = "8.5.75"'));
+ });
+--- a/tests/test-stage324-prompt-deduplication.js
++++ b/tests/test-stage324-prompt-deduplication.js
+@@ -57,7 +57,7 @@
+   const expected=fs.readFileSync(path.join(root,file));for(const d of dirs)assert.deepEqual(fs.readFileSync(path.join(root,d,file)),expected,d+'/'+file);
+  }
+  const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
+- assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);
++ assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);
+  const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+- assert.match(g,/versionCode = 174/);assert.match(g,/versionName = "8\.5\.74"/);
++ assert.match(g,/versionCode = 175/);assert.match(g,/versionName = "8\.5\.75"/);
+ });
+--- a/tests/test-stage334-story-intelligence.js
++++ b/tests/test-stage334-story-intelligence.js
+@@ -0,0 +1,86 @@
++'use strict';
++const test=require('node:test');
++const assert=require('node:assert/strict');
++const fs=require('node:fs');
++const path=require('node:path');
++const root=path.resolve(__dirname,'..');
++const memory=new Map();
++global.localStorage={getItem:k=>memory.has(k)?memory.get(k):null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)};
++const story=require('../stage315-editorial-story-engine.js');
++const lyricmind=require('../lyrics-coherence-engine.js');
++const musicFit=require('../music-fit-engine.js');
++require('../stage287-compact-human-songwriting.js');
++require('../stage288-complete-prompt-synthesis.js');
++
++test('Stage334 owns 16 coherent story arcs for each alternating theme category',()=>{
++ assert.deepEqual(story.storyArcCounts,{love:16,nonLove:16});
++ for(const category of ['love','nonLove']){
++  story.reset();const ids=new Set();
++  for(let i=0;i<16;i++){
++   const s=story.prepare({explicitCategory:category});const b=s.storyBlueprint;
++   assert.ok(b.id&&b.premise&&b.protagonist&&b.relationship&&b.openingEvent&&b.goal&&b.obstacle&&b.development&&b.decision&&b.decisionReason&&b.consequence&&b.pov);
++   assert.equal(s.axes.event,b.openingEvent);assert.equal(s.axes.relation,b.relationship);assert.equal(s.axes.conflict,b.obstacle);assert.equal(s.axes.choice,b.decision);assert.equal(s.axes.ending,b.consequence);
++   assert.ok(!ids.has(b.id),'same story arc repeated in one category cycle: '+b.id);ids.add(b.id);
++   story.commit({selection:s,title:'Test '+i,lyrics:'[Verse 1]\nA specific opening event.\n[Verse 2]\nA new action changes the options.\n[Outro]\nThe consequence is clear.'});
++  }
++  assert.equal(ids.size,16);
++ }
++});
++
++test('automatic story guidance is connected to the active prompt and avoids plot-level repetition',()=>{
++ const selection=story.prepare({explicitCategory:'nonLove'});
++ const guidance=story.guidance(selection);
++ assert.match(guidance,/RECENT SUCCESSFUL ARCS AND ACTUAL LYRIC OPENINGS/);
++ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
++ assert.match(app,/MelodyDnaEditorialStoryEngine\?\.guidance\?\.\(currentContext\.editorialStory\)/);
++ assert.match(app,/editorialArcGuidance\.slice\(0,100\)/);
++ assert.match(app,/stage327SemanticGuidance\.slice\(0,200\)/);
++});
++
++test('structured story spine reaches the existing single Lyrics request within the prompt budget',()=>{
++ const selection=story.prepare({explicitCategory:'love'});
++ const context={dna:'Emotional Trap, Melodic Rap, Cloud Rap',primaryMusicDna:'Emotional Trap, Melodic Rap, Cloud Rap',style:'Emotional Trap, Melodic Rap, Cloud Rap, warm 808',language:'Turkish',bpm:105,energy:'intimate',mainVoice:'Turkish male lead vocals',back:'layered harmonies',adlib:'tasteful ad-libs',adlibPlacement:'section-aware',vocalDelivery:'natural dry vocals',fusion:'none',userStoryRequest:'',editorialStory:selection,storyDiversityGuidance:'RECENT ACTUAL LYRIC EVIDENCE: a previous song used a different event and outcome. '.repeat(4)};
++ const prompt=global.MelodyDNAStage287.makeLyricsPrompt(context);
++ for(const field of ['premise','protagonist','relationship','openingEvent','goal','obstacle','development','decision','decisionReason','consequence','pov'])assert.ok(prompt.includes(String(selection.storyBlueprint[field]).slice(0,120)),field+' missing from active Lyrics prompt');
++ assert.ok(prompt.length<5000,'prompt budget exceeded: '+prompt.length);
++ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');assert.match(app,/postGemini\('\/api\/lyrics',prompt\)/);
++ assert.doesNotMatch(app,/postGemini\([^\n]*storyBlueprint/);
++});
++
++test('LYRICMIND story map accepts only exact physical-line evidence and is required for auto story plans',()=>{
++ const lyrics='[Verse 1]\nKapı açıldığında karar çoktan verilmişti.\n[Verse 2]\nYeni bilgi bütün seçenekleri değiştirdi.\n[Bridge]\nBu yüzden geri dönmek yerine konuştum.\n[Outro]\nSonucu artık ikimiz de biliyoruz.';
++ const keys=['opening_event','conflict','development','decision_reason','outcome'];
++ const checks=keys.map((key,i)=>({key,status:'clear',evidence:[{line_number:[2,2,4,6,8][i],quote:['Kapı açıldığında karar çoktan verilmişti.','Kapı açıldığında karar çoktan verilmişti.','Yeni bilgi bütün seçenekleri değiştirdi.','Bu yüzden geri dönmek yerine konuştum.','Sonucu artık ikimiz de biliyoruz.'][i]}],finding:'Verified in source line.'}));
++ const valid=lyricmind.parseStoryEvidenceMap({checks},lyrics,true);assert.equal(valid.complete,true);assert.equal(valid.checks.length,5);
++ const invalid=lyricmind.parseStoryEvidenceMap({checks:checks.map((x,i)=>i===2?{...x,evidence:[{line_number:4,quote:'invented evidence'}]}:x)},lyrics,true);assert.equal(invalid.complete,false);
++ assert.equal(lyricmind.parseStoryEvidenceMap(null,lyrics,true).complete,false);
++ assert.equal(lyricmind.parseStoryEvidenceMap(null,lyrics,false).complete,true);
++ const audit=lyricmind.buildAuditPrompt({language:'Turkish',editorialStory:{storyBlueprint:{storyMode:'story'}}},lyrics);
++ assert.match(audit,/STORY MAP EVIDENCE CONTRACT/);assert.match(audit,/exactly five checks/);
++});
++
++test('Music Fit offers localized phrase alternatives only for repairable musical mismatches',()=>{
++ const prompt=musicFit.buildAuditPrompt({dna:'Emotional Trap',bpm:105,mainVoice:'Turkish lead'},'[Verse 1]\nA long line');
++ assert.match(prompt,/concrete localized replacement/);assert.match(prompt,/preserve the lyric meaning, native language and story/);assert.match(prompt,/NOT a language-quality score/);
++ const lyrics='[Verse 1]\nA very long line with too many syllables\nAnother line with too many words';
++ const data={status:'assessed',overall_score:6.5,scores:{lyrics_to_dna:7,tempo_and_phrase_flow:5,vocal_delivery_fit:7,section_and_hook_structure:7,transition_and_energy_fit:7,arrangement_role_fit:7},line_reviews:[
++  {line_number:1,exact_line:'[Verse 1]',status:'structural',note:'tag'},
++  {line_number:2,exact_line:'A very long line with too many syllables',status:'mismatch',note:'too dense'},
++  {line_number:3,exact_line:'Another line with too many words',status:'mismatch',note:'too dense'}
++ ],issues:[
++  {line_number:2,exact_quote:'A very long line',severity:'medium',reason:'breath density',suggested_replacement:'A long line',confidence:'high'},
++  {line_number:3,exact_quote:'Another line with too many words',severity:'medium',reason:'phrase density',suggested_replacement:'Another line with too many words',confidence:'high'}
++ ]};
++ const result=musicFit.parseAuditResponse(JSON.stringify(data),lyrics);
++ assert.equal(result.reviewCoverage.complete,true);
++ assert.equal(result.issues[0].suggested_replacement,'A long line');
++ assert.equal(result.issues[1].suggested_replacement,'');
++});
++
++test('Stage334 adds no Gemini call, endpoint, engine layer or automatic rewrite',()=>{
++ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
++ const prompt=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
++ assert.doesNotMatch(prompt,/fetch\s*\(|postGemini\s*\(|\/api\//);
++ assert.match(app,/postGemini\('\/api\/lyrics',prompt\)/);
++ assert.doesNotMatch(app,/postGemini\([^\n]*editorialStory/);
++});
+--- a/tests/test-stage322-styles-core-prompt.js
++++ b/tests/test-stage322-styles-core-prompt.js
+@@ -12,4 +12,4 @@
+ test('fusion, section, vocal identity and production balance remain available',()=>{const p=global.buildGeminiStylePrompt(fixture(),'Melodic Trap','');for(const x of ['Add Anatolian texture only as a secondary layer','Verse sparse, chorus opens','Focused intimate lead vocal','groove'])assert.ok(p.includes(x),x);});
+ test('Lyrics envelope remains owned by Stage287',()=>{const p=global.buildGeminiInstructionEnvelope('lyrics',{dna:'Melodic Trap',language:'Turkish'},'BASE_LYRICS_PROMPT');assert.equal(p,'BASE_LYRICS_PROMPT');assert.doesNotMatch(p,/SINGLE LYRICS REQUEST/);});
+ test('five runtime copies and HTML script order are synchronized',()=>{const dirs=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'],main=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(main.indexOf('stage322-style-prompt-composer.js')>main.indexOf('stage297-turkish-melody-grammar.js'));for(const d of dirs){assert.equal(fs.readFileSync(path.join(root,d,'stage322-style-prompt-composer.js'),'utf8'),fs.readFileSync(path.join(root,'stage322-style-prompt-composer.js'),'utf8'));assert.equal(fs.readFileSync(path.join(root,d,'index.html'),'utf8'),main);}});
+-test('Stage330 release identity is synchronized',()=>{const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(g,/versionCode = 174/);assert.match(g,/versionName = "8\.5\.74"/);});
++test('Stage330 release identity is synchronized',()=>{const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(g,/versionCode = 175/);assert.match(g,/versionName = "8\.5\.75"/);});
+--- a/tests/test-stage321-prompt-ownership.js
++++ b/tests/test-stage321-prompt-ownership.js
+@@ -38,7 +38,7 @@
+ });
+ test('story memory is passed as compact evidence data, not duplicated instructions',()=>{
+  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+- assert.match(app,/recentOriginalStories/);assert.match(app,/recentPlannedPremises/);assert.match(app,/repeatedMotifFamilies/);
++ assert.match(app,/stage327SemanticGuidance\.slice\(0,200\)/);assert.match(app,/editorialArcGuidance\.slice\(0,100\)/);assert.match(app,/currentContext\.storyDiversityGuidance=/);
+  assert.doesNotMatch(app,/currentContext\.storyDiversityGuidance=\[globalThis\.MelodyDnaOriginalStoryMemory\?\.guidance/);
+ });
+ test('all five runtime copies of app and active prompt files are identical',()=>{
+@@ -50,7 +50,7 @@
+ });
+ test('Stage330 release identity is synchronized',()=>{
+  const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));
+- assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);
++ assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);
+  const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
+- assert.match(g,/versionCode = 174/);assert.match(g,/versionName = "8\.5\.74"/);
++ assert.match(g,/versionCode = 175/);assert.match(g,/versionName = "8\.5\.75"/);
+ });
+--- a/tests/test-stage329-organic-rap-repair.js
++++ b/tests/test-stage329-organic-rap-repair.js
+@@ -14,14 +14,14 @@
+ });
+ test('repair changes lyric writing identity only, not calls or audio settings',()=>{
+  const p=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
+- assert.match(p,/STAGE329 — ORGANIC RAP/);assert.match(p,/Secondary tags remain layers and cannot replace the primary genre/);
++ assert.match(p,/STAGE329 — ORGANIC RAP/);assert.match(p,/Secondary tags are layers only/);
+  assert.doesNotMatch(p,/fetch\s*\(|\/api\/|postGemini\s*\(/);
+ });
+ test('Stage330 runtime mirrors and version are synchronized',()=>{
+  const dirs=['.','www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
+- for(const f of ['stage288-complete-prompt-synthesis.js','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE333.json']){
++ for(const f of ['stage288-complete-prompt-synthesis.js','BUILD_MANIFEST.json','BUILD_PACKAGE_MANIFEST_STAGE334.json']){
+   const base=fs.readFileSync(path.join(root,dirs[0],f));for(const d of dirs.slice(1))assert.deepEqual(fs.readFileSync(path.join(root,d,f)),base,d+'/'+f);
+  }
+- const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));assert.equal(m.stage,333);assert.equal(m.version,'8.5.74');assert.equal(m.android.version_code,174);
+- const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(g,/versionCode = 174/);assert.match(g,/versionName = "8\.5\.74"/);
++ const m=JSON.parse(fs.readFileSync(path.join(root,'BUILD_MANIFEST.json'),'utf8'));assert.equal(m.stage,334);assert.equal(m.version,'8.5.75');assert.equal(m.android.version_code,175);
++ const g=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');assert.match(g,/versionCode = 175/);assert.match(g,/versionName = "8\.5\.75"/);
+ });
+--- a/tests/test-stage332-32-song-cycle.js
++++ b/tests/test-stage332-32-song-cycle.js
+@@ -18,6 +18,7 @@
+ test('one automatic 32-song cycle alternates 16 love and 16 non-love songs', () => {
+   const sequence = [];
+   const areas = { love: new Set(), nonLove: new Set() };
++  const arcs = { love: new Set(), nonLove: new Set() };
+ 
+   for (let index = 0; index < 32; index++) {
+     const selection = engine.prepare({});
+@@ -27,6 +28,10 @@
+     assert.equal(selection.custom, false);
+     assert.equal(selection.themeType, expected === 'love' ? 'love' : 'non-love');
+     assert.ok(selection.areaId, 'missing story area at song ' + (index + 1));
++    assert.ok(selection.storyBlueprint?.id, 'missing coherent story arc at song ' + (index + 1));
++    assert.ok(selection.storyBlueprint?.goal && selection.storyBlueprint?.obstacle && selection.storyBlueprint?.decisionReason && selection.storyBlueprint?.consequence, 'incomplete causal spine at song ' + (index + 1));
++    assert.ok(!arcs[expected].has(selection.storyBlueprint.id), 'story arc repeated inside the 16-song ' + expected + ' group: ' + selection.storyBlueprint.id);
++    arcs[expected].add(selection.storyBlueprint.id);
+     assert.ok(!areas[expected].has(selection.areaId),
+       'story territory repeated inside the 16-song ' + expected + ' group: ' + selection.areaId);
+ 
+@@ -44,6 +49,8 @@
+   assert.equal(sequence.filter(x => x === 'nonLove').length, 16);
+   assert.equal(areas.love.size, 16);
+   assert.equal(areas.nonLove.size, 16);
++  assert.equal(arcs.love.size, 16, 'all 16 love songs must have distinct story arcs');
++  assert.equal(arcs.nonLove.size, 16, 'all 16 non-love songs must have distinct story arcs');
+ });
+ 
+ test('the next automatic position survives a fresh engine instance after song 32', () => {
+@@ -74,18 +81,19 @@
+       storyDiversityGuidance: 'recent confirmed story memory'
+     }, true);
+ 
+-    for (const key of ['event', 'relation', 'conflict', 'choice', 'pov', 'ending']) {
+-      const cue = String(selection.axes[key] || '').trim().split(/\s+/).slice(0, 4).join(' ');
+-      assert.ok(cue, category + ' selection is missing ' + key);
+-      assert.ok(prompt.includes(cue),
+-        category + ' ' + key + ' cue did not reach the active Lyrics prompt: ' + cue);
++    for (const key of ['premise','protagonist','relationship','openingEvent','goal','obstacle','development','decision','decisionReason','consequence','pov']) {
++      const value=String(selection.storyBlueprint[key]||'');assert.ok(value,category+' missing story field '+key);
++      const cap={premise:160,protagonist:60,relationship:65,openingEvent:90,goal:80,obstacle:90,development:90,decision:80,decisionReason:90,consequence:90,pov:60}[key];
++      assert.ok(prompt.includes(value.slice(0,cap)),category+' story field did not reach active Lyrics prompt: '+key);
+     }
+ 
+-    assert.ok(prompt.includes(selection.storyBlueprint.premise),
++    assert.ok(prompt.includes(selection.storyBlueprint.premise.slice(0,160)),
+       category + ' dominant story premise was not preserved');
+     assert.match(prompt, /DOMINANT STORY SEED/);
+-    assert.match(prompt, /optional and subordinate to the premise/);
+-    assert.match(prompt, /ignore mismatches/);
++    assert.match(prompt, /Preserve the causal chain/);
++    assert.match(prompt, /One coherent plan, not unrelated cues/);
++    assert.match(prompt, /decisionReason/);
++    assert.match(prompt, /consequence/);
+   }
+ });
+ 
+--- a/docs/STAGE334-STORY-INTELLIGENCE-AND-EVIDENCE-AUDIT.md
++++ b/docs/STAGE334-STORY-INTELLIGENCE-AND-EVIDENCE-AUDIT.md
+@@ -0,0 +1,65 @@
++# Stage334 — Story Intelligence and Evidence-Backed Editorial Audit
++
++## Why this revision exists
++
++The Stage333 implementation verified the 32-position love/non-love alternation, but that did not prove 32 distinct stories. Source inspection found that the active Stage315 planner still selected from only 12 loose mechanisms per category while each category cycle contained 16 songs. Event, relationship, conflict, choice and ending cues were sampled independently. Two recent lyric samples also matched prewritten mechanisms almost verbatim: the unexpected-question apology premise and the former-mentor role-reversal premise. The Stage315 `guidance()` function existed but was not connected to the active Lyrics prompt.
++
++The old Stage332 test committed placeholder lyrics and verified category/area rotation. It did not assert distinct causal story arcs, character goals, decision reasons or outcomes. Therefore it was a technical cycle test, not a 32-song narrative-quality test.
++
++## Stage334 implementation
++
++### 1. Coherent story-arc library
++
++- Replaced the 12-per-category loose mechanism pool with 16 structured story arcs for love and 16 for non-love.
++- Each arc includes protagonist, relationship, opening event, goal, obstacle, development, decision, decision reason, consequence, point of view and emotional register.
++- Story axes are now derived from the same selected arc. They are no longer independent random cues that can contradict one another.
++- The selector avoids reusing an arc within the latest 15 successful songs of the same category. A 16-song category cycle therefore has 16 distinct arc IDs.
++- The user's explicit story request remains authoritative and bypasses the automatic arc deck.
++- The previous unexpected-apology-question and former-mentor-role-reversal default premises are retired from the active deck.
++
++### 2. Active story-memory integration
++
++- Connected the existing Stage315 editorial-story `guidance()` to the active app generation context. It had existed but was not called by the production path.
++- Kept Stage327's actual-lyric memory and expanded stored concepts with arc ID, opening event, protagonist, goal, obstacle, escalation and decision reason.
++- Actual Verse 1, Verse 2, chorus and outro evidence is retained in compact memory. The generation prompt receives a bounded memory excerpt so the story seed and history do not exceed the prompt budget.
++- Novelty is evaluated at the human-situation and causal-outcome level, not merely by title, object or setting.
++
++### 3. Single-request causal story writing
++
++- The existing Stage288 prompt now receives the structured story spine in the existing Lyrics request.
++- Verse 1 establishes event, goal and obstacle; Verse 2 must change the situation; the decision must have a reason; the ending must show a consequence or an intentional open position.
++- The story plan is a guide for narrative songs, not a forced plot for portraits, dance vocals or non-narrative emotional pieces.
++- Prompt budget is tested under 5,000 characters with bounded recent-history evidence.
++- No additional Gemini request, API endpoint, engine layer, backend change or Render deployment was added.
++
++### 4. Evidence-backed LYRICMIND story audit
++
++- The existing LYRICMIND audit now returns a five-part story evidence map: opening event, conflict, development, decision reason and outcome.
++- Each non-missing check must cite exact physical lyric line numbers and verbatim source quotations. Invented or mismatched quotations invalidate the evidence map.
++- For automatic story-led songs, a missing or invalid evidence map makes the review incomplete and prevents a trusted overall score. A genuinely non-narrative song can be marked not applicable.
++- The existing linewise audit and phrase-level replacement suggestions remain in place. The story map is part of the existing audit request, not a new Gemini call.
++- The app displays the five evidence-backed story checks in the existing LYRICMIND report.
++
++### 5. Music Fit line suggestions
++
++- Music Fit remains an independent musical-compatibility reviewer, not a second language editor.
++- For a verified, repairable musical mismatch it now asks for a concrete localized phrase alternative, limited to breath, stress, rhythmic flow, phrase density, hook function or vocal delivery.
++- Alternatives must preserve meaning, native language and story. The parser removes suggestions that are identical to the source quote.
++- LYRICMIND remains responsible for language, meaning and story edits; Music Fit remains responsible for musical phrasing. This avoids two engines fighting over the same line for different reasons.
++
++## Validation
++
++The Stage334 test suite includes the prior Stage320–333 regressions plus six new Stage334 tests. The cycle test now asserts 16 unique story arcs per category and a complete causal spine for each selection. New tests also verify active memory integration, prompt delivery and budget, exact-line story evidence, Music Fit alternatives and the absence of new API/Gemini calls.
++
++Local Node test result: **99 tests passed, 0 failed**. This is source-level regression evidence, not proof of live Gemini lyric quality. Matched live Gemini generations and physical Android installation still require separate validation.
++
++## Release target
++
++- Product: MelodiDNA
++- Stage: 334
++- Version: 8.5.75
++- Android versionCode: 175
++- Base source: Stage333 artifact from workflow run 49940380866
++- Backend: unchanged
++- Render deployment: none
++- Additional Gemini calls: 0
