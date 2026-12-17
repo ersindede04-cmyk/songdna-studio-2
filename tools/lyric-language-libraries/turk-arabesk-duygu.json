@@ -469,8 +469,8 @@
     },
     {
       "id": "research-exp-arabesk-duygu-006",
-      "expression": "güvenin kırıldığı yer",
-      "meaning": "İlişkide güvenin geri dönülmez biçimde zarar gördüğü an.",
+      "expression": "güvenimin kırıldığı an",
+      "meaning": "Anlatıcının bir ilişkide güvenini kaybettiği belirleyici an.",
       "themes": [
         "ihanet",
         "güven",
@@ -482,7 +482,7 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
-      "usageGuidance": "Olayı belirsiz bırakmadan kırılma anını anlat."
+      "usageGuidance": "Kırılma anını ve ona yol açan davranışı hikâyede göster."
     },
     {
       "id": "research-exp-arabesk-duygu-007",
