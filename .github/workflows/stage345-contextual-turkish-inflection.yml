@@ -44,3 +44,36 @@ jobs:
           for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
             cmp stage293-lyric-language-libraries.js "$d/stage293-lyric-language-libraries.js"
           done
+
+  stage343-source-editorial-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Download verified Stage343 8.5.84 source artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 50146573073 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/stage343-artifact"
+          SOURCE_ZIP="$(find "$RUNNER_TEMP/stage343-artifact" -name 'MELODYDNA_8_5_84_STAGE343_SOURCE.zip' -print -quit)"
+          test -n "$SOURCE_ZIP"
+          mkdir -p "$RUNNER_TEMP/stage343-source"
+          unzip -q "$SOURCE_ZIP" -d "$RUNNER_TEMP/stage343-source"
+          PROJECT="$(find "$RUNNER_TEMP/stage343-source" -type f -name lyrics-coherence-engine.js -print -quit | xargs dirname)"
+          test -n "$PROJECT"
+          echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
+      - name: Apply Stage345 story-bound repair to the verified source
+        run: |
+          cp scripts/apply-stage345-story-bound-repairs.py "$PROJECT/"
+          cp tests/test-stage345-story-bound-repairs.js "$PROJECT/tests/"
+          python "$PROJECT/apply-stage345-story-bound-repairs.py" "$PROJECT"
+          node --check "$PROJECT/lyrics-coherence-engine.js"
+      - name: Run existing story and editorial regressions
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          node --test tests/test-stage345-story-bound-repairs.js tests/test-stage336-independent-editorial.js tests/test-stage333-five-point-story-integrity.js tests/test-stage334-story-intelligence.js tests/test-stage339-lyricmind-stable-two-step-editorial.js
