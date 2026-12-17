@@ -52,6 +52,7 @@ jobs:
           done
           cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$PROJECT_DIR/android-wrapper/BUILD_MANIFEST.json"
           cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE334.json" "$PROJECT_DIR/android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE334.json"
+          cp "$GITHUB_WORKSPACE/docs/STAGE334-STORY-INTELLIGENCE-AND-EVIDENCE-AUDIT.md" "$PROJECT_DIR/docs/STAGE334-STORY-INTELLIGENCE-AND-EVIDENCE-AUDIT.md"
           python -m json.tool "$PROJECT_DIR/BUILD_MANIFEST.json" >/dev/null
           python -m json.tool "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE334.json" >/dev/null
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
