@@ -1,0 +1,145 @@
+name: MelodiDNA Stage334 Story Intelligence and Evidence Audit Android Build
+on:
+  push:
+    branches: [stage334-story-intelligence-and-evidence-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: melodidna-stage334-story-intelligence
+  cancel-in-progress: false
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "49940380866"
+      BASE_ARTIFACT: "MELODYDNA-8.5.74-STAGE333-FIVE-POINT-STORY-INTEGRITY-ANDROID-DEBUG"
+      BASE_SOURCE: "MELODYDNA_8_5_74_STAGE333_SOURCE.zip"
+      BASE_SOURCE_SHA256: "8fb5f8f26d7c6c60f04df1a4297d651faa87f19505bddabd4f205ffbe97cdc7e"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify the Stage333 source artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage333-artifact" "$RUNNER_TEMP/stage334-source"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT" --dir "$RUNNER_TEMP/stage333-artifact"
+          cd "$RUNNER_TEMP/stage333-artifact"
+          test -s "$BASE_SOURCE" && test -s BUILD-INFO.txt && test -s SHA256SUMS.txt
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE" | sha256sum -c -
+          grep -Fq "Stage: 333" BUILD-INFO.txt
+          grep -Fq "Version: 8.5.74" BUILD-INFO.txt
+          unzip -t "$BASE_SOURCE"
+          unzip -q "$BASE_SOURCE" -d "$RUNNER_TEMP/stage334-source"
+      - name: Apply Stage334 story and editorial source changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT_DIR="$RUNNER_TEMP/stage334-source"
+          patch --batch -d "$PROJECT_DIR" -p1 < "$GITHUB_WORKSPACE/stage334.part1.patch"
+          patch --batch -d "$PROJECT_DIR" -p1 < "$GITHUB_WORKSPACE/stage334.part2.patch"
+          sed -i 's/versionCode = 174/versionCode = 175/' "$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          sed -i 's/versionName = "8.5.74"/versionName = "8.5.75"/' "$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            for f in app.js stage287-compact-human-songwriting.js stage288-complete-prompt-synthesis.js stage302-human-story-engine.js stage315-editorial-story-engine.js lyrics-coherence-engine.js music-fit-engine.js BUILD_MANIFEST.json BUILD_PACKAGE_MANIFEST_STAGE334.json index.html; do
+              cp "$PROJECT_DIR/$f" "$PROJECT_DIR/$d/$f"
+            done
+          done
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$PROJECT_DIR/android-wrapper/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE334.json" "$PROJECT_DIR/android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE334.json"
+          python -m json.tool "$PROJECT_DIR/BUILD_MANIFEST.json" >/dev/null
+          python -m json.tool "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE334.json" >/dev/null
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Stage320–Stage334 editorial, story and regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check stage287-compact-human-songwriting.js
+          node --check stage288-complete-prompt-synthesis.js
+          node --check stage302-human-story-engine.js
+          node --check stage315-editorial-story-engine.js
+          node --check lyrics-coherence-engine.js
+          node --check music-fit-engine.js
+          node --test \
+            tests/test-stage320-editorial-reliability.js \
+            tests/test-stage321-prompt-ownership.js \
+            tests/test-stage322-styles-core-prompt.js \
+            tests/test-stage323-audit-reuse.js \
+            tests/test-stage324-prompt-deduplication.js \
+            tests/test-stage325-natural-expression-governance.js \
+            tests/test-stage326-story-causality.js \
+            tests/test-stage327-cross-song-semantic-memory.js \
+            tests/test-stage328-lyric-quality-integration.js \
+            tests/test-stage329-organic-rap-repair.js \
+            tests/test-stage330-linewise-editorial.js \
+            tests/test-stage331-story-cue-delivery.js \
+            tests/test-stage332-32-song-cycle.js \
+            tests/test-stage333-five-point-story-integrity.js \
+            tests/test-stage334-story-intelligence.js \
+            tests/test-stage210-lyricmind-editorial.js \
+            tests/test-lyricmind-full-song-rewrite.js \
+            tests/test-stage226-multi-lyric-replacements.js \
+            tests/test-stage226-music-fit-smart-rewrite.js \
+            tests/test-specialist-engine-parsers.js \
+            tests/test-stage226-cultural-dna-fit.js \
+            tests/test-independent-score-calibration.js \
+            tests/test-stage229-unified-audit-contract.js | tee "$RUNNER_TEMP/stage334-tests.log"
+      - name: Verify runtime mirrors and release identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            for f in app.js index.html stage287-compact-human-songwriting.js stage288-complete-prompt-synthesis.js stage302-human-story-engine.js stage315-editorial-story-engine.js lyrics-coherence-engine.js music-fit-engine.js BUILD_MANIFEST.json BUILD_PACKAGE_MANIFEST_STAGE334.json; do cmp "$f" "$d/$f"; done
+          done
+          cmp BUILD_MANIFEST.json android-wrapper/BUILD_MANIFEST.json
+          cmp BUILD_PACKAGE_MANIFEST_STAGE334.json android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE334.json
+          grep -Fq 'versionCode = 175' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.75"' android-wrapper/app/build.gradle.kts
+          grep -Fq '8.5.75 · Stage334 · Build 175' index.html
+          grep -Fq '"stage": 334' BUILD_MANIFEST.json
+          grep -Fq '"package_stage": 334' BUILD_PACKAGE_MANIFEST_STAGE334.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build Stage334 Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='175' versionName='8.5.75'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage334-output"; mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_75_STAGE334_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE334.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE334.json"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_75_STAGE334_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_75_STAGE334_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_75_STAGE334_DEBUG.apk MELODYDNA_8_5_75_STAGE334_SOURCE.zip > SHA256SUMS.txt)
+          { echo "Product: MelodiDNA"; echo "Stage: 334"; echo "Version: 8.5.75"; echo "Version Code: 175"; echo "Base Stage333 artifact run: 49940380866"; echo "Story arcs: 16 love + 16 non-love structured arcs, one unique arc per category position in the cycle"; echo "Story spine: protagonist, relationship, opening event, goal, obstacle, development, decision, decision reason, consequence and POV"; echo "LYRICMIND: five-point story evidence map with exact physical-line quotations"; echo "Music Fit: localized, meaning-preserving alternatives for repairable musical mismatches"; echo "Linewise editorial: existing LYRICMIND, Independent Review, Music Fit and selected Cultural DNA Fit"; echo "Additional Gemini calls: 0"; echo "New engine layers: 0"; echo "New API endpoints: 0"; echo "Backend: unchanged"; echo "Render: unchanged / not deployed"; echo "Live Gemini quality: matched generations still required"; echo "Physical device install: not tested"; echo "Test summary:"; grep -E '^# (tests|pass|fail)' "$RUNNER_TEMP/stage334-tests.log"; echo "SHA-256:"; cat "$OUT/SHA256SUMS.txt"; } > "$OUT/BUILD-INFO.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.75-STAGE334-STORY-INTELLIGENCE-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage334-output/*
+          if-no-files-found: error
+          retention-days: 30
