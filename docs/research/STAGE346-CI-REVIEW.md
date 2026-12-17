@@ -8,4 +8,4 @@ The next validation pass must complete:
 - browser runtime generation and synchronization across the five web/Android runtime mirrors;
 - existing Stage293/298/299/300 regression suites.
 
-This note does not claim that the rerun has passed. APK generation remains deferred until the full validation is green.
+The Stage346 validation workflow is also installed on the Stage345 review base so this open pull request can execute the same checks.\n\nThis note does not claim that the rerun has passed. APK generation remains deferred until the full validation is green.
