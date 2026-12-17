@@ -231,7 +231,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Kısa vokal çağrısı; karşılıklılığı koru."
+      "usageGuidance": "Kısa vokal çağrısı; karşılıklılığı koru.",
+      "emotion": [
+        "çekim",
+        "dans",
+        "heyecan"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-dance-pop-sozluk-002",
@@ -248,7 +259,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Sözün hikâyeyle bağı varsa kullan."
+      "usageGuidance": "Sözün hikâyeyle bağı varsa kullan.",
+      "emotion": [
+        "dans",
+        "coşku",
+        "hareket"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-dance-pop-sozluk-003",
@@ -265,7 +287,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Zamanı donduran klişeyi özgünleştir."
+      "usageGuidance": "Zamanı donduran klişeyi özgünleştir.",
+      "emotion": [
+        "yakınlık",
+        "şimdi",
+        "sevinç"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-dance-pop-sozluk-004",
@@ -282,7 +315,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Gerçek sahneye bağla."
+      "usageGuidance": "Gerçek sahneye bağla.",
+      "emotion": [
+        "çekim",
+        "heyecan",
+        "yakınlık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-dance-pop-sozluk-005",
@@ -299,7 +343,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Her dans şarkısını geceye bağlama."
+      "usageGuidance": "Her dans şarkısını geceye bağlama.",
+      "emotion": [
+        "özgürlük",
+        "dans",
+        "coşku"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-dance-pop-sozluk-006",
@@ -316,7 +371,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Uzun ifadeyi söylenebilir parçalara ayır."
+      "usageGuidance": "Uzun ifadeyi söylenebilir parçalara ayır.",
+      "emotion": [
+        "özgürlük",
+        "neşe",
+        "dans"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-dance-pop-sozluk-007",
@@ -333,7 +399,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Anın ayrıntısını ver."
+      "usageGuidance": "Anın ayrıntısını ver.",
+      "emotion": [
+        "şimdi",
+        "heyecan",
+        "yaşam"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-dance-pop-sozluk-008",
@@ -350,7 +427,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
-      "usageGuidance": "İlişki veya grup bağlamına göre anlamlandır."
+      "usageGuidance": "İlişki veya grup bağlamına göre anlamlandır.",
+      "emotion": [
+        "uyum",
+        "yakınlık",
+        "dans"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
