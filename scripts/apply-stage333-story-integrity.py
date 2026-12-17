@@ -144,7 +144,7 @@ for test in (root/"tests").glob("*.js"):
 # Import Stage331's regression test from its verified source artifact and fix its old escaped whitespace regex.
 shutil.copy2(stage331/"tests/test-stage331-story-cue-delivery.js",root/"tests/test-stage331-story-cue-delivery.js")
 test331=root/"tests/test-stage331-story-cue-delivery.js"
-text=test331.read_text(encoding="utf-8").replace("split(/\\\\\\\\s+/)","split(/\\\\s+/)").replace(".slice(0,6)",".slice(0,4)")
+text=test331.read_text(encoding="utf-8").replace(r"split(/\\s+/)",r"split(/\s+/)").replace(".slice(0,6)",".slice(0,4)")
 for old,new in [("m.stage,331","m.stage,333"),("m.version,'8.5.73'","m.version,'8.5.74'"),
  ("m.android.version_code,173","m.android.version_code,174"),("versionCode = 173","versionCode = 174"),
  ('versionName = "8\\\\.5\\\\.73"','versionName = "8\\\\.5\\\\.74"')]:
