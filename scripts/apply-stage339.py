@@ -81,15 +81,20 @@ for tf in (root/"tests").glob("test-*.js"):
     value=value.replace("version_code,179","version_code,180").replace("android_version_code,179","android_version_code,180")
     tf.write_text(value)
 
-# Two inherited tests asserted the old automatic re-audit; replace that obsolete contract.
-old_auto="assert.match(app,/Promise.resolve\\(\\)\\.then\\(\\(\\)=>window\\.SongDnaRunUnifiedCreativeAudit\\?\\.\\(\\)\\)/);"
-new_auto="assert.match(app,/function showLyricMindReauditAction/);assert.match(app,/Düzeltmeleri yeniden denetle/);"
+# Two inherited tests asserted the old automatic re-audit; replace that line by its explicit-action contract.
 for name in ["test-stage335-final-audit.js","test-stage336-independent-editorial.js"]:
     p=root/"tests"/name
-    value=p.read_text()
-    if old_auto not in value:
+    lines=p.read_text().splitlines()
+    found=False
+    for i,line in enumerate(lines):
+        if "assert.match(app" in line and "SongDnaRunUnifiedCreativeAudit" in line:
+            lines[i]=" assert.match(app,/function showLyricMindReauditAction/);assert.match(app,/Düzeltmeleri yeniden denetle/);"
+            found=True
+            break
+    if not found:
         raise SystemExit("Legacy auto-audit assertion missing from "+name)
-    p.write_text(value.replace(old_auto,new_auto,1))
+    p.write_text("\n".join(lines)+"\n")
+
 
 test="""const test=require('node:test');
 const assert=require('node:assert/strict');
