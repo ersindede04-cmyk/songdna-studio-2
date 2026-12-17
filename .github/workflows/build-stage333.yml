@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       STAGE330_RUN_ID: "49918464148"
       STAGE330_ARTIFACT: "MELODYDNA-8.5.73-STAGE330-LINEWISE-EDITORIAL-ANDROID-DEBUG"
       STAGE330_SOURCE: "MELODYDNA_8_5_73_STAGE330_SOURCE.zip"
@@ -147,6 +147,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.74-STAGE333-FIVE-POINT-STORY-INTEGRITY-ANDROID-DEBUG
-          path: \${{ runner.temp }}/stage333-output/*
+          path: ${{ runner.temp }}/stage333-output/*
           if-no-files-found: error
           retention-days: 30
