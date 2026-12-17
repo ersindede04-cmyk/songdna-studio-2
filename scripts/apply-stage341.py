@@ -83,7 +83,7 @@ replace_once(prompt,
  "active writer scene-bound vocabulary")
 
 mirrors=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www']
-for name in [prompt,lyric,music]:
+for name in [prompt,lyric,music,cultural]:
  for d in mirrors: shutil.copy2(R/name,R/d/name)
 
 g='android-wrapper/app/build.gradle.kts'; s=read(g)
