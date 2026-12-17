@@ -133,7 +133,7 @@ jobs:
           grep -Fq 'versionName = "8.5.83"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
           grep -Fq '"stage": 342' BUILD_MANIFEST.json
-          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+          grep -Fq 'id="appReleaseIdentity">8.5.83 · Stage342 · Build 183</p>' index.html
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -160,7 +160,7 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.83'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage342-output"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_83_STAGE342_DEBUG.apk"
@@ -248,7 +248,7 @@ jobs:
           grep -Fq 'versionName = "8.5.3"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
           grep -Fq '"stage": 342' BUILD_MANIFEST.json
-          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+          grep -Fq 'id="appReleaseIdentity">8.5.83 · Stage342 · Build 183</p>' index.html
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -275,7 +275,7 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.83'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage342-output"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_83_STAGE342_DEBUG.apk"
@@ -363,7 +363,7 @@ jobs:
           grep -Fq 'versionName = "8.5.3"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
           grep -Fq '"stage": 342' BUILD_MANIFEST.json
-          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+          grep -Fq 'id="appReleaseIdentity">8.5.83 · Stage342 · Build 183</p>' index.html
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -390,7 +390,7 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.83'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage342-output"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_83_STAGE342_DEBUG.apk"
@@ -478,7 +478,7 @@ jobs:
           grep -Fq 'versionName = "8.5.3"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
           grep -Fq '"stage": 342' BUILD_MANIFEST.json
-          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+          grep -Fq 'id="appReleaseIdentity">8.5.83 · Stage342 · Build 183</p>' index.html
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -505,7 +505,7 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.83'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage342-output"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_83_STAGE342_DEBUG.apk"
@@ -593,7 +593,7 @@ jobs:
           grep -Fq 'versionName = "8.5.83"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
           grep -Fq '"stage": 342' BUILD_MANIFEST.json
-          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+          grep -Fq 'id="appReleaseIdentity">8.5.83 · Stage342 · Build 183</p>' index.html
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -620,7 +620,7 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.83'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage342-output"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_83_STAGE342_DEBUG.apk"
@@ -708,7 +708,7 @@ jobs:
           grep -Fq 'versionName = "8.5.3"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
           grep -Fq '"stage": 342' BUILD_MANIFEST.json
-          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+          grep -Fq 'id="appReleaseIdentity">8.5.83 · Stage342 · Build 183</p>' index.html
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -735,7 +735,7 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.83'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage342-output"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_83_STAGE342_DEBUG.apk"
@@ -823,7 +823,7 @@ jobs:
           grep -Fq 'versionName = "8.5.3"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
           grep -Fq '"stage": 342' BUILD_MANIFEST.json
-          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+          grep -Fq 'id="appReleaseIdentity">8.5.83 · Stage342 · Build 183</p>' index.html
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -850,7 +850,7 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.83'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage342-output"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_83_STAGE342_DEBUG.apk"
@@ -938,7 +938,7 @@ jobs:
           grep -Fq 'versionName = "8.5.3"' android-wrapper/app/build.gradle.kts
           grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
           grep -Fq '"stage": 342' BUILD_MANIFEST.json
-          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+          grep -Fq 'id="appReleaseIdentity">8.5.83 · Stage342 · Build 183</p>' index.html
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -965,7 +965,7 @@ jobs:
           APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.83'" <<< "$BADGING"
           OUT="$RUNNER_TEMP/stage342-output"
           mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_83_STAGE342_DEBUG.apk"
