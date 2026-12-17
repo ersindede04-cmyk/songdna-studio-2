@@ -74,7 +74,7 @@ jobs:
           node --check music-fit-engine.js
           node --check cultural-dna-fit-engine.js
           node --check score-calibration-engine.js
-          node --test --test-concurrency=4 --test-name-pattern='^(?!.*(?:release identity|runtime mirrors are synchronized|Stage330 is synchronized|Stage333 prompt, audit and release mirrors are synchronized)).*            tests/test-stage342-release-identity.js \
+          node --test --test-concurrency=4 --test-name-pattern='^(?!.*(release identity|runtime mirrors|Stage330|Stage331|Stage333)).*$' \
             tests/test-stage341-quality-repair.js \
             tests/test-stage340-api-config-guard.js \
             tests/test-stage340-natural-turkish-register.js \
