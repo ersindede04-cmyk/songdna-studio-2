@@ -49,7 +49,7 @@ new=""" function selectedProfile(context){
    ['modern_turku',/modern türkü|modern turku|çağdaş türkü|cagdas turku/,'turk-halk-modern-turku-dili.json','Modern türkü dili'],
    ['regional_folk',/yöresel ağız|yoresel agiz|regional folk|regional speech/,'turk-halk-yoresel-agiz-sozvarligi.json','Yöresel halk söyleyişi']
   ];
-  const folk=folkMaps.find(x=>x[1].test(traditionText));
+  const mainIdentity=clean([c.dna,c.globalProfile?.primary_genre].join(' ')).toLocaleLowerCase('tr');const isFolkIdentity=/folk|halk müziği|halk muzigi|traditional turkish/.test(mainIdentity);const folk=isFolkIdentity?folkMaps.find(x=>x[1].test(traditionText)):null;
   if(folk){
    const raw=root.MelodyDNALexicalLibraries?.RAW_LIBRARIES?.[folk[2]];
    if(raw)return {id:folk[0],label:folk[3],confidence:'medium',identity:raw.description||('Explicitly selected '+folk[3]+' vocabulary profile.'),lyricTraits:['Use this context-separated vocabulary only when its meaning and narrator fit the song.','The vocabulary is optional guidance, not a quota or a requirement to imitate an artist.'],performanceTraits:['Evaluate musical performance separately from vocabulary; do not infer unselected instruments, meter or ritual practice.'],cautions:['Do not copy lyrics or imitate a named artist.','Do not force every listed expression into the song.','Keep this profile isolated from generic Turkish Folk Music unless explicitly selected.'],sources:Array.isArray(raw.researchBasis)?raw.researchBasis:[],lexicalProfile:true,lexicalRecords:(raw.records||[]).slice(0,12).map(x=>({expression:x.expression,meaning:x.meaning,usageGuidance:x.usageGuidance,themes:x.themes,provenance:x.provenance,source:x.source}))};
