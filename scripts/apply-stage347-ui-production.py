@@ -47,18 +47,18 @@ helper=""" function recommendForMode(input={},mode='manual',selectedId='',opts={
  function advance(family,storage=root.localStorage){"""
 if anchor not in d: raise SystemExit('dynamic engine advance anchor missing')
 if 'function recommendForMode' not in d:
- d=d.replace(anchor,helper,1)
+    d=d.replace(anchor,helper,1)
 d=d.replace('recommend,advance,trendMetadata,storageKey:STORAGE_KEY','recommend,recommendForMode,advance,trendMetadata,storageKey:STORAGE_KEY')
 D.write_text(d)
 for rel in ['www/dynamic-production-intelligence-engine.js','android-wrapper/app/src/main/assets/dynamic-production-intelligence-engine.js','android-wrapper/app/src/main/assets/www/dynamic-production-intelligence-engine.js','android-wrapper/app/src/main/assets-runtime/www/dynamic-production-intelligence-engine.js']:
- p=R/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(d)
+    p=R/rel; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(d)
 old="baseContext.dynamicProductionRecommendation=globalThis.SongDnaDynamicProductionIntelligence?.recommend({profile:gp||{},dnaName:d[0],style:d[1],emotion:baseContext.emotionProfile,energy:baseContext.energyProfile,atmosphere:baseContext.atmosphereProfile,recommendationId:$('dynamicProductionApproach')?.value||''});"
 new="const dynamicProductionInput={profile:gp||{},dnaName:d[0],style:d[1],emotion:baseContext.emotionProfile,energy:baseContext.energyProfile,atmosphere:baseContext.atmosphereProfile};baseContext.dynamicProductionRecommendation=globalThis.SongDnaDynamicProductionIntelligence?.recommendForMode?globalThis.SongDnaDynamicProductionIntelligence.recommendForMode(dynamicProductionInput,v('musicDnaMode'),$('dynamicProductionApproach')?.value||''):globalThis.SongDnaDynamicProductionIntelligence?.recommend({...dynamicProductionInput,...(v('musicDnaMode')==='dynamicGenre'?{}:{recommendationId:$('dynamicProductionApproach')?.value||''})});"
-if(!j.includes(old))throw new Error('app dynamic recommendation anchor missing')
-j=j.replace(old,new)
+if old not in j: raise SystemExit('app dynamic recommendation anchor missing')
+j=j.replace(old,new,1)
 A.write_text(j)
 for rel in ['www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js']:
- p=R/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(j)
+    p=R/rel; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(j)
 # Extend the existing Cultural DNA Fit reviewer with the explicitly selected Stage346 folk profile.
 C=R/'cultural-dna-fit-engine.js'; c=C.read_text()
 old=" function selectedProfile(context){\n  const c=context||{};const parts="
