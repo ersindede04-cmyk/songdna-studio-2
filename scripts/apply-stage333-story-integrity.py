@@ -138,6 +138,7 @@ for test in (root/"tests").glob("*.js"):
       (r'versionName = "8\.5\.73"',r'versionName = "8\.5\.74"'),
       (r'8\.5\.73 · Stage330 · Build 173',r'8\.5\.74 · Stage333 · Build 174'),
       (r'8\.5\.73 · Stage331 · Build 173',r'8\.5\.74 · Stage333 · Build 174'),
+      ("BUILD_PACKAGE_MANIFEST_STAGE330.json","BUILD_PACKAGE_MANIFEST_STAGE333.json")]:
         text=text.replace(old,new)
     test.write_text(text,encoding="utf-8")
 
