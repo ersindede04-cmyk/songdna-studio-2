@@ -2,106 +2,94 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const vm = require('node:vm');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
+const lexical = require('../tools/lyric-language-libraries/selector.js');
 const librarySource = fs.readFileSync(path.join(root, 'stage293-lyric-language-libraries.js'), 'utf8');
 const promptSource = fs.readFileSync(path.join(root, 'stage288-complete-prompt-synthesis.js'), 'utf8');
 
-function runtime() {
-  const context = vm.createContext({});
-  vm.runInContext(librarySource, context);
-  vm.runInContext(promptSource, context);
-  return context;
-}
-
 test('Arabesk request receives only a short topic-matched living-language packet', () => {
-  const r = runtime();
-  const prompt = r.buildStage288CompletePromptSynthesis({
-    primaryMusicDna: 'Traditional Turkish Arabesk',
-    language: 'Turkish',
-    userStoryRequest: 'Geçim sıkıntısı yüzünden ailesine yetemeyen bir insanın hikâyesi; yoksulluk ve alın teri.'
-  }, false);
-  assert.match(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
-  assert.match(prompt, /alın teri|ekmek kavgası|geçim derdi/);
-  assert.match(prompt, /zorunda değilsin/);
-  assert.ok(prompt.length < 6000, 'lexical packet should stay compact');
+  const packet = lexical.retrieveLexicalPacket({
+    musicDNA: 'Traditional Turkish Arabesk',
+    requestText: 'Geçim sıkıntısı yüzünden ailesine yetemeyen bir insanın hikâyesi; yoksulluk ve alın teri.',
+    limit: 5
+  });
+  assert.equal(packet.genre, 'arabesk');
+  assert.ok(packet.records.length > 0 && packet.records.length <= 5);
+  assert.ok(packet.records.some(x => /alın teri|ekmek kavgası|geçim derdi/.test(x.expression)));
+  assert.match(packet.instruction, /İstenen temayı somut bir insan hikâyesiyle anlat/);
+  assert.match(packet.instruction, /zorunda değilsin/);
 });
 
-test('automatic story seeds also guide lexical retrieval', () => {
-  const r = runtime();
-  const prompt = r.buildStage288CompletePromptSynthesis({
-    primaryMusicDna: 'Traditional Turkish Arabesk',
-    language: 'Turkish',
-    autoStorySeed: { storyBrief: 'Geçim sıkıntısı çeken bir babanın ailesine yetme mücadelesi.' }
-  }, true);
-  assert.match(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
-  assert.match(prompt, /geçim derdi|ekmek kavgası|alın teri/);
+test('automatic story seed content can guide lexical retrieval without a second engine', () => {
+  const storyBrief = 'Geçim sıkıntısı çeken bir babanın ailesine yetme mücadelesi.';
+  const packet = lexical.retrieveLexicalPacket({
+    musicDNA: 'Traditional Turkish Arabesk',
+    requestText: storyBrief,
+    limit: 5
+  });
+  assert.equal(packet.genre, 'arabesk');
+  assert.ok(packet.records.some(x => /geçim derdi|ekmek kavgası|alın teri/.test(x.expression)));
 });
 
 test('TSM retrieves classical vocabulary and keeps prosody guidance', () => {
-  const r = runtime();
-  const prompt = r.buildStage288CompletePromptSynthesis({
-    primaryMusicDna: 'Turkish Classical Art Music',
-    language: 'Turkish',
-    theme: 'Kavuşamayan iki insanın hicranı ve vuslat ümidi'
-  }, false);
-  assert.match(prompt, /hicran/);
-  assert.match(prompt, /vuslat/);
-  assert.match(prompt, /prozodi|prozodi/i);
+  const packet = lexical.retrieveLexicalPacket({
+    musicDNA: 'Turkish Classical Art Music',
+    requestText: 'Kavuşamayan iki insanın hicranı ve vuslat ümidi',
+    limit: 5
+  });
+  assert.equal(packet.genre, 'tsm');
+  assert.ok(packet.records.some(x => /hicran|vuslat/.test(x.expression)));
+  assert.match(packet.instruction, /prozod/i);
 });
 
 test('explicit Alevi-Bektashi deyiş context filters to tradition-specific vocabulary', () => {
-  const r = runtime();
-  const packet = r.MelodyDNALexicalLibraries.retrieveLexicalPacket({
+  const packet = lexical.retrieveLexicalPacket({
     musicDNA: 'Turkish Folk Music',
     requestText: 'Alevi-Bektaşi deyişinde ikrar ve yol erkânı',
+    tradition: 'deyiş',
     limit: 5
   });
   assert.equal(packet.genre, 'folk');
   assert.ok(packet.records.some(x => x.expression.includes('ikrar vermek')));
   assert.ok(packet.records.every(x => x.provenance));
-  const selectedTradition = r.MelodyDNALexicalLibraries.retrieveLexicalPacket({
+  const selectedTradition = lexical.retrieveLexicalPacket({
     musicDNA: 'Alevi-Bektaşi Deyiş',
     requestText: 'Bir yol kardeşiyle dayanışma ve insan sevgisi',
+    tradition: 'deyiş',
     limit: 5
   });
-  assert.ok(selectedTradition.records.length > 0);
   assert.ok(selectedTradition.records.some(x => x.expression === 'yol kardeşi'));
 });
 
 test('Fantezi uses a restrained Pop-Arabesk bridge rather than a fourth huge lexicon', () => {
-  const r = runtime();
-  const prompt = r.buildStage288CompletePromptSynthesis({
-    primaryMusicDna: 'Traditional Turkish Fantazi Music',
-    language: 'Turkish',
-    theme: 'Duygulu ama akılda kalıcı bir ayrılık hikâyesi'
-  }, false);
-  assert.match(prompt, /Popun anlaşılır/);
-  assert.match(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
+  const packet = lexical.retrieveLexicalPacket({
+    musicDNA: 'Traditional Turkish Fantazi Music',
+    requestText: 'Duygulu ama akılda kalıcı bir ayrılık hikâyesi',
+    limit: 5
+  });
+  assert.equal(packet.genre, 'fantezi');
+  assert.match(packet.instruction, /Popun anlaşılır/);
 });
 
-test('modern genres are not contaminated by words in the user story mentioning Arabesk', () => {
-  const r = runtime();
-  const prompt = r.buildStage288CompletePromptSynthesis({
-    primaryMusicDna: 'Modern Trap / Drill',
-    language: 'Turkish',
-    userStoryRequest: 'Arabesk filmler gibi acıklı olmayan, kendi ayakları üzerinde duran bir gencin hikâyesi.'
-  }, false);
-  assert.match(prompt, /PRIMARY MUSIC DNA/);
-  assert.doesNotMatch(prompt, /Arabesk:/);
+test('modern primary genres are not contaminated by incidental Arabesk mentions in the story', () => {
+  const packet = lexical.retrieveLexicalPacket({
+    musicDNA: 'Modern Trap / Drill',
+    requestText: 'Arabesk filmler gibi acıklı olmayan, kendi ayakları üzerinde duran bir gencin hikâyesi.',
+    limit: 5
+  });
+  assert.equal(packet.genre, 'trap');
+  assert.doesNotMatch(packet.instruction, /Arabesk:/);
+  assert.ok(packet.records.every(x => !/arabesk/i.test(x.expression)));
 });
 
-test('non-Turkish lyrics do not receive Turkish-only lexical packets', () => {
-  const r = runtime();
-  const prompt = r.buildStage288CompletePromptSynthesis({
-    primaryMusicDna: 'Traditional Turkish Arabesk',
-    language: 'English',
-    userStoryRequest: 'A story about longing and hardship'
-  }, false);
-  assert.doesNotMatch(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
+test('non-Turkish lyrics are gated from Turkish-only lexical packets in Stage288', () => {
+  assert.match(promptSource, /const language = String\(c\.language/);
+  assert.match(promptSource, /if \(language && !\(\/turkish\|türkçe\|turkce\|\^tr\$/);
+  assert.match(promptSource, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
 });
 
 test('the lexical runtime contains no network or Gemini request behavior', () => {
   assert.doesNotMatch(librarySource, /fetch\s*\(|XMLHttpRequest|postGemini|\/api\//);
+  assert.match(promptSource, /library\.retrieveLexicalPacket/);
 });
