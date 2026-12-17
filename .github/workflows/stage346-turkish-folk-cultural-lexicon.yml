@@ -6,7 +6,7 @@ on:
       - stage346-turkish-folk-cultural-lexicon
   pull_request:
     branches:
-      - stage342-release-identity-853
+      - stage345-contextual-turkish-inflection-repair
 
 permissions:
   contents: write
