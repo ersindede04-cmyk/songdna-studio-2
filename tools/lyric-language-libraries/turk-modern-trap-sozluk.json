@@ -234,7 +234,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
-      "usageGuidance": "Klişe başarı anlatısına çevirmeden bedelini göster."
+      "usageGuidance": "Klişe başarı anlatısına çevirmeden bedelini göster.",
+      "emotion": [
+        "başarı",
+        "özgüven",
+        "sabır"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-trap-sozluk-002",
@@ -252,7 +263,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
-      "usageGuidance": "Yol metaforunu her bölümde tekrarlama."
+      "usageGuidance": "Yol metaforunu her bölümde tekrarlama.",
+      "emotion": [
+        "özgürlük",
+        "kimlik",
+        "karar"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-trap-sozluk-003",
@@ -270,7 +292,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
-      "usageGuidance": "Karakterin davranışıyla destekle."
+      "usageGuidance": "Karakterin davranışıyla destekle.",
+      "emotion": [
+        "özgüven",
+        "eylem",
+        "meydan okuma"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-trap-sozluk-004",
@@ -288,7 +321,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
-      "usageGuidance": "Sahte sertlik yerine gerçek gerilimi göster."
+      "usageGuidance": "Sahte sertlik yerine gerçek gerilimi göster.",
+      "emotion": [
+        "dayanıklılık",
+        "kontrol",
+        "mücadele"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-trap-sozluk-005",
@@ -306,7 +350,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
-      "usageGuidance": "Değişimin ne olduğunu açık tut."
+      "usageGuidance": "Değişimin ne olduğunu açık tut.",
+      "emotion": [
+        "dönüşüm",
+        "rekabet",
+        "karar"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-trap-sozluk-006",
@@ -324,7 +379,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
-      "usageGuidance": "Gerçek bağımsızlık gerekçesi varsa kullan."
+      "usageGuidance": "Gerçek bağımsızlık gerekçesi varsa kullan.",
+      "emotion": [
+        "özgürlük",
+        "özsaygı",
+        "emek"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-trap-sozluk-007",
@@ -342,7 +408,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
-      "usageGuidance": "Genel slogan yerine değişimi somutlaştır."
+      "usageGuidance": "Genel slogan yerine değişimi somutlaştır.",
+      "emotion": [
+        "hırs",
+        "gelişim",
+        "karar"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-trap-sozluk-008",
@@ -360,7 +437,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
-      "usageGuidance": "Tekrarlanan slogan kalıbına dönüştürme."
+      "usageGuidance": "Tekrarlanan slogan kalıbına dönüştürme.",
+      "emotion": [
+        "özsaygı",
+        "özgürlük",
+        "kimlik"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
