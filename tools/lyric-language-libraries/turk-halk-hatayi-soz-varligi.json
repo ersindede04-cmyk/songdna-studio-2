@@ -1,0 +1,298 @@
+{
+  "libraryId": "turk-halk-hatayi-soz-varligi",
+  "title": "Türk Halk Müziği – Hatayi / Şah İsmail ve Alevi Sözlü Gelenek Profili",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "hatayi",
+    "alevi-bektasi",
+    "deyis"
+  ],
+  "description": "Hatayi mahlaslı şiirlerin tarihsel Şah İsmail'e aidiyetinin her metinde kesin olmadığını gözeten; Alevi sözlü gelenek içindeki niyaz, yol ve hakikat kavramlarını bağlamlı kullanan özgün söz varlığı.",
+  "researchBasis": [
+    "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74."
+  ],
+  "records": [
+    {
+      "id": "hatayi-hak",
+      "expression": "Hakk",
+      "meaning": "Alevi-Bektaşi inanç ve şiir geleneğinde hakikat ve ilahi gerçeklik kavramı.",
+      "themes": [
+        "inanç",
+        "hakikat",
+        "varlık"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-muhammed-ali",
+      "expression": "Hakk-Muhammed-Ali",
+      "meaning": "Alevi-Bektaşi inanç dünyasında birlikte anılan temel kutsal referans.",
+      "themes": [
+        "inanç",
+        "yol",
+        "gelenek"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-niyaz",
+      "expression": "niyaz",
+      "meaning": "Saygı, yakarış, dua veya manevi yöneliş ifade eden geleneksel kavram.",
+      "themes": [
+        "dua",
+        "saygı",
+        "inanç"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-erenler",
+      "expression": "erenler",
+      "meaning": "Manevi olgunluk ve yol bilgeliğiyle anılan kişiler.",
+      "themes": [
+        "bilgelik",
+        "yol",
+        "inanç"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-pir",
+      "expression": "pir",
+      "meaning": "Yol gösteren, manevi rehber veya geleneğin büyüğü.",
+      "themes": [
+        "rehberlik",
+        "yol",
+        "gelenek"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-mursit",
+      "expression": "mürşit",
+      "meaning": "Manevi eğitim ve yol gösterme görevini üstlenen rehber.",
+      "themes": [
+        "rehberlik",
+        "öğrenme",
+        "yol"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-mihman",
+      "expression": "mihman",
+      "meaning": "Konuk; bazı tasavvufi ve halk şiiri bağlamlarında misafir.",
+      "themes": [
+        "konuk",
+        "paylaşma",
+        "saygı"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-dergah",
+      "expression": "dergâh",
+      "meaning": "Manevi eğitim ve topluluk hayatıyla ilişkili tekke/derviş mekânı.",
+      "themes": [
+        "gelenek",
+        "inanç",
+        "topluluk"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-sir",
+      "expression": "sır",
+      "meaning": "Tasavvufi ve sembolik şiirde derin/örtük hakikat veya içsel bilgi.",
+      "themes": [
+        "hakikat",
+        "sembol",
+        "iç dünya"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-nur",
+      "expression": "nur",
+      "meaning": "Aydınlık, manevi ışık ve hakikate dair sembolik kavram.",
+      "themes": [
+        "aydınlık",
+        "hakikat",
+        "umut"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-devriye",
+      "expression": "devriye",
+      "meaning": "Varlığın oluş ve dönüşümünü konu alan tasavvufi şiir türü.",
+      "themes": [
+        "varlık",
+        "dönüşüm",
+        "tasavvuf"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-kelam",
+      "expression": "kelâm",
+      "meaning": "Gelenekte şiirsel/inançsal söyleyiş veya sözlü öğreti metni.",
+      "themes": [
+        "söz",
+        "öğreti",
+        "gelenek"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
+      "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-hu",
+      "expression": "Hû",
+      "meaning": "Tasavvufi ve Alevi-Bektaşi sözlü gelenekte ilahi olanı anma/çağırma ifadesi.",
+      "themes": [
+        "inanç",
+        "niyaz",
+        "zikir"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Ahmet Keskin (2017), “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”, Alevilik-Bektaşilik Araştırmaları Dergisi 15, s.121–148.",
+      "usageGuidance": "Yalnızca açıkça niyaz/deyiş bağlamında kullan; rastgele nakarat dolgusu veya dekoratif ünlem yapma."
+    },
+    {
+      "id": "hatayi-gerceklerin-demi",
+      "expression": "gerçeklerin demi",
+      "meaning": "Hatayi şiiri ve Alevi sözlü geleneğiyle ilişkili niyaz bağlamında kullanılan manevi ifade; sıradan 'dem' veya içecek anlamına indirgenmez.",
+      "themes": [
+        "hakikat",
+        "niyaz",
+        "inanç"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Ahmet Keskin (2017), “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”, Alevilik-Bektaşilik Araştırmaları Dergisi 15, s.121–148.",
+      "usageGuidance": "Bu kalıbı yalnızca geleneksel niyaz bağlamı açıkça seçildiğinde kullan; gündelik aşk veya modern pop şarkısına taşımadan önce kültürel bağlamı denetle."
+    }
+  ]
+}

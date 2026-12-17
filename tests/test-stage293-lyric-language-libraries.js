@@ -51,7 +51,7 @@ test('explicit Alevi-Bektashi deyiş context filters to tradition-specific vocab
     limit: 5
   });
   assert.equal(packet.genre, 'folk');
-  assert.ok(packet.records.some(x => x.expression.includes('ikrar vermek')));
+  assert.ok(packet.records.some(x => /ikrar/.test(x.expression)));
   assert.ok(packet.records.every(x => x.provenance));
   const selectedTradition = lexical.retrieveLexicalPacket({
     musicDNA: 'Alevi-Bektaşi Deyiş',

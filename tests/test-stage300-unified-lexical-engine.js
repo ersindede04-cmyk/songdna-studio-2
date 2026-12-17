@@ -7,8 +7,8 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const lexical = require('../tools/lyric-language-libraries/selector.js');
 const libDir = path.join(root, 'tools', 'lyric-language-libraries');
-const files = ["anadolu-halk-ozanlik.json","turk-sanat-muzigi-gufte.json","turk-arabesk-duygu.json","turk-yasayan-gunluk-dil.json","turk-halk-muzigi-soz-varligi.json","turk-arabesk-duygu-ek-kutuphanesi.json","turk-sanat-muzigi-gufte-ek-kutuphanesi.json","turk-modern-pop-sozluk.json","turk-modern-hiphop-rap-sozluk.json","turk-modern-trap-sozluk.json","turk-duygusal-trap-melodic-rap-sozluk.json","turk-modern-rock-sozluk.json","turk-dance-pop-sozluk.json","turk-house-sozluk.json","turk-afro-house-sozluk.json","turk-elektronik-muzik-sozluk.json"];
-test('Stage343 source collections contain 402 valid records', () => {
+const files = ["anadolu-halk-ozanlik.json","turk-sanat-muzigi-gufte.json","turk-arabesk-duygu.json","turk-yasayan-gunluk-dil.json","turk-halk-muzigi-soz-varligi.json","turk-halk-karacaoglan-profili.json","turk-halk-alevi-bektasi-deyis.json","turk-halk-mahzuni-toplumsal-dil.json","turk-halk-modern-turku-dili.json","turk-halk-yoresel-agiz-sozvarligi.json","turk-halk-hatayi-soz-varligi.json","turk-halk-pir-sultan-abdal-sozvarligi.json","turk-halk-asik-veysel-soz-varligi.json","turk-halk-abdullah-papur-soz-varligi.json","turk-halk-ozan-arif-soz-varligi.json","turk-arabesk-duygu-ek-kutuphanesi.json","turk-sanat-muzigi-gufte-ek-kutuphanesi.json","turk-modern-pop-sozluk.json","turk-modern-hiphop-rap-sozluk.json","turk-modern-trap-sozluk.json","turk-duygusal-trap-melodic-rap-sozluk.json","turk-modern-rock-sozluk.json","turk-dance-pop-sozluk.json","turk-house-sozluk.json","turk-afro-house-sozluk.json","turk-elektronik-muzik-sozluk.json"];
+test('Stage346 source collections contain 535 valid records', () => {
   let total = 0;
   for (const file of files) {
     const data = JSON.parse(fs.readFileSync(path.join(libDir, file), 'utf8'));
@@ -22,7 +22,22 @@ test('Stage343 source collections contain 402 valid records', () => {
       ids.add(record.id);
     }
   }
-  assert.equal(total, 402);
+  assert.equal(total, 535);
+});
+test('distinct folk-poet profiles retrieve only their own cultural vocabulary', () => {
+  const cases = [
+    ['Âşık Veysel','insan sevgisi, irfan ve sabır','asikVeysel','gönül gözü'],
+    ['Abdullah Papur','gurbet, yoksulluk ve ayrılık','abdullahPapur','gurbet'],
+    ['Ozan Arif','memleket, tarih ve destan','ozanArif','destan']
+  ];
+  for (const [tradition,requestText,expected,expression] of cases) {
+    const packet = lexical.retrieveLexicalPacket({musicDNA:'Türk Halk Müziği',tradition,requestText});
+    assert.equal(packet.traditionProfile,expected,tradition);
+    assert.ok(packet.records.some(x=>x.expression===expression),tradition);
+  }
+  const ordinary = lexical.retrieveLexicalPacket({musicDNA:'Türk Halk Müziği',requestText:'insan sevgisi, memleket ve gurbet'});
+  assert.equal(ordinary.traditionProfile,null);
+  assert.ok(ordinary.records.every(x=>!['gönül gözü','destan','tarih şuuru'].includes(x.expression)));
 });
 test('theme detection uses the full genre vocabulary, not only a small fixed emotion list', () => {
   const detected = lexical.detectThemes('Hayat mücadelesi, özgüven ve kendi değerini bilmek');
@@ -144,6 +159,7 @@ test('browser runtime exposes the same selector API without CommonJS', () => {
   const context = vm.createContext({});
   vm.runInContext(source,context);
   assert.equal(context.MelodyDNALexicalLibraries.detectGenre('Modern Trap',''),'trap');
+  assert.equal(context.MelodyDNALexicalLibraries.detectFolkProfile('Şah Hatayi',''),'hatayi');
   assert.ok(context.MelodyDNALexicalLibraries.retrieveLexicalPacket({musicDNA:'Turkish Pop',requestText:'aşk ve özlem'}).records.length);
 });
 test('Stage288 still calls the unchanged retrieveLexicalPacket contract', () => {
@@ -152,7 +168,7 @@ test('Stage288 still calls the unchanged retrieveLexicalPacket contract', () => 
   assert.ok(!source.includes('postGemini') && !source.includes('fetch(') && !source.includes('/api/'));
 });
 
-test('Stage343 editorial refinements remove awkward fragments and preserve natural phrasing', () => {
+test('Stage346 editorial refinements remove awkward fragments and preserve natural phrasing', () => {
   const expected = [
     ['turk-modern-pop-sozluk.json','stage343-modern-pop-sozluk-005','kendime yeniden dönmek'],
     ['turk-modern-pop-sozluk.json','stage343-modern-pop-sozluk-007','birlikte yeniden başlamak'],

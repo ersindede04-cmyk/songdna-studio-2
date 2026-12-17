@@ -10,6 +10,16 @@ const RAW_LIBRARIES = {
   "turk-arabesk-duygu.json": require("./turk-arabesk-duygu.json"),
   "turk-yasayan-gunluk-dil.json": require("./turk-yasayan-gunluk-dil.json"),
   "turk-halk-muzigi-soz-varligi.json": require("./turk-halk-muzigi-soz-varligi.json"),
+  "turk-halk-karacaoglan-profili.json": require("./turk-halk-karacaoglan-profili.json"),
+  "turk-halk-alevi-bektasi-deyis.json": require("./turk-halk-alevi-bektasi-deyis.json"),
+  "turk-halk-mahzuni-toplumsal-dil.json": require("./turk-halk-mahzuni-toplumsal-dil.json"),
+  "turk-halk-modern-turku-dili.json": require("./turk-halk-modern-turku-dili.json"),
+  "turk-halk-yoresel-agiz-sozvarligi.json": require("./turk-halk-yoresel-agiz-sozvarligi.json"),
+  "turk-halk-hatayi-soz-varligi.json": require("./turk-halk-hatayi-soz-varligi.json"),
+  "turk-halk-pir-sultan-abdal-sozvarligi.json": require("./turk-halk-pir-sultan-abdal-sozvarligi.json"),
+  "turk-halk-asik-veysel-soz-varligi.json": require("./turk-halk-asik-veysel-soz-varligi.json"),
+  "turk-halk-abdullah-papur-soz-varligi.json": require("./turk-halk-abdullah-papur-soz-varligi.json"),
+  "turk-halk-ozan-arif-soz-varligi.json": require("./turk-halk-ozan-arif-soz-varligi.json"),
   "turk-arabesk-duygu-ek-kutuphanesi.json": require("./turk-arabesk-duygu-ek-kutuphanesi.json"),
   "turk-sanat-muzigi-gufte-ek-kutuphanesi.json": require("./turk-sanat-muzigi-gufte-ek-kutuphanesi.json"),
   "turk-modern-pop-sozluk.json": require("./turk-modern-pop-sozluk.json"),
@@ -111,6 +121,44 @@ function detectGenre(musicDNA, requestText) {
   if (/turkish folk|anatolian folk|turk halk muzigi|türk halk müziği|\bthm\b|zeybek|karadeniz|bozlak|deyiş|deyis|nefes|ozan|âşık|asik/.test(text)) return "folk";
   return null;
 }
+function detectFolkProfile(tradition="", requestText="", region="") {
+  const text = normalize([tradition, requestText, region].join(" "));
+  if (/asik veysel|aşık veysel/.test(text)) return "asikVeysel";
+  if (/abdullah papur|papur/.test(text)) return "abdullahPapur";
+  if (/ozan arif|arif sirin|arif şirin/.test(text)) return "ozanArif";
+  if (/hatayi/.test(text)) return "hatayi";
+  if (/pir sultan/.test(text)) return "pirSultan";
+  if (/alevi|bektasi|deyis|nefes|semah|cem/.test(text)) return "aleviBektasi";
+  if (/karacaoglan/.test(text)) return "karacaoglan";
+  if (/mahzuni|mahzunî/.test(text)) return "mahzuni";
+  if (/modern turku|modern folk|cagdas turku|çağdaş türkü/.test(text)) return "modernTurku";
+  if (/yoresel|yöresel|regional folk|ege|karadeniz|rumeli|toros|ic anadolu|iç anadolu|dogu anadolu|doğu anadolu/.test(text)) return "regional";
+  return null;
+}
+const FOLK_PROFILE_TAGS = {
+  karacaoglan:["karacaoglan"],
+  aleviBektasi:["alevi-bektasi","deyis","nefes"],
+  hatayi:["hatayi"],
+  pirSultan:["pir-sultan-abdal"],
+  mahzuni:["mahzuni"],
+  asikVeysel:["asik-veysel"],
+  abdullahPapur:["abdullah-papur"],
+  ozanArif:["ozan-arif"],
+  modernTurku:["modern-turku","contemporary-folk"],
+  regional:["regional-folk"]
+};
+const FOLK_PROFILE_GROUPS = {
+  karacaoglan:["turk-halk-karacaoglan-profili.json"],
+  aleviBektasi:["turk-halk-alevi-bektasi-deyis.json"],
+  hatayi:["turk-halk-alevi-bektasi-deyis.json","turk-halk-hatayi-soz-varligi.json"],
+  pirSultan:["turk-halk-alevi-bektasi-deyis.json","turk-halk-pir-sultan-abdal-sozvarligi.json"],
+  mahzuni:["turk-halk-mahzuni-toplumsal-dil.json"],
+  asikVeysel:["turk-halk-asik-veysel-soz-varligi.json"],
+  abdullahPapur:["turk-halk-abdullah-papur-soz-varligi.json"],
+  ozanArif:["turk-halk-ozan-arif-soz-varligi.json"],
+  modernTurku:["turk-halk-modern-turku-dili.json"],
+  regional:["turk-halk-yoresel-agiz-sozvarligi.json"]
+};
 const GROUPS = {
   common:["turk-yasayan-gunluk-dil.json"],
   pop:["turk-modern-pop-sozluk.json"],
@@ -137,7 +185,7 @@ const GENRE_INSTRUCTIONS = {
   house:"House: nefes alan, kısa ve groove odaklı cümleler kullan. Tekrarı hipnotik etki için ölçülü kur; uzun anlatımı zorla ekleme.",
   afroHouse:"Afro House: kısa, nefesli, ritmik vokal motifleri ve uygun olduğunda çağrı-cevap kullan. Belirli bir Afrika dilini, ritüelini veya kültürel ifadesini uydurma/taklit etme.",
   electronic:"Elektronik: kısa ve atmosfer taşıyan vokal motiflerini tercih et. Soyut ifadeleri hikâyenin yerine koyma; tekrarın müzikal bir işlevi olsun.",
-  folk:"Halk dili sade ve yaşayan kalsın; yöresel ağızları karıştırma. Deyiş/nefes terimlerini yalnızca açıkça seçilmiş ve bağlama uygun Alevi-Bektaşi geleneğinde kullan.",
+  folk:"Türk Halk Müziği: seçilmiş kültürel profili ve yöreyi esas al. Karacaoğlan, Alevi-Bektaşi deyiş/nefes, Hatayi, Pir Sultan Abdal, Âşık Mahzuni Şerif, Âşık Veysel, Abdullah Papur, Ozan Arif, modern türkü ve yöresel ağız profillerini birbirine karıştırma. Kaynakla doğrulanmamış ağız biçimi veya ozana atfedilmiş söz üretme; sanatçı taklidi ve eser alıntısı yapma. Geleneksel terimleri yalnızca açıkça seçilmiş, anlamca uygun profilde kullan.",
   tsm:"Klasik veya çağdaş güfte dilini seçilen kayda göre ayarla; Türkçe vurgu ve güfte–beste prozodisini gözet, aruzu her güfteye zorlama.",
   arabesk:"İstenen temayı somut bir insan hikâyesiyle anlat; soyut dert kelimelerini yığma. İsyan, toplumsal mücadele ve direnç gibi yönleri de brief destekliyorsa işle.",
   fantezi:"Popun anlaşılır ve akılda kalıcı nakaratını, ölçülü Arabesk duygusuyla birleştir; eski kelimeleri ve hazır kalıpları zorlamadan kaçın."
@@ -196,7 +244,10 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   const genre = detectGenre(musicDNA, requestText);
   const themes = detectThemes(requestText);
   if (!genre) return { genre:null, themes, records:[], instruction:"No dedicated Turkish lexical collection matched. Preserve the shared naturalness core and selected primary Music DNA." };
-  const keys = [...(GROUPS[genre] || []), ...GROUPS.common];
+  const folkProfile = genre === "folk" ? detectFolkProfile(tradition, requestText, region) : null;
+  const keys = genre === "folk" && folkProfile
+    ? [...(GROUPS[genre] || []), ...(FOLK_PROFILE_GROUPS[folkProfile] || []), ...GROUPS.common]
+    : [...(GROUPS[genre] || []), ...GROUPS.common];
   const combined = [];
   const seen = new Set();
   for (const key of keys) for (const record of (LIBRARIES[key] || [])) {
@@ -208,11 +259,11 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   const candidates = combined.filter(record => {
     const tags = (record.traditions || []).map(normalize);
     const ritual = tags.some(tag => ["deyis","nefes","alevi-bektasi"].includes(tag));
-    if (ritual && !/(deyiş|deyis|nefes|alevi.?bektaşi|alevi.?bektasi)/i.test([musicDNA, tradition, requestText].join(" "))) return false;
-    if (reqTradition && tags.length && !tags.some(tag => tag.includes(reqTradition)) && !tags.some(tag => ["modern","pop","rap","trap","rock","house","electronic","dance-pop"].includes(tag))) return false;
+    if (ritual && !["aleviBektasi","hatayi","pirSultan"].includes(folkProfile) && !/(deyiş|deyis|nefes|alevi.?bektaşi|alevi.?bektasi)/i.test([musicDNA, tradition, requestText].join(" "))) return false;
+    if (reqTradition && !folkProfile && tags.length && !tags.some(tag => tag.includes(reqTradition)) && !tags.some(tag => ["modern","pop","rap","trap","rock","house","electronic","dance-pop"].includes(tag))) return false;
     if (record.region && reqRegion && !normalize(record.region).includes(reqRegion)) return false;
     return true;
-  }).map(record => ({record,score:scoreRecord(record,themes,requestText)}))
+  }).map(record => ({record,score:scoreRecord(record,themes,requestText) + (folkProfile ? 1 : 0) + ((FOLK_PROFILE_TAGS[folkProfile] || []).some(tag => (record.traditions || []).map(normalize).includes(tag)) ? 8 : 0)}))
     .filter(item => item.score > 0)
     .sort((a,b)=>b.score-a.score || a.record.id.localeCompare(b.record.id));
   const max = Math.max(1,Math.min(Number(limit)||5,6));
@@ -240,6 +291,6 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
     "Sanatçı sözlerini kopyalama veya yaşayan bir sanatçının ayırt edici üslubunu taklit etme.",
     packet.length ? "Bağlama uygun söz varlığı adayları: " + packet.map(x=>x.expression+" — "+x.meaning+" ("+x.usageGuidance+")").join("; ") : ""
   ].filter(Boolean).join("\n");
-  return {genre,themes,records:packet,instruction};
+  return {genre, traditionProfile:folkProfile, themes, records:packet, instruction};
 }
-if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };
+if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, detectFolkProfile, retrieveLexicalPacket };

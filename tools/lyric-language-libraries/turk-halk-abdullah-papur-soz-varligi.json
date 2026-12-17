@@ -1,0 +1,216 @@
+{
+  "libraryId": "turk-halk-abdullah-papur",
+  "title": "Türk Halk Müziği – Abdullah Papur Kültürel Dil Profili",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "abdullah-papur"
+  ],
+  "description": "Abdullah Papur'un Orta Anadolu halk ozanlığı bağlamında öne çıkan gurbet, geçim, yoksulluk, ayrılık, sevda, cezaevi ve memleket gündemi temalarını kapsayan özgün söz varlığı adayları.",
+  "researchBasis": [
+    "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.",
+    "Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.",
+    "Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76."
+  ],
+  "records": [
+    {
+      "id": "papur-gurbet",
+      "expression": "gurbet",
+      "meaning": "İnsanın yurdundan, yakınlarından veya alıştığı çevreden uzakta yaşaması.",
+      "themes": [
+        "gurbet",
+        "hasret",
+        "aidiyet"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Her şehir değişimini gurbet sayma; yabancılık ve uzaklık duygusu anlatıda bulunmalı."
+    },
+    {
+      "id": "papur-gariban",
+      "expression": "gariban",
+      "meaning": "Maddi veya toplumsal bakımdan güçsüz, korunmasız ya da kimsesiz kişi.",
+      "themes": [
+        "yoksulluk",
+        "dayanışma",
+        "adalet"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Küçümseyici değil, insanî ve empatik bağlamda kullan."
+    },
+    {
+      "id": "papur-yoksulluk",
+      "expression": "yoksulluk",
+      "meaning": "Temel ihtiyaçlara ve imkânlara erişimde yaşanan maddi güçlük.",
+      "themes": [
+        "geçim",
+        "emek",
+        "eşitsizlik"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Soyut acı sözcüğü olarak değil, insanın hayatındaki etkisiyle anlat."
+    },
+    {
+      "id": "papur-cefa",
+      "expression": "cefa çekmek",
+      "meaning": "Uzun süre sıkıntı, eziyet veya zorluk yaşamak.",
+      "themes": [
+        "çile",
+        "mücadele",
+        "hayat"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Aşırı dramatize etmeden, yaşanan güçlüğün nedenini ve sonucunu göster."
+    },
+    {
+      "id": "papur-goz-yolda",
+      "expression": "gözü yolda kalmak",
+      "meaning": "Birinin gelişini uzun süre beklemek ve özlem duymak.",
+      "themes": [
+        "hasret",
+        "bekleyiş",
+        "aile"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Otomatik kapı/pencere klişesine bağlama; bekleyişin ilişkideki anlamını kur."
+    },
+    {
+      "id": "papur-zindan",
+      "expression": "zindan",
+      "meaning": "Hapishane veya özgürlüğün kısıtlandığı kapalı mekân.",
+      "themes": [
+        "özgürlük",
+        "cezaevi",
+        "ayrılık"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Yalnızca hikâyede cezaevi veya tutsaklık bağlamı varsa kullan."
+    },
+    {
+      "id": "papur-seher-yeli",
+      "expression": "seher yeli",
+      "meaning": "Sabahın erken saatlerinde esen hafif rüzgâr; halk şiirinde haber, özlem veya doğa imgesi olabilir.",
+      "themes": [
+        "doğa",
+        "haber",
+        "özlem"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Geleneksel bir imge olduğu için her türkünün içine otomatik yerleştirme."
+    },
+    {
+      "id": "papur-memleket",
+      "expression": "memleket",
+      "meaning": "İnsanın doğduğu, büyüdüğü veya kendini ait hissettiği yer.",
+      "themes": [
+        "aidiyet",
+        "gurbet",
+        "yurt"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Sadece coğrafya adı değil, karakterin bağı üzerinden kullan."
+    },
+    {
+      "id": "papur-kara-tren",
+      "expression": "kara tren",
+      "meaning": "Halk kültüründe uzaklık, yolculuk, ayrılık ve bekleyişle ilişkilendirilebilen tren imgesi.",
+      "themes": [
+        "yolculuk",
+        "ayrılık",
+        "bekleyiş"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Sık kullanılmış bir halk imgesi; ancak hikâyede gerçekten tren/yolculuk varsa değerlendir."
+    },
+    {
+      "id": "papur-dengini-bulmak",
+      "expression": "dengini bulmak",
+      "meaning": "Kendine uygun kişiyi, karşılığı veya yaşam eşini bulmak.",
+      "themes": [
+        "sevda",
+        "uyum",
+        "tercih"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Aşk hikâyesinde karakter uyumunu anlatıyorsa kullan; sırf kafiye için ekleme."
+    },
+    {
+      "id": "papur-dert",
+      "expression": "dert",
+      "meaning": "İnsanın içinde taşıdığı sıkıntı, kaygı veya çözülememiş mesele.",
+      "themes": [
+        "sıkıntı",
+        "hayat",
+        "duygu"
+      ],
+      "traditions": [
+        "folk",
+        "abdullah-papur"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "TEİS, Abdullah Papur maddesi; Azem Sevindik, 2019, güncelleme 2020.; Doğan Kaya (2009), Sivas Halk Şairleri, Cilt IV.; Bayram Durbilmez (2013), Tarihi Gerçeklerin Âşık Edebiyatına Yansıması Bağlamında Türk Mukavemet Teşkilatı ve Kıbrıs Mücahitleri, Folklor/Edebiyat 76.",
+      "usageGuidance": "Birden fazla soyut dert kelimesini üst üste yığma; tek bir gerçek çatışmaya bağla."
+    }
+  ]
+}

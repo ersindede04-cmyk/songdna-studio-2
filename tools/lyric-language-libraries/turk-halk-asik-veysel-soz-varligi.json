@@ -1,0 +1,218 @@
+{
+  "libraryId": "turk-halk-asik-veysel",
+  "title": "Türk Halk Müziği – Âşık Veysel Kültürel Dil Profili",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "asik-veysel"
+  ],
+  "description": "Âşık Veysel'in şiir dünyasında öne çıkan sade anlatım, insan sevgisi, doğa, irfan, öğüt, sabır ve toplumsal birlik temalarını yansıtan özgün söz varlığı adayları.",
+  "researchBasis": [
+    "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.",
+    "Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.",
+    "Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.",
+    "Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.",
+    "Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark."
+  ],
+  "records": [
+    {
+      "id": "veysel-gonul-gozu",
+      "expression": "gönül gözü",
+      "meaning": "İnsanı ve hayatı yalnız dış görünüşle değil, sezgi, vicdan ve anlayışla kavrama.",
+      "themes": [
+        "irfan",
+        "insanlık",
+        "bakış açısı"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Yalnızca görme metaforu değil, karakterin derin kavrayışını anlatan bağlamda kullan."
+    },
+    {
+      "id": "veysel-gonul",
+      "expression": "gönül",
+      "meaning": "İç dünya, sevgi, vicdan ve insanın manevi merkezi.",
+      "themes": [
+        "sevgi",
+        "irfan",
+        "insanlık"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Her duygunun yerine geçen genel bir sözcük yapma; anlatıcının iç dünyasında somut bir işlevi olsun."
+    },
+    {
+      "id": "veysel-irfan",
+      "expression": "irfan",
+      "meaning": "Yaşantı, düşünme ve sezgiyle kazanılan derin anlayış.",
+      "themes": [
+        "bilgelik",
+        "maneviyat",
+        "öğüt"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Ağır tasavvufi söyleme kaçmadan, yaşanmış deneyimin bilgeliğini taşıdığı yerde kullan."
+    },
+    {
+      "id": "veysel-sabir",
+      "expression": "sabır",
+      "meaning": "Zorluk karşısında dayanma, olgunlaşma ve acele etmeden direnme.",
+      "themes": [
+        "sabır",
+        "mücadele",
+        "olgunluk"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Pasif kabulleniş olarak değil, karakterin içsel gücü olarak işle."
+    },
+    {
+      "id": "veysel-derman",
+      "expression": "derman",
+      "meaning": "Bir sıkıntıyı gideren çare veya güç; halk söyleyişinde derde karşılık gelen umut.",
+      "themes": [
+        "umut",
+        "iyileşme",
+        "çare"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Dert-derman ikiliğini otomatik ve klişe biçimde kurma; gerçek çözüm veya dönüşümle ilişkilendir."
+    },
+    {
+      "id": "veysel-fani",
+      "expression": "fani dünya",
+      "meaning": "Dünya hayatının geçiciliğini anlatan halk/tasavvuf söyleyişi.",
+      "themes": [
+        "ölüm",
+        "zaman",
+        "geçicilik"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Ölüm temasında düşünsel bir bağlam varsa kullan; her ayrılık şarkısına ekleme."
+    },
+    {
+      "id": "veysel-birlik",
+      "expression": "birlik beraberlik",
+      "meaning": "İnsanların ortak yaşam ve dayanışma içinde olması.",
+      "themes": [
+        "dayanışma",
+        "kardeşlik",
+        "toplum"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Slogan olarak bırakma; insanlar arasındaki gerçek davranışla göster."
+    },
+    {
+      "id": "veysel-cehalet",
+      "expression": "cehalet",
+      "meaning": "Bilgisizlik ve öğrenmeye kapalı olma hâli.",
+      "themes": [
+        "eğitim",
+        "toplum",
+        "eleştiri"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Kişileri aşağılamak yerine bilgisizliğin doğurduğu sonucu anlat."
+    },
+    {
+      "id": "veysel-alin-teri",
+      "expression": "alın teri",
+      "meaning": "Emek ve dürüst çalışmayla kazanılan geçim.",
+      "themes": [
+        "emek",
+        "üretim",
+        "hak"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Emek temasını karakterin hayatına bağla; hazır slogan olarak kullanma."
+    },
+    {
+      "id": "veysel-tabiat",
+      "expression": "tabiat",
+      "meaning": "İnsanla birlikte yaşayan doğal dünya; mevsim, canlılık ve varoluşun bütünü.",
+      "themes": [
+        "doğa",
+        "yaşam",
+        "uyum"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Sırf imge doldurmak için ağaç, çiçek, su gibi nesneleri arka arkaya sıralama."
+    },
+    {
+      "id": "veysel-hosgoru",
+      "expression": "hoşgörü",
+      "meaning": "Farklılıkları anlayışla karşılamak ve insana saygı göstermek.",
+      "themes": [
+        "insanlık",
+        "birlik",
+        "vicdan"
+      ],
+      "traditions": [
+        "folk",
+        "asik-veysel"
+      ],
+      "register": "folk-cultural",
+      "provenance": "research-guided-original-lexicon",
+      "source": "Nurol Genç (2021), Âşık Veysel'in şiirlerinin söz dizimi ve sözlük çalışması, İstanbul Arel Üniversitesi Yüksek Lisans Tezi.; Bayram Baş, Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme.; Bekir Şişman (2023), Âşık Veysel'in Şikâyetnâme ve Öğütnâme Türünde Şiirleri.; Erdem Can Öztürk (2023), Âşık Veysel'in Şiirlerinde İrfan ve Tasavvuf.; Âşık Veysel Şiirlerinde Tabiat Metaforu, DergiPark.",
+      "usageGuidance": "Yapay öğüt cümlesine dönüşmeden, anlatıcının seçimleriyle göster."
+    }
+  ]
+}
