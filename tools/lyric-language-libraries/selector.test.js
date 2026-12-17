@@ -49,8 +49,11 @@ const karaca = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"
 assert.equal(karaca.traditionProfile,"karacaoglan");
 assert.ok(karaca.records.some(x=>x.expression==="yâr" || x.expression==="sevdalanmak"));
 const hatayi = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Şah Hatayi",requestText:"Alevi-Bektaşi deyişi, ikrar ve yol erkânı"});
-assert.equal(hatayi.traditionProfile,"aleviBektasi");
+assert.equal(hatayi.traditionProfile,"hatayi");
 assert.ok(hatayi.records.some(x=>x.expression==="ikrar"));
+const pirSultan = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Pir Sultan Abdal",requestText:"adalet, zulme karşı durmak ve halkın sesi"});
+assert.equal(pirSultan.traditionProfile,"pirSultan");
+assert.ok(pirSultan.records.some(x=>x.expression==="zulme karşı durmak" || x.expression==="halkın sesi"));
 const mahzuni = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Âşık Mahzuni Şerif",requestText:"adalet, emek ve yoksulluk"});
 assert.equal(mahzuni.traditionProfile,"mahzuni");
 assert.ok(mahzuni.records.some(x=>x.expression==="alın teri" || x.expression==="hak hukuk"));
