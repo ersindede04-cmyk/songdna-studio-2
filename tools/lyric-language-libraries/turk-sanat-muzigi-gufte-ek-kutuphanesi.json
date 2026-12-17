@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-sanat-muzigi-gufte-ek-kutuphanesi",
   "title": "Türk Sanat Müziği Ek Güfte ve İfade Kütüphanesi",
-  "version": "1.0.0",
-  "status": "curated-starter-expansion",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "records": [
     {
       "id": "tsm-001",
@@ -383,6 +383,143 @@
         "GUFTELER-VE-KLASIK-MUSIKI"
       ],
       "usageGuidance": "Kime/neye gönül verildiği açık olsun."
+    },
+    {
+      "id": "stage343-sanat-muzigi-gufte-001",
+      "expression": "sîne-i pür-hûn",
+      "meaning": "Yara ve kederle dolu gönül/göğüs.",
+      "themes": [
+        "keder",
+        "aşk",
+        "hasret"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; Ali Hasözdemir (2011), XIX. yüzyıl güfte mecmuası araştırması; editoryal araştırma.",
+      "usageGuidance": "Klasik şiir bağlamında ve ölçülü kullan."
+    },
+    {
+      "id": "stage343-sanat-muzigi-gufte-002",
+      "expression": "şevk-i visâl",
+      "meaning": "Kavuşmanın verdiği coşku ve arzu.",
+      "themes": [
+        "kavuşma",
+        "aşk",
+        "sevinç"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; Ali Hasözdemir (2011), XIX. yüzyıl güfte mecmuası araştırması; editoryal araştırma.",
+      "usageGuidance": "Klasik üslup seçilmişse kullan."
+    },
+    {
+      "id": "stage343-sanat-muzigi-gufte-003",
+      "expression": "hüsn ü ân",
+      "meaning": "Güzellik ve zarafet.",
+      "themes": [
+        "güzellik",
+        "hayranlık",
+        "aşk"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; Ali Hasözdemir (2011), XIX. yüzyıl güfte mecmuası araştırması; editoryal araştırma.",
+      "usageGuidance": "Klasik söz varlığı içinde; kişiyi dış görünüşe indirgeme."
+    },
+    {
+      "id": "stage343-sanat-muzigi-gufte-004",
+      "expression": "firkat ateşi",
+      "meaning": "Ayrılığın yakıcı acısı.",
+      "themes": [
+        "ayrılık",
+        "hasret",
+        "keder"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; Ali Hasözdemir (2011), XIX. yüzyıl güfte mecmuası araştırması; editoryal araştırma.",
+      "usageGuidance": "Klasik şiirsel kayıt; modern türlere otomatik taşıma."
+    },
+    {
+      "id": "stage343-sanat-muzigi-gufte-005",
+      "expression": "dil-rübâ",
+      "meaning": "Gönül çelen, etkileyici sevgili.",
+      "themes": [
+        "aşk",
+        "çekim",
+        "hayranlık"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; Ali Hasözdemir (2011), XIX. yüzyıl güfte mecmuası araştırması; editoryal araştırma.",
+      "usageGuidance": "Klasik dilde; anlatıcının sesine uygunsa seç."
+    },
+    {
+      "id": "stage343-sanat-muzigi-gufte-006",
+      "expression": "gülşen-i ömr",
+      "meaning": "Ömrün gül bahçesi, hayatın güzel dönemi.",
+      "themes": [
+        "gençlik",
+        "hatıra",
+        "sevinç"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; Ali Hasözdemir (2011), XIX. yüzyıl güfte mecmuası araştırması; editoryal araştırma.",
+      "usageGuidance": "Geleneksel mecaz; klişe bahçe imgesini çoğaltma."
+    },
+    {
+      "id": "stage343-sanat-muzigi-gufte-007",
+      "expression": "âh u zâr",
+      "meaning": "İnleme ve yakınma.",
+      "themes": [
+        "sitem",
+        "keder",
+        "özlem"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; Ali Hasözdemir (2011), XIX. yüzyıl güfte mecmuası araştırması; editoryal araştırma.",
+      "usageGuidance": "Klasik anlatımda; duyguyu yalnız ünlemle taşıma."
+    },
+    {
+      "id": "stage343-sanat-muzigi-gufte-008",
+      "expression": "sâkî-meclis",
+      "meaning": "İçki sunan kişi ve meclis imgesi; klasik şiirde sembolik bağlamlar taşır.",
+      "themes": [
+        "meclis",
+        "gece",
+        "sembol"
+      ],
+      "traditions": [
+        "tsm"
+      ],
+      "register": "classical",
+      "provenance": "curated-guidance",
+      "source": "Harun Korkmaz (2021), Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları; Ali Hasözdemir (2011), XIX. yüzyıl güfte mecmuası araştırması; editoryal araştırma.",
+      "usageGuidance": "Sembolün tarihî/şiirsel bağlamını gözet."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
