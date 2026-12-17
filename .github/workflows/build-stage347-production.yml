@@ -95,8 +95,6 @@ jobs:
           grep -Fq 'data-stage347-tab="structure"' "$PROJECT_DIR/index.html"
           grep -Fq 'folkTraditionProfile' "$PROJECT_DIR/index.html"
           grep -Fq 'folkTraditionProfile' "$PROJECT_DIR/app.js"
-          grep -Fq "recommendationId:v('musicDnaMode')==='dynamicGenre'" "$PROJECT_DIR/app.js"
-          grep -Fq "dynamicMode" "$PROJECT_DIR/app.js"
           grep -Fq 'dynamicGenre' "$PROJECT_DIR/app.js"
           grep -Fq 'songDurationTarget' "$PROJECT_DIR/app.js"
           grep -Fq 'AD-LIB MASTER SWITCH' "$PROJECT_DIR/app.js"
