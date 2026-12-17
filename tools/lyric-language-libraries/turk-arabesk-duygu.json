@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-arabesk-duygu",
   "title": "Türk Arabesk Duygu ve Anlatım Kütüphanesi",
-  "version": "1.0.0",
-  "status": "curated-starter-lexicon",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "records": [
     {
       "id": "hasret-cekmek",
@@ -381,6 +381,143 @@
       "provenance": "general-language",
       "source": "Türkçede ortak ve yaşayan kavram.",
       "usageGuidance": "Kavramı doğrudan sıralamak yerine bir yardım, vazgeçiş veya paylaşma eylemiyle göster."
+    },
+    {
+      "id": "research-exp-arabesk-duygu-001",
+      "expression": "içime çöken keder",
+      "meaning": "Bir olayın ardından ağırlaşan, kolay dağılmayan üzüntü.",
+      "themes": [
+        "keder",
+        "pişmanlık",
+        "yalnızlık"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
+      "usageGuidance": "Duygunun sebebini hikâyede göster; soyut kederi tekrar etme."
+    },
+    {
+      "id": "research-exp-arabesk-duygu-002",
+      "expression": "yarım kalmış hesap",
+      "meaning": "Kapanmamış bir mesele veya yüzleşme.",
+      "themes": [
+        "hesaplaşma",
+        "kırgınlık",
+        "geçmiş"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
+      "usageGuidance": "Gerçek bir mesele varsa kullan; her ayrılığı hesaplaşmaya çevirme."
+    },
+    {
+      "id": "research-exp-arabesk-duygu-003",
+      "expression": "gönül yorgunluğu",
+      "meaning": "Tekrarlanan hayal kırıklıklarıyla oluşan duygusal tükenme.",
+      "themes": [
+        "yorgunluk",
+        "kırgınlık",
+        "aşk"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
+      "usageGuidance": "Karakterin yaşadıklarıyla temellendir."
+    },
+    {
+      "id": "research-exp-arabesk-duygu-004",
+      "expression": "kaderle inatlaşmak",
+      "meaning": "Olumsuz koşullara rağmen direnmek.",
+      "themes": [
+        "isyan",
+        "direnç",
+        "kader"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
+      "usageGuidance": "Direnişin somut karşılığını ver; boş slogan yapma."
+    },
+    {
+      "id": "research-exp-arabesk-duygu-005",
+      "expression": "senden kalan sızı",
+      "meaning": "Bir ilişkinin bitişinden sonra süren duygusal iz.",
+      "themes": [
+        "ayrılık",
+        "özlem",
+        "hatıra"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
+      "usageGuidance": "Sızı imgesini başka klişe imgelerle üst üste bindirme."
+    },
+    {
+      "id": "research-exp-arabesk-duygu-006",
+      "expression": "güvenin kırıldığı yer",
+      "meaning": "İlişkide güvenin geri dönülmez biçimde zarar gördüğü an.",
+      "themes": [
+        "ihanet",
+        "güven",
+        "yüzleşme"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
+      "usageGuidance": "Olayı belirsiz bırakmadan kırılma anını anlat."
+    },
+    {
+      "id": "research-exp-arabesk-duygu-007",
+      "expression": "geçmeyen bir gece",
+      "meaning": "Duygusal yük nedeniyle uzun hissedilen gece.",
+      "themes": [
+        "uykusuzluk",
+        "kaygı",
+        "özlem"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
+      "usageGuidance": "Her şarkıyı geceye bağlama; zaman ve mekân çeşitliliği koru."
+    },
+    {
+      "id": "research-exp-arabesk-duygu-008",
+      "expression": "kendime geç kaldım",
+      "meaning": "Başkaları veya koşullar uğruna kendi ihtiyaçlarını ertelediğini fark etmek.",
+      "themes": [
+        "özsaygı",
+        "farkındalık",
+        "yeniden başlama"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Yiğit Sarıgül (2025), Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları; editoryal araştırma.",
+      "usageGuidance": "Arabesk duyguya modern öz farkındalık kat; karakterin kararını göster."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. These are editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
