@@ -135,7 +135,7 @@ for test in (root/"tests").glob("*.js"):
       ("manifest.android.version_code,173","manifest.android.version_code,174"),("m.android.version_code,173","m.android.version_code,174"),
       ("pkg.package_stage,330","pkg.package_stage,333"),("pkg.application_version,'8.5.73'","pkg.application_version,'8.5.74'"),
       ("pkg.android_version_code,173","pkg.android_version_code,174"),("versionCode = 173","versionCode = 174"),
-      ('versionName = "8\\\\.5\\\\.73"','versionName = "8\\\\.5\\\\.74"'),
+      (r'versionName = "8\.5\.73"',r'versionName = "8\.5\.74"'),
       ("Stage330 · Build 173","Stage333 · Build 174"),
       ("BUILD_PACKAGE_MANIFEST_STAGE330.json","BUILD_PACKAGE_MANIFEST_STAGE333.json")]:
         text=text.replace(old,new)
@@ -147,7 +147,7 @@ test331=root/"tests/test-stage331-story-cue-delivery.js"
 text=test331.read_text(encoding="utf-8").replace(r"split(/\\s+/)",r"split(/\s+/)").replace(".slice(0,6)",".slice(0,4)")
 for old,new in [("m.stage,331","m.stage,333"),("m.version,'8.5.73'","m.version,'8.5.74'"),
  ("m.android.version_code,173","m.android.version_code,174"),("versionCode = 173","versionCode = 174"),
- ('versionName = "8\\\\.5\\\\.73"','versionName = "8\\\\.5\\\\.74"')]:
+ (r'versionName = "8\.5\.73"',r'versionName = "8\.5\.74"')]:
     text=text.replace(old,new)
 test331.write_text(text,encoding="utf-8")
 
