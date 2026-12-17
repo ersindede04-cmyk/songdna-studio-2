@@ -164,15 +164,16 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK 35
-        uses: android-actions/setup-android@v4
-
-      - name: Install Android SDK packages
+      - name: Verify preinstalled Android SDK 35
         shell: bash
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          test -d "$SDK/platforms/android-35"
+          test -x "$SDK/build-tools/35.0.0/aapt"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          "$SDK/build-tools/35.0.0/aapt" version
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
