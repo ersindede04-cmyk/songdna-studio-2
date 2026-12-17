@@ -86,3 +86,42 @@ test('Stage288 still calls the unchanged retrieveLexicalPacket contract', () => 
   assert.ok(source.includes('library.retrieveLexicalPacket'));
   assert.ok(!source.includes('postGemini') && !source.includes('fetch(') && !source.includes('/api/'));
 });
+
+test('Stage343 editorial refinements remove awkward fragments and preserve natural phrasing', () => {
+  const expected = [
+    ['turk-modern-pop-sozluk.json','stage343-modern-pop-sozluk-005','kendime yeniden dönmek'],
+    ['turk-modern-pop-sozluk.json','stage343-modern-pop-sozluk-007','birlikte yeniden başlamak'],
+    ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-004','ritme bırak kendini'],
+    ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-005','kalabalıkta aynı duyguda buluşmak'],
+    ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-007','tempo yavaşça yükseliyor'],
+    ['turk-arabesk-duygu.json','research-exp-turk-arabesk-duygu-006','güvenimin kırıldığı an'],
+    ['turk-modern-hiphop-rap-sozluk.json','stage343-turk-modern-hiphop-rap-sozl-002','sonucunu ben üstlendim'],
+    ['turk-elektronik-muzik-sozluk.json','stage343-turk-elektronik-muzi-005','bir an sonsuz gibi'],
+    ['turk-elektronik-muzik-sozluk.json','stage343-turk-elektronik-muzi-008','başka bir hâle gelmek']
+  ];
+  for (const [file,id,expression] of expected) {
+    const data = JSON.parse(fs.readFileSync(path.join(libDir,file),'utf8'));
+    const record = data.records.find(item => item.id === id);
+    assert.ok(record, id);
+    assert.equal(record.expression, expression, id);
+    assert.ok(record.meaning && record.usageGuidance, id);
+  }
+});
+test('Stage343 modern genre packets retrieve relevant vocabulary without traditional-register leakage', () => {
+  const cases = [
+    ['Turkish Pop','kimlik ve özsaygı','pop','kendime yeniden dönmek'],
+    ['Modern Trap','özgürlük ve baskı','trap',null],
+    ['Emotional Trap / Melodic Rap','özlem ve ayrılık','melodicTrap',null],
+    ['Afro House','birlik, dans ve coşku','afroHouse','kalabalıkta aynı duyguda buluşmak'],
+    ['Electronic Music','anı, zaman ve özlem','electronic','yansıyan anılar']
+  ];
+  for (const [dna,brief,genre,expectedExpression] of cases) {
+    const result = lexical.retrieveLexicalPacket({musicDNA:dna,requestText:brief,limit:5});
+    assert.equal(result.genre,genre,dna);
+    assert.ok(result.records.length > 0,dna);
+    if (expectedExpression) assert.ok(result.records.some(record => record.expression === expectedExpression),dna);
+    for (const record of result.records) {
+      assert.doesNotMatch(record.expression,/ikrar vermek|yol erkânı|talip|miraçlama|dil-i nâlân|şeb-i hicrân|bezm-i yârân|sîne-i pür-hûn/i,dna);
+    }
+  }
+});
