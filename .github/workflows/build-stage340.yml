@@ -72,60 +72,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/stage340-overlay"
-          python - <<'PY'
-          import base64, hashlib, io, os, pathlib, tarfile
-          source = pathlib.Path("overlays/stage340-overlay.tar.gz.b64")
-          target = pathlib.Path(os.environ["RUNNER_TEMP"]) / "stage340-overlay"
-          encoded = "".join(source.read_text().split())
-          expected = {
-              "scripts/apply-stage340.py": "9a9c3e8caa54ec21900ee94428eebf66d50ed9ffbabca3bcae62ee309a68b0a5",
-              "tests/test-stage306-evidence-led-songwriting.js": "fb593dacc88a4f0140854d6a0b889306c99ee1141ed08bb013b9fe17de338f7a",
-              "tests/test-stage307-ordered-prompts.js": "c3e946c12cb9d3815d9f24b59687336bc0810c4597bdb111ab8897d05a957237",
-              "tests/test-stage340-active-writer-contract.js": "43d6f88d2ffc68e33b8977490f6c7871eb674c56ce0e45ecca511b0fc32364e0",
-              "docs/quality-reports/STAGE340-ACTIVE-WRITER-CONTRACT.md": "7f127ae6a6a60e711fd2762be9fbfc58ec77d7ea80fc0760c712405cdfd00f59",
-          }
-          candidates = [encoded]
-          if len(encoded) % 4:
-              candidates = [encoded[:i] + encoded[i+11:] for i in range(len(encoded)-10)]
-          recovered = None
-          for candidate in candidates:
-              if len(candidate) % 4:
-                  continue
-              try:
-                  raw = base64.b64decode(candidate, validate=True)
-                  with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
-                      members = {m.name: m for m in archive.getmembers() if m.isfile()}
-                      if not set(expected).issubset(members):
-                          continue
-                      valid = True
-                      for name, digest in expected.items():
-                          content = archive.extractfile(members[name]).read()
-                          if hashlib.sha256(content).hexdigest() != digest:
-                              valid = False
-                              break
-                      if valid:
-                          recovered = raw
-                          break
-              except Exception:
-                  continue
-          if recovered is None:
-              raise SystemExit("Stage340 overlay failed exact SHA-256 recovery")
-          target.mkdir(parents=True, exist_ok=True)
-          with tarfile.open(fileobj=io.BytesIO(recovered), mode="r:gz") as archive:
-              for member in archive.getmembers():
-                  path = pathlib.PurePosixPath(member.name)
-                  if path.is_absolute() or ".." in path.parts or member.issym() or member.islnk():
-                      raise SystemExit("Unsafe Stage340 overlay path: " + member.name)
-              archive.extractall(target)
-          print("Stage340 overlay archive recovered and every source file SHA-256 verified")
-          PY
-          cp "$RUNNER_TEMP/stage340-overlay/scripts/apply-stage340.py" "$PROJECT_DIR/scripts/apply-stage340.py"
-          cp "$RUNNER_TEMP/stage340-overlay/tests/test-stage306-evidence-led-songwriting.js" "$PROJECT_DIR/tests/"
-          cp "$RUNNER_TEMP/stage340-overlay/tests/test-stage307-ordered-prompts.js" "$PROJECT_DIR/tests/"
-          cp "$RUNNER_TEMP/stage340-overlay/tests/test-stage340-active-writer-contract.js" "$PROJECT_DIR/tests/"
-          mkdir -p "$PROJECT_DIR/docs/quality-reports"
-          cp "$RUNNER_TEMP/stage340-overlay/docs/quality-reports/STAGE340-ACTIVE-WRITER-CONTRACT.md" "$PROJECT_DIR/docs/quality-reports/"
+          mkdir -p "$PROJECT_DIR/scripts" "$PROJECT_DIR/tests" "$PROJECT_DIR/docs/quality-reports"
+          cp scripts/apply-stage340.py "$PROJECT_DIR/scripts/apply-stage340.py"
+          cp tests/test-stage340-active-writer-contract.js "$PROJECT_DIR/tests/"
+          cp docs/quality-reports/STAGE340-ACTIVE-WRITER-CONTRACT.md "$PROJECT_DIR/docs/quality-reports/"
           python "$PROJECT_DIR/scripts/apply-stage340.py" "$PROJECT_DIR"
           python "$PROJECT_DIR/scripts/sync-about-release-identity.py" "$PROJECT_DIR"
 
