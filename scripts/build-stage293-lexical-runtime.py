@@ -66,7 +66,7 @@ if count != 1:
     raise SystemExit("Could not replace the Node library loader in selector.js")
 source = source.replace('"use strict";', '(function (root) {\n"use strict";', 1)
 source = source.replace(
-    'if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };',
+    'if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, detectFolkProfile, retrieveLexicalPacket };',
     'root.MelodyDNALexicalLibraries = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, detectFolkProfile, retrieveLexicalPacket };\n})(globalThis);',
 )
 if "require(" in source or "module.exports" in source or "__RAW_LIBRARIES__" in source:
