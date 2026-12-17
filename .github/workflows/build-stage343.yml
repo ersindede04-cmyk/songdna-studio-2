@@ -1,9 +1,6 @@
 name: MelodiDNA 8.5.84 Stage343 Lexical Quality Release
 
-on:
-  workflow_dispatch:
-
-permissions:
+on:\n  workflow_dispatch:\n  push:\n    branches: [stage342-release-identity-853]\npermissions:
   contents: read
   actions: read
 
