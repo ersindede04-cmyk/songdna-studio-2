@@ -146,6 +146,7 @@ test('explicit second audit preserves the five-stage ordered editorial chain',()
 """
 
 (root/"tests/test-stage339-lyricmind-stable-two-step-editorial.js").write_text(test)
+shutil.copy2(Path(__file__).resolve().parents[1]/"tests/test-stage339-api-config-isolation.js",root/"tests/test-stage339-api-config-isolation.js")
 
 # Stage339 release identity.
 p=root/"android-wrapper/app/build.gradle.kts";s=p.read_text().replace("versionCode = 179","versionCode = 180").replace('versionName = "8.5.79"','versionName = "8.5.80"');p.write_text(s)
