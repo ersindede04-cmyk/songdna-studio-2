@@ -60,12 +60,23 @@ test('modern genre packets do not leak ritual or classical diction', () => {
     for (const record of result.records) assert.doesNotMatch(record.expression, /ikrar|talip|yol erkânı|miraçlama/i);
   }
 });
-test('English and hybrid expressions are optional and capped at one', () => {
-  const result = lexical.retrieveLexicalPacket({musicDNA:'Modern Trap',requestText:'vibe mood flex flow respect tonight',limit:6});
-  const mixed = result.records.filter(x => x.language && x.language !== 'tr');
+test('English and hybrid expressions require an explicit code-switch request and remain capped at one', () => {
+  const defaultTurkish = lexical.retrieveLexicalPacket({
+    musicDNA:'Emotional Trap / Melodic Rap',
+    requestText:'yalnızlık ve özlem',
+    limit:6
+  });
+  assert.equal(defaultTurkish.records.filter(x => x.language && x.language !== 'tr').length,0);
+  const explicitCodeSwitch = lexical.retrieveLexicalPacket({
+    musicDNA:'Modern Trap',
+    requestText:'özgüven, vibe, flex; İngilizce code-switch hook kullan',
+    limit:6
+  });
+  const mixed = explicitCodeSwitch.records.filter(x => x.language && x.language !== 'tr');
   assert.ok(mixed.length <= 1);
-  assert.match(result.instruction,/zorunlu değildir/);
-  assert.match(result.instruction,/en fazla bir/);
+  assert.ok(mixed.length > 0);
+  assert.match(explicitCodeSwitch.instruction,/zorunlu değildir/);
+  assert.match(explicitCodeSwitch.instruction,/en fazla bir/);
 });
 test('traditional collections remain separately routed', () => {
   assert.equal(lexical.detectGenre('Turkish Folk Music',''), 'folk');
