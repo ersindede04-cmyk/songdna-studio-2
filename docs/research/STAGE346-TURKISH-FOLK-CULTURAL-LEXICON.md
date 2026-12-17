@@ -1,7 +1,7 @@
 # Stage346 — Türk Halk Müziği Kültürel Söz Varlığı Araştırması
 
 ## Amaç
-Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, kullanıcının seçtiği kültürel anlatım profiline göre ilgili söz varlığı adaylarını sunmak. Bu çalışma mevcut 16 kütüphane / 402 kayıtlı Stage343 temelini silmez veya değiştirmez; yedi ayrı, bağlama duyarlı Türk Halk Müziği profili ekler.
+Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, kullanıcının seçtiği kültürel anlatım profiline göre ilgili söz varlığı adaylarını sunmak. Bu çalışma mevcut 16 kütüphane / 402 kayıtlı Stage343 temelini silmez veya değiştirmez; on ayrı, bağlama duyarlı Türk Halk Müziği profili ekler.
 
 ## Eklenen profiller
 - Karacaoğlan: sade ve samimi halk şiiri, Yörük-Türkmen sözlü kültürü, doğa/sevda/yol/gurbet söz varlığı.
@@ -9,20 +9,23 @@ Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, ku
 - Şah Hatayi / Hatayi mahlaslı sözlü gelenek: Hakk, Hakk-Muhammed-Ali, niyaz, Hû, gerçeklerin demi, erenler, pir, mürşit, dergâh, sır, nur ve devriye gibi kavramlar.
 - Pir Sultan Abdal geleneği: hak, adalet, zulme karşı duruş, vicdan, halkın sesi, turna motifi, taşlama ve direnç anlatımı.
 - Âşık Mahzuni Şerif geleneği: halkın gündelik dili, emek, geçim, adalet, yoksulluk, köy-kent dönüşümü ve toplumsal eleştiri söz varlığı.
+- Âşık Veysel: sade anlatım, insan sevgisi, tabiat, irfan, sabır, öğüt, cehalet eleştirisi ve toplumsal birlik.
+- Abdullah Papur: Orta Anadolu halk dili; gurbet, geçim, yoksulluk, ayrılık, sevda, cezaevi ve memleket gündemi.
+- Ozan Arif: destan, gurbet, memleket, tarih, ortak hafıza, kimlik ve hitabet. Bu profil tarihsel-kültürel dil alanında tutulur; parti sloganı veya propaganda metni üretmez.
 - Modern türkü: bugünün konuşma diliyle halk anlatımı arasındaki köprü; arkaik kelime zorunluluğu yok.
 - Yöresel ağız: bölgesi doğrulanmamış kelimeyi belirli bir yöreye mal etmeyen, kaynak doğrulamalı başlangıç kümesi.
 
 ## Kayıt sayısı
 - Önceki Stage343/345 temelindeki 402 kayıt korunur.
-- Bu aşamada yedi profil dosyasına toplam 100 yeni kayıt eklenir.
-- Yeni toplam: 23 JSON koleksiyonu, 502 kayıt.
+- Bu aşamada yedi profil dosyasına toplam 133 yeni kayıt eklenir.
+- Yeni toplam: 26 JSON koleksiyonu, 535 kayıt.
 
 ## Veri ilkeleri
 1. Bu kayıtlardaki ifadeler şarkı sözü alıntısı değildir; özgün söz varlığı ve editoryal kullanım adaylarıdır.
 2. Bir kelimenin ozan tarafından icat edildiği veya yalnızca ona özgü olduğu iddia edilmez. Şairin şiirlerinde tespit edilmiş deyim, genel dildeki deyim ve editoryal olarak türetilmiş ifade ayrı tutulur.
 3. Ağız kelimeleri için il/ilçe atfı ancak kaynak açıkça destekliyorsa yapılır. "Gari", "uşak", "bre" gibi biçimlerde kullanım ve anlam bölgeden bölgeye değişebileceğinden yanlış genelleme yapılmaz.
 4. Alevi-Bektaşi ritüel/inanç terimleri yalnızca kullanıcı bu kültürel profili açıkça seçtiğinde veya isteğinde açıkça belirttiğinde kullanılır. Genel Türk Halk Müziği seçimi bu terimleri otomatik olarak etkinleştirmez.
-5. Şah Hatayi, Pir Sultan Abdal, Karacaoğlan veya Âşık Mahzuni Şerif'in ayırt edici üslubunu taklit etmek ya da eserlerinden söz kopyalamak hedeflenmez. Tarihsel/kültürel dil özellikleri tanımlanır; yeni ve özgün söz üretilir.
+5. Şah Hatayi, Pir Sultan Abdal, Karacaoğlan, Âşık Mahzuni Şerif, Âşık Veysel, Abdullah Papur veya Ozan Arif'in ayırt edici üslubunu taklit etmek ya da eserlerinden söz kopyalamak hedeflenmez. Tarihsel/kültürel dil özellikleri tanımlanır; yeni ve özgün söz üretilir.
 6. Profil sözlükleri isteğe bağlı ipuçlarıdır; kelimeler zorunlu olarak şarkıya serpiştirilmez. Hikâye, karakter, dönem, yöre, tema ve melodik akışla uyum aranır.
 7. Yedi profil dosyası selector.js üzerinden mevcut retrieveLexicalPacket API'sine bağlanır. Beş kayıtlık varsayılan prompt paketi ve mevcut Stage288 entegrasyonu korunur. Yeni denetim motoru veya Gemini çağrısı eklenmez.
 
@@ -43,11 +46,23 @@ Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, ku
 - TDK Ağız Çalıştayı Bildirileri (2024), "Yeni Derleme Sözlüğü Üzerine": https://tdk.gov.tr/wp-content/uploads/2024/10/Agiz-Calistayi-Bildirileri-3.10.2024-TDK.pdf
 - T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını: https://ekitap.ktb.gov.tr/
 
+
+- TEİS, "PAPUR, Abdullah Papur": https://teis.yesevi.edu.tr/madde-detay/papur-abdullah-papur
+- TEİS, "OZAN ARİF, Arif Şirin": https://teis.yesevi.edu.tr/madde-detay/ozan-arif-arif-sirin
+- Cumali Yardım (2023), "Ozan Arif'in Hayatı, Sanatı ve Eserleri", Giresun Üniversitesi Yüksek Lisans Tezi: https://tezara.org/theses/815541
+- Nurol Genç (2021), "Âşık Veysel'in Şiirlerinin Söz Dizimi ve Sözlük Çalışması", İstanbul Arel Üniversitesi Yüksek Lisans Tezi: https://tezara.org/theses/631642
+- Bayram Baş, "Âşık Veysel'in Söz Varlığı Üzerine Bir Değerlendirme": https://s3.ktb.gov.tr/web-icerik-yonetim-sistemi/Eklentiler/83408-C78C5C71260E0D738B08F5B790C23BB4F62292E1.pdf
+- Bekir Şişman (2023), "Âşık Veysel’in Şikâyetnâme ve Öğütnâme Türünde Şiirleri": https://dergipark.org.tr/tr/pub/hikmet/article/1315454
+- Erdem Can Öztürk (2023), "Âşık Veysel’in Şiirlerinde İrfan ve Tasavvuf": https://dergipark.org.tr/tr/pub/hikmet/article/1277506
+- "Âşık Veysel Şiirlerinde Tabiat Metaforu": https://dergipark.org.tr/tr/pub/tamde/article/1523144
+
 ## Bilimsel ve kültürel sınırlamalar
 - Karacaoğlan'a atfedilen şiirlerin bir kısmında aidiyet/varyant tartışmaları bulunduğu için tek bir şiir metni kesin kaynak kabul edilmez.
 - Hatayi mahlasıyla dolaşan şiirlerin tümü tarihsel Şah İsmail'e kesin biçimde atfedilemez; sözlü gelenek içinde mahlas ve metin varyantları oluşmuştur.
 - Alevi toplulukları ve sürekleri homojen değildir. Terimler ve ritüel uygulamalar yöre/topluluk bağlamıyla birlikte ele alınmalıdır.
-- Âşık Mahzuni Şerif profili onun eserlerinden kopya içermez; araştırmalarda tarif edilen geniş toplumsal tema alanlarından hareketle özgün söz varlığı sunar.
+- Âşık Mahzuni Şerif, Âşık Veysel, Abdullah Papur ve Ozan Arif profilleri eserlerinden kopya içermez; biyografi ve akademik çalışmalarda tarif edilen tema/dil alanlarından hareketle özgün söz varlığı sunar.
+- Ozan Arif profili belirli bir siyasi kimliği kullanıcıya telkin etmez; yalnızca seçilen tarihsel/toplumsal anlatı bağlamına uygun kelime adayları sağlar. Varsayılan Türk Halk Müziği üretiminde otomatik etkinleşmez.
+- Abdullah Papur hakkında akademik literatür sınırlı olduğundan kayıtlar, TEİS biyografi maddesinde açıkça belirtilen tema alanlarıyla sınırlı ve ihtiyatlıdır.
 - TDK ağız veritabanı araştırma kataloğu başlangıç noktasıdır; bu aşamadaki bölgesel kayıtlar kapsamlı bir ağız atlası veya eksiksiz yerel sözlük iddiası taşımaz.
 
 ## Bu aşamanın dışında kalan işler
