@@ -15,7 +15,7 @@ def replace_once(old,new,label):
 
 replace_once(
 "  const protectedPhrases=protectedAdlibPhrases(c).slice(0,20);",
-"  const protectedPhrases=protectedAdlibPhrases(c).slice(0,20);\\n  const storyAnchors={userRequest:c.userStoryRequest||c.notes||'',theme:c.songTheme||c.theme||'',topic:c.creativeTopic||'',storyEvent:c.creativeStory||'',narrativeForm:c.creativeNarrative||'',mood:c.creativeMood||c.emotionProfile?.label||c.emotion||'',atmosphere:c.creativeAtmosphere||'',narrator:c.narrator||'',approvedPlan:c.editorialStory?.storyBlueprint||c.approvedStoryPlan||c.autoStorySeed?.approvedPlan||null};",
+"  const protectedPhrases=protectedAdlibPhrases(c).slice(0,20);\n  const storyAnchors={userRequest:c.userStoryRequest||c.notes||'',theme:c.songTheme||c.theme||'',topic:c.creativeTopic||'',storyEvent:c.creativeStory||'',narrativeForm:c.creativeNarrative||'',mood:c.creativeMood||c.emotionProfile?.label||c.emotion||'',atmosphere:c.creativeAtmosphere||'',narrator:c.narrator||'',approvedPlan:c.editorialStory?.storyBlueprint||c.approvedStoryPlan||c.autoStorySeed?.approvedPlan||null};",
 "focused correction story anchors")
 replace_once(
 "Song theme/topic: ${c.songTheme||''} / ${c.theme||''}\\nProtected user/catalog vocal phrases",
