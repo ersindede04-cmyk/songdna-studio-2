@@ -94,7 +94,7 @@ test('Stage343 editorial refinements remove awkward fragments and preserve natur
     ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-004','ritme bırak kendini'],
     ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-005','kalabalıkta aynı duyguda buluşmak'],
     ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-007','tempo yavaşça yükseliyor'],
-    ['turk-arabesk-duygu.json','research-exp-turk-arabesk-duygu-006','güvenimin kırıldığı an'],
+    ['turk-arabesk-duygu.json','research-exp-arabesk-duygu-006','güvenimin kırıldığı an'],
     ['turk-modern-hiphop-rap-sozluk.json','stage343-turk-modern-hiphop-rap-sozl-002','sonucunu ben üstlendim'],
     ['turk-elektronik-muzik-sozluk.json','stage343-turk-elektronik-muzi-005','bir an sonsuz gibi'],
     ['turk-elektronik-muzik-sozluk.json','stage343-turk-elektronik-muzi-008','başka bir hâle gelmek']
