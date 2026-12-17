@@ -102,6 +102,21 @@ test('lexical candidates are selected by theme relevance, not incidental word ov
     }
   }
 });
+test('Turkish inflection retrieves the intended lexical stem without broad token leakage', () => {
+  const tsm = lexical.retrieveLexicalPacket({
+    musicDNA: 'Turkish Classical Art Music',
+    requestText: 'Kavuşamayan iki insanın hicranı ve vuslat ümidi',
+    limit: 5
+  });
+  assert.ok(tsm.records.some(record => record.expression === 'hicran'));
+  assert.ok(tsm.records.some(record => record.expression === 'vuslat'));
+  const unrelated = lexical.retrieveLexicalPacket({
+    musicDNA: 'Turkish Pop',
+    requestText: 'nötron yıldızlarının kuantum fiziği ve galaksi kümelerinin oluşumu',
+    limit: 5
+  });
+  assert.equal(unrelated.records.length, 0);
+});
 test('unrelated subject matter does not retrieve candidates through incidental overlap', () => {
   for (const musicDNA of ['Turkish Pop', 'Modern Trap', 'Afro House', 'Alternative Rock']) {
     const result = lexical.retrieveLexicalPacket({
