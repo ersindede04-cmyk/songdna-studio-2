@@ -228,7 +228,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Türkçe ifade; kültürel köken iddiası yükleme."
+      "usageGuidance": "Türkçe ifade; kültürel köken iddiası yükleme.",
+      "emotion": [
+        "birlik",
+        "ritim",
+        "aidiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-afro-house-sozl-002",
@@ -245,7 +256,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Toprak imgesini otomatik Anadolu klişesine dönüştürme."
+      "usageGuidance": "Toprak imgesini otomatik Anadolu klişesine dönüştürme.",
+      "emotion": [
+        "denge",
+        "güven",
+        "aidiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-afro-house-sozl-003",
@@ -262,7 +284,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Toplu vokal veya karşılıklı sesler bağlamında kullan."
+      "usageGuidance": "Toplu vokal veya karşılıklı sesler bağlamında kullan.",
+      "emotion": [
+        "birlik",
+        "topluluk",
+        "müzik"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-afro-house-sozl-004",
@@ -279,7 +312,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Kısa ve söylenebilir vokal motif olarak düşün."
+      "usageGuidance": "Kısa ve söylenebilir vokal motif olarak düşün.",
+      "emotion": [
+        "dans",
+        "özgürlük",
+        "coşku"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-afro-house-sozl-005",
@@ -296,7 +340,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Kişisel hikâyeyi kaybetmeden toplu duygu kur."
+      "usageGuidance": "Kişisel hikâyeyi kaybetmeden toplu duygu kur.",
+      "emotion": [
+        "aidiyet",
+        "birlik",
+        "coşku"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-afro-house-sozl-006",
@@ -313,7 +368,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Slogan yerine sahne veya karşılıkla destekle."
+      "usageGuidance": "Slogan yerine sahne veya karşılıkla destekle.",
+      "emotion": [
+        "birlik",
+        "dans",
+        "yakınlık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-afro-house-sozl-007",
@@ -330,7 +396,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Sözde müzikal talimat gibi durmamasına dikkat et."
+      "usageGuidance": "Sözde müzikal talimat gibi durmamasına dikkat et.",
+      "emotion": [
+        "build-up",
+        "coşku",
+        "beklenti"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler."
+      ]
     },
     {
       "id": "stage343-turk-afro-house-sozl-008",
@@ -347,7 +424,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Kültürel/ritüel anlam uydurma."
+      "usageGuidance": "Kültürel/ritüel anlam uydurma.",
+      "emotion": [
+        "birlik",
+        "huzur",
+        "aidiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
