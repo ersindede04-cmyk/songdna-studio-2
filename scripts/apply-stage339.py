@@ -48,7 +48,7 @@ p.write_text(app)
 for rel in ["www/app.js","android-wrapper/app/src/main/assets/app.js","android-wrapper/app/src/main/assets/www/app.js","android-wrapper/app/src/main/assets-runtime/www/app.js"]:
  d=root/rel;d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,d)
 
-# Update inherited test expectations without assuming an extra test exists in the pinned Stage337 source.
+# Update the pinned Stage337 release marker and Stage338 assertions to the new explicit second-review flow.
 p=root/"tests/test-stage337-music-calibration-and-correction-ui.js"
 t=p.read_text().replace("version:'3\\.1-stage337'","version:'3\\.1-stage339'")
 p.write_text(t)
@@ -56,7 +56,7 @@ p.write_text(t)
 p=root/"tests/test-stage338-human-first-story-object-neutrality.js";t=p.read_text()
 start=t.index("test('Stage338 preserves two-touch phrase correction")
 end=t.index("\n});",start)+4
-t=t[:start]+"""test('Stage338 two-touch phrase correction remains stable until the user explicitly starts the second audit',()=>{
+t=t[:start]+"""test('Stage339 two-touch phrase correction remains stable until the user explicitly starts the second audit',()=>{
  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
  assert.match(app,/function attachTwoStepPhraseCorrection\\(/);
  assert.match(app,/function showLyricMindReauditAction\\(/);
@@ -64,6 +64,32 @@ t=t[:start]+"""test('Stage338 two-touch phrase correction remains stable until t
  assert.doesNotMatch(app,/host\\?\\.prepend\\(note\\);Promise\\.resolve\\(\\)\\.then\\(\\(\\)=>window\\.SongDnaRunUnifiedCreativeAudit/);
 });"""+t[end:]
 p.write_text(t)
+
+# Refresh inherited release-identity assertions from Stage338 to Stage339.
+for tf in (root/"tests").glob("test-*.js"):
+    if tf.name in {"test-stage337-music-calibration-and-correction-ui.js","test-stage335-score-realism.js"}:
+        continue
+    value=tf.read_text()
+    value=value.replace("BUILD_PACKAGE_MANIFEST_STAGE338.json","BUILD_PACKAGE_MANIFEST_STAGE339.json")
+    value=value.replace("8.5.79","8.5.80").replace("8\\.5\\.79","8\\.5\\.80")
+    value=value.replace("Stage338","Stage339")
+    value=value.replace("versionCode = 179","versionCode = 180")
+    value=value.replace('versionName = "8\\.5\\.79"','versionName = "8\\.5\\.80"')
+    value=value.replace('versionName = "8.5.79"','versionName = "8.5.80"')
+    value=value.replace("manifest.stage,338","manifest.stage,339").replace("m.stage,338","m.stage,339")
+    value=value.replace("pkg.package_stage,338","pkg.package_stage,339")
+    value=value.replace("version_code,179","version_code,180").replace("android_version_code,179","android_version_code,180")
+    tf.write_text(value)
+
+# Two inherited tests asserted the old automatic re-audit; replace that obsolete contract.
+old_auto="assert.match(app,/Promise.resolve\\(\\)\\.then\\(\\(\\)=>window\\.SongDnaRunUnifiedCreativeAudit\\?\\.\\(\\)\\)/);"
+new_auto="assert.match(app,/function showLyricMindReauditAction/);assert.match(app,/Düzeltmeleri yeniden denetle/);"
+for name in ["test-stage335-final-audit.js","test-stage336-independent-editorial.js"]:
+    p=root/"tests"/name
+    value=p.read_text()
+    if old_auto not in value:
+        raise SystemExit("Legacy auto-audit assertion missing from "+name)
+    p.write_text(value.replace(old_auto,new_auto,1))
 
 test="""const test=require('node:test');
 const assert=require('node:assert/strict');
@@ -106,7 +132,7 @@ test('explicit second audit preserves the five-stage ordered editorial chain',()
  const start=app.indexOf('async function runUnifiedCreativeAudit()');
  const end=app.indexOf("$('runUnifiedCreativeAudit')",start);
  const body=app.slice(start,end);
- const markers=["await stage('lyricMind'","await stage('independentReview'","await stage('culturalFit'","await stage('musicFit'","buildFinalEditorialReviewPrompt"];
+ const markers=["await stage('lyricMind'","await stage('independentReview'","await stage('culturalFit'","await stage('musicFit'","const prompt=L.buildFinalEditorialReviewPrompt"];
  let previous=-1;
  for(const marker of markers){const at=body.indexOf(marker);assert.ok(at>previous,marker+' order');previous=at;}
  assert.ok(body.includes('Final Gemini puan vermez'));
