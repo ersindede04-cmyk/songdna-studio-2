@@ -69,7 +69,16 @@ Editoryal boyutlar birbirinden bağımsız değerlendirilir; bir boyuttaki yüks
 
 Music Fit gerçekçi ve sıkı kalibre edilir; otomatik olarak yüksek puan verilmez. Genel puan, boyut puanlarını gizleyen keyfî bir telafi mekanizmasına dönüşmez. Kusurlar somut satırlar ve gerekçelerle açıklanır.
 
-## 7. Düzeltme ve kullanıcı kontrolü
+
+## 7. Bağımsız motorlar, çelişki çözümü ve puan güvenilirliği
+
+- LYRICMIND, bağımsız ikinci görüş, Music Fit ve Cultural DNA Fit kendi ölçütleriyle ayrı ayrı değerlendirme yapar. Kültürel kaynak/profil yoksa Cultural DNA Fit puan uydurmaz; alanı uygulanamaz veya referans yetersiz olarak gösterir.
+- Her motor yalnızca kendi uzmanlık alanını puanlar. Bir motorun yüksek puanı başka motorun düşük puanını yükseltemez. Puanların ortalaması, ağırlıklı toplamı veya çoğunluk oyu kalite puanı olarak kullanılmaz.
+- Her puan, o motorun kendi boyut puanları, kapsamı, somut kanıtları ve doğrulanmış kusurlarıyla gerekçelendirilir. Yüksek genel puan, kritik satır hatalarını gizleyemez.
+- Motorlar aynı ifadeyi farklı değerlendirirse Final Gemini, tam sözleri ve motorların kriter bazlı gerekçelerini karşılaştırır. Bir motorun sessiz kalması, ifadeyi onayladığı anlamına gelmez. Gerçek çelişki, farklı uzmanlık alanları, kanıt eksikliği ve çözülemeyen durumlar ayrı etiketlenir. Final Gemini uzman puanlarını değiştiremez.
+- Herhangi bir düzeltmeden sonra değiştirilen satır ve onunla ilişkili dil, hikâye, karakter/neden-sonuç ve müzikal kriterler yeniden denetlenir. Yalnızca kelime değişmesi kalite artışı sayılmaz; puan ancak yeni bağımsız denetimin kanıtı destekliyorsa değişebilir.
+
+## 8. Düzeltme ve kullanıcı kontrolü
 
 - Editoryal inceleme kusurları saptar ve puanlar; ilk söz üretimini düşük puan nedeniyle engellemez veya silmez.
 - Otomatik tam şarkı yeniden yazımı kalite kapısı olarak kullanılmaz.
@@ -79,13 +88,13 @@ Music Fit gerçekçi ve sıkı kalibre edilir; otomatik olarak yüksek puan veri
 - Zorunlu veya yapay satır, yalnızca tek kelime değişikliğiyle kurtarılamıyorsa seçilen bölüm bağlam korunarak yeniden kurulabilir.
 - Kalite puanları birbirinden bağımsızdır; bir puan diğer puanın girdisi veya yerine geçen ölçüsü olamaz.
 
-## 8. Hikâye motoru ile kalite motorunun yetki sınırı
+## 9. Hikâye motoru ile kalite motorunun yetki sınırı
 
 Hikâye motoru yalnızca konsept, olay, ilişki, çatışma, karar, sonuç ve tekrar-soğutma rehberliği sağlar. Sözlerin nihai yazımı ve editoryal kalitesi üzerinde yetkili değildir. Hikâye yeniliği; doğal dil, anlam, karakter inandırıcılığı, nakarat, söylenebilirlik veya Music DNA kalitesinden ödün verme gerekçesi olamaz.
 
 Bu kalite standardı bütün hikâye motorları, tema döngüleri ve gelecek Stage sürümleri için bağlayıcıdır.
 
-## 9. Eski kuralların geçerliliği ve bakım politikası
+## 10. Eski kuralların geçerliliği ve bakım politikası
 
 - Bu belgeyle çelişen eski prompt parçaları, sürüme özel geçici kalite direktifleri, tek tip şiirsellik talimatları, kafiye öncelikli kurallar, nesne/ortamı zorunlu kılan şablonlar ve düşük puanda üretimi durduran talimatlar geçersizdir; aktif üretim yolundan kaldırılmalıdır.
 - Geçmiş Stage raporları, benchmark sonuçları, test kayıtları ve sürüm geçmişi tarihsel kanıt niteliğindedir; sırf eski oldukları için silinmez.
