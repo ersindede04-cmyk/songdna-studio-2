@@ -1,0 +1,1 @@
+Second Stage334 build trigger after removing the truncated documentation hunk. The report is copied into the source package separately.
