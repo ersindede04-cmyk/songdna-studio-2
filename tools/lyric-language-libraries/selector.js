@@ -116,8 +116,8 @@ function detectGenre(musicDNA, requestText) {
   if (/turkish folk|anatolian folk|turk halk muzigi|türk halk müziği|\bthm\b|zeybek|karadeniz|bozlak|deyiş|deyis|nefes|ozan|âşık|asik/.test(text)) return "folk";
   return null;
 }
-function detectFolkProfile(tradition="", requestText="") {
-  const text = normalize([tradition, requestText].join(" "));
+function detectFolkProfile(tradition="", requestText="", region="") {
+  const text = normalize([tradition, requestText, region].join(" "));
   if (/alevi|bektasi|bektaşi|hatayi|hatayi|pir sultan|deyis|nefes|semah|cem/.test(text)) return "aleviBektasi";
   if (/karacaoglan/.test(text)) return "karacaoglan";
   if (/mahzuni|mahzunî/.test(text)) return "mahzuni";
@@ -217,7 +217,7 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   const genre = detectGenre(musicDNA, requestText);
   const themes = detectThemes(requestText);
   if (!genre) return { genre:null, themes, records:[], instruction:"No dedicated Turkish lexical collection matched. Preserve the shared naturalness core and selected primary Music DNA." };
-  const folkProfile = genre === "folk" ? detectFolkProfile(tradition, requestText) : null;
+  const folkProfile = genre === "folk" ? detectFolkProfile(tradition, requestText, region) : null;
   const keys = genre === "folk" && folkProfile
     ? [...(GROUPS[genre] || []), ...(FOLK_PROFILE_GROUPS[folkProfile] || []), ...GROUPS.common]
     : [...(GROUPS[genre] || []), ...GROUPS.common];
@@ -233,10 +233,10 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
     const tags = (record.traditions || []).map(normalize);
     const ritual = tags.some(tag => ["deyis","nefes","alevi-bektasi"].includes(tag));
     if (ritual && folkProfile !== "aleviBektasi" && !/(deyiş|deyis|nefes|alevi.?bektaşi|alevi.?bektasi)/i.test([musicDNA, tradition, requestText].join(" "))) return false;
-    if (reqTradition && tags.length && !tags.some(tag => tag.includes(reqTradition)) && !tags.some(tag => ["modern","pop","rap","trap","rock","house","electronic","dance-pop"].includes(tag))) return false;
+    if (reqTradition && !folkProfile && tags.length && !tags.some(tag => tag.includes(reqTradition)) && !tags.some(tag => ["modern","pop","rap","trap","rock","house","electronic","dance-pop"].includes(tag))) return false;
     if (record.region && reqRegion && !normalize(record.region).includes(reqRegion)) return false;
     return true;
-  }).map(record => ({record,score:scoreRecord(record,themes,requestText)}))
+  }).map(record => ({record,score:scoreRecord(record,themes,requestText) + (folkProfile ? 1 : 0)}))
     .filter(item => item.score > 0)
     .sort((a,b)=>b.score-a.score || a.record.id.localeCompare(b.record.id));
   const max = Math.max(1,Math.min(Number(limit)||5,6));
