@@ -253,6 +253,46 @@
       "provenance": "curated-guidance",
       "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
       "usageGuidance": "Yalnızca açıkça Hatayi/Alevi-Bektaşi deyiş bağlamı istendiğinde, anlam ve anlatıcı konumuna uygunsa kullan. Tarihsel Şah İsmail'e aidiyeti kesin olmayan şiirleri kesin atıf gibi sunma; eser dizelerini kopyalama."
+    },
+    {
+      "id": "hatayi-hu",
+      "expression": "Hû",
+      "meaning": "Tasavvufi ve Alevi-Bektaşi sözlü gelenekte ilahi olanı anma/çağırma ifadesi.",
+      "themes": [
+        "inanç",
+        "niyaz",
+        "zikir"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Ahmet Keskin (2017), “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”, Alevilik-Bektaşilik Araştırmaları Dergisi 15, s.121–148.",
+      "usageGuidance": "Yalnızca açıkça niyaz/deyiş bağlamında kullan; rastgele nakarat dolgusu veya dekoratif ünlem yapma."
+    },
+    {
+      "id": "hatayi-gerceklerin-demi",
+      "expression": "gerçeklerin demi",
+      "meaning": "Hatayi şiiri ve Alevi sözlü geleneğiyle ilişkili niyaz bağlamında kullanılan manevi ifade; sıradan 'dem' veya içecek anlamına indirgenmez.",
+      "themes": [
+        "hakikat",
+        "niyaz",
+        "inanç"
+      ],
+      "traditions": [
+        "folk",
+        "hatayi",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "source-attested",
+      "source": "Ahmet Keskin (2017), “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”, Alevilik-Bektaşilik Araştırmaları Dergisi 15, s.121–148.",
+      "usageGuidance": "Bu kalıbı yalnızca geleneksel niyaz bağlamı açıkça seçildiğinde kullan; gündelik aşk veya modern pop şarkısına taşımadan önce kültürel bağlamı denetle."
     }
   ]
 }
