@@ -176,17 +176,17 @@ jobs:
           unzip -l "$APK" | grep -Fq 'assets/www/lyrics-coherence-engine.js'
           OUT="$RUNNER_TEMP/stage337-output"
           mkdir -p "$OUT"
-          cp "$APK" "$OUT/MELODYDNA_8_5_78_STAGE336_DEBUG.apk"
+          cp "$APK" "$OUT/MELODYDNA_8_5_78_STAGE337_DEBUG.apk"
           cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
           cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE337.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE337.json"
-          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_78_STAGE336_SOURCE.zip"
-          unzip -t "$OUT/MELODYDNA_8_5_78_STAGE336_SOURCE.zip"
-          unzip -l "$OUT/MELODYDNA_8_5_78_STAGE336_SOURCE.zip" | grep -Fq 'tests/test-stage337-independent-editorial.js'
-          unzip -l "$OUT/MELODYDNA_8_5_78_STAGE336_SOURCE.zip" | grep -Fq 'BUILD_PACKAGE_MANIFEST_STAGE337.json'
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_78_STAGE336_DEBUG.apk MELODYDNA_8_5_78_STAGE336_SOURCE.zip > SHA256SUMS.txt)
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_78_STAGE337_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_78_STAGE337_SOURCE.zip"
+          unzip -l "$OUT/MELODYDNA_8_5_78_STAGE337_SOURCE.zip" | grep -Fq 'tests/test-stage337-music-calibration-and-correction-ui.js'
+          unzip -l "$OUT/MELODYDNA_8_5_78_STAGE337_SOURCE.zip" | grep -Fq 'BUILD_PACKAGE_MANIFEST_STAGE337.json'
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_78_STAGE337_DEBUG.apk MELODYDNA_8_5_78_STAGE337_SOURCE.zip > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
-            echo "Stage: 336"
+            echo "Stage: 337"
             echo "Version: 8.5.78"
             echo "Version Code: 178"
             echo "Application ID: com.songdna.studio"
@@ -204,7 +204,7 @@ jobs:
       - name: Upload Stage337 APK, source and checksums
         uses: actions/upload-artifact@v4
         with:
-          name: MELODYDNA-8.5.78-STAGE336-INDEPENDENT-EDITORIAL-ANDROID-DEBUG
+          name: MELODYDNA-8.5.78-STAGE337-MUSIC-FIT-CALIBRATION-ANDROID-DEBUG
           path: ${{ runner.temp }}/stage337-output/*
           if-no-files-found: error
           retention-days: 30
