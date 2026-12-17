@@ -58,8 +58,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cat overlays/stage304-overlay.part00 overlays/stage304-overlay.part01 overlays/stage304-overlay.part02 overlays/stage304-overlay.part03 overlays/stage304-overlay.part04a overlays/stage304-overlay.part04b1 overlays/stage304-overlay.part04b2a overlays/stage304-overlay.part04b2b > "$RUNNER_TEMP/stage304-overlay.b64"
-          test "$(wc -c < "$RUNNER_TEMP/stage304-overlay.b64")" -eq 16460
+          cat overlays/stage304-v2.part00 overlays/stage304-v2.part01 overlays/stage304-v2.part02 overlays/stage304-v2.part03 overlays/stage304-v2.part04 overlays/stage304-v2.part05 > "$RUNNER_TEMP/stage304-overlay.b64"
+          test "$(wc -c < "$RUNNER_TEMP/stage304-overlay.b64")" -eq 19496
           base64 -d "$RUNNER_TEMP/stage304-overlay.b64" > "$RUNNER_TEMP/stage304-overlay.zip"
           unzip -t "$RUNNER_TEMP/stage304-overlay.zip"
           mkdir -p "$RUNNER_TEMP/stage304-overlay"
