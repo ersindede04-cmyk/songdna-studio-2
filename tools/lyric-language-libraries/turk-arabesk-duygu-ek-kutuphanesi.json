@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-arabesk-duygu-ek-kutuphanesi",
   "title": "Türk Arabesk Ek Duygu ve Anlatım Kütüphanesi",
-  "version": "1.0.0",
-  "status": "curated-starter-expansion",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "records": [
     {
       "id": "arabesk-001",
@@ -478,6 +478,143 @@
         "ARABESK-TEMA-ARASTIRMALARI"
       ],
       "usageGuidance": "Arabesk geleneğinin kader dilini tersyüz eden anlatım olabilir."
+    },
+    {
+      "id": "stage343-arabesk-duygu-ek-k-001",
+      "expression": "bir ömürlük kırgınlık",
+      "meaning": "Uzun süre taşınan, kolay kapanmayan incinme.",
+      "themes": [
+        "kırgınlık",
+        "zaman",
+        "ilişki"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Abartı olarak değil, uzun süreli sonuç varsa kullan."
+    },
+    {
+      "id": "stage343-arabesk-duygu-ek-k-002",
+      "expression": "kendime bile anlatamadım",
+      "meaning": "Kişinin kendi duygusunu anlamlandırmakta zorlanması.",
+      "themes": [
+        "iç çatışma",
+        "suskunluk",
+        "yalnızlık"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
+      "usageGuidance": "İç konuşma biçiminde doğal kullan."
+    },
+    {
+      "id": "stage343-arabesk-duygu-ek-k-003",
+      "expression": "içimde düğüm kalan söz",
+      "meaning": "Söylenememiş veya çözülememiş mesele.",
+      "themes": [
+        "pişmanlık",
+        "suskunluk",
+        "hesaplaşma"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Düğüm imgesini şarkı boyunca tekrarlama."
+    },
+    {
+      "id": "stage343-arabesk-duygu-ek-k-004",
+      "expression": "gidenin ardından değil, kendimden yana",
+      "meaning": "Ayrılıktan sonra özsaygıyı ve kendi kararını öne alma.",
+      "themes": [
+        "özsaygı",
+        "ayrılık",
+        "özgürlük"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Karakter dönüşümünü destekle."
+    },
+    {
+      "id": "stage343-arabesk-duygu-ek-k-005",
+      "expression": "ne affedebildim ne unutabildim",
+      "meaning": "Affetme ve unutma arasında kalma.",
+      "themes": [
+        "ihanet",
+        "ikilem",
+        "kırgınlık"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
+      "usageGuidance": "İkilemin sebebini anlatıda göster."
+    },
+    {
+      "id": "stage343-arabesk-duygu-ek-k-006",
+      "expression": "bir yanım hâlâ bekliyor",
+      "meaning": "İlişki bitse de süren umut veya bağlılık.",
+      "themes": [
+        "özlem",
+        "ikilem",
+        "umut"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Tek taraflı bekleyişi özgün bir durumla destekle."
+    },
+    {
+      "id": "stage343-arabesk-duygu-ek-k-007",
+      "expression": "yüzüme bakacak hâlin yok",
+      "meaning": "Yapılan yanlış nedeniyle yüzleşmekten kaçınma.",
+      "themes": [
+        "suçluluk",
+        "yüzleşme",
+        "güven"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Davranış hikâyede görünür olmalı."
+    },
+    {
+      "id": "stage343-arabesk-duygu-ek-k-008",
+      "expression": "bu defa kendimi seçtim",
+      "meaning": "Tekrarlanan fedakârlıktan sonra kendi sınırını belirlemek.",
+      "themes": [
+        "özsaygı",
+        "karar",
+        "iyileşme"
+      ],
+      "traditions": [
+        "arabesk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Klişe slogan yerine kararın bedelini göster."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
