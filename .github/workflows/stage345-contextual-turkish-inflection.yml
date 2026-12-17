@@ -82,6 +82,11 @@ jobs:
           done
           python "$PROJECT/apply-stage345-story-bound-repairs.py" "$PROJECT"
           node --check "$PROJECT/lyrics-coherence-engine.js"
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            mkdir -p "$PROJECT/$d"
+            cp "$PROJECT/lyrics-coherence-engine.js" "$PROJECT/$d/lyrics-coherence-engine.js"
+            cmp "$PROJECT/lyrics-coherence-engine.js" "$PROJECT/$d/lyrics-coherence-engine.js"
+          done
       - name: Run existing story and editorial regressions
         working-directory: ${{ env.PROJECT }}
         run: |
