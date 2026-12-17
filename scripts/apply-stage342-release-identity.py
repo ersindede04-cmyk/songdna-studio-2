@@ -3,7 +3,7 @@ from pathlib import Path
 import json, shutil, sys
 
 R=Path(sys.argv[1]).resolve()
-OLD_VERSION='8.5.82'; NEW_VERSION='8.5.3'
+OLD_VERSION='8.5.82'; NEW_VERSION='8.5.83'
 OLD_STAGE=341; NEW_STAGE=342
 OLD_CODE=182; NEW_CODE=183
 # Release metadata only: do not modify writer prompts, engines, API behavior or scoring.
@@ -23,7 +23,7 @@ for p in manifest_paths:
 gradle=R/'android-wrapper/app/build.gradle.kts'
 g=gradle.read_text(encoding='utf-8')
 if g.count('versionCode = 182')!=1 or g.count('versionName = "8.5.82"')!=1: raise SystemExit('Unexpected Gradle base identity')
-g=g.replace('versionCode = 182','versionCode = 183',1).replace('versionName = "8.5.82"','versionName = "8.5.3"',1)
+g=g.replace('versionCode = 182','versionCode = 183',1).replace('versionName = "8.5.82"','versionName = "8.5.83"',1)
 gradle.write_text(g,encoding='utf-8')
 
 old=R/'BUILD_PACKAGE_MANIFEST_STAGE341.json'
@@ -38,7 +38,7 @@ old.write_text(payload,encoding='utf-8')
 new=R/'BUILD_PACKAGE_MANIFEST_STAGE342.json'; new.write_text(payload,encoding='utf-8')
 
 # Preserve historical Stage341 assertions in inherited tests; Stage342 identity is tested separately.
-label='8.5.82 · Stage341 · Build 182'; replacement='8.5.3 · Stage342 · Build 183'
+label='8.5.82 · Stage341 · Build 182'; replacement='8.5.83 · Stage342 · Build 183'
 for rel in ['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html']:
     p=R/rel; s=p.read_text(encoding='utf-8')
     if label not in s: raise SystemExit(f'Release label missing from {rel}')
@@ -51,4 +51,4 @@ for d in [R/'www',R/'android-wrapper/app/src/main/assets',R/'android-wrapper/app
     shutil.copy2(new,d/'BUILD_PACKAGE_MANIFEST_STAGE342.json')
 shutil.copy2(R/'BUILD_MANIFEST.json',R/'android-wrapper/BUILD_MANIFEST.json')
 shutil.copy2(new,R/'android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE342.json')
-print('PASS Stage342 metadata-only patch: 8.5.3 / Stage342 / versionCode 183')
+print('PASS Stage342 metadata-only patch: 8.5.83 / Stage342 / versionCode 183')
