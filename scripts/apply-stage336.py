@@ -38,6 +38,7 @@ replace_once('app.js',"const current=String(field.value??'');const result=engine
 replace_once('app.js',"let lyricsCoherenceState={source:'',report:null,context:null,request:0,suggestion:null};let lastAuditedLyricsSnapshot='';","let lyricsCoherenceState={source:'',report:null,context:null,request:0,suggestion:null};let lyricsEditUndoStack=[];let lastAuditedLyricsSnapshot='';",'undo state')
 replace_once('app.js',"host?.prepend(note);return true;\n}","host?.prepend(note);renderLyricUndoControl();return true;\n}",'undo control refresh')
 replace_once('app.js',"if(window.__lyricMindApplying)return;","if(window.__lyricMindApplying||window.__lyricMindUndoing)return;",'undo input guard')
+replace_once('app.js',"host.append(note);}\n}\n\nasync function runIndependentEditorialScores","host.append(note);}\n renderLyricUndoControl();\n}\n\nasync function runIndependentEditorialScores",'preserve undo control after report render')
 # The shared correction editor below already allows up to 600 characters.
 
 helper = """function appendUserControlledLyricCorrection(card,issue,sourceLyrics){
