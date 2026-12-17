@@ -36,6 +36,7 @@ jobs:
           python scripts/build-stage293-lexical-runtime.py .
           node --check stage293-lyric-language-libraries.js
           for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            mkdir -p "$d"
             cp stage293-lyric-language-libraries.js "$d/stage293-lyric-language-libraries.js"
           done
       - name: Verify runtime mirrors
@@ -69,8 +70,16 @@ jobs:
           echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
       - name: Apply Stage345 story-bound repair to the verified source
         run: |
+          mkdir -p "$PROJECT/tools/lyric-language-libraries" "$PROJECT/scripts" "$PROJECT/tests"
+          cp -a tools/lyric-language-libraries/. "$PROJECT/tools/lyric-language-libraries/"
+          cp scripts/build-stage293-lexical-runtime.py "$PROJECT/scripts/"
           cp scripts/apply-stage345-story-bound-repairs.py "$PROJECT/"
           cp tests/test-stage345-story-bound-repairs.js "$PROJECT/tests/"
+          python "$PROJECT/scripts/build-stage293-lexical-runtime.py" "$PROJECT"
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            mkdir -p "$PROJECT/$d"
+            cp "$PROJECT/stage293-lyric-language-libraries.js" "$PROJECT/$d/stage293-lyric-language-libraries.js"
+          done
           python "$PROJECT/apply-stage345-story-bound-repairs.py" "$PROJECT"
           node --check "$PROJECT/lyrics-coherence-engine.js"
       - name: Run existing story and editorial regressions
