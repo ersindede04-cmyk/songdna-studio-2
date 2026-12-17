@@ -38,3 +38,5 @@ A fluent replacement is not a good correction when it belongs to another subject
 This is an editorial constraint, not a fifth score or a new Gemini generation call. Four specialist scores remain independent; Final Gemini remains non-scoring.
 
 Validation note: the active writer prompt remains within the inherited 5,000-character budget; the focused and inherited regression suite passes locally.
+
+CI rerun requested after compacting the active prompt to remain under the 5,000-character regression limit.
