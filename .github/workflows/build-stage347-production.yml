@@ -79,11 +79,12 @@ jobs:
           set -euo pipefail
           python -m py_compile scripts/apply-stage347-ui-production.py scripts/apply-stage347-release-identity.py
           cp scripts/apply-stage347-release-identity.py "$PROJECT_DIR/scripts/"
-          cp tests/test-stage347-cultural-dna-lexicon.js "$PROJECT_DIR/tests/"
+          cp tests/test-stage347-cultural-dna-lexicon.js tests/test-stage347-dynamic-genre-rotation.js "$PROJECT_DIR/tests/"
           python scripts/apply-stage347-ui-production.py "$PROJECT_DIR"
           node --check "$PROJECT_DIR/app.js"
           node --check "$PROJECT_DIR/www/app.js"
           node --check "$PROJECT_DIR/cultural-dna-fit-engine.js"
+          node --check "$PROJECT_DIR/dynamic-production-intelligence-engine.js"
           cmp "$PROJECT_DIR/app.js" "$PROJECT_DIR/www/app.js"
           for d in android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
             cmp "$PROJECT_DIR/app.js" "$PROJECT_DIR/$d/app.js"
@@ -100,6 +101,7 @@ jobs:
           grep -Fq 'songDurationTarget' "$PROJECT_DIR/app.js"
           grep -Fq 'AD-LIB MASTER SWITCH' "$PROJECT_DIR/app.js"
           grep -Fq 'SELECTED TRADITION LEXICON' "$PROJECT_DIR/cultural-dna-fit-engine.js"
+          grep -Fq "recommendForMode(dynamicProductionInput,v('musicDnaMode')" "$PROJECT_DIR/app.js"
 
       - name: Apply Stage347 release identity and verify mirrors
         shell: bash
@@ -107,7 +109,7 @@ jobs:
           set -euo pipefail
           python "$PROJECT_DIR/scripts/apply-stage347-release-identity.py" "$PROJECT_DIR"
           cd "$PROJECT_DIR"
-          for f in app.js stage288-complete-prompt-synthesis.js lyrics-coherence-engine.js music-fit-engine.js cultural-dna-fit-engine.js score-calibration-engine.js; do
+          for f in app.js dynamic-production-intelligence-engine.js stage288-complete-prompt-synthesis.js lyrics-coherence-engine.js music-fit-engine.js cultural-dna-fit-engine.js score-calibration-engine.js; do
             for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do cmp "$f" "$d/$f"; done
           done
           for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
@@ -128,7 +130,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          node --test tests/test-stage345-story-bound-repairs.js tests/test-stage347-cultural-dna-lexicon.js
+          node --test tests/test-stage345-story-bound-repairs.js tests/test-stage347-cultural-dna-lexicon.js tests/test-stage347-dynamic-genre-rotation.js tests/test-stage227-dynamic-production-intelligence.js tests/test-stage227-dynamic-production-integration.js
           node --test tools/lyric-language-libraries/selector.test.js
 
       - name: Set up Java 17
