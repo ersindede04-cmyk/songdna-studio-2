@@ -28,6 +28,10 @@
 - [x] Kritik üretim/audit motorlarının varlığını ve çağrı sözleşmelerini seçili regresyon testleriyle doğrula.
 
 ### C. Şarkı sözü kalite kabulü
+- [x] Story-led şarkılar ile groove/refrain-led Afro House, dans ve geleneksel formlar arasındaki çelişkili prompt kurallarını gider.
+- [x] Anlatı odaklı şarkılarda nedensel gelişimi korurken non-narrative ve groove-led biçimlerde zorunlu olay örgüsü dayatmasını kaldır.
+- [x] Mevcut Stage159/160 standartlarını ve Stage307 prompt sırasını koruyarak tür-duyarlı form yönetimi ekle; yeni motor veya Gemini çağrısı ekleme.
+- [x] Android/WebView kopyalarında app.js ve Stage307 prompt composer dosyalarını eşitle.
 - [ ] 30 üretimlik sabit kabul matrisi uygula: Afro House, Melodic Trap, Modern Trap/Drill, Emotional Trap/Melodic Rap, Boom Bap, Turkish Pop, Türk Halk Müziği ve diğer temsilî türler.
 - [ ] Aşk ve aşk dışı temaları; farklı anlatıcı, çatışma, karar ve sonuç tiplerini kapsa.
 - [ ] Her üretimi ayrı ayrı değerlendir: doğal dil, anlatı nedenselliği, özgünlük, hook/nakarat, tür uyumu, ölçü/akıcılık ve bütünlük.
@@ -62,10 +66,11 @@
 - [ ] Son kullanıcı cihazında kurulum ve gerçek üretim kabulü tamamlanmadan Production Ready etiketi verme.
 
 ## Şu ana kadarki test sonucu
-- Stage335–Stage341, Stage345, Stage347 ve Stage348 odaklı yerel regresyon: 60 PASS, 0 FAIL, 1 SKIP. Stage348'e özel 4/4 test başarılı.
+- Stage335–Stage341, Stage345, Stage347 ve Stage348 odaklı yerel regresyon: 65 PASS, 0 FAIL, 1 SKIP. Stage348'e özel 9/9 test başarılı (4 release-integrity + 5 genre-aware form).
 - Tüm tarihsel test dosyalarını tek seferde çalıştırma denemesi eski sürüm kimliklerine sabitlenmiş kontroller nedeniyle başarısız oldu; bu testler Stage348 kabul paketi olarak kullanılmayacak. Başarısız testler sessizce silinmeyecek; tarihsel/aktif sınıflandırması raporlanacak.
-- Stage347 CI kendi kapsamındaki kontrolleri başarılı bildirmiştir. Stage348 GitHub Actions workflow'u eklendi; uzaktaki çalıştırma henüz doğrulanmadı.
+- Stage347 CI kendi kapsamındaki kontrolleri başarılı bildirmiştir. Stage348 GitHub Actions workflow'u, yeni kalite regresyonu ve stage288 runtime eşitliği kontrolleriyle güncellendi; uzaktaki çalıştırma henüz doğrulanmadı.
 - Canlı Gemini kalite matrisi, cihaz kurulumu, üretim maliyeti, Stage348 uzak APK derlemesi ve imzalı mağaza paketi henüz doğrulanmış değildir.
+- Stage348 kod yaması: story-led nedensel anlatı korunur; groove/refrain-led ve non-narrative formlara pop hikâye yapısı zorlanmaz. Ek Gemini isteği: 0; denetim motoru değişikliği: yok; backend değişikliği: yok.
 
 ## Kabul kararı
 Stage348 Debug APK yalnızca derleme ve otomatik test kapıları geçerse oluşturulur. Ticari lansman kararı; canlı kalite matrisi, fiziksel cihaz, maliyet, güvenlik ve dağıtım kapıları tamamlandıktan sonra ayrı verilir.
