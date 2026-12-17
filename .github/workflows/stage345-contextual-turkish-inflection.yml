@@ -1,0 +1,46 @@
+name: Stage345 Contextual Turkish Inflection Quality
+
+on:
+  push:
+    branches:
+      - stage345-contextual-turkish-inflection-repair
+  pull_request:
+    branches:
+      - stage342-release-identity-853
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lexical-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run contextual selector tests
+        run: |
+          node tools/lyric-language-libraries/selector.test.js
+          node --test \
+            tests/test-stage293-lyric-language-libraries.js \
+            tests/test-stage298-turkish-language-silos.js \
+            tests/test-stage299-modern-genre-lexicons.js \
+            tests/test-stage300-unified-lexical-engine.js
+      - name: Rebuild browser runtime from the same selector and 402 records
+        run: |
+          python scripts/build-stage293-lexical-runtime.py .
+          node --check stage293-lyric-language-libraries.js
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            cp stage293-lyric-language-libraries.js "$d/stage293-lyric-language-libraries.js"
+          done
+      - name: Verify runtime mirrors
+        run: |
+          sha256sum stage293-lyric-language-libraries.js
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            cmp stage293-lyric-language-libraries.js "$d/stage293-lyric-language-libraries.js"
+          done
