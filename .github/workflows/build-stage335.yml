@@ -1,0 +1,93 @@
+name: MelodiDNA Stage335 Android Build
+on:
+  push:
+    branches: [stage335-sequential-editorial-score-calibration]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Stage334 source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/project"
+          gh run download 49949576711 --repo "${{ github.repository }}" --name "MELODYDNA-8.5.75-STAGE334-STORY-INTELLIGENCE-ANDROID-DEBUG" --dir "$RUNNER_TEMP/base"
+          cd "$RUNNER_TEMP/base"
+          printf '%s  %s\n' "feb634bbd161e7cf4408523dc6fefc470ecadb46b9ae09099aeac70896df630e" "MELODYDNA_8_5_75_STAGE334_SOURCE.zip" | sha256sum -c -
+          unzip -q MELODYDNA_8_5_75_STAGE334_SOURCE.zip -d "$RUNNER_TEMP/project"
+      - name: Apply Stage335 patch
+        run: |
+          set -euo pipefail
+          cat "$GITHUB_WORKSPACE"/stage335.patch.part*.b64 | base64 -d | xz -dc > "$RUNNER_TEMP/stage335.patch"
+          patch --batch --forward -p1 -d "$RUNNER_TEMP/project" < "$RUNNER_TEMP/stage335.patch"
+          cd "$RUNNER_TEMP/project"
+          for d in . android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            for f in app.js index.html score-calibration-engine.js lyrics-coherence-engine.js music-fit-engine.js cultural-dna-fit-engine.js BUILD_MANIFEST.json BUILD_PACKAGE_MANIFEST_STAGE335.json; do cp "www/$f" "$d/$f"; done
+          done
+          cp BUILD_MANIFEST.json android-wrapper/BUILD_MANIFEST.json
+          cp BUILD_PACKAGE_MANIFEST_STAGE335.json android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE335.json
+          echo "PROJECT_DIR=$RUNNER_TEMP/project" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run regression tests
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --check app.js
+          node --check lyrics-coherence-engine.js
+          node --check music-fit-engine.js
+          node --check cultural-dna-fit-engine.js
+          node --check score-calibration-engine.js
+          node --test \
+            tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage322-styles-core-prompt.js tests/test-stage323-audit-reuse.js tests/test-stage324-prompt-deduplication.js tests/test-stage325-natural-expression-governance.js tests/test-stage326-story-causality.js tests/test-stage327-cross-song-semantic-memory.js tests/test-stage328-lyric-quality-integration.js tests/test-stage329-organic-rap-repair.js tests/test-stage330-linewise-editorial.js tests/test-stage331-story-cue-delivery.js tests/test-stage332-32-song-cycle.js tests/test-stage333-five-point-story-integrity.js tests/test-stage334-story-intelligence.js \
+            tests/test-stage210-lyricmind-editorial.js tests/test-lyricmind-full-song-rewrite.js tests/test-stage226-multi-lyric-replacements.js tests/test-stage226-music-fit-smart-rewrite.js tests/test-specialist-engine-parsers.js tests/test-stage226-cultural-dna-fit.js tests/test-independent-score-calibration.js tests/test-stage229-unified-audit-contract.js tests/test-stage241-editorial-gate.js tests/test-stage335-score-realism.js tests/test-stage335-final-audit.js
+      - name: Verify and build Android APK
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          grep -Fq 'versionCode = 176' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.76"' android-wrapper/app/build.gradle.kts
+          grep -Fq '8.5.76 · Stage335 · Build 176' index.html
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            for f in app.js index.html score-calibration-engine.js lyrics-coherence-engine.js music-fit-engine.js cultural-dna-fit-engine.js BUILD_MANIFEST.json BUILD_PACKAGE_MANIFEST_STAGE335.json; do cmp "$f" "$d/$f"; done
+          done
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Assemble APK and source ZIP
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='176' versionName='8.5.76'" <<< "$BADGING"
+          mkdir -p "$RUNNER_TEMP/output"
+          cp "$APK" "$RUNNER_TEMP/output/MELODYDNA_8_5_76_STAGE335_DEBUG.apk"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$RUNNER_TEMP/output/MELODYDNA_8_5_76_STAGE335_SOURCE.zip"
+          unzip -t "$RUNNER_TEMP/output/MELODYDNA_8_5_76_STAGE335_SOURCE.zip"
+          cd "$RUNNER_TEMP/output"
+          sha256sum *.apk *.zip > SHA256SUMS.txt
+          printf 'Stage: 335\nVersion: 8.5.76\nVersion Code: 176\n' > BUILD-INFO.txt
+          cat SHA256SUMS.txt >> BUILD-INFO.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.76-STAGE335-SEQUENTIAL-EDITORIAL-ANDROID-DEBUG
+          path: ${{ runner.temp }}/output/*
+          if-no-files-found: error
+          retention-days: 30
