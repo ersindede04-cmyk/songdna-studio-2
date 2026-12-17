@@ -29,6 +29,43 @@ j=replace_once(j,"ENERGY: ${c.energy||''}\\nBPM: ${c.bpm||''}\\nLANGUAGE: ${c.la
 j=replace_once(j,"Energy: ${c.energy}; tempo: ${c.bpm} BPM\nPRIMARY GENRE IDENTITY CONTRACT","Energy: ${c.energy}; tempo: ${c.bpm} BPM\nSONG DURATION TARGET: ${c.durationTarget==='compact'?'approximately 2:45–3:30':c.durationTarget==='standard'?'approximately 3:45–4:40':c.durationTarget==='extended'?'approximately 4:30–5:30':'natural genre- and tempo-aware length, commonly 3:30–4:40'}. Guidance only; never pad with empty repetition.\nSONG STRUCTURE: ${c.songStructureMode||'adaptive'}; intro, pre-chorus, bridge and outro are optional.\nAD-LIB MASTER SWITCH: ${c.adlibEnabled===false?'OFF — do not add ad-lib words or supporting vocal cues.':'ON — keep ad-libs purposeful and controlled.'}\nPRIMARY GENRE IDENTITY CONTRACT",'lyrics prompt duration')
 j=replace_once(j,"9. AD-LIBS ARE A CORE VOCAL-PRODUCTION LAYER. Unless the user explicitly selects a minimal/no-ad-lib approach, create context-aware ad-libs","9. AD-LIBS ARE A CORE VOCAL-PRODUCTION LAYER ONLY WHEN ENABLED. If AD-LIB MASTER SWITCH is OFF, add no ad-lib words, shouts, echoes, doubles or call-and-response. If ON, unless the user explicitly selects a minimal/no-ad-lib approach, create context-aware ad-libs",'adlib precedence')
 j=replace_once(j,"['dna','energy','emotionType','emotionIntensity','creativeMood','atmosphereType','creativeAtmosphere','adlib','vocalDelivery','adlibPlacement','adlibDiversity','sectionArrangementMode','productionArrangementMode','adlibAdaptationMode']","['dna','energy','emotionType','emotionIntensity','creativeMood','atmosphereType','creativeAtmosphere','adlib','adlibEnabled','songDurationTarget','songStructureMode','musicDnaMode','vocalDelivery','adlibPlacement','adlibDiversity','sectionArrangementMode','productionArrangementMode','adlibAdaptationMode']",'control listeners')
+# Extend the existing Cultural DNA Fit reviewer with the explicitly selected Stage346 folk profile.
+C=R/'cultural-dna-fit-engine.js'; c=C.read_text()
+old=" function selectedProfile(context){\n  const c=context||{};const parts="
+new=""" function selectedProfile(context){
+  const c=context||{};
+  const traditionText=clean([c.tradition,c.selectedTradition,c.worldRegion,c.subregion].join(' ')).toLocaleLowerCase('tr');
+  const folkMaps=[
+   ['asik_veysel',/aşık veysel|asik veysel/,'turk-halk-asik-veysel-soz-varligi.json','Âşık Veysel'],
+   ['abdullah_papur',/abdullah papur|papur/,'turk-halk-abdullah-papur-soz-varligi.json','Abdullah Papur'],
+   ['ozan_arif',/ozan arif|arif şirin|arif sirin/,'turk-halk-ozan-arif-soz-varligi.json','Ozan Arif'],
+   ['karacaoglan',/karacaoğlan|karacaoglan/,'turk-halk-karacaoglan-profili.json','Karacaoğlan'],
+   ['hatayi',/şah hatayi|hatayi/,'turk-halk-hatayi-soz-varligi.json','Şah Hatayi / Hatayi'],
+   ['pir_sultan',/pir sultan abdal|pir sultan/,'turk-halk-pir-sultan-abdal-sozvarligi.json','Pir Sultan Abdal'],
+   ['mahzuni',/âşık mahzuni|asik mahzuni|mahzuni/,'turk-halk-mahzuni-toplumsal-dil.json','Âşık Mahzuni Şerif'],
+   ['alevi_bektasi',/alevi.?bektaşi|alevi.?bektasi|deyiş|deyis|nefes|semah/,'turk-halk-alevi-bektasi-deyis.json','Alevi-Bektaşi deyiş / nefes'],
+   ['modern_turku',/modern türkü|modern turku|çağdaş türkü|cagdas turku/,'turk-halk-modern-turku-dili.json','Modern türkü dili'],
+   ['regional_folk',/yöresel ağız|yoresel agiz|regional folk|regional speech/,'turk-halk-yoresel-agiz-sozvarligi.json','Yöresel halk söyleyişi']
+  ];
+  const folk=folkMaps.find(x=>x[1].test(traditionText));
+  if(folk){
+   const raw=root.MelodyDNALexicalLibraries?.RAW_LIBRARIES?.[folk[2]];
+   if(raw)return {id:folk[0],label:folk[3],confidence:'medium',identity:raw.description||('Explicitly selected '+folk[3]+' vocabulary profile.'),lyricTraits:['Use this context-separated vocabulary only when its meaning and narrator fit the song.','The vocabulary is optional guidance, not a quota or a requirement to imitate an artist.'],performanceTraits:['Evaluate musical performance separately from vocabulary; do not infer unselected instruments, meter or ritual practice.'],cautions:['Do not copy lyrics or imitate a named artist.','Do not force every listed expression into the song.','Keep this profile isolated from generic Turkish Folk Music unless explicitly selected.'],sources:Array.isArray(raw.researchBasis)?raw.researchBasis:[],lexicalProfile:true,lexicalRecords:(raw.records||[]).slice(0,12).map(x=>({expression:x.expression,meaning:x.meaning,usageGuidance:x.usageGuidance,themes:x.themes,provenance:x.provenance,source:x.source}))};
+  }
+  const parts="""
+if old not in c: raise SystemExit('Cultural DNA Fit selectedProfile anchor not found')
+c=c.replace(old,new,1)
+old2="const c=context||{};const profile=selectedProfile(c);const selected=profile?{id:profile.id,label:profile.label,identity:profile.identity,lyricTraits:profile.lyricTraits,performanceTraits:profile.performanceTraits,cautions:profile.cautions,sources:profile.sources}:null;"
+new2=old2+"const lexicalGuidance=profile?.lexicalRecords||[];"
+if old2 not in c: raise SystemExit('Cultural DNA Fit audit profile anchor not found')
+c=c.replace(old2,new2,1)
+old3="SELECTED PROFILE: ${JSON.stringify(selected)}\\n\\nRULES:"
+new3="SELECTED PROFILE: ${JSON.stringify(selected)}\\nSELECTED TRADITION LEXICON (optional research-guided vocabulary; never a quota): ${JSON.stringify(lexicalGuidance)}\\n\\nRULES:"
+if old3 not in c: raise SystemExit('Cultural DNA Fit prompt anchor not found')
+c=c.replace(old3,new3,1)
+C.write_text(c)
+for rel in ['www/cultural-dna-fit-engine.js','android-wrapper/app/src/main/assets/cultural-dna-fit-engine.js','android-wrapper/app/src/main/assets/www/cultural-dna-fit-engine.js','android-wrapper/app/src/main/assets-runtime/www/cultural-dna-fit-engine.js']:
+    p=R/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(c)
 H.write_text(h);A.write_text(j)
 (R/'index.html').write_text(h)
 for rel in ['android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html']:
