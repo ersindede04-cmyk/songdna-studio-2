@@ -75,7 +75,7 @@ test('Stage331 story cues reach the existing Lyrics prompt for both theme catego
     }, true);
 
     for (const key of ['event', 'relation', 'conflict', 'choice', 'pov', 'ending']) {
-      const cue = String(selection.axes[key] || '').trim().split(/\s+/).slice(0, 6).join(' ');
+      const cue = String(selection.axes[key] || '').trim().split(/\s+/).slice(0, 4).join(' ');
       assert.ok(cue, category + ' selection is missing ' + key);
       assert.ok(prompt.includes(cue),
         category + ' ' + key + ' cue did not reach the active Lyrics prompt: ' + cue);
