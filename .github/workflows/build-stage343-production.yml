@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - stage342-release-identity-853
+      - stage343-production-release
   pull_request:
     branches:
       - stage341-hook-chorus-flow-musicfit
@@ -14,7 +14,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: melodidna-stage343-lexical-release
+  group: melodidna-stage343-production-release
   cancel-in-progress: false
 
 jobs:
