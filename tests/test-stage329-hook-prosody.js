@@ -9,7 +9,7 @@ test('existing prompt owner adds song-specific memorable hook guidance',()=>{
 test('existing prompt owner adds tempo-aware prosody without fixed meter',()=>{
  const p=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
  assert.match(p,/5A\\. FLOW/);assert.match(p,/check stress, syllable density and breath/);
- assert.match(p,/no fixed meter or rhyme quota/);assert.match(p,/At '\\+\\(tempo\\|\\|/);
+ assert.match(p,/no fixed meter or rhyme quota/);assert.ok(p.includes("At '+(tempo||'selected tempo')+"));
 });
 test('Stage328 semantic memory and four independent audits remain enabled',()=>{
  const p=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE329.json'),'utf8'));
