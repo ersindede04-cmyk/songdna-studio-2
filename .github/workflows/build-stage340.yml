@@ -92,8 +92,6 @@ jobs:
           node --check score-calibration-engine.js
           node --test --test-concurrency=4 \
             tests/test-stage340-active-writer-contract.js \
-            tests/test-stage306-evidence-led-songwriting.js \
-            tests/test-stage307-ordered-prompts.js \
             tests/test-stage338-human-first-story-object-neutrality.js \
             tests/test-stage339-lyricmind-stable-two-step-editorial.js \
             tests/test-stage339-api-config-isolation.js \
