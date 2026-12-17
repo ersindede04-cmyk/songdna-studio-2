@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - stage344-context-lexical-quality
+  pull_request:
+    branches:
+      - stage342-release-identity-853
 
 permissions:
   contents: write
