@@ -234,7 +234,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Gerçek çatışmaya bağla."
+      "usageGuidance": "Gerçek çatışmaya bağla.",
+      "emotion": [
+        "isyan",
+        "özgürlük",
+        "ses"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-rock-sozluk-002",
@@ -253,7 +264,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Hangi düzenin sorgulandığını belirt."
+      "usageGuidance": "Hangi düzenin sorgulandığını belirt.",
+      "emotion": [
+        "başkaldırı",
+        "değişim",
+        "özgürlük"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-rock-sozluk-003",
@@ -272,7 +294,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Anlatıcının neye karşı çıktığını netleştir."
+      "usageGuidance": "Anlatıcının neye karşı çıktığını netleştir.",
+      "emotion": [
+        "ifade",
+        "direniş",
+        "kimlik"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-rock-sozluk-004",
@@ -291,7 +324,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Zincir metaforunu klişeye dönüştürme."
+      "usageGuidance": "Zincir metaforunu klişeye dönüştürme.",
+      "emotion": [
+        "baskı",
+        "özgürlük",
+        "geçmiş"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-rock-sozluk-005",
@@ -310,7 +354,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Hareketin hedefini göster."
+      "usageGuidance": "Hareketin hedefini göster.",
+      "emotion": [
+        "enerji",
+        "özgürlük",
+        "karar"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-rock-sozluk-006",
@@ -329,7 +384,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Genel suçlama yerine davranışı anlat."
+      "usageGuidance": "Genel suçlama yerine davranışı anlat.",
+      "emotion": [
+        "güven",
+        "toplum",
+        "hayal kırıklığı"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-modern-rock-sozluk-007",
@@ -348,7 +414,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Dönüşümü seçimlerle göster."
+      "usageGuidance": "Dönüşümü seçimlerle göster.",
+      "emotion": [
+        "kimlik",
+        "özgünlük",
+        "özgürlük"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye rock müziğinde toplumsal söylem ve kalıplaşmış dil birimleri araştırmaları; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
