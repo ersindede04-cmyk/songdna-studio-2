@@ -134,7 +134,7 @@ pkg["score_policy"]["post_edit_reaudit"]=True
 pkg["score_policy"]["post_edit_reaudit_mode"]="explicit user-triggered complete five-stage review"
 pkg["release_change"]="First tap accepts engine suggestion; second tap opens custom phrase editor; Apply commits the selected phrase; user then starts the complete second audit."
 (root/"BUILD_PACKAGE_MANIFEST_STAGE339.json").write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+chr(10))
-for rel in [".","www","android-wrapper","android-wrapper/app/src/main/assets","android-wrapper/app/src/main/assets/www","android-wrapper/app/src/main/assets-runtime/www"]:
+for rel in ["www","android-wrapper","android-wrapper/app/src/main/assets","android-wrapper/app/src/main/assets/www","android-wrapper/app/src/main/assets-runtime/www"]:
  d=root/rel;d.mkdir(parents=True,exist_ok=True)
  shutil.copy2(root/"BUILD_MANIFEST.json",d/"BUILD_MANIFEST.json")
  shutil.copy2(root/"BUILD_PACKAGE_MANIFEST_STAGE339.json",d/"BUILD_PACKAGE_MANIFEST_STAGE339.json")
