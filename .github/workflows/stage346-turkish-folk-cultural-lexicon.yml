@@ -54,7 +54,7 @@ jobs:
           node --test tests/test-stage293-lyric-language-libraries.js tests/test-stage300-unified-lexical-engine.js
 
       - name: Publish generated runtime mirrors to the working branch
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
         run: |
           git add stage293-lyric-language-libraries.js www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets-runtime/www
           if ! git diff --cached --quiet; then
