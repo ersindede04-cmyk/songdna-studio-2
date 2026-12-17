@@ -44,4 +44,24 @@ assert.equal(modernTrap.genre, "trap");
 assert.ok(modernTrap.records.some(x => x.expression === "geceye karışmak"));
 const noTheme = retrieveLexicalPacket({ musicDNA: "Turkish Arabesk", requestText: "Arabesk üret" });
 assert.deepEqual(noTheme.records, []);
+
+const karaca = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Karacaoğlan",requestText:"Karacaoğlan geleneğinde sevda ve güzellik"});
+assert.equal(karaca.traditionProfile,"karacaoglan");
+assert.ok(karaca.records.some(x=>x.expression==="yâr" || x.expression==="sevdalanmak"));
+const hatayi = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Şah Hatayi",requestText:"Alevi-Bektaşi deyişi, ikrar ve yol erkânı"});
+assert.equal(hatayi.traditionProfile,"aleviBektasi");
+assert.ok(hatayi.records.some(x=>x.expression==="ikrar"));
+const mahzuni = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Âşık Mahzuni Şerif",requestText:"adalet, emek ve yoksulluk"});
+assert.equal(mahzuni.traditionProfile,"mahzuni");
+assert.ok(mahzuni.records.some(x=>x.expression==="alın teri" || x.expression==="hak hukuk"));
+const modernTurku = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Modern Türkü",requestText:"aidiyet ve kendi yolunu çizmek"});
+assert.equal(modernTurku.traditionProfile,"modernTurku");
+assert.ok(modernTurku.records.length>0);
+const regional = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",region:"Ege",requestText:"Ege yöresinde gündelik konuşma"});
+assert.equal(regional.traditionProfile,"regional");
+assert.ok(regional.records.some(x=>x.expression==="gari"));
+const ordinaryFolk = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",requestText:"gurbette annesinin yolunu gözleyen biri"});
+assert.equal(ordinaryFolk.traditionProfile,null);
+assert.ok(ordinaryFolk.records.every(x=>!/(ikrar|talip|yol erkânı|miraçlama|cem \/ meydan)/i.test(x.expression)));
+
 console.log("lyric-language-libraries: all tests passed");
