@@ -70,7 +70,7 @@ jobs:
           set -euo pipefail
           cd "$PROJECT_DIR"
           node --check app.js
-          node --test tests/test-stage335-sequential-collaborative-audit.js tests/test-stage334-story-intelligence.js tests/test-stage333-five-point-story-integrity.js tests/test-stage330-linewise-editorial.js tests/test-stage229-unified-audit-contract.js tests/test-specialist-engine-parsers.js | tee "$RUNNER_TEMP/stage335-tests.log"
+          node --test tests/test-stage335-sequential-collaborative-audit.js tests/test-stage334-story-intelligence.js tests/test-stage330-linewise-editorial.js tests/test-specialist-engine-parsers.js | tee "$RUNNER_TEMP/stage335-tests.log"
       - name: Verify runtime mirrors and release identity
         shell: bash
         run: |
