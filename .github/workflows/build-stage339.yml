@@ -83,6 +83,13 @@ jobs:
           python -m py_compile scripts/apply-stage339.py
           python scripts/apply-stage339.py "$PROJECT_DIR"
 
+      - name: Synchronize About screen with the actual Android package identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/sync-about-release-identity.py
+          python scripts/sync-about-release-identity.py "$PROJECT_DIR"
+
       - name: Run syntax, story, scoring and UX regressions
         shell: bash
         run: |
@@ -153,6 +160,11 @@ jobs:
           grep -Fq '"score_averaging": false' BUILD_PACKAGE_MANIFEST_STAGE339.json
           grep -Fq '"final_gemini_scoring": false' BUILD_PACKAGE_MANIFEST_STAGE339.json
           grep -Fq '"stage": 339' BUILD_MANIFEST.json
+          grep -Fq 'id="appReleaseIdentity">8.5.80 · Stage339 · Build 180</p>' index.html
+          for f in www/index.html android-wrapper/app/src/main/assets/index.html android-wrapper/app/src/main/assets/www/index.html android-wrapper/app/src/main/assets-runtime/www/index.html; do
+            cmp index.html "$f"
+            grep -Fq 'id="appReleaseIdentity">8.5.80 · Stage339 · Build 180</p>' "$f"
+          done
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
