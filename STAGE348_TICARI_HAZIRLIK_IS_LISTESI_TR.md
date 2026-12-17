@@ -23,9 +23,9 @@
 - [x] Stage347 kaynak ZIP'ini aç ve proje kökünü doğrula.
 - [x] Son kalite mimarisi testlerini çalıştır: Stage335–Stage341, Stage345, Stage347.
 - [x] Eski sürüm numaralarına sabitlenmiş tarihsel testlerin güncel sürüm kabul testi olmadığını ayır.
-- [ ] Tüm Android/Web runtime kopyalarının byte eşitliğini CI'da zorunlu kıl.
-- [ ] API anahtarı/token sızıntısı için statik tarama kapısı ekle.
-- [ ] Kritik üretim/audit motorlarının varlığını ve çağrı sözleşmelerini doğrula.
+- [x] Tüm Android/Web runtime kopyalarının byte eşitliğini yerel test ve CI kapısına ekle.
+- [x] API anahtarı/token sızıntısı için statik tarama kapısı ekle ve yerelde çalıştır.
+- [x] Kritik üretim/audit motorlarının varlığını ve çağrı sözleşmelerini seçili regresyon testleriyle doğrula.
 
 ### C. Şarkı sözü kalite kabulü
 - [ ] 30 üretimlik sabit kabul matrisi uygula: Afro House, Melodic Trap, Modern Trap/Drill, Emotional Trap/Melodic Rap, Boom Bap, Turkish Pop, Türk Halk Müziği ve diğer temsilî türler.
@@ -54,18 +54,18 @@
 - [ ] Google Play imzalı release/AAB ve mağaza gerekliliklerini ayrı kabul kapısı olarak tamamla.
 
 ### F. Stage348 sürümleme ve APK
-- [ ] Stage348 / 8.5.87 / versionCode 187 kimliğini tüm manifestlere, Gradle ve UI kopyalarına uygula.
-- [ ] Kaynak/asset eşitliği, release kimliği, statik güvenlik ve kalite mimarisi testlerini çalıştır.
+- [x] Stage348 / 8.5.87 / versionCode 187 kimliğini tüm manifestlere, Gradle ve UI kopyalarına uygula.
+- [x] Kaynak/asset eşitliği, release kimliği, statik güvenlik ve kalite mimarisi testlerini yerelde çalıştır.
 - [ ] Android Debug APK üret ve AAPT ile paket/versiyon kimliğini doğrula.
 - [ ] APK + tam kaynak ZIP + SHA-256 + build raporunu tek artifact olarak yayımla.
 - [ ] Build başarısızsa APK'yı başarılı diye sunma; hatayı düzeltip yeniden çalıştır.
 - [ ] Son kullanıcı cihazında kurulum ve gerçek üretim kabulü tamamlanmadan Production Ready etiketi verme.
 
 ## Şu ana kadarki test sonucu
-- Stage335–Stage341, Stage345 ve Stage347 odaklı yerel regresyon: 56 PASS, 0 FAIL, 1 SKIP.
+- Stage335–Stage341, Stage345, Stage347 ve Stage348 odaklı yerel regresyon: 60 PASS, 0 FAIL, 1 SKIP. Stage348'e özel 4/4 test başarılı.
 - Tüm tarihsel test dosyalarını tek seferde çalıştırma denemesi eski sürüm kimliklerine sabitlenmiş kontroller nedeniyle başarısız oldu; bu testler Stage348 kabul paketi olarak kullanılmayacak. Başarısız testler sessizce silinmeyecek; tarihsel/aktif sınıflandırması raporlanacak.
-- Stage347 CI kendi kapsamındaki kontrolleri başarılı bildirmiştir.
-- Canlı Gemini kalite matrisi, cihaz kurulumu, üretim maliyeti ve imzalı mağaza paketi henüz doğrulanmış değildir.
+- Stage347 CI kendi kapsamındaki kontrolleri başarılı bildirmiştir. Stage348 GitHub Actions workflow'u eklendi; uzaktaki çalıştırma henüz doğrulanmadı.
+- Canlı Gemini kalite matrisi, cihaz kurulumu, üretim maliyeti, Stage348 uzak APK derlemesi ve imzalı mağaza paketi henüz doğrulanmış değildir.
 
 ## Kabul kararı
 Stage348 Debug APK yalnızca derleme ve otomatik test kapıları geçerse oluşturulur. Ticari lansman kararı; canlı kalite matrisi, fiziksel cihaz, maliyet, güvenlik ve dağıtım kapıları tamamlandıktan sonra ayrı verilir.
