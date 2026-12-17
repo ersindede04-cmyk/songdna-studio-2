@@ -53,13 +53,13 @@ p=root/"tests/test-stage337-music-calibration-and-correction-ui.js";t=p.read_tex
 start=t.index("test('accepted phrase edits trigger a complete new unified audit")
 end=t.index("\n});",start)+4
 t=t[:start]+"""test('phrase edits preserve the inline editor and expose an explicit complete second audit',()=>{
- assert.match(app,/function showLyricMindReauditAction\\\\(/);
+ assert.match(app,/function showLyricMindReauditAction\\(/);
  assert.match(app,/Düzeltmeleri yeniden denetle/);
- assert.match(app,/showLyricMindReauditAction\\\\(\\\\);return true/);
- assert.doesNotMatch(app,/host\\\\?\\\\.prepend\\\\(note\\\\);Promise\\\\.resolve\\\\(\\\\)\\\\.then\\\\(\\\\(\\\\)=>window\\\\.SongDnaRunUnifiedCreativeAudit/);
+ assert.match(app,/showLyricMindReauditAction\\(\\);return true/);
+ assert.doesNotMatch(app,/host\\?\\.prepend\\(note\\);Promise\\.resolve\\(\\)\\.then\\(\\(\\)=>window\\.SongDnaRunUnifiedCreativeAudit/);
  assert.match(app,/Final Gemini puan vermez/);assert.doesNotMatch(app,/editorialScoreSpread/);
  assert.match(app,/specialistScores/);assert.match(app,/aggregation:'none'/);
- assert.match(app,/x\\\\.domain\\\\+'\\\\|'/);
+ assert.match(app,/x\\.domain\\+'\\|'/);
 });"""+t[end:]
 p.write_text(t)
 
@@ -68,14 +68,14 @@ start=t.index("test('Stage338 preserves two-touch phrase correction")
 end=t.index("\n});",start)+4
 t=t[:start]+"""test('Stage338 two-touch phrase correction remains stable until the user explicitly starts the second audit',()=>{
  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
- assert.match(app,/function attachTwoStepPhraseCorrection\\\\(/);
- assert.match(app,/function showLyricMindReauditAction\\\\(/);
+ assert.match(app,/function attachTwoStepPhraseCorrection\\(/);
+ assert.match(app,/function showLyricMindReauditAction\\(/);
  assert.match(app,/Düzeltmeleri yeniden denetle/);
- assert.doesNotMatch(app,/host\\\\?\\\\.prepend\\\\(note\\\\);Promise\\\\.resolve\\\\(\\\\)\\\\.then\\\\(\\\\(\\\\)=>window\\\\.SongDnaRunUnifiedCreativeAudit/);
+ assert.doesNotMatch(app,/host\\?\\.prepend\\(note\\);Promise\\.resolve\\(\\)\\.then\\(\\(\\)=>window\\.SongDnaRunUnifiedCreativeAudit/);
 });"""+t[end:]
 p.write_text(t)
 
-test=r'''const test=require('node:test');
+test="""const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -86,43 +86,44 @@ test('phrase apply does not auto-run and re-render the report before the second 
  const start=app.indexOf('function applyLyricMindReplacement(');
  const end=app.indexOf('function attachTwoStepPhraseCorrection(',start);
  const body=app.slice(start,end);
- assert.match(body,/showLyricMindReauditAction\\(\\);return true/);
- assert.doesNotMatch(body,/SongDnaRunUnifiedCreativeAudit/);
+ assert.ok(body.includes('showLyricMindReauditAction();return true'));
+ assert.equal(body.includes('SongDnaRunUnifiedCreativeAudit'),false);
 });
 
 test('two-touch phrase correction accepts suggestion first and opens custom wording second',()=>{
  const start=app.indexOf('function attachTwoStepPhraseCorrection(');
  const end=app.indexOf('function renderLyricsCoherenceReport(',start);
  const body=app.slice(start,end);
- assert.match(body,/if\\(!accepted&&activeIssue\\.suggested_replacement\\)/);
- assert.match(body,/accepted=true/);
- assert.match(body,/input\\.type='text'/);
- assert.match(body,/event\\.stopPropagation\\(\\)/);
+ assert.ok(body.includes('if(!accepted&&activeIssue.suggested_replacement)'));
+ assert.ok(body.includes('accepted=true'));
+ assert.ok(body.includes("input.type='text'"));
+ assert.ok(body.includes('event.stopPropagation()'));
 });
 
 test('highlighted phrase click is isolated and retains custom edit flow',()=>{
  const start=app.indexOf('function renderLyricsCoherenceReport(');
  const end=app.indexOf('async function runIndependentEditorialScores(',start);
  const body=app.slice(start,end);
- assert.match(body,/mark\\.addEventListener\\('click',event=>\\{event\\.preventDefault\\(\\);event\\.stopPropagation\\(\\)/);
- assert.match(body,/suggestionAccepted=true/);
- assert.match(body,/Kendi kelimeni yaz/);
+ assert.ok(body.includes("mark.addEventListener('click',event=>{event.preventDefault();event.stopPropagation()"));
+ assert.ok(body.includes('suggestionAccepted=true'));
+ assert.ok(body.includes('Kendi kelimeni yaz'));
 });
 
 test('explicit second audit preserves the five-stage ordered editorial chain',()=>{
- assert.match(app,/function showLyricMindReauditAction\\(/);
- assert.match(app,/Düzeltmeleri yeniden denetle/);
- assert.match(app,/const result=await window\\.SongDnaRunUnifiedCreativeAudit\\?\\.\\(\\)/);
+ assert.ok(app.includes('function showLyricMindReauditAction('));
+ assert.ok(app.includes('Düzeltmeleri yeniden denetle'));
+ assert.ok(app.includes('const result=await window.SongDnaRunUnifiedCreativeAudit?.()'));
  const start=app.indexOf('async function runUnifiedCreativeAudit()');
  const end=app.indexOf("$('runUnifiedCreativeAudit')",start);
  const body=app.slice(start,end);
  const markers=["await stage('lyricMind'","await stage('independentReview'","await stage('culturalFit'","await stage('musicFit'","buildFinalEditorialReviewPrompt"];
  let previous=-1;
  for(const marker of markers){const at=body.indexOf(marker);assert.ok(at>previous,marker+' order');previous=at;}
- assert.match(body,/Final Gemini puan vermez/);
- assert.match(body,/aggregation:'none'/);
+ assert.ok(body.includes('Final Gemini puan vermez'));
+ assert.ok(body.includes("aggregation:'none'"));
 });
-'''
+"""
+
 (root/"tests/test-stage339-lyricmind-stable-two-step-editorial.js").write_text(test)
 
 # Stage339 release identity.
@@ -134,7 +135,7 @@ m["android"].update({"version_code":180,"version_name":"8.5.80","target_version_
 m["render_target"]="Stage339 LyricMind stable two-touch phrase editing and user-triggered second editorial audit. Backend unchanged; no Render deployment."
 m.setdefault("changes",[]).append("Stage339: keep the inline phrase control mounted after accepting a suggested replacement; remove automatic full-audit rerender from each phrase edit and expose an explicit second-review action after edits are complete.")
 m["changes"].append("Stage339: stop click propagation in phrase controls and rerun the ordered LYRICMIND, independent story, cultural fit, music fit and Final Gemini review only when the user requests the second audit.")
-(root/"BUILD_MANIFEST.json").write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\\n")
+(root/"BUILD_MANIFEST.json").write_text(json.dumps(m,ensure_ascii=False,indent=2)+chr(10))
 pkg=json.loads((root/"BUILD_PACKAGE_MANIFEST_STAGE338.json").read_text())
 pkg["package_stage"]=339;pkg["application_version"]="8.5.80";pkg["android_version_code"]=180
 pkg["editorial_review"]["post_edit_reaudit"]=True
@@ -142,7 +143,7 @@ pkg["editorial_review"]["post_edit_reaudit_mode"]="explicit user-triggered after
 pkg["score_policy"]["post_edit_reaudit"]=True
 pkg["score_policy"]["post_edit_reaudit_mode"]="explicit user-triggered complete five-stage review"
 pkg["release_change"]="First tap accepts engine suggestion; second tap opens custom phrase editor; Apply commits the selected phrase; user then starts the complete second audit."
-(root/"BUILD_PACKAGE_MANIFEST_STAGE339.json").write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+"\\n")
+(root/"BUILD_PACKAGE_MANIFEST_STAGE339.json").write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+chr(10))
 for rel in [".","www","android-wrapper","android-wrapper/app/src/main/assets","android-wrapper/app/src/main/assets/www","android-wrapper/app/src/main/assets-runtime/www"]:
  d=root/rel;d.mkdir(parents=True,exist_ok=True)
  shutil.copy2(root/"BUILD_MANIFEST.json",d/"BUILD_MANIFEST.json")
