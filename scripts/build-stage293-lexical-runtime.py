@@ -21,6 +21,8 @@ files = [
     "turk-halk-mahzuni-toplumsal-dil.json",
     "turk-halk-modern-turku-dili.json",
     "turk-halk-yoresel-agiz-sozvarligi.json",
+    "turk-halk-hatayi-soz-varligi.json",
+    "turk-halk-pir-sultan-abdal-sozvarligi.json",
     "turk-arabesk-duygu-ek-kutuphanesi.json",
     "turk-sanat-muzigi-gufte-ek-kutuphanesi.json",
     "turk-modern-pop-sozluk.json",
