@@ -51,8 +51,8 @@ replace_once(music,
 context_rule = """CONTEXT-LOCKED EDITORIAL SUGGESTIONS — P1:
 Reconstruct the song-specific context before proposing a replacement: actual topic, story plan, opening event, protagonist, relationships, conflict, point of view, chronology, scene, atmosphere, emotional progression and neighboring lines. A replacement is valid only if it belongs naturally to THIS song and performs the same local semantic role as the quoted words. Preserve the same referent, action, relationship, narrative fact, scene and emotional temperature unless the verified defect itself is that element. Do not insert a merely meaningful synonym, generic poetic phrase, unrelated object, new character, new location, new event, new motive or a different semantic domain. Do not replace a scene-specific word with an attractive but unrelated word. Check the candidate against the preceding and following lines and the whole-song story map. If no context-faithful, idiomatic repair is clearly better, leave suggested_replacement empty; never invent a correction to fill a quota. Context relevance outranks novelty, rhyme and decorative wording."""
 replace_once(lyric,
- "Rhyme never validates unnatural wording.\\n\\nHOOK AND CHORUS EDITORIAL TEST:",
- "Rhyme never validates unnatural wording.\\n\\n"+context_rule+"\\n\\nHOOK AND CHORUS EDITORIAL TEST:",
+ "HOOK AND CHORUS EDITORIAL TEST:",
+ context_rule+"\\n\\nHOOK AND CHORUS EDITORIAL TEST:",
  "LYRICMIND context-locked suggestion policy")
 replace_once(lyric,
  "For every issue, cite an exact quote and physical line number, concise story-specific reason, severity/confidence and one optional localized repair only when safe.",
