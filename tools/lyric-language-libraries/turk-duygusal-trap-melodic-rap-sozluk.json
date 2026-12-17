@@ -238,7 +238,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
-      "usageGuidance": "Hatırlanan ayrıntıyı özgünleştir."
+      "usageGuidance": "Hatırlanan ayrıntıyı özgünleştir.",
+      "emotion": [
+        "özlem",
+        "hatıra",
+        "aşk"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-duygusal-trap-melo-002",
@@ -257,7 +268,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
-      "usageGuidance": "Ses imgesini başka duyusal ayrıntılarla dengele."
+      "usageGuidance": "Ses imgesini başka duyusal ayrıntılarla dengele.",
+      "emotion": [
+        "özlem",
+        "hatıra",
+        "ayrılık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-duygusal-trap-melo-003",
@@ -276,7 +298,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
-      "usageGuidance": "Hikâyeyi ilerlet; aynı duyguda takılı kalma."
+      "usageGuidance": "Hikâyeyi ilerlet; aynı duyguda takılı kalma.",
+      "emotion": [
+        "ikilem",
+        "umut",
+        "ayrılık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-duygusal-trap-melo-004",
@@ -295,7 +328,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
-      "usageGuidance": "Karakterin değişimini eylemle göster."
+      "usageGuidance": "Karakterin değişimini eylemle göster.",
+      "emotion": [
+        "iyileşme",
+        "özsaygı",
+        "kabulleniş"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-duygusal-trap-melo-005",
@@ -314,7 +358,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
-      "usageGuidance": "Cümlenin ne olduğunu veya neden söylenmediğini sezdir."
+      "usageGuidance": "Cümlenin ne olduğunu veya neden söylenmediğini sezdir.",
+      "emotion": [
+        "suskunluk",
+        "pişmanlık",
+        "yüzleşme"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-duygusal-trap-melo-006",
@@ -333,7 +388,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
-      "usageGuidance": "Basit ama inandırıcı ilerleme sun."
+      "usageGuidance": "Basit ama inandırıcı ilerleme sun.",
+      "emotion": [
+        "iyileşme",
+        "umut",
+        "direnç"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-duygusal-trap-melo-007",
@@ -352,7 +418,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
-      "usageGuidance": "Kararın bedeli ve nedeni görünür olmalı."
+      "usageGuidance": "Kararın bedeli ve nedeni görünür olmalı.",
+      "emotion": [
+        "sınır",
+        "özsaygı",
+        "kararlılık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
