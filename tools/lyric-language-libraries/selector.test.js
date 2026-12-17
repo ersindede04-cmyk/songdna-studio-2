@@ -57,6 +57,15 @@ assert.ok(pirSultan.records.some(x=>x.expression==="zulme karşı durmak" || x.e
 const mahzuni = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Âşık Mahzuni Şerif",requestText:"adalet, emek ve yoksulluk"});
 assert.equal(mahzuni.traditionProfile,"mahzuni");
 assert.ok(mahzuni.records.some(x=>x.expression==="alın teri" || x.expression==="hak hukuk"));
+const veysel = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Âşık Veysel",requestText:"insan sevgisi, irfan ve sabır"});
+assert.equal(veysel.traditionProfile,"asikVeysel");
+assert.ok(veysel.records.some(x=>x.expression==="gönül gözü"));
+const papur = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Abdullah Papur",requestText:"gurbet, yoksulluk ve ayrılık"});
+assert.equal(papur.traditionProfile,"abdullahPapur");
+assert.ok(papur.records.some(x=>x.expression==="gurbet"));
+const ozanArif = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Ozan Arif",requestText:"memleket, tarih ve destan"});
+assert.equal(ozanArif.traditionProfile,"ozanArif");
+assert.ok(ozanArif.records.some(x=>x.expression==="destan"));
 const modernTurku = retrieveLexicalPacket({musicDNA:"Türk Halk Müziği",tradition:"Modern Türkü",requestText:"aidiyet ve kendi yolunu çizmek"});
 assert.equal(modernTurku.traditionProfile,"modernTurku");
 assert.ok(modernTurku.records.length>0);
