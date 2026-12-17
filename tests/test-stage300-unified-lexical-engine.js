@@ -84,6 +84,60 @@ test('traditional collections remain separately routed', () => {
   assert.equal(lexical.detectGenre('Turkish Arabesk',''), 'arabesk');
   assert.equal(lexical.detectGenre('Modern Trap',''), 'trap');
 });
+test('lexical candidates are selected by theme relevance, not incidental word overlap', () => {
+  const cases = [
+    ['Turkish Pop', 'yakınlık ve birlikte yeniden başlamak', 'pop'],
+    ['Modern Trap / Drill', 'özgürlük, kişisel sınırlar ve karar', 'trap'],
+    ['Emotional Trap / Melodic Rap', 'özlem, hatıra ve söylenememiş sözler', 'melodicTrap'],
+    ['Afro House', 'birlik, topluluk ve coşku', 'afroHouse'],
+    ['Alternative Rock', 'baskı, başkaldırı ve özgürlük', 'rock']
+  ];
+  for (const [musicDNA, requestText, expectedGenre] of cases) {
+    const result = lexical.retrieveLexicalPacket({ musicDNA, requestText, limit: 5 });
+    assert.equal(result.genre, expectedGenre, musicDNA);
+    assert.ok(result.records.length > 0, musicDNA);
+    assert.ok(result.records.length <= 5, musicDNA);
+    for (const record of result.records) {
+      assert.ok(record.expression && record.meaning && record.usageGuidance, record.expression);
+    }
+  }
+});
+test('unrelated subject matter does not retrieve candidates through incidental overlap', () => {
+  for (const musicDNA of ['Turkish Pop', 'Modern Trap', 'Afro House', 'Alternative Rock']) {
+    const result = lexical.retrieveLexicalPacket({
+      musicDNA,
+      requestText: 'nötron yıldızlarının kuantum fiziği ve galaksi kümelerinin oluşumu',
+      limit: 5
+    });
+    assert.equal(result.records.length, 0, musicDNA);
+  }
+});
+test('modern genre packets do not import classical or ritual-only vocabulary', () => {
+  const modernGenres = ['Turkish Pop', 'Modern Trap', 'Hip-Hop / Rap', 'Afro House', 'Electronic Music'];
+  const forbidden = /cânân|nigâr|hicran|firak|vuslat|visal|şeb-i hicrân|dil-i nâlân|ikrar|rızalık|erkân|yol eri|yol kardeşi|deyiş|nefes/i;
+  for (const musicDNA of modernGenres) {
+    const result = lexical.retrieveLexicalPacket({
+      musicDNA,
+      requestText: 'aşk, özlem, yalnızlık, aidiyet ve umut',
+      limit: 6
+    });
+    for (const record of result.records) assert.doesNotMatch(record.expression, forbidden, musicDNA);
+  }
+});
+test('Stage343 additions are retrieved only as optional, context-guided candidates', () => {
+  const cases = [
+    ['Turkish Pop', 'kimlik ve kendine yeniden dönmek', 'kendime yeniden dönmek'],
+    ['Modern Trap', 'özgürlük ve kendi yolunu seçmek', 'kendi rotam'],
+    ['Afro House', 'birlik ve aynı ritmi hissetmek', 'aynı nabızda'],
+    ['Emotional Trap', 'suskunluk ve pişmanlık', 'içimde kalan cümle']
+  ];
+  for (const [musicDNA, requestText, expression] of cases) {
+    const result = lexical.retrieveLexicalPacket({ musicDNA, requestText, limit: 6 });
+    assert.ok(result.records.some(record => record.expression === expression), musicDNA + ': ' + expression);
+    assert.match(result.instruction, /zorunlu değildir/);
+    assert.ok(result.records.every(record => record.usageGuidance), musicDNA);
+  }
+});
 test('browser runtime exposes the same selector API without CommonJS', () => {
   const source = fs.readFileSync(path.join(root,'stage293-lyric-language-libraries.js'),'utf8');
   assert.ok(!source.includes('require(') && !source.includes('module.exports'));
