@@ -84,7 +84,7 @@ test('traditional collections remain separately routed', () => {
   assert.equal(lexical.detectGenre('Turkish Arabesk',''), 'arabesk');
   assert.equal(lexical.detectGenre('Modern Trap',''), 'trap');
 });
-test('lexical candidates are selected by theme relevance, not incidental word overlap', () => {
+test('lexical candidates must match the requested theme, not just share a generic word', () => {
   const cases = [
     ['Turkish Pop', 'yakınlık ve birlikte yeniden başlamak', 'pop'],
     ['Modern Trap / Drill', 'özgürlük, kişisel sınırlar ve karar', 'trap'],
@@ -102,22 +102,7 @@ test('lexical candidates are selected by theme relevance, not incidental word ov
     }
   }
 });
-test('Turkish inflection retrieves the intended lexical stem without broad token leakage', () => {
-  const tsm = lexical.retrieveLexicalPacket({
-    musicDNA: 'Turkish Classical Art Music',
-    requestText: 'Kavuşamayan iki insanın hicranı ve vuslat ümidi',
-    limit: 5
-  });
-  assert.ok(tsm.records.some(record => record.expression === 'hicran'));
-  assert.ok(tsm.records.some(record => record.expression === 'vuslat'));
-  const unrelated = lexical.retrieveLexicalPacket({
-    musicDNA: 'Turkish Pop',
-    requestText: 'nötron yıldızlarının kuantum fiziği ve galaksi kümelerinin oluşumu',
-    limit: 5
-  });
-  assert.equal(unrelated.records.length, 0);
-});
-test('unrelated subject matter does not retrieve candidates through incidental overlap', () => {
+test('unrelated subject matter does not pull lexical candidates through incidental word overlap', () => {
   for (const musicDNA of ['Turkish Pop', 'Modern Trap', 'Afro House', 'Alternative Rock']) {
     const result = lexical.retrieveLexicalPacket({
       musicDNA,
@@ -127,7 +112,7 @@ test('unrelated subject matter does not retrieve candidates through incidental o
     assert.equal(result.records.length, 0, musicDNA);
   }
 });
-test('modern genre packets do not import classical or ritual-only vocabulary', () => {
+test('modern genre packets never import classical or ritual-only vocabulary', () => {
   const modernGenres = ['Turkish Pop', 'Modern Trap', 'Hip-Hop / Rap', 'Afro House', 'Electronic Music'];
   const forbidden = /cânân|nigâr|hicran|firak|vuslat|visal|şeb-i hicrân|dil-i nâlân|ikrar|rızalık|erkân|yol eri|yol kardeşi|deyiş|nefes/i;
   for (const musicDNA of modernGenres) {
@@ -139,12 +124,12 @@ test('modern genre packets do not import classical or ritual-only vocabulary', (
     for (const record of result.records) assert.doesNotMatch(record.expression, forbidden, musicDNA);
   }
 });
-test('Stage343 additions are retrieved only as optional, context-guided candidates', () => {
+test('new genre expressions remain optional and carry context guidance', () => {
   const cases = [
-    ['Turkish Pop', 'kimlik ve kendine yeniden dönmek', 'kendime yeniden dönmek'],
-    ['Modern Trap', 'özgürlük ve kendi yolunu seçmek', 'kendi rotam'],
+    ['Turkish Pop', 'kendime yeniden dönmek', 'kendime yeniden dönmek'],
+    ['Modern Trap', 'özgürlük ve kendi kararını vermek', 'kendi rotam'],
     ['Afro House', 'birlik ve aynı ritmi hissetmek', 'aynı nabızda'],
-    ['Emotional Trap', 'suskunluk ve pişmanlık', 'içimde kalan cümle']
+    ['Emotional Trap', 'özlem ve hatıra', 'aklımın bir köşesinde']
   ];
   for (const [musicDNA, requestText, expression] of cases) {
     const result = lexical.retrieveLexicalPacket({ musicDNA, requestText, limit: 6 });

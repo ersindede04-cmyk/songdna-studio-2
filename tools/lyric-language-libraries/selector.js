@@ -153,15 +153,9 @@ function scoreRecord(record, themes, requestText) {
     if (variants.some(term => containsTerm(haystack, term))) score += 1;
   }
   if (containsTerm(request, record.expression)) score += 10;
-  // Permit Turkish inflection on meaningful expression words without allowing
-  // generic one-word overlaps to pull unrelated candidates into the packet.
-  const generic = new Set(["kendi","birlik","gece","aşk","yol","söz","daha","çok","gibi","olan","olmak"]);
-  const suffixes = new Set(["i","ı","u","ü","in","ın","un","ün","im","ım","um","üm","e","a","de","da","den","dan","le","la","ler","lar","leri","ları","ine","ına","unu","ünü","inde","ında","inden","ından"]);
-  const requestTokens = request.split(" ");
-  const meaningfulWords = normalize(record.expression).split(" ").filter(word => word.length >= 5 && !generic.has(word));
-  if (meaningfulWords.some(word => requestTokens.some(token =>
-    token === word || (token.startsWith(word) && suffixes.has(token.slice(word.length)))
-  ))) score += 2;
+  // Do not award relevance for a single shared word. Generic overlap caused
+  // unrelated phrases to enter a packet even when no theme/meaning matched.
+  // Direct phrase matches and explicit theme matches remain supported.
   return score;
 }
 function retrieveLexicalPacket({ musicDNA="", requestText="", region="", tradition="", limit=5 }={}) {

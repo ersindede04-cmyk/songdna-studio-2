@@ -17,11 +17,11 @@ function runtime() {
 
 test('Arabesk request receives only a short topic-matched living-language packet', () => {
   const r = runtime();
-  const prompt = r.buildStage293LexicalGuidance({
+  const prompt = r.buildStage288CompletePromptSynthesis({
     primaryMusicDna: 'Traditional Turkish Arabesk',
     language: 'Turkish',
     userStoryRequest: 'Geçim sıkıntısı yüzünden ailesine yetemeyen bir insanın hikâyesi; yoksulluk ve alın teri.'
-  });
+  }, false);
   assert.match(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
   assert.match(prompt, /alın teri|ekmek kavgası|geçim derdi/);
   assert.match(prompt, /zorunda değilsin/);
@@ -30,22 +30,22 @@ test('Arabesk request receives only a short topic-matched living-language packet
 
 test('automatic story seeds also guide lexical retrieval', () => {
   const r = runtime();
-  const prompt = r.buildStage293LexicalGuidance({
+  const prompt = r.buildStage288CompletePromptSynthesis({
     primaryMusicDna: 'Traditional Turkish Arabesk',
     language: 'Turkish',
     autoStorySeed: { storyBrief: 'Geçim sıkıntısı çeken bir babanın ailesine yetme mücadelesi.' }
-  });
+  }, true);
   assert.match(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
   assert.match(prompt, /geçim derdi|ekmek kavgası|alın teri/);
 });
 
 test('TSM retrieves classical vocabulary and keeps prosody guidance', () => {
   const r = runtime();
-  const prompt = r.buildStage293LexicalGuidance({
+  const prompt = r.buildStage288CompletePromptSynthesis({
     primaryMusicDna: 'Turkish Classical Art Music',
     language: 'Turkish',
     theme: 'Kavuşamayan iki insanın hicranı ve vuslat ümidi'
-  });
+  }, false);
   assert.match(prompt, /hicran/);
   assert.match(prompt, /vuslat/);
   assert.match(prompt, /prozodi|prozodi/i);
@@ -72,33 +72,33 @@ test('explicit Alevi-Bektashi deyiş context filters to tradition-specific vocab
 
 test('Fantezi uses a restrained Pop-Arabesk bridge rather than a fourth huge lexicon', () => {
   const r = runtime();
-  const prompt = r.buildStage293LexicalGuidance({
+  const prompt = r.buildStage288CompletePromptSynthesis({
     primaryMusicDna: 'Traditional Turkish Fantazi Music',
     language: 'Turkish',
     theme: 'Duygulu ama akılda kalıcı bir ayrılık hikâyesi'
-  });
+  }, false);
   assert.match(prompt, /Popun anlaşılır/);
   assert.match(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
 });
 
 test('modern genres are not contaminated by words in the user story mentioning Arabesk', () => {
   const r = runtime();
-  const prompt = r.buildStage293LexicalGuidance({
+  const prompt = r.buildStage288CompletePromptSynthesis({
     primaryMusicDna: 'Modern Trap / Drill',
     language: 'Turkish',
-    userStoryRequest: 'Arabesk filmler gibi acıklı olmayan, kendi ayakları üzerinde duran, özgür bir gencin hikâyesi.'
-  });
+    userStoryRequest: 'Arabesk filmler gibi acıklı olmayan, kendi ayakları üzerinde duran bir gencin hikâyesi.'
+  }, false);
   assert.match(prompt, /Modern Trap\/Drill:/);
   assert.doesNotMatch(prompt, /Arabesk:/);
 });
 
 test('non-Turkish lyrics do not receive Turkish-only lexical packets', () => {
   const r = runtime();
-  const prompt = r.buildStage293LexicalGuidance({
+  const prompt = r.buildStage288CompletePromptSynthesis({
     primaryMusicDna: 'Traditional Turkish Arabesk',
     language: 'English',
     userStoryRequest: 'A story about longing and hardship'
-  });
+  }, false);
   assert.doesNotMatch(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
 });
 

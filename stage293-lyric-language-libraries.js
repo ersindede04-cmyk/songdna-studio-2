@@ -137,8 +137,9 @@ function scoreRecord(record, themes, requestText) {
     if (variants.some(term => containsTerm(haystack, term))) score += 1;
   }
   if (containsTerm(request, record.expression)) score += 10;
-  // Avoid incidental single-word overlap: candidates must match a detected
-  // theme/meaning or the complete requested expression.
+  // Do not award relevance for a single shared word. Generic overlap caused
+  // unrelated phrases to enter a packet even when no theme/meaning matched.
+  // Direct phrase matches and explicit theme matches remain supported.
   return score;
 }
 function retrieveLexicalPacket({ musicDNA="", requestText="", region="", tradition="", limit=5 }={}) {
