@@ -339,8 +339,8 @@
     },
     {
       "id": "stage343-turk-elektronik-muzi-005",
-      "expression": "bir anlığına sonsuz",
-      "meaning": "Yoğun bir anın uzun süreli hissedilmesi.",
+      "expression": "bir an sonsuz gibi",
+      "meaning": "Kısa bir anın kişiye çok uzun ve yoğun gelmesi.",
       "themes": [
         "hayranlık",
         "aşk",
@@ -354,7 +354,7 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Aşırı şiirsel tınlayabilir; vokal akışına göre seç.",
+      "usageGuidance": "Aşırı şiirsel tınlamadan, sahnenin duygusuna göre seç.",
       "emotion": [
         "hayranlık",
         "aşk",
@@ -429,8 +429,8 @@
     },
     {
       "id": "stage343-turk-elektronik-muzi-008",
-      "expression": "yeniden şekillen",
-      "meaning": "Kişinin veya ilişkinin dönüşüm geçirmesi.",
+      "expression": "başka bir hâle gelmek",
+      "meaning": "Bir kişinin veya ilişkinin zamanla değişmesi.",
       "themes": [
         "yenilenme",
         "kimlik",
@@ -444,7 +444,7 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
-      "usageGuidance": "Buyurgan ifade yerine karakterin eylemiyle destekle.",
+      "usageGuidance": "Dönüşümü anlatıcının eylemi veya yaşadığı olayla somutlaştır.",
       "emotion": [
         "yenilenme",
         "kimlik",
