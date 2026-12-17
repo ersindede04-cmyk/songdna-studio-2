@@ -1,0 +1,233 @@
+{
+  "libraryId": "turk-halk-modern-turku-dili",
+  "title": "Türk Halk Müziği – Modern Türkü ve Yaşayan Halk Dili",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "modern-turku",
+    "contemporary-folk"
+  ],
+  "description": "Modern türkülerin bugünün gündelik Türkçesiyle halk anlatımı arasındaki köprüsünü kuran özgün kelime ve ifade adayları. Arkaik kelime zorunluluğu yoktur.",
+  "researchBasis": [
+    "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları."
+  ],
+  "records": [
+    {
+      "id": "modern-yanimda",
+      "expression": "yan yana durmak",
+      "meaning": "Birlikte kalmak veya bir güçlüğe birlikte karşı koymak.",
+      "themes": [
+        "dayanışma",
+        "yakınlık",
+        "birlik"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Bugünün doğal konuşma dili içinde kullan."
+    },
+    {
+      "id": "modern-yol-ayrimi",
+      "expression": "yol ayrımı",
+      "meaning": "İki seçenek veya yaşam yönü arasında karar verme eşiği.",
+      "themes": [
+        "tercih",
+        "değişim",
+        "karar"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Gerçek bir karara bağla; soyut klişe olarak bırakma."
+    },
+    {
+      "id": "modern-bir-yere-ait",
+      "expression": "bir yere ait hissetmek",
+      "meaning": "Bir mekân veya toplulukla bağ kurmak.",
+      "themes": [
+        "aidiyet",
+        "kimlik",
+        "yuva"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Aitlik hissini özgün bir ayrıntıyla göster."
+    },
+    {
+      "id": "modern-kent-gurbeti",
+      "expression": "şehrin içinde gurbet",
+      "meaning": "Kalabalık şehirde yabancılaşma ve yalnızlık yaşamak.",
+      "themes": [
+        "yalnızlık",
+        "kent",
+        "yabancılaşma"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "editorial",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Özgün editoryal ifade; yerleşik deyim gibi sunma."
+    },
+    {
+      "id": "modern-sesini-duymak",
+      "expression": "kendi sesini duymak",
+      "meaning": "Başkalarının beklentilerinden sıyrılıp kendi isteğini fark etmek.",
+      "themes": [
+        "öz farkındalık",
+        "kimlik",
+        "özgürlük"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Kişinin somut bir kararına bağla."
+    },
+    {
+      "id": "modern-evden-uzak",
+      "expression": "evden uzak düşmek",
+      "meaning": "Aileden, memleketten veya alışılmış yaşamdan ayrı kalmak.",
+      "themes": [
+        "gurbet",
+        "aile",
+        "özlem"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Güncel göç ve yaşam değişimi bağlamında doğal kullan."
+    },
+    {
+      "id": "modern-hayat-yuku",
+      "expression": "hayatın yükü",
+      "meaning": "Biriken sorumlulukların ve güçlüklerin kişide oluşturduğu baskı.",
+      "themes": [
+        "sorumluluk",
+        "yorgunluk",
+        "mücadele"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Nesne klişelerine yaslanmadan bir insan ilişkisi veya seçim üzerinden anlat."
+    },
+    {
+      "id": "modern-kirilma",
+      "expression": "içinde bir şey kırılmak",
+      "meaning": "Bir olaydan sonra kişinin güveninin veya duygusal dengesinin değişmesi.",
+      "themes": [
+        "kırgınlık",
+        "kayıp",
+        "değişim"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Aşırı şiirselleştirmeden, karakterin davranışındaki değişimle göster."
+    },
+    {
+      "id": "modern-geri-donmek",
+      "expression": "geri dönüp bakmak",
+      "meaning": "Geçmişteki kararı veya yaşanmışlığı yeniden değerlendirmek.",
+      "themes": [
+        "geçmiş",
+        "pişmanlık",
+        "farkındalık"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Sadece nostalji üretme; bugünkü karara etkisini göster."
+    },
+    {
+      "id": "modern-kendi-yolum",
+      "expression": "kendi yolunu çizmek",
+      "meaning": "Başkalarının beklentisinden bağımsız bir yön seçmek.",
+      "themes": [
+        "özgürlük",
+        "kimlik",
+        "karar"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Slogan yerine somut tercih ve bedel ekle."
+    },
+    {
+      "id": "modern-yasayan-dil",
+      "expression": "ne varsa içimde",
+      "meaning": "Duyguyu doğrudan, konuşma diline yakın biçimde açan özgün ifade çekirdeği.",
+      "themes": [
+        "duygu",
+        "açıklık",
+        "içtenlik"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "editorial",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Özgün örnek; klişe tekrarına dönüşürse kullanma."
+    },
+    {
+      "id": "modern-birlikte-asmak",
+      "expression": "bunu birlikte aşmak",
+      "meaning": "Bir sorunu dayanışmayla çözme niyeti.",
+      "themes": [
+        "dayanışma",
+        "umut",
+        "mücadele"
+      ],
+      "traditions": [
+        "folk",
+        "modern-turku"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "T.C. Kültür ve Turizm Bakanlığı, Türk Halk Edebiyatı yayını; TDK Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı; Türk halk müziği sözlü gelenek ve repertuvar araştırmaları.",
+      "usageGuidance": "Şarkıda gerçekten ortak eylem varsa kullan."
+    }
+  ]
+}
