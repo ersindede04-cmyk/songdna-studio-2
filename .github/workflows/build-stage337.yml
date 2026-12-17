@@ -87,6 +87,7 @@ jobs:
           node --check score-calibration-engine.js
           node --test --test-concurrency=4 \
             tests/test-stage337-music-calibration-and-correction-ui.js \
+            tests/test-stage336-independent-editorial.js \
             tests/test-stage320-editorial-reliability.js \
             tests/test-stage321-prompt-ownership.js \
             tests/test-stage322-styles-core-prompt.js \
