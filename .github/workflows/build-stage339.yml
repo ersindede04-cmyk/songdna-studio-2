@@ -104,7 +104,7 @@ jobs:
           node --test --test-concurrency=4 \
             tests/test-stage338-human-first-story-object-neutrality.js \
             tests/test-stage339-lyricmind-stable-two-step-editorial.js \
-            tests/test-stage339-api-config-isolation.js \\
+            tests/test-stage339-api-config-isolation.js \
             tests/test-stage337-music-calibration-and-correction-ui.js \
             tests/test-stage336-independent-editorial.js \
             tests/test-stage320-editorial-reliability.js \
