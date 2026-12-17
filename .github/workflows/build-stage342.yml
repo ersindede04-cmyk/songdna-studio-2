@@ -74,7 +74,121 @@ jobs:
           node --check music-fit-engine.js
           node --check cultural-dna-fit-engine.js
           node --check score-calibration-engine.js
-          node --test --test-concurrency=4 \
+          node --test --test-concurrency=4 --test-name-pattern='^(?!.*(?:release identity|runtime mirrors are synchronized|Stage330 is synchronized|Stage333 prompt, audit and release mirrors are synchronized)).*            tests/test-stage342-release-identity.js \
+            tests/test-stage341-quality-repair.js \
+            tests/test-stage340-api-config-guard.js \
+            tests/test-stage340-natural-turkish-register.js \
+            tests/test-stage339-api-config-isolation.js \
+            tests/test-stage339-lyricmind-stable-two-step-editorial.js \
+            tests/test-stage338-human-first-story-object-neutrality.js \
+            tests/test-stage337-music-calibration-and-correction-ui.js \
+            tests/test-stage336-independent-editorial.js \
+            tests/test-stage320-editorial-reliability.js \
+            tests/test-stage321-prompt-ownership.js \
+            tests/test-stage322-styles-core-prompt.js \
+            tests/test-stage323-audit-reuse.js \
+            tests/test-stage324-prompt-deduplication.js \
+            tests/test-stage325-natural-expression-governance.js \
+            tests/test-stage326-story-causality.js \
+            tests/test-stage327-cross-song-semantic-memory.js \
+            tests/test-stage328-lyric-quality-integration.js \
+            tests/test-stage329-organic-rap-repair.js \
+            tests/test-stage330-linewise-editorial.js \
+            tests/test-stage331-story-cue-delivery.js \
+            tests/test-stage332-32-song-cycle.js \
+            tests/test-stage333-five-point-story-integrity.js \
+            tests/test-stage334-story-intelligence.js \
+            tests/test-stage210-lyricmind-editorial.js \
+            tests/test-lyricmind-full-song-rewrite.js \
+            tests/test-stage226-multi-lyric-replacements.js \
+            tests/test-stage226-music-fit-smart-rewrite.js \
+            tests/test-specialist-engine-parsers.js \
+            tests/test-stage226-cultural-dna-fit.js \
+            tests/test-independent-score-calibration.js \
+            tests/test-stage229-unified-audit-contract.js \
+            tests/test-stage241-editorial-gate.js \
+            tests/test-stage335-score-realism.js \
+            tests/test-stage335-final-audit.js
+          python tests/test-stage301-source-packaging.py
+      - name: Verify runtime mirrors and Stage342 identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          for f in app.js stage288-complete-prompt-synthesis.js lyrics-coherence-engine.js music-fit-engine.js cultural-dna-fit-engine.js score-calibration-engine.js; do
+            cmp "$f" "www/$f"
+            cmp "$f" "android-wrapper/app/src/main/assets/$f"
+            cmp "$f" "android-wrapper/app/src/main/assets/www/$f"
+            cmp "$f" "android-wrapper/app/src/main/assets-runtime/www/$f"
+          done
+          for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+            cmp index.html "$d/index.html"
+            cmp BUILD_MANIFEST.json "$d/BUILD_MANIFEST.json"
+            cmp BUILD_PACKAGE_MANIFEST_STAGE342.json "$d/BUILD_PACKAGE_MANIFEST_STAGE342.json"
+          done
+          cmp BUILD_MANIFEST.json android-wrapper/BUILD_MANIFEST.json
+          cmp BUILD_PACKAGE_MANIFEST_STAGE342.json android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE342.json
+          grep -Fq 'versionCode = 183' android-wrapper/app/build.gradle.kts
+          grep -Fq 'versionName = "8.5.3"' android-wrapper/app/build.gradle.kts
+          grep -Fq '"package_stage": 342' BUILD_PACKAGE_MANIFEST_STAGE342.json
+          grep -Fq '"stage": 342' BUILD_MANIFEST.json
+          grep -Fq 'id="appReleaseIdentity">8.5.3 · Stage342 · Build 183</p>' index.html
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Verify Android SDK 35
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          test -d "$SDK/platforms/android-35"
+          test -x "$SDK/build-tools/35.0.0/aapt"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build and verify Stage342 Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='183' versionName='8.5.3'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage342-output"
+          mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_3_STAGE342_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE342.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE342.json"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_3_STAGE342_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_3_STAGE342_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_3_STAGE342_DEBUG.apk MELODYDNA_8_5_3_STAGE342_SOURCE.zip > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA"
+            echo "Stage: 342"
+            echo "Version: 8.5.3"
+            echo "Version Code: 183"
+            echo "Application ID: com.songdna.studio"
+            echo "Build: Android Debug APK"
+            echo "Base: checksum-verified Stage341 / 8.5.82 source package"
+            echo "Scope: release identity only; Stage341 runtime functionality unchanged"
+            echo "Backend: unchanged; no Render deployment"
+            echo "SHA-256:"
+            cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+      - name: Upload Stage342 APK, source and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.3-STAGE342-ANDROID-DEBUG
+          path: ${{ runner.temp }}/stage342-output/*
+          if-no-files-found: error
+          retention-days: 30
+ \
             tests/test-stage342-release-identity.js \
             tests/test-stage341-quality-repair.js \
             tests/test-stage340-api-config-guard.js \
