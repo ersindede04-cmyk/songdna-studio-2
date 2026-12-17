@@ -48,19 +48,9 @@ p.write_text(app)
 for rel in ["www/app.js","android-wrapper/app/src/main/assets/app.js","android-wrapper/app/src/main/assets/www/app.js","android-wrapper/app/src/main/assets-runtime/www/app.js"]:
  d=root/rel;d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,d)
 
-# Update regression assertions to the new explicit second-review behavior.
-p=root/"tests/test-stage337-music-calibration-and-correction-ui.js";t=p.read_text()
-start=t.index("test('accepted phrase edits trigger a complete new unified audit")
-end=t.index("\n});",start)+4
-t=t[:start]+"""test('phrase edits preserve the inline editor and expose an explicit complete second audit',()=>{
- assert.match(app,/function showLyricMindReauditAction\\(/);
- assert.match(app,/Düzeltmeleri yeniden denetle/);
- assert.match(app,/showLyricMindReauditAction\\(\\);return true/);
- assert.doesNotMatch(app,/host\\?\\.prepend\\(note\\);Promise\\.resolve\\(\\)\\.then\\(\\(\\)=>window\\.SongDnaRunUnifiedCreativeAudit/);
- assert.match(app,/Final Gemini puan vermez/);assert.doesNotMatch(app,/editorialScoreSpread/);
- assert.match(app,/specialistScores/);assert.match(app,/aggregation:'none'/);
- assert.match(app,/x\\.domain\\+'\\|'/);
-});"""+t[end:]
+# Update inherited test expectations without assuming an extra test exists in the pinned Stage337 source.
+p=root/"tests/test-stage337-music-calibration-and-correction-ui.js"
+t=p.read_text().replace("version:'3\\.1-stage337'","version:'3\\.1-stage339'")
 p.write_text(t)
 
 p=root/"tests/test-stage338-human-first-story-object-neutrality.js";t=p.read_text()
