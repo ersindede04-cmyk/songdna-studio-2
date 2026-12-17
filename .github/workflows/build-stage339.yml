@@ -94,7 +94,8 @@ jobs:
           node --check cultural-dna-fit-engine.js
           node --check score-calibration-engine.js
           node --test --test-concurrency=4 \
-            tests/test-stage339-human-first-story-object-neutrality.js \
+            tests/test-stage338-human-first-story-object-neutrality.js \
+            tests/test-stage339-lyricmind-stable-two-step-editorial.js \
             tests/test-stage337-music-calibration-and-correction-ui.js \
             tests/test-stage336-independent-editorial.js \
             tests/test-stage320-editorial-reliability.js \
@@ -191,9 +192,9 @@ jobs:
           cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE339.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE339.json"
           python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_80_STAGE339_SOURCE.zip"
           unzip -t "$OUT/MELODYDNA_8_5_80_STAGE339_SOURCE.zip"
-          unzip -l "$OUT/MELODYDNA_8_5_80_STAGE339_SOURCE.zip" | grep -Fq 'tests/test-stage339-human-first-story-object-neutrality.js'
-          unzip -l "$OUT/MELODYDNA_8_5_79_STAGE339_SOURCE.zip" | grep -Fq 'BUILD_PACKAGE_MANIFEST_STAGE339.json'
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_80_STAGE339_DEBUG.apk MELODYDNA_8_5_79_STAGE339_SOURCE.zip > SHA256SUMS.txt)
+          unzip -l "$OUT/MELODYDNA_8_5_80_STAGE339_SOURCE.zip" | grep -Fq 'tests/test-stage339-lyricmind-stable-two-step-editorial.js'
+          unzip -l "$OUT/MELODYDNA_8_5_80_STAGE339_SOURCE.zip" | grep -Fq 'BUILD_PACKAGE_MANIFEST_STAGE339.json'
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_80_STAGE339_DEBUG.apk MELODYDNA_8_5_80_STAGE339_SOURCE.zip > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
             echo "Stage: 339"
