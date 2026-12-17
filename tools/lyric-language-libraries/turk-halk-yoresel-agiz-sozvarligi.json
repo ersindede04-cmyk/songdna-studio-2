@@ -32,7 +32,7 @@
       "region": "Ege; yerel kullanım doğrulanmalı"
     },
     {
-      "id": "reg-he mi",
+      "id": "reg-he-mi",
       "expression": "he mi",
       "meaning": "Bazı yöresel konuşma biçimlerinde onay/teyit sorusu olarak görülen söyleyiş.",
       "themes": [
