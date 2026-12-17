@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-dance-pop",
   "title": "Türkçe Dance Pop Söz Varlığı ve Hook Kütüphanesi",
-  "version": "1.0.0",
-  "status": "researched-curated-starter",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "language": "tr",
   "genreProfiles": [
     "dance-pop"
@@ -215,6 +215,143 @@
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
       "usageGuidance": "Kiminle ve hangi deneyimde olduğu belli olsun."
+    },
+    {
+      "id": "stage343-dance-pop-sozluk-001",
+      "expression": "bir adım yaklaş",
+      "meaning": "Yakınlaşma veya dansa davet.",
+      "themes": [
+        "çekim",
+        "dans",
+        "heyecan"
+      ],
+      "traditions": [
+        "dance-pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Kısa vokal çağrısı; karşılıklılığı koru."
+    },
+    {
+      "id": "stage343-dance-pop-sozluk-002",
+      "expression": "ritmi yakala",
+      "meaning": "Müziğe ve ana uyum sağlama çağrısı.",
+      "themes": [
+        "dans",
+        "coşku",
+        "hareket"
+      ],
+      "traditions": [
+        "dance-pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Sözün hikâyeyle bağı varsa kullan."
+    },
+    {
+      "id": "stage343-dance-pop-sozluk-003",
+      "expression": "tam burada kal",
+      "meaning": "Anı sürdürme isteği.",
+      "themes": [
+        "yakınlık",
+        "şimdi",
+        "sevinç"
+      ],
+      "traditions": [
+        "dance-pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Zamanı donduran klişeyi özgünleştir."
+    },
+    {
+      "id": "stage343-dance-pop-sozluk-004",
+      "expression": "göz göze bir an",
+      "meaning": "Bakışların kesiştiği kısa karşılaşma.",
+      "themes": [
+        "çekim",
+        "heyecan",
+        "yakınlık"
+      ],
+      "traditions": [
+        "dance-pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Gerçek sahneye bağla."
+    },
+    {
+      "id": "stage343-dance-pop-sozluk-005",
+      "expression": "geceye karış",
+      "meaning": "Gece atmosferine dahil olma çağrısı.",
+      "themes": [
+        "özgürlük",
+        "dans",
+        "coşku"
+      ],
+      "traditions": [
+        "dance-pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Her dans şarkısını geceye bağlama."
+    },
+    {
+      "id": "stage343-dance-pop-sozluk-006",
+      "expression": "içinden geldiği gibi dans et",
+      "meaning": "Kendini kısıtlamadan hareket etme çağrısı.",
+      "themes": [
+        "özgürlük",
+        "neşe",
+        "dans"
+      ],
+      "traditions": [
+        "dance-pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Uzun ifadeyi söylenebilir parçalara ayır."
+    },
+    {
+      "id": "stage343-dance-pop-sozluk-007",
+      "expression": "yakala bu anı",
+      "meaning": "Şimdiki zamanı değerlendirme çağrısı.",
+      "themes": [
+        "şimdi",
+        "heyecan",
+        "yaşam"
+      ],
+      "traditions": [
+        "dance-pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Anın ayrıntısını ver."
+    },
+    {
+      "id": "stage343-dance-pop-sozluk-008",
+      "expression": "birlikte aynı ritimde",
+      "meaning": "İki kişinin ortak tempoda buluşması.",
+      "themes": [
+        "uyum",
+        "yakınlık",
+        "dans"
+      ],
+      "traditions": [
+        "dance-pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı ve elektronik dans müziğinde vokal hook editoryal araştırmaları; editoryal araştırma.",
+      "usageGuidance": "İlişki veya grup bağlamına göre anlamlandır."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
