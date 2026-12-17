@@ -1,0 +1,232 @@
+{
+  "libraryId": "turk-halk-karacaoglan-profili",
+  "title": "Türk Halk Müziği – Karacaoğlan Kültürel Dil Profili",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "karacaoglan"
+  ],
+  "description": "Karacaoğlan şiirinin sade, samimi, yöresel ve Yörük-Türkmen sözlü kültürüyle ilişkili dil karakterini temel alan özgün söz varlığı adayları. Doğrudan şiir alıntısı veya şair taklidi değildir.",
+  "researchBasis": [
+    "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi."
+  ],
+  "records": [
+    {
+      "id": "karac-yar",
+      "expression": "yâr",
+      "meaning": "Halk şiiri register'ında sevgili veya gönülden bağlı kişi.",
+      "themes": [
+        "sevda",
+        "bağlılık",
+        "özlem"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Yalnızca halk şiiri tonunda doğal duruyorsa kullan; modern konuşma diline zorla taşıma."
+    },
+    {
+      "id": "karac-seyran",
+      "expression": "seyran etmek",
+      "meaning": "Gezip dolaşmak, çevreyi ve doğayı seyretmek.",
+      "themes": [
+        "yolculuk",
+        "doğa",
+        "özgürlük"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Yol, yayla veya gezinti bağlamında; eski görünmesi için ekleme."
+    },
+    {
+      "id": "karac-meyil",
+      "expression": "meyil eylemek",
+      "meaning": "Birine veya bir şeye gönül vermek, yönelmek.",
+      "themes": [
+        "sevda",
+        "gönül",
+        "tercih"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Şiirsel/halk söyleyişinde ve ölçüye uyduğunda; güncel konuşmada yapay durabilir."
+    },
+    {
+      "id": "karac-yad-el",
+      "expression": "yad el",
+      "meaning": "Kişinin kendi yurdundan uzak, yabancı hissettiği yer veya çevre.",
+      "themes": [
+        "gurbet",
+        "yabancılık",
+        "özlem"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Gurbet anlatısında kullan; her şehir dışını otomatik olarak yad el sayma."
+    },
+    {
+      "id": "karac-obaya",
+      "expression": "oba",
+      "meaning": "Göçer veya yarı göçer topluluk ve onların konakladığı yerleşim birimi.",
+      "themes": [
+        "göç",
+        "topluluk",
+        "aidiyet"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "regional",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Yörük-Türkmen yaşamı bağlamında; çağdaş kent hikâyesine dekor olsun diye ekleme."
+    },
+    {
+      "id": "karac-yaylak",
+      "expression": "yaylak",
+      "meaning": "Yaz mevsiminde hayvan ve toplulukların çıktığı yüksek otlak/yerleşim.",
+      "themes": [
+        "yayla",
+        "mevsim",
+        "göç"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "regional",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Kırsal yaşam ve mevsimsel göç bağlamında."
+    },
+    {
+      "id": "karac-kislak",
+      "expression": "kışlak",
+      "meaning": "Kışın konaklanan yer veya kışlık yerleşim.",
+      "themes": [
+        "mevsim",
+        "göç",
+        "yuva"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "regional",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Yaylakla birlikte kullanılacaksa gerçek mevsimsel hareketi anlat."
+    },
+    {
+      "id": "karac-guz",
+      "expression": "güz",
+      "meaning": "Sonbahar; halk şiirinde mevsim ve ömür çağrışımı taşıyabilir.",
+      "themes": [
+        "mevsim",
+        "zaman",
+        "ayrılık"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "İmgeyi şarkının duygusuna bağla; yalnızca eski kelime etkisi için kullanma."
+    },
+    {
+      "id": "karac-sevdalan",
+      "expression": "sevdalanmak",
+      "meaning": "Birine veya bir şeye gönül vermek; sevdaya tutulmak.",
+      "themes": [
+        "sevda",
+        "tutku",
+        "özlem"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Halk dilinde doğal akışta kullan; aşırı şiirsel yığılmadan kaçın."
+    },
+    {
+      "id": "karac-gonul-koy",
+      "expression": "gönül koymak",
+      "meaning": "Bir davranıştan incinmek ve kırgınlığı içinde taşımak.",
+      "themes": [
+        "kırgınlık",
+        "dostluk",
+        "sevda"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Sitemi gündelik ve anlaşılır biçimde kur."
+    },
+    {
+      "id": "karac-yol-goz",
+      "expression": "yolunu gözlemek",
+      "meaning": "Birinin gelişini özlemle beklemek.",
+      "themes": [
+        "hasret",
+        "gurbet",
+        "aile"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Bekleyişi otomatik kapı/pencere imgesine bağlama."
+    },
+    {
+      "id": "karac-ala-goz",
+      "expression": "ala göz",
+      "meaning": "Açık/ela renkli göz; halk şiirinde güzellik tasvirinin bir parçası.",
+      "themes": [
+        "güzellik",
+        "sevda",
+        "görünüş"
+      ],
+      "traditions": [
+        "folk",
+        "karacaoglan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Sıtkı Soylu, “Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları” (Çukurova Üniversitesi Türkoloji); Uğur Özgür (2022), “Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı”, ANKARAD 3(6), DOI:10.53838/ankarad.1220475; TDV İslâm Ansiklopedisi, Karacaoğlan maddesi.",
+      "usageGuidance": "Kişiye özgü gerçek bir ayrıntıysa kullan; katalog güzellemesi yapma."
+    }
+  ]
+}
