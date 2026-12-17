@@ -8,3 +8,6 @@
 - This version label is intentionally exactly 8.5.3 as requested; Android versionCode advances to 183 to keep the install/update sequence monotonic.
 - Validation: inherited Stage341 regression suite, Stage342 release identity test, runtime mirror parity, source ZIP integrity and Android Debug APK package identity.
 - Live Gemini quality and physical-device installation are separate validations.
+
+
+- CI follow-up: corrected the checksum-list newline formatting after the first workflow exposed a shell quoting issue; no application source or runtime behavior changed.
