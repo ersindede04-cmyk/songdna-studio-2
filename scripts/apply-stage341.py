@@ -73,8 +73,8 @@ replace_once(lyric,
  "The replacement must preserve meaning, story, narrator, tense, point of view, voice and primary genre. CONTEXT-LOCK: verify it against the supplied topic, story event, protagonist, relationships, conflict, scene, atmosphere, emotional progression and neighboring lines. It must remain inside the same semantic world and perform the same narrative function; reject unrelated nouns, props, settings, characters, events or generic poetic filler even when fluent. Do not rewrite unrelated lines or the full song.",
  "Final Gemini contextual adjudication")
 replace_once(lyric,
- "STORY / USER INTENT: \${c.userStoryRequest||c.theme||c.songTheme||''}\\n\\nSPECIALIST REPORTS",
- "STORY / USER INTENT: \${c.userStoryRequest||c.theme||c.songTheme||''}\\nTOPIC / SCENE / MOOD / ATMOSPHERE: \${JSON.stringify({topic:c.creativeTopic||c.theme||c.songTheme||'',event:c.creativeStory||'',narrativeForm:c.creativeNarrative||'',mood:c.creativeMood||c.emotion||'',atmosphere:c.creativeAtmosphere||'',storyPlan:c.editorialStory?.storyBlueprint||null})}\\n\\nSPECIALIST REPORTS",
+ "STORY / USER INTENT: ${c.userStoryRequest||c.theme||c.songTheme||''}\\n\\nSPECIALIST REPORTS",
+ "STORY / USER INTENT: ${c.userStoryRequest||c.theme||c.songTheme||''}\\nTOPIC / SCENE / MOOD / ATMOSPHERE: ${JSON.stringify({topic:c.creativeTopic||c.theme||c.songTheme||'',event:c.creativeStory||'',narrativeForm:c.creativeNarrative||'',mood:c.creativeMood||c.emotion||'',atmosphere:c.creativeAtmosphere||'',storyPlan:c.editorialStory?.storyBlueprint||null})}\\n\\nSPECIALIST REPORTS",
  "Final Gemini authoritative story context")
 replace_once(prompt,
  "'Use human experience, thought, behaviour, relationship or choice as the source of originality. Add a concrete detail only when it genuinely reveals character, advances the moment or carries emotion.',",
