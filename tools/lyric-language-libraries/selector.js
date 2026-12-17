@@ -238,7 +238,7 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   const candidates = combined.filter(record => {
     const tags = (record.traditions || []).map(normalize);
     const ritual = tags.some(tag => ["deyis","nefes","alevi-bektasi"].includes(tag));
-    if (ritual && folkProfile !== "aleviBektasi" && !/(deyiş|deyis|nefes|alevi.?bektaşi|alevi.?bektasi)/i.test([musicDNA, tradition, requestText].join(" "))) return false;
+    if (ritual && !["aleviBektasi","hatayi","pirSultan"].includes(folkProfile) && !/(deyiş|deyis|nefes|alevi.?bektaşi|alevi.?bektasi)/i.test([musicDNA, tradition, requestText].join(" "))) return false;
     if (reqTradition && !folkProfile && tags.length && !tags.some(tag => tag.includes(reqTradition)) && !tags.some(tag => ["modern","pop","rap","trap","rock","house","electronic","dance-pop"].includes(tag))) return false;
     if (record.region && reqRegion && !normalize(record.region).includes(reqRegion)) return false;
     return true;
