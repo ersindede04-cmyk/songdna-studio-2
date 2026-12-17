@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const lexical = require('../tools/lyric-language-libraries/selector.js');
 const libDir = path.join(root, 'tools', 'lyric-language-libraries');
 const files = ["anadolu-halk-ozanlik.json","turk-sanat-muzigi-gufte.json","turk-arabesk-duygu.json","turk-yasayan-gunluk-dil.json","turk-halk-muzigi-soz-varligi.json","turk-arabesk-duygu-ek-kutuphanesi.json","turk-sanat-muzigi-gufte-ek-kutuphanesi.json","turk-modern-pop-sozluk.json","turk-modern-hiphop-rap-sozluk.json","turk-modern-trap-sozluk.json","turk-duygusal-trap-melodic-rap-sozluk.json","turk-modern-rock-sozluk.json","turk-dance-pop-sozluk.json","turk-house-sozluk.json","turk-afro-house-sozluk.json","turk-elektronik-muzik-sozluk.json"];
-test('Stage300 source collections contain 279 valid records', () => {
+test('Stage343 source collections contain 402 valid records', () => {
   let total = 0;
   for (const file of files) {
     const data = JSON.parse(fs.readFileSync(path.join(libDir, file), 'utf8'));
@@ -22,7 +22,7 @@ test('Stage300 source collections contain 279 valid records', () => {
       ids.add(record.id);
     }
   }
-  assert.equal(total, 279);
+  assert.equal(total, 402);
 });
 test('theme detection uses the full genre vocabulary, not only a small fixed emotion list', () => {
   const detected = lexical.detectThemes('Hayat mücadelesi, özgüven ve kendi değerini bilmek');
