@@ -42,7 +42,7 @@ jobs:
           cd "$RUNNER_TEMP/stage337-artifact"
           test -s "$BASE_SOURCE_NAME" && test -s SHA256SUMS.txt && test -s BUILD-INFO.txt
           sha256sum -c SHA256SUMS.txt
-          printf '%s  %s\\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
+          printf '%s  %s\n' "$BASE_SOURCE_SHA256" "$BASE_SOURCE_NAME" | sha256sum -c -
           grep -Fq "Stage: 337" BUILD-INFO.txt
           grep -Fq "Version: 8.5.78" BUILD-INFO.txt
           unzip -t "$BASE_SOURCE_NAME"
@@ -86,35 +86,35 @@ jobs:
           node --check music-fit-engine.js
           node --check cultural-dna-fit-engine.js
           node --check score-calibration-engine.js
-          node --test --test-concurrency=4 \\
-            tests/test-stage338-human-first-story-object-neutrality.js \\
-            tests/test-stage337-music-calibration-and-correction-ui.js \\
-            tests/test-stage336-independent-editorial.js \\
-            tests/test-stage320-editorial-reliability.js \\
-            tests/test-stage321-prompt-ownership.js \\
-            tests/test-stage322-styles-core-prompt.js \\
-            tests/test-stage323-audit-reuse.js \\
-            tests/test-stage324-prompt-deduplication.js \\
-            tests/test-stage325-natural-expression-governance.js \\
-            tests/test-stage326-story-causality.js \\
-            tests/test-stage327-cross-song-semantic-memory.js \\
-            tests/test-stage328-lyric-quality-integration.js \\
-            tests/test-stage329-organic-rap-repair.js \\
-            tests/test-stage330-linewise-editorial.js \\
-            tests/test-stage331-story-cue-delivery.js \\
-            tests/test-stage332-32-song-cycle.js \\
-            tests/test-stage333-five-point-story-integrity.js \\
-            tests/test-stage334-story-intelligence.js \\
-            tests/test-stage210-lyricmind-editorial.js \\
-            tests/test-lyricmind-full-song-rewrite.js \\
-            tests/test-stage226-multi-lyric-replacements.js \\
-            tests/test-stage226-music-fit-smart-rewrite.js \\
-            tests/test-specialist-engine-parsers.js \\
-            tests/test-stage226-cultural-dna-fit.js \\
-            tests/test-independent-score-calibration.js \\
-            tests/test-stage229-unified-audit-contract.js \\
-            tests/test-stage241-editorial-gate.js \\
-            tests/test-stage335-score-realism.js \\
+          node --test --test-concurrency=4 \
+            tests/test-stage338-human-first-story-object-neutrality.js \
+            tests/test-stage337-music-calibration-and-correction-ui.js \
+            tests/test-stage336-independent-editorial.js \
+            tests/test-stage320-editorial-reliability.js \
+            tests/test-stage321-prompt-ownership.js \
+            tests/test-stage322-styles-core-prompt.js \
+            tests/test-stage323-audit-reuse.js \
+            tests/test-stage324-prompt-deduplication.js \
+            tests/test-stage325-natural-expression-governance.js \
+            tests/test-stage326-story-causality.js \
+            tests/test-stage327-cross-song-semantic-memory.js \
+            tests/test-stage328-lyric-quality-integration.js \
+            tests/test-stage329-organic-rap-repair.js \
+            tests/test-stage330-linewise-editorial.js \
+            tests/test-stage331-story-cue-delivery.js \
+            tests/test-stage332-32-song-cycle.js \
+            tests/test-stage333-five-point-story-integrity.js \
+            tests/test-stage334-story-intelligence.js \
+            tests/test-stage210-lyricmind-editorial.js \
+            tests/test-lyricmind-full-song-rewrite.js \
+            tests/test-stage226-multi-lyric-replacements.js \
+            tests/test-stage226-music-fit-smart-rewrite.js \
+            tests/test-specialist-engine-parsers.js \
+            tests/test-stage226-cultural-dna-fit.js \
+            tests/test-independent-score-calibration.js \
+            tests/test-stage229-unified-audit-contract.js \
+            tests/test-stage241-editorial-gate.js \
+            tests/test-stage335-score-realism.js \
             tests/test-stage335-final-audit.js
           python tests/test-stage301-source-packaging.py
 
