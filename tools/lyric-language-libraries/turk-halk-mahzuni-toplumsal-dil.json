@@ -1,0 +1,302 @@
+{
+  "libraryId": "turk-halk-mahzuni-toplumsal-dil",
+  "title": "Türk Halk Müziği – Âşık Mahzuni Şerif Geleneği: Toplumsal Halk Dili",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "mahzuni",
+    "toplumsal-ozan"
+  ],
+  "description": "20. yüzyıl halk ozanlığında gündelik halk dili, toplumsal eleştiri, emek ve adalet temalarını kapsayan özgün söz varlığı. Mahzuni'nin eserlerinden alıntı veya birebir üslup taklidi içermez.",
+  "researchBasis": [
+    "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017)."
+  ],
+  "records": [
+    {
+      "id": "mahz-gariban",
+      "expression": "gariban",
+      "meaning": "Maddi veya toplumsal bakımdan güçsüz, korunmasız ya da kimsesiz kişi.",
+      "themes": [
+        "yoksulluk",
+        "dayanışma",
+        "adalet"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Kişiyi küçümseyen etiket değil, anlatıcının empatisini taşıyan bir kelime olarak kullan."
+    },
+    {
+      "id": "mahz-alin-teri",
+      "expression": "alın teri",
+      "meaning": "Emek vererek kazanılan geçim ve hak edilmiş kazanç.",
+      "themes": [
+        "emek",
+        "hak",
+        "geçim"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Emek temasını somut bir olayla ilişkilendir."
+    },
+    {
+      "id": "mahz-ekmek-kavgasi",
+      "expression": "ekmek kavgası",
+      "meaning": "Geçim sağlamak için verilen gündelik mücadele.",
+      "themes": [
+        "geçim",
+        "emek",
+        "hayat mücadelesi"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Sadece slogan olarak değil, karakterin yaşadığı gerçek sorunla kullan."
+    },
+    {
+      "id": "mahz-hak-hukuk",
+      "expression": "hak hukuk",
+      "meaning": "Adalet, hakkaniyet ve kişiye düşen meşru pay.",
+      "themes": [
+        "adalet",
+        "eşitlik",
+        "vicdan"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Soyut slogan yığını yapma; haksızlığın ne olduğunu göster."
+    },
+    {
+      "id": "mahz-duzen",
+      "expression": "düzen",
+      "meaning": "Toplumsal ve ekonomik ilişkilerin işleyiş biçimi; eleştirel bağlamda sistem.",
+      "themes": [
+        "toplum",
+        "adalet",
+        "eleştiri"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Hangi düzenin hangi sonucu doğurduğunu anlatıda açıkla."
+    },
+    {
+      "id": "mahz-agalik",
+      "expression": "ağalık düzeni",
+      "meaning": "Kırsal toplumsal ilişkilerde güç ve toprak sahipliği üzerinden kurulan hiyerarşik yapı.",
+      "themes": [
+        "eşitsizlik",
+        "güç",
+        "köy yaşamı"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "historical-social",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Tarihsel/toplumsal bağlamı varsa kullan; her köy yaşamına genelleme."
+    },
+    {
+      "id": "mahz-goc",
+      "expression": "göç yolu",
+      "meaning": "Geçim, güvenlik veya yeni yaşam arayışıyla yer değiştirme süreci.",
+      "themes": [
+        "göç",
+        "gurbet",
+        "aidiyet"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Göçün nedenini ve bedelini karakter üzerinden göster."
+    },
+    {
+      "id": "mahz-koy-kent",
+      "expression": "köy-kent arası",
+      "meaning": "Kırsal yaşamla şehir hayatı arasındaki geçiş ve gerilim.",
+      "themes": [
+        "göç",
+        "kimlik",
+        "değişim"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "İki dünyayı karikatürleştirmeden anlat."
+    },
+    {
+      "id": "mahz-sirtinda-yuk",
+      "expression": "yükü sırtlanmak",
+      "meaning": "Bir sorumluluğu veya başkasının yükünü üstlenmek.",
+      "themes": [
+        "sorumluluk",
+        "emek",
+        "dayanışma"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Gerçek sorumluluğu göster; sırf dramatik etki için kullanma."
+    },
+    {
+      "id": "mahz-boyun-egmek",
+      "expression": "boyun eğmek",
+      "meaning": "Baskı veya haksızlık karşısında karşı koymaktan vazgeçmek.",
+      "themes": [
+        "baskı",
+        "direniş",
+        "özgürlük"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Karakterin seçimini ve bedelini göster."
+    },
+    {
+      "id": "mahz-ses-cikarmak",
+      "expression": "ses çıkarmak",
+      "meaning": "Haksızlığa veya sessizliğe karşı görüşünü dile getirmek.",
+      "themes": [
+        "itiraz",
+        "adalet",
+        "cesaret"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Genel slogan yerine kimin neye itiraz ettiğini belirginleştir."
+    },
+    {
+      "id": "mahz-omuz-omuza",
+      "expression": "omuz omuza durmak",
+      "meaning": "Ortak bir güçlük karşısında dayanışmak.",
+      "themes": [
+        "dayanışma",
+        "birlik",
+        "mücadele"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Birlik temasını ortak eylemle destekle."
+    },
+    {
+      "id": "mahz-yoksulun-hakki",
+      "expression": "yoksulun hakkı",
+      "meaning": "Ekonomik ve toplumsal bakımdan güçsüz kişinin adil payı.",
+      "themes": [
+        "adalet",
+        "yoksulluk",
+        "hak"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Duygusal sömürüye kaçmadan, hakkın nasıl yenildiğini anlat."
+    },
+    {
+      "id": "mahz-gecim-derdi",
+      "expression": "geçim derdi",
+      "meaning": "Gündelik ihtiyaçları karşılamak için yaşanan ekonomik kaygı.",
+      "themes": [
+        "geçim",
+        "kaygı",
+        "emek"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Günlük yaşamın tekdüze dökümüne dönüşmeden, çatışma yaratan ayrıntıyı seç."
+    },
+    {
+      "id": "mahz-vicdan",
+      "expression": "vicdan terazisi",
+      "meaning": "Bir davranışı ahlaki ve adil ölçütlerle tartma imgesi.",
+      "themes": [
+        "vicdan",
+        "adalet",
+        "sorumluluk"
+      ],
+      "traditions": [
+        "folk",
+        "mahzuni",
+        "toplumsal-ozan"
+      ],
+      "register": "editorial",
+      "provenance": "curated-guidance",
+      "source": "DergiPark, “Âşık Mahzunî Şerif ve Geçiş Dönemleri” (2023); “İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler” (2017).",
+      "usageGuidance": "Bu özgün editoryal ifade; Mahzuni'ye ait bir söz veya kalıp olarak sunulmaz."
+    }
+  ]
+}
