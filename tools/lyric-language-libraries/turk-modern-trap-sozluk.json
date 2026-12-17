@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-modern-trap",
   "title": "Türkçe Modern Trap Söz Varlığı Kütüphanesi",
-  "version": "1.0.0",
-  "status": "researched-curated-starter",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "language": "tr",
   "genreProfiles": [
     "trap",
@@ -217,6 +217,151 @@
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
       "usageGuidance": "Spor/başarı anlatısına özgü değil; hikâyeye bağla."
+    },
+    {
+      "id": "stage343-modern-trap-sozluk-001",
+      "expression": "sessizce yükselmek",
+      "meaning": "Gösteriş yapmadan ilerlemek.",
+      "themes": [
+        "başarı",
+        "özgüven",
+        "sabır"
+      ],
+      "traditions": [
+        "trap",
+        "modern-trap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
+      "usageGuidance": "Klişe başarı anlatısına çevirmeden bedelini göster."
+    },
+    {
+      "id": "stage343-modern-trap-sozluk-002",
+      "expression": "kendi rotam",
+      "meaning": "Başkalarının yönlendirmesinden bağımsız seçilen yol.",
+      "themes": [
+        "özgürlük",
+        "kimlik",
+        "karar"
+      ],
+      "traditions": [
+        "trap",
+        "modern-trap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
+      "usageGuidance": "Yol metaforunu her bölümde tekrarlama."
+    },
+    {
+      "id": "stage343-modern-trap-sozluk-003",
+      "expression": "fazla konuşma, göster",
+      "meaning": "Söylem yerine eylemi öne çıkaran kısa ifade.",
+      "themes": [
+        "özgüven",
+        "eylem",
+        "meydan okuma"
+      ],
+      "traditions": [
+        "trap",
+        "modern-trap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
+      "usageGuidance": "Karakterin davranışıyla destekle."
+    },
+    {
+      "id": "stage343-modern-trap-sozluk-004",
+      "expression": "baskı altında sakin",
+      "meaning": "Zor koşullarda soğukkanlı kalmak.",
+      "themes": [
+        "dayanıklılık",
+        "kontrol",
+        "mücadele"
+      ],
+      "traditions": [
+        "trap",
+        "modern-trap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
+      "usageGuidance": "Sahte sertlik yerine gerçek gerilimi göster."
+    },
+    {
+      "id": "stage343-modern-trap-sozluk-005",
+      "expression": "oyun değişti",
+      "meaning": "Koşulların veya güç dengesinin değişmesi.",
+      "themes": [
+        "dönüşüm",
+        "rekabet",
+        "karar"
+      ],
+      "traditions": [
+        "trap",
+        "modern-trap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
+      "usageGuidance": "Değişimin ne olduğunu açık tut."
+    },
+    {
+      "id": "stage343-modern-trap-sozluk-006",
+      "expression": "kimseye borçlu değilim",
+      "meaning": "Bağımsızlık ve kendi emeğine dayanma duygusu.",
+      "themes": [
+        "özgürlük",
+        "özsaygı",
+        "emek"
+      ],
+      "traditions": [
+        "trap",
+        "modern-trap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
+      "usageGuidance": "Gerçek bağımsızlık gerekçesi varsa kullan."
+    },
+    {
+      "id": "stage343-modern-trap-sozluk-007",
+      "expression": "aynı yerde saymam",
+      "meaning": "İlerleme ve değişim kararlılığı.",
+      "themes": [
+        "hırs",
+        "gelişim",
+        "karar"
+      ],
+      "traditions": [
+        "trap",
+        "modern-trap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
+      "usageGuidance": "Genel slogan yerine değişimi somutlaştır."
+    },
+    {
+      "id": "stage343-modern-trap-sozluk-008",
+      "expression": "sınırımı ben çizerim",
+      "meaning": "Kişisel alanı ve karar yetkisini korumak.",
+      "themes": [
+        "özsaygı",
+        "özgürlük",
+        "kimlik"
+      ],
+      "traditions": [
+        "trap",
+        "modern-trap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları ve hip-hop dil incelemeleri; editoryal araştırma.",
+      "usageGuidance": "Tekrarlanan slogan kalıbına dönüştürme."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
