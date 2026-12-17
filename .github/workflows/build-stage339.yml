@@ -87,8 +87,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m py_compile scripts/sync-about-release-identity.py
-          python scripts/sync-about-release-identity.py "$PROJECT_DIR"
+          cp scripts/sync-about-release-identity.py "$PROJECT_DIR/scripts/"
+          python -m py_compile "$PROJECT_DIR/scripts/sync-about-release-identity.py"
+          python "$PROJECT_DIR/scripts/sync-about-release-identity.py" "$PROJECT_DIR"
 
       - name: Run syntax, story, scoring and UX regressions
         shell: bash
