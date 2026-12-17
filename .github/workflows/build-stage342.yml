@@ -9,7 +9,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: melodidna-stage342-release-identity
+  group: melodidna-stage342-release-identity-853-v2
   cancel-in-progress: false
 jobs:
   verify-and-package:
