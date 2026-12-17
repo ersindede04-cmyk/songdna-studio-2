@@ -5,10 +5,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..', 'tools', 'lyric-language-libraries');
 const files = [
-  ['turk-yasayan-gunluk-dil.json', 30],
-  ['turk-halk-muzigi-soz-varligi.json', 40],
-  ['turk-arabesk-duygu-ek-kutuphanesi.json', 25],
-  ['turk-sanat-muzigi-gufte-ek-kutuphanesi.json', 20]
+  ['turk-yasayan-gunluk-dil.json', 38],
+  ['turk-halk-muzigi-soz-varligi.json', 48],
+  ['turk-arabesk-duygu-ek-kutuphanesi.json', 33],
+  ['turk-sanat-muzigi-gufte-ek-kutuphanesi.json', 28]
 ];
 test('Stage298 Turkish vocabulary silos have valid, contextual records', () => {
   for (const [file, expected] of files) {

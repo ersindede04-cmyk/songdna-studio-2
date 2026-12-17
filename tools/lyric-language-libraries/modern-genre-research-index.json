@@ -1,6 +1,6 @@
 {
   "researchIndexId": "stage299-modern-genre-research-index",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "sources": [
     {
       "id": "TR-POP-SOZVARLIGI-2022",
@@ -99,7 +99,56 @@
       "url": "https://www.zipdj.com/blog/afro-house",
       "supports": "Elektronik dans müziğinde kısa, tekrarlanabilir vokal motifleri için genel tür bağlamı.",
       "limitation": "Genel editoryal sınıflandırma; frekans verisi değildir."
+    },
+    {
+      "id": "TDK-ATASOZU-DEYIM-ONLINE",
+      "title": "TDK Atasözleri ve Deyimler Sözlüğü",
+      "url": "https://sozluk.gov.tr/",
+      "supports": "Türkçedeki deyim ve atasözlerinin biçim/anlam kontrolü; deyimlerin bağlamı ve anlamı.",
+      "limitation": "Tek tek her müzik türü için sıklık vermez; sözlükte bulunması şarkı sözüne otomatik uygunluk anlamına gelmez."
+    },
+    {
+      "id": "TURKISH-NATIONAL-CORPUS-TNC",
+      "title": "Türkçe Ulusal Derlemi (TUD)",
+      "url": "https://www.tnc.org.tr/",
+      "supports": "Çağdaş Türkçenin gerçek kullanımını ve bağlamlarını incelemek için derlem yaklaşımı.",
+      "limitation": "Kamuya açık özetler tüm kelime/ifade sıklıklarını indirmeye açmaz; bu genişletmedeki her ifadenin frekansını doğrulamaz."
+    },
+    {
+      "id": "ITU-TURKISH-LANGUAGE-RESOURCES",
+      "title": "İTÜ Türk Dilleri Araçlar ve Dil Kaynakları",
+      "url": "https://ddi.itu.edu.tr/araclarkaynaklar",
+      "supports": "Türkçe dil kaynakları ve derlem altyapılarına erişim rehberi.",
+      "limitation": "Müzik türüne özgü sözlük değildir."
+    },
+    {
+      "id": "REPERTUKUL-THM-ARCHIVE",
+      "title": "REPERTÜKÜL – Türküpedia Repertuar Türküleri Külliyatı",
+      "url": "https://repertukul.com/SiteHakkindaAciklama",
+      "supports": "Türkü repertuvarının yöre, konu, makam, usul ve folklorik terimlerle sınıflandırılması.",
+      "limitation": "Telif ve veri tabanı hakları gözetilmeli; şarkı sözleri kopyalanmamalı."
+    },
+    {
+      "id": "MARMARA-GUFTE-MECMUASI-2011",
+      "title": "XIX. yüzyılda yazıldığı tahmin edilen bir el yazması mecmuada musiki güfteleri",
+      "url": "https://openaccess.marmara.edu.tr/entities/publication/20738e0c-e249-458b-a8b2-f6123a2ab4b2",
+      "supports": "Tarihî güfte mecmuası, makam, bestekâr, form ve güfte dili incelemesi.",
+      "limitation": "Belirli bir el yazması koleksiyonu; güncel Türkçe kullanım sıklığını temsil etmez."
+    },
+    {
+      "id": "ISTANBUL-UNIVERSITY-GUFTE-MECMUALARI-2021",
+      "title": "Türk Musiki Tarihinin Kaynağı Olarak Güfte Mecmuaları",
+      "url": "https://avesis.istanbul.edu.tr/tezler/3e3d8d02-6800-4abe-ae51-2e839f4e6406",
+      "supports": "Klasik Türk musikisi güfte mecmuaları, tarihsel söz varlığı ve gelenek bağlamı.",
+      "limitation": "Tarihî repertuvar kaynağıdır; çağdaş türlerde doğrudan kullanım önermez."
+    },
+    {
+      "id": "ITU-ARABESK-MUSIC-THESIS-2025",
+      "title": "Türkiye'de arabesk müziğin öncülleri ve müzikal kaynakları",
+      "url": "https://polen.itu.edu.tr/entities/publication/d34b8562-4583-4542-854c-709ae53fa4c2",
+      "supports": "Arabesk müziğin tarihsel, kültürel ve müzikal kaynaklarının araştırılması.",
+      "limitation": "Her kelimenin sıklığını listeleyen bir sözlük değildir."
     }
   ],
-  "methodology": "Araştırma kaynakları türlerin tema, söylem, dil kategorisi, code-switch ve vokal yaklaşım ayrımlarını desteklemek için kullanılmıştır. Kütüphanelerdeki her bir ifade bireysel olarak kaynakta birebir geçtiği veya istatistiksel olarak en sık kullanıldığı iddiasıyla sunulmaz; kayıtlar araştırma destekli editoryal adaylardır."
+  "methodology": "Araştırma kaynakları türlerin tema, söylem, dil kategorisi, code-switch ve vokal yaklaşım ayrımlarını desteklemek için kullanılmıştır. Kütüphanelerdeki her bir ifade bireysel olarak kaynakta birebir geçtiği veya istatistiksel olarak en sık kullanıldığı iddiasıyla sunulmaz; kayıtlar araştırma destekli editoryal adaylardır. Stage343 additions are original editorial candidate phrases shaped by these sources and the pre-existing genre research index. The references justify register and context, not per-expression frequency. No copyrighted song lyrics are reproduced."
 }

@@ -153,8 +153,15 @@ function scoreRecord(record, themes, requestText) {
     if (variants.some(term => containsTerm(haystack, term))) score += 1;
   }
   if (containsTerm(request, record.expression)) score += 10;
-  const expressionWords = normalize(record.expression).split(" ").filter(x => x.length > 3);
-  if (expressionWords.length && expressionWords.some(word => containsTerm(request, word))) score += 2;
+  // Permit Turkish inflection on meaningful expression words without allowing
+  // generic one-word overlaps to pull unrelated candidates into the packet.
+  const generic = new Set(["kendi","birlik","gece","aşk","yol","söz","daha","çok","gibi","olan","olmak"]);
+  const suffixes = new Set(["i","ı","u","ü","in","ın","un","ün","im","ım","um","üm","e","a","de","da","den","dan","le","la","ler","lar","leri","ları","ine","ına","unu","ünü","inde","ında","inden","ından"]);
+  const requestTokens = request.split(" ");
+  const meaningfulWords = normalize(record.expression).split(" ").filter(word => word.length >= 5 && !generic.has(word));
+  if (meaningfulWords.some(word => requestTokens.some(token =>
+    token === word || (token.startsWith(word) && suffixes.has(token.slice(word.length)))
+  ))) score += 2;
   return score;
 }
 function retrieveLexicalPacket({ musicDNA="", requestText="", region="", tradition="", limit=5 }={}) {
@@ -183,10 +190,11 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   const max = Math.max(1,Math.min(Number(limit)||5,6));
   const selected = [];
   let englishCount = 0;
+  const codeSwitchRequested = /ingilizce|english|code.?switch|iki dilli|karma dil/i.test(requestText);
   for (const item of candidates) {
     const lang = String(item.record.language || "tr").toLowerCase();
     const isEnglish = lang !== "tr" && lang !== "tr-en";
-    if ((isEnglish || lang === "tr-en") && englishCount >= 1) continue;
+    if ((isEnglish || lang === "tr-en") && (!codeSwitchRequested || englishCount >= 1)) continue;
     selected.push(item.record);
     if (isEnglish || lang === "tr-en") englishCount++;
     if (selected.length >= max) break;
