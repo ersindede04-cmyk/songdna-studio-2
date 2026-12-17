@@ -1,0 +1,316 @@
+{
+  "libraryId": "turk-halk-alevi-bektasi-deyis",
+  "title": "Türk Halk Müziği – Alevi-Bektaşi Deyiş ve Nefes Söz Varlığı",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "alevi-bektasi",
+    "deyis",
+    "nefes"
+  ],
+  "description": "Alevi-Bektaşi sözlü ve şiir geleneğine ait kavramları doğru anlam ve bağlamlarıyla tanıtır. Ritüel ve inanç terimleri yalnızca açıkça seçilmiş uygun profilde kullanılmalıdır.",
+  "researchBasis": [
+    "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”."
+  ],
+  "records": [
+    {
+      "id": "ab-ikrar",
+      "expression": "ikrar",
+      "meaning": "Alevi-Bektaşi yolunda yola ve erkâna bağlılık sözü; sıradan bir söz vermeye indirgenemez.",
+      "themes": [
+        "yol",
+        "bağlılık",
+        "inanç"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Yalnızca açıkça Alevi-Bektaşi bağlamı istendiğinde ve anlamı doğruysa kullan."
+    },
+    {
+      "id": "ab-erkan",
+      "expression": "erkân",
+      "meaning": "Yolun usulü, düzeni ve geleneksel uygulama kuralları.",
+      "themes": [
+        "yol",
+        "gelenek",
+        "topluluk"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Gündelik 'kural' kelimesiyle eş anlamlıymış gibi gelişigüzel kullanma."
+    },
+    {
+      "id": "ab-rizalik",
+      "expression": "rızalık",
+      "meaning": "Karşılıklı gönül hoşluğu, helalleşme ve topluluk içi onay/razı olma ilkesi.",
+      "themes": [
+        "barış",
+        "hak",
+        "topluluk",
+        "vicdan"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "İnanç ve topluluk bağlamındaki anlamını koru."
+    },
+    {
+      "id": "ab-talip",
+      "expression": "talip",
+      "meaning": "Alevi-Bektaşi yolunda öğreti ve erkân içinde ilerleyen kişi.",
+      "themes": [
+        "yol",
+        "öğrenme",
+        "bağlılık"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Herhangi bir şeyi isteyen kişi anlamında kullanma."
+    },
+    {
+      "id": "ab-musahip",
+      "expression": "musahip",
+      "meaning": "Alevi-Bektaşi geleneğinde özel bağlılık ve dayanışma ilişkisi içindeki yol kardeşi.",
+      "themes": [
+        "kardeşlik",
+        "dayanışma",
+        "yol"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Sıradan arkadaşlık veya dostlukla özdeşleştirme."
+    },
+    {
+      "id": "ab-zakir",
+      "expression": "zakir",
+      "meaning": "Cem erkânında deyişleri saz eşliğinde icra eden hizmet sahibi.",
+      "themes": [
+        "cem",
+        "müzik",
+        "gelenek"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Müzik bağlamındaki görevini doğru kullan."
+    },
+    {
+      "id": "ab-cem",
+      "expression": "cem",
+      "meaning": "Alevi topluluklarında erkân ve hizmetlerin yürütüldüğü ibadet/topluluk buluşması.",
+      "themes": [
+        "inanç",
+        "topluluk",
+        "birlik"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Her türlü toplantıyı veya konseri cem diye adlandırma."
+    },
+    {
+      "id": "ab-meydan",
+      "expression": "meydan",
+      "meaning": "Cem ve yol erkânının yürütüldüğü, sembolik ve topluluk anlamı taşıyan alan.",
+      "themes": [
+        "inanç",
+        "topluluk",
+        "yol"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Genel meydan anlamıyla ritüel anlamını karıştırma."
+    },
+    {
+      "id": "ab-deyis",
+      "expression": "deyiş",
+      "meaning": "Alevi sözlü geleneğinde müzikle icra edilen şiirsel/dinsel anlatım biçimi.",
+      "themes": [
+        "sözlü gelenek",
+        "inanç",
+        "şiir"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Deyişin şiir ve icra bütünlüğünü koru; sadece dekoratif kelime olarak kullanma."
+    },
+    {
+      "id": "ab-nefes",
+      "expression": "nefes",
+      "meaning": "Özellikle Bektaşi geleneğinde görülen şiir ve musiki türü.",
+      "themes": [
+        "tasavvuf",
+        "gelenek",
+        "şiir"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Nefes alma anlamıyla karıştırma; tür olarak yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "ab-semah",
+      "expression": "semah",
+      "meaning": "Cem bağlamında müzik ve ritim eşliğinde icra edilen ritüel hareket/ezgi geleneği.",
+      "themes": [
+        "ritüel",
+        "birlik",
+        "müzik"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "semah"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Her halk dansını semah olarak adlandırma; yöresel farklılıkları gözet."
+    },
+    {
+      "id": "ab-duvaz",
+      "expression": "düvazimam",
+      "meaning": "On İki İmamları anan şiirsel/ezgili tür.",
+      "themes": [
+        "inanç",
+        "anma",
+        "gelenek"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Yalnızca açıkça ilgili inanç bağlamında kullan."
+    },
+    {
+      "id": "ab-gulbenk",
+      "expression": "gülbenk",
+      "meaning": "Alevi-Bektaşi geleneğinde dua ve yakarış niteliği taşıyan sözlü ifade.",
+      "themes": [
+        "dua",
+        "gelenek",
+        "topluluk"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Gündelik temennilerle aynı şeymiş gibi kullanma."
+    },
+    {
+      "id": "ab-mersiye",
+      "expression": "mersiye",
+      "meaning": "Yas ve matem şiiri; ilgili gelenekte Kerbelâ anmalarıyla ilişkilendirilebilir.",
+      "themes": [
+        "yas",
+        "matem",
+        "tarih"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Sıradan ayrılık temasına otomatik dinî anlam yükleme."
+    },
+    {
+      "id": "ab-miraclama",
+      "expression": "miraçlama",
+      "meaning": "Miraç anlatısıyla ilişkili şiirsel tür.",
+      "themes": [
+        "inanç",
+        "mitik anlatı",
+        "gelenek"
+      ],
+      "traditions": [
+        "folk",
+        "alevi-bektasi",
+        "deyiş",
+        "nefes"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74 (online 2025; issue 2026), DOI:10.1017/npt.2025.10045; TEİS, “Hatâyî, Şâh İsmail”; TDV İslâm Ansiklopedisi, “Bektaşî Mûsikisi”; T.C. Kültür ve Turizm Bakanlığı, “Alevi-Bektaşi Ritüeli Semah”.",
+      "usageGuidance": "Yalnızca ilgili anlatı açıkça isteniyorsa kullan."
+    }
+  ]
+}
