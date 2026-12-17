@@ -494,7 +494,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Abartı olarak değil, uzun süreli sonuç varsa kullan."
+      "usageGuidance": "Abartı olarak değil, uzun süreli sonuç varsa kullan.",
+      "emotion": [
+        "kırgınlık",
+        "zaman",
+        "ilişki"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-arabesk-duygu-ek-k-002",
@@ -511,7 +522,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
-      "usageGuidance": "İç konuşma biçiminde doğal kullan."
+      "usageGuidance": "İç konuşma biçiminde doğal kullan.",
+      "emotion": [
+        "iç çatışma",
+        "suskunluk",
+        "yalnızlık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-arabesk-duygu-ek-k-003",
@@ -528,7 +550,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Düğüm imgesini şarkı boyunca tekrarlama."
+      "usageGuidance": "Düğüm imgesini şarkı boyunca tekrarlama.",
+      "emotion": [
+        "pişmanlık",
+        "suskunluk",
+        "hesaplaşma"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-arabesk-duygu-ek-k-004",
@@ -545,7 +578,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Karakter dönüşümünü destekle."
+      "usageGuidance": "Karakter dönüşümünü destekle.",
+      "emotion": [
+        "özsaygı",
+        "ayrılık",
+        "özgürlük"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-arabesk-duygu-ek-k-005",
@@ -562,7 +606,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
-      "usageGuidance": "İkilemin sebebini anlatıda göster."
+      "usageGuidance": "İkilemin sebebini anlatıda göster.",
+      "emotion": [
+        "ihanet",
+        "ikilem",
+        "kırgınlık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-arabesk-duygu-ek-k-006",
@@ -579,7 +634,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Tek taraflı bekleyişi özgün bir durumla destekle."
+      "usageGuidance": "Tek taraflı bekleyişi özgün bir durumla destekle.",
+      "emotion": [
+        "özlem",
+        "ikilem",
+        "umut"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-arabesk-duygu-ek-k-007",
@@ -596,7 +662,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Davranış hikâyede görünür olmalı."
+      "usageGuidance": "Davranış hikâyede görünür olmalı.",
+      "emotion": [
+        "suçluluk",
+        "yüzleşme",
+        "güven"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-arabesk-duygu-ek-k-008",
@@ -613,7 +690,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Klişe slogan yerine kararın bedelini göster."
+      "usageGuidance": "Klişe slogan yerine kararın bedelini göster.",
+      "emotion": [
+        "özsaygı",
+        "karar",
+        "iyileşme"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkiye'de arabesk müzik üzerine müzikoloji araştırmaları; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
