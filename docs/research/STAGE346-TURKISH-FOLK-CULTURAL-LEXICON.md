@@ -6,16 +6,16 @@ Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, ku
 ## Eklenen profiller
 - Karacaoğlan: sade ve samimi halk şiiri, Yörük-Türkmen sözlü kültürü, doğa/sevda/yol/gurbet söz varlığı.
 - Alevi-Bektaşi deyiş/nefes: ikrar, erkân, rızalık, talip, musahip, zakir, cem, meydan, deyiş, nefes, semah, düvazimam, gülbenk, mersiye, miraçlama gibi terimler.
-- Şah Hatayi / Hatayi mahlaslı sözlü gelenek: Hakk, Hakk-Muhammed-Ali, niyaz, erenler, pir, mürşit, dergâh, sır, nur ve devriye gibi kavramlar.
-- Pir Sultan Abdal geleneği: hak, adalet, zulme karşı duruş, vicdan, halkın sesi ve direnç anlatımı.
+- Şah Hatayi / Hatayi mahlaslı sözlü gelenek: Hakk, Hakk-Muhammed-Ali, niyaz, Hû, gerçeklerin demi, erenler, pir, mürşit, dergâh, sır, nur ve devriye gibi kavramlar.
+- Pir Sultan Abdal geleneği: hak, adalet, zulme karşı duruş, vicdan, halkın sesi, turna motifi, taşlama ve direnç anlatımı.
 - Âşık Mahzuni Şerif geleneği: halkın gündelik dili, emek, geçim, adalet, yoksulluk, köy-kent dönüşümü ve toplumsal eleştiri söz varlığı.
 - Modern türkü: bugünün konuşma diliyle halk anlatımı arasındaki köprü; arkaik kelime zorunluluğu yok.
 - Yöresel ağız: bölgesi doğrulanmamış kelimeyi belirli bir yöreye mal etmeyen, kaynak doğrulamalı başlangıç kümesi.
 
 ## Kayıt sayısı
 - Önceki Stage343/345 temelindeki 402 kayıt korunur.
-- Bu aşamada yedi profil dosyasına toplam 90 yeni kayıt eklenir.
-- Yeni toplam: 23 JSON koleksiyonu, 492 kayıt.
+- Bu aşamada yedi profil dosyasına toplam 100 yeni kayıt eklenir.
+- Yeni toplam: 23 JSON koleksiyonu, 502 kayıt.
 
 ## Veri ilkeleri
 1. Bu kayıtlardaki ifadeler şarkı sözü alıntısı değildir; özgün söz varlığı ve editoryal kullanım adaylarıdır.
@@ -30,14 +30,14 @@ Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, ku
 - TDV İslâm Ansiklopedisi, "Karacaoğlan": https://islamansiklopedisi.org.tr/karacaoglan
 - Sıtkı Soylu, "Karacaoğlan Şiirlerinin Etkinlik ve Kalıcılığının Sırları", Çukurova Üniversitesi Türkoloji: https://turkoloji.cu.edu.tr/CUKUROVA/sempozyum/semp_2/soylu.pdf
 - Sıtkı Soylu, "Karacaoğlan Sözlüğü ve Metin Bozuklukları Üzerine Düşünceler": https://turkoloji.cu.edu.tr/CUKUROVA/sempozyum/semp_1/muzbeg.pdf
-- Uğur Özgür (2022), "Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı", ANKARAD 3(6), DOI:10.53838/ankarad.1220475: https://dergipark.org.tr/tr/pub/ankarad/article/1220475
+- Uğur Özgür (2022), "Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı", ANKARAD 3(6), DOI:10.53838/ankarad.1220475: https://dergipark.org.tr/tr/pub/ankarad/article/1220475\n- Sıtkı Soylu, "Karacaoğlan Sözlüğü ve Metin Bozuklukları Üzerine Düşünceler": https://turkoloji.cu.edu.tr/CUKUROVA/sempozyum/semp_1/muzbeg.pdf
 - TEİS, "Hatâyî, Şâh İsmail": https://teis.yesevi.edu.tr/madde-detay/sah-ismail-hatayi
-- Ahmet Keskin, "Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları": https://abked.de/en/article/download/32/22
+- Ahmet Keskin (2017), "Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları": https://abked.de/tr/article/view/32\n- Eva Csaki (2024), "Şah İsmail Hatayi Şiirlerine Dair": https://abked.de/tr/article/view/482
 - Zeynep Oktay & Ulaş Özdemir, "Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition", New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045: https://www.cambridge.org/core/journals/new-perspectives-on-turkey/article/deyis-in-transmission-alevi-poetry-and-music-as-religious-tradition/14730842ED81123720424B283E51421D
-- T.C. Kültür ve Turizm Bakanlığı, "Alevi-Bektaşi Ritüeli Semah": https://yakegm.ktb.gov.tr/TR-345113/alevi-bektasi-ritueli-semah.html
+- T.C. Kültür ve Turizm Bakanlığı, "Alevi-Bektaşi Ritüeli Semah": https://yakegm.ktb.gov.tr/TR-345113/alevi-bektasi-ritueli-semah.html\n- TDV İslâm Ansiklopedisi, "Pîr Sultan Abdal": https://islamansiklopedisi.org.tr/pir-sultan-abdal\n- Ayşegül Utku Günaydın, "Pir Sultan Abdal Şiirlerinde Anlatıcının Konumu": https://isamveri.org/pdfsbv/D02414/2008_79/2008_79_GUNAYDINA.pdf\n- Salahaddin Bekki, "1980 Sonrası Âşık Şiirinde Siyasi Söylemler": https://dergipark.org.tr/tr/pub/littera/article/205875\n- Fatma Pınar Kuzu (2018), "Pir Sultan Abdal’ın Şiirlerinde Turna Motifi": https://dergipark.org.tr/tr/pub/tkhcbva/article/1157280
 - TDV İslâm Ansiklopedisi, "Bektaşî Mûsikisi": https://islamansiklopedisi.org.tr/bektasi-musikisi
 - Ahmet Keskin, "Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları": https://abked.de/en/article/download/32/22
-- DergiPark, "Âşık Mahzunî Şerif ve Geçiş Dönemleri": https://dergipark.org.tr/tr/pub/mahder/article/1414069
+- DergiPark, "Âşık Mahzunî Şerif ve Geçiş Dönemleri": https://dergipark.org.tr/tr/pub/mahder/article/1414069\n- "İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler": https://dergipark.org.tr/en/download/issue-full-file/31319#page=194
 - "İşlevsel Halkbilimi Kuramına Göre Âşık Mahzuni Şerif’in Şiirlerinde Tespit Edilen Yeni İşlevler": https://dergipark.org.tr/en/download/issue-full-file/31319
 - TDK, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı: https://agiz.tdk.gov.tr/
 - TDK Ağız Çalıştayı Bildirileri (2024), "Yeni Derleme Sözlüğü Üzerine": https://tdk.gov.tr/wp-content/uploads/2024/10/Agiz-Calistayi-Bildirileri-3.10.2024-TDK.pdf
