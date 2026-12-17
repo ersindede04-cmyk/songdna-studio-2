@@ -81,9 +81,10 @@ for d in runtime_dirs:
     if old_label not in source:
         raise SystemExit(f"Stage342 release label missing from {index}")
     index.write_text(source.replace(old_label, new_label), encoding="utf-8")
-    shutil.copy2(bundle, d / bundle.name)
-    shutil.copy2(R / "BUILD_MANIFEST.json", d / "BUILD_MANIFEST.json")
-    shutil.copy2(new_pkg, d / new_pkg.name)
+    if d != R:
+        shutil.copy2(bundle, d / bundle.name)
+        shutil.copy2(R / "BUILD_MANIFEST.json", d / "BUILD_MANIFEST.json")
+        shutil.copy2(new_pkg, d / new_pkg.name)
 shutil.copy2(R / "BUILD_MANIFEST.json", R / "android-wrapper/BUILD_MANIFEST.json")
 shutil.copy2(new_pkg, R / "android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE343.json")
 
