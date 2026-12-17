@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-elektronik-muzik",
   "title": "Türkçe Modern Elektronik Müzik Söz ve Vokal Kütüphanesi",
-  "version": "1.0.0",
-  "status": "researched-curated-starter",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "language": "tr",
   "genreProfiles": [
     "electronic",
@@ -216,6 +216,159 @@
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
       "usageGuidance": "There ifadesinin referansı müzik/hikâye bağlamında açık olmalı."
+    },
+    {
+      "id": "stage343-turk-elektronik-muzi-001",
+      "expression": "yansıyan anılar",
+      "meaning": "Geçmiş deneyimlerin bugünkü algıda yeniden belirmesi.",
+      "themes": [
+        "hatıra",
+        "zaman",
+        "özlem"
+      ],
+      "traditions": [
+        "electronic",
+        "melodic-electronic",
+        "progressive-electronic"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Ses yankısı ile anı yankısını karıştırmadan kullan."
+    },
+    {
+      "id": "stage343-turk-elektronik-muzi-002",
+      "expression": "ışık değişirken",
+      "meaning": "Mekân veya algının dönüşümünü işaretleyen zaman ifadesi.",
+      "themes": [
+        "dönüşüm",
+        "gece",
+        "atmosfer"
+      ],
+      "traditions": [
+        "electronic",
+        "melodic-electronic",
+        "progressive-electronic"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Işık metaforunu tek görsel kaynağa indirgeme."
+    },
+    {
+      "id": "stage343-turk-elektronik-muzi-003",
+      "expression": "frekansımız tutuyor",
+      "meaning": "İki kişinin veya sesin uyum yakalaması.",
+      "themes": [
+        "uyum",
+        "çekim",
+        "aidiyet"
+      ],
+      "traditions": [
+        "electronic",
+        "melodic-electronic",
+        "progressive-electronic"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Güncel mecaz; karakterin ağzında doğal duyulmalı."
+    },
+    {
+      "id": "stage343-turk-elektronik-muzi-004",
+      "expression": "sınır çizgisi silinir",
+      "meaning": "Kesin ayrımların veya mesafelerin ortadan kalkması.",
+      "themes": [
+        "özgürlük",
+        "dönüşüm",
+        "yakınlık"
+      ],
+      "traditions": [
+        "electronic",
+        "melodic-electronic",
+        "progressive-electronic"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Soyutluğu bir olayla somutlaştır."
+    },
+    {
+      "id": "stage343-turk-elektronik-muzi-005",
+      "expression": "bir anlığına sonsuz",
+      "meaning": "Yoğun bir anın uzun süreli hissedilmesi.",
+      "themes": [
+        "hayranlık",
+        "aşk",
+        "zaman"
+      ],
+      "traditions": [
+        "electronic",
+        "melodic-electronic",
+        "progressive-electronic"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Aşırı şiirsel tınlayabilir; vokal akışına göre seç."
+    },
+    {
+      "id": "stage343-turk-elektronik-muzi-006",
+      "expression": "sesin izinde",
+      "meaning": "Bir sesin veya çağrının peşinden gitmek.",
+      "themes": [
+        "merak",
+        "özlem",
+        "yolculuk"
+      ],
+      "traditions": [
+        "electronic",
+        "melodic-electronic",
+        "progressive-electronic"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Sesin kaynağını hikâyede belirginleştir."
+    },
+    {
+      "id": "stage343-turk-elektronik-muzi-007",
+      "expression": "boşlukta asılı",
+      "meaning": "Zaman veya karar arasında askıda kalmış his.",
+      "themes": [
+        "belirsizlik",
+        "kaygı",
+        "bekleyiş"
+      ],
+      "traditions": [
+        "electronic",
+        "melodic-electronic",
+        "progressive-electronic"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Gerçek kararsızlık varsa kullan."
+    },
+    {
+      "id": "stage343-turk-elektronik-muzi-008",
+      "expression": "yeniden şekillen",
+      "meaning": "Kişinin veya ilişkinin dönüşüm geçirmesi.",
+      "themes": [
+        "yenilenme",
+        "kimlik",
+        "umut"
+      ],
+      "traditions": [
+        "electronic",
+        "melodic-electronic",
+        "progressive-electronic"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe şarkı sözü duygu/tema çözümleme araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Buyurgan ifade yerine karakterin eylemiyle destekle."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
