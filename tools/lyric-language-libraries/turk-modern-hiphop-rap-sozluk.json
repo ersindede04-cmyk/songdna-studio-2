@@ -249,8 +249,8 @@
     },
     {
       "id": "stage343-modern-hiphop-rap--002",
-      "expression": "hesabı kendime kestim",
-      "meaning": "Sonuçların sorumluluğunu üstlenmek.",
+      "expression": "sonucunu ben üstlendim",
+      "meaning": "Bir kararın veya davranışın sonucunun sorumluluğunu kabul etmek.",
       "themes": [
         "sorumluluk",
         "öz eleştiri",
@@ -263,7 +263,7 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Gerçek bir bedel veya sonuçla ilişkilendir.",
+      "usageGuidance": "Gerçek bir bedel veya sonuçla ilişkilendir; yalnızca iddia olarak bırakma.",
       "emotion": [
         "sorumluluk",
         "öz eleştiri",
