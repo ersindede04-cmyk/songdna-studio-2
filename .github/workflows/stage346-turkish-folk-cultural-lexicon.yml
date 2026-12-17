@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - stage345-contextual-turkish-inflection-repair
+  workflow_dispatch:
 
 # PR code is untrusted input. Validation needs read-only repository access.
 permissions:
