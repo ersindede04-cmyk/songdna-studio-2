@@ -16,6 +16,11 @@ files = [
     "turk-arabesk-duygu.json",
     "turk-yasayan-gunluk-dil.json",
     "turk-halk-muzigi-soz-varligi.json",
+    "turk-halk-karacaoglan-profili.json",
+    "turk-halk-alevi-bektasi-deyis.json",
+    "turk-halk-mahzuni-toplumsal-dil.json",
+    "turk-halk-modern-turku-dili.json",
+    "turk-halk-yoresel-agiz-sozvarligi.json",
     "turk-arabesk-duygu-ek-kutuphanesi.json",
     "turk-sanat-muzigi-gufte-ek-kutuphanesi.json",
     "turk-modern-pop-sozluk.json",
@@ -62,7 +67,7 @@ if count != 1:
 source = source.replace('"use strict";', '(function (root) {\n"use strict";', 1)
 source = source.replace(
     'if (typeof module !== "undefined" && module.exports) module.exports = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };',
-    'root.MelodyDNALexicalLibraries = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, retrieveLexicalPacket };\n})(globalThis);',
+    'root.MelodyDNALexicalLibraries = { RAW_LIBRARIES, LIBRARIES, detectGenre, detectThemes, detectFolkProfile, retrieveLexicalPacket };\n})(globalThis);',
 )
 if "require(" in source or "module.exports" in source or "__RAW_LIBRARIES__" in source:
     raise SystemExit("Generated browser runtime still contains a Node-only dependency")
