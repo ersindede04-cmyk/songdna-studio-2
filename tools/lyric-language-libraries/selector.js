@@ -129,6 +129,15 @@ function detectFolkProfile(tradition="", requestText="", region="") {
   if (/yoresel|yöresel|regional folk|ege|karadeniz|rumeli|toros|ic anadolu|iç anadolu|dogu anadolu|doğu anadolu/.test(text)) return "regional";
   return null;
 }
+const FOLK_PROFILE_TAGS = {
+  karacaoglan:["karacaoglan"],
+  aleviBektasi:["alevi-bektasi","deyis","nefes"],
+  hatayi:["hatayi"],
+  pirSultan:["pir-sultan-abdal"],
+  mahzuni:["mahzuni"],
+  modernTurku:["modern-turku","contemporary-folk"],
+  regional:["regional-folk"]
+};
 const FOLK_PROFILE_GROUPS = {
   karacaoglan:["turk-halk-karacaoglan-profili.json"],
   aleviBektasi:["turk-halk-alevi-bektasi-deyis.json"],
@@ -242,7 +251,7 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
     if (reqTradition && !folkProfile && tags.length && !tags.some(tag => tag.includes(reqTradition)) && !tags.some(tag => ["modern","pop","rap","trap","rock","house","electronic","dance-pop"].includes(tag))) return false;
     if (record.region && reqRegion && !normalize(record.region).includes(reqRegion)) return false;
     return true;
-  }).map(record => ({record,score:scoreRecord(record,themes,requestText) + (folkProfile ? 1 : 0)}))
+  }).map(record => ({record,score:scoreRecord(record,themes,requestText) + (folkProfile ? 1 : 0) + ((FOLK_PROFILE_TAGS[folkProfile] || []).some(tag => (record.traditions || []).map(normalize).includes(tag)) ? 8 : 0)}))
     .filter(item => item.score > 0)
     .sort((a,b)=>b.score-a.score || a.record.id.localeCompare(b.record.id));
   const max = Math.max(1,Math.min(Number(limit)||5,6));
