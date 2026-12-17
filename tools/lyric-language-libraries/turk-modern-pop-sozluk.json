@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-modern-pop",
   "title": "Türkçe Modern Pop Söz Varlığı ve İfade Kütüphanesi",
-  "version": "1.0.0",
-  "status": "researched-curated-starter",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "language": "tr",
   "genreProfiles": [
     "turkish-pop",
@@ -214,6 +214,151 @@
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
       "usageGuidance": "Gece teması gerçekten varsa kullan; Türkçe anlatımı gölgeletme."
+    },
+    {
+      "id": "stage343-modern-pop-sozluk-001",
+      "expression": "tam da o anda",
+      "meaning": "Hikâyede dönüm noktasını işaretleyen konuşma kalıbı.",
+      "themes": [
+        "dönüm noktası",
+        "aşk",
+        "karar"
+      ],
+      "traditions": [
+        "turkish-pop",
+        "pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Gerçek kırılma varsa kullan."
+    },
+    {
+      "id": "stage343-modern-pop-sozluk-002",
+      "expression": "bana iyi gelen şey",
+      "meaning": "Kişinin kendisini iyi hissettiren kişi veya deneyimi anlatması.",
+      "themes": [
+        "iyileşme",
+        "yakınlık",
+        "özsaygı"
+      ],
+      "traditions": [
+        "turkish-pop",
+        "pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Neyin iyi geldiğini özgünleştir."
+    },
+    {
+      "id": "stage343-modern-pop-sozluk-003",
+      "expression": "aklım sende kaldı",
+      "meaning": "Birine yönelik düşüncenin sürmesi.",
+      "themes": [
+        "aşk",
+        "özlem",
+        "çekim"
+      ],
+      "traditions": [
+        "turkish-pop",
+        "pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Yaygın kalıbı yeni sahneyle tazele."
+    },
+    {
+      "id": "stage343-modern-pop-sozluk-004",
+      "expression": "bir adım daha",
+      "meaning": "İlerleme veya yaklaşma çağrısı.",
+      "themes": [
+        "umut",
+        "yakınlık",
+        "karar"
+      ],
+      "traditions": [
+        "turkish-pop",
+        "pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Hangi yönde adım atıldığını göster."
+    },
+    {
+      "id": "stage343-modern-pop-sozluk-005",
+      "expression": "bana kendimi hatırlat",
+      "meaning": "Bir ilişkinin kişinin kimliğini yeniden fark ettirmesi.",
+      "themes": [
+        "kimlik",
+        "aşk",
+        "farkındalık"
+      ],
+      "traditions": [
+        "turkish-pop",
+        "pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Kişisel dönüşümü somutlaştır."
+    },
+    {
+      "id": "stage343-modern-pop-sozluk-006",
+      "expression": "olduğu gibi kal",
+      "meaning": "Kişiyi değiştirmeden kabul etme isteği.",
+      "themes": [
+        "kabul",
+        "yakınlık",
+        "samimiyet"
+      ],
+      "traditions": [
+        "turkish-pop",
+        "pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "İlişkide kabul temasına uygunsa kullan."
+    },
+    {
+      "id": "stage343-modern-pop-sozluk-007",
+      "expression": "birlikte başka türlü",
+      "meaning": "Ortak yaşamın yeni bir biçimde kurulması.",
+      "themes": [
+        "yenilik",
+        "ilişki",
+        "umut"
+      ],
+      "traditions": [
+        "turkish-pop",
+        "pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Slogana dönüştürmeden gerçek değişikliği anlat."
+    },
+    {
+      "id": "stage343-modern-pop-sozluk-008",
+      "expression": "gözümün önünde",
+      "meaning": "Bir olayın veya anının zihinde canlı kalması.",
+      "themes": [
+        "hatıra",
+        "özlem",
+        "şaşkınlık"
+      ],
+      "traditions": [
+        "turkish-pop",
+        "pop"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Hangi görüntünün kaldığını belirt."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
