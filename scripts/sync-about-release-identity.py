@@ -10,8 +10,8 @@ gradle = (root / "android-wrapper/app/build.gradle.kts").read_text(encoding="utf
 
 version = str(manifest.get("version", "")).strip()
 stage = int(manifest.get("stage", 0))
-code_match = re.search(r"versionCode\\s*=\\s*(\\d+)", gradle)
-name_match = re.search(r'versionName\\s*=\\s*"([^"]+)"', gradle)
+code_match = re.search(r"versionCode\s*=\s*(\d+)", gradle)
+name_match = re.search(r'versionName\s*=\s*"([^"]+)"', gradle)
 if not version or not stage or not code_match or not name_match:
     raise SystemExit("Release identity is incomplete: manifest/Gradle values are required.")
 version_code = int(code_match.group(1))
@@ -27,7 +27,7 @@ html_paths = [
     root / "android-wrapper/app/src/main/assets/www/index.html",
     root / "android-wrapper/app/src/main/assets-runtime/www/index.html",
 ]
-pattern = re.compile(r'(<p\\s+id="appReleaseIdentity"[^>]*>).*?(</p>)', re.S)
+pattern = re.compile(r'(<p\s+id="appReleaseIdentity"[^>]*>).*?(</p>)', re.S)
 for path in html_paths:
     if not path.is_file():
         raise SystemExit(f"Missing About-screen HTML mirror: {path.relative_to(root)}")
