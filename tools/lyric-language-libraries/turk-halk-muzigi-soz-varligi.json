@@ -820,7 +820,18 @@
       "register": "folk",
       "provenance": "curated-guidance",
       "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
-      "usageGuidance": "Yayla yaşamı bağlamında kullan; yöre adı veya ağız özelliği uydurma."
+      "usageGuidance": "Yayla yaşamı bağlamında kullan; yöre adı veya ağız özelliği uydurma.",
+      "emotion": [
+        "yayla",
+        "göç",
+        "doğa"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-halk-muzigi-soz-va-002",
@@ -837,7 +848,18 @@
       "register": "folk",
       "provenance": "curated-guidance",
       "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
-      "usageGuidance": "Karakterin memleket bağını somut ayrıntıyla kur."
+      "usageGuidance": "Karakterin memleket bağını somut ayrıntıyla kur.",
+      "emotion": [
+        "gurbet",
+        "memleket",
+        "aile"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-halk-muzigi-soz-va-003",
@@ -854,7 +876,18 @@
       "register": "folk",
       "provenance": "curated-guidance",
       "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
-      "usageGuidance": "Tarihî/kırsal bağlam uygunsa kullan."
+      "usageGuidance": "Tarihî/kırsal bağlam uygunsa kullan.",
+      "emotion": [
+        "yolculuk",
+        "tarih",
+        "göç"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-halk-muzigi-soz-va-004",
@@ -871,7 +904,18 @@
       "register": "folk",
       "provenance": "curated-guidance",
       "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
-      "usageGuidance": "Tarım yaşamı sahnesi varsa kullan."
+      "usageGuidance": "Tarım yaşamı sahnesi varsa kullan.",
+      "emotion": [
+        "emek",
+        "mevsim",
+        "köy yaşamı"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-halk-muzigi-soz-va-005",
@@ -888,7 +932,18 @@
       "register": "folk",
       "provenance": "curated-guidance",
       "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
-      "usageGuidance": "Geleneksel sahne için; otomatik aşk klişesi yapma."
+      "usageGuidance": "Geleneksel sahne için; otomatik aşk klişesi yapma.",
+      "emotion": [
+        "doğa",
+        "buluşma",
+        "kırsal yaşam"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-halk-muzigi-soz-va-006",
@@ -905,7 +960,18 @@
       "register": "folk",
       "provenance": "curated-guidance",
       "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
-      "usageGuidance": "Kuş imgesinin bağlamını kur."
+      "usageGuidance": "Kuş imgesinin bağlamını kur.",
+      "emotion": [
+        "göç",
+        "haber",
+        "özlem"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-halk-muzigi-soz-va-007",
@@ -922,7 +988,18 @@
       "register": "folk",
       "provenance": "curated-guidance",
       "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
-      "usageGuidance": "Gurbet anlatısında doğal kullan."
+      "usageGuidance": "Gurbet anlatısında doğal kullan.",
+      "emotion": [
+        "gurbet",
+        "yalnızlık",
+        "aidiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-halk-muzigi-soz-va-008",
@@ -939,7 +1016,18 @@
       "register": "folk",
       "provenance": "curated-guidance",
       "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
-      "usageGuidance": "Gerçek tarım bağlamında kullan."
+      "usageGuidance": "Gerçek tarım bağlamında kullan.",
+      "emotion": [
+        "emek",
+        "hasat",
+        "topluluk"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
