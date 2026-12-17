@@ -37,19 +37,7 @@ payload=json.dumps(pkg,ensure_ascii=False,indent=2)+'\n'
 old.write_text(payload,encoding='utf-8')
 new=R/'BUILD_PACKAGE_MANIFEST_STAGE342.json'; new.write_text(payload,encoding='utf-8')
 
-# Update only release assertions in tests; no production logic is changed.
-for f in (R/'tests').glob('test-*.js'):
-    t=f.read_text(encoding='utf-8')
-    t=t.replace('manifest.stage,341','manifest.stage,342').replace('m.stage,341','m.stage,342').replace('pkg.package_stage,341','pkg.package_stage,342')
-    t=t.replace("version,'8.5.82'","version,'8.5.3'").replace("version, '8.5.82'","version, '8.5.3'")
-    t=t.replace("application_version,'8.5.82'","application_version,'8.5.3'")
-    t=t.replace('version_code,182','version_code,183').replace('version_code, 182','version_code, 183')
-    t=t.replace('versionCode = 182','versionCode = 183').replace('versionName = "8.5.82"','versionName = "8.5.3"')
-    t=t.replace('8\\.5\\.82','8\\.5\\.3').replace('8.5.82','8.5.3')
-    t=t.replace('Stage341 · Build 182','Stage342 · Build 183').replace('Stage341','Stage342')
-    f.write_text(t,encoding='utf-8')
-
-label='8.5.82 · Stage341 · Build 182'; replacement='8.5.3 · Stage342 · Build 183'
+# Preserve historical Stage341 assertions in inherited tests; Stage342 identity is tested separately.\n\nlabel='8.5.82 · Stage341 · Build 182'; replacement='8.5.3 · Stage342 · Build 183'
 for rel in ['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html']:
     p=R/rel; s=p.read_text(encoding='utf-8')
     if label not in s: raise SystemExit(f'Release label missing from {rel}')
