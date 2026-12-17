@@ -6,9 +6,6 @@ on:
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: melodidna-stage334-story-intelligence
-  cancel-in-progress: false
 jobs:
   verify-and-build:
     runs-on: ubuntu-24.04
