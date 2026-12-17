@@ -6,7 +6,7 @@ on:
       - stage346-turkish-folk-cultural-lexicon
   pull_request:
     branches:
-      - main
+      - stage342-release-identity-853
 
 permissions:
   contents: write
