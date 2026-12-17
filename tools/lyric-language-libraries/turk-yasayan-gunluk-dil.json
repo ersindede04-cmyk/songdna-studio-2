@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-yasayan-gunluk-dil",
   "title": "Türkçe Yaşayan Günlük Dil ve Duygu Kütüphanesi",
-  "version": "1.0.0",
-  "status": "curated-starter-expansion",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "description": "Türkçede yaşayan deyimsel ve gündelik ifadeler; duygu etiketleri ve bağlam uyarılarıyla. Bunlar eş anlamlı doldurma havuzu değil, bağlama göre seçilen dil kaynaklarıdır.",
   "records": [
     {
@@ -603,6 +603,143 @@
         "TDK-DERLEME"
       ],
       "usageGuidance": "Klişe cümle olarak değil, eylemle göster."
+    },
+    {
+      "id": "research-exp-yasayan-gunluk-dil-001",
+      "expression": "lafı ağzında bırakmak",
+      "meaning": "Birinin söyleyeceği sözü tamamlamasına fırsat vermemek.",
+      "themes": [
+        "iletişim",
+        "gerilim",
+        "ilişki"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "TDK Güncel Türkçe Sözlük ve Atasözleri ve Deyimler Sözlüğü; Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Diyalog sahnesinde doğal kullan."
+    },
+    {
+      "id": "research-exp-yasayan-gunluk-dil-002",
+      "expression": "işin içinden çıkamamak",
+      "meaning": "Bir sorunu çözememek veya karmaşık durumdan kurtulamamak.",
+      "themes": [
+        "kaygı",
+        "kararsızlık",
+        "mücadele"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "TDK Güncel Türkçe Sözlük ve Atasözleri ve Deyimler Sözlüğü; Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Sorunun ne olduğunu çevre dizelerde açık tut."
+    },
+    {
+      "id": "research-exp-yasayan-gunluk-dil-003",
+      "expression": "bir şeylerin ters gittiğini anlamak",
+      "meaning": "Durumun yolunda olmadığını sezmek.",
+      "themes": [
+        "sezgi",
+        "şüphe",
+        "gerilim"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "TDK Güncel Türkçe Sözlük ve Atasözleri ve Deyimler Sözlüğü; Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Günlük anlatımda sade ve doğrudan kullanılabilir."
+    },
+    {
+      "id": "research-exp-yasayan-gunluk-dil-004",
+      "expression": "konuyu kapatmak",
+      "meaning": "Bir meseleyi konuşmayı veya tartışmayı bitirmek.",
+      "themes": [
+        "kaçınma",
+        "çatışma",
+        "sınır"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "TDK Güncel Türkçe Sözlük ve Atasözleri ve Deyimler Sözlüğü; Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Karakterin neden sustuğunu veya kapattığını göster."
+    },
+    {
+      "id": "research-exp-yasayan-gunluk-dil-005",
+      "expression": "aklında kalmak",
+      "meaning": "Bir sözün, kişinin veya olayın unutulmaması.",
+      "themes": [
+        "hatıra",
+        "özlem",
+        "etki"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "TDK Güncel Türkçe Sözlük ve Atasözleri ve Deyimler Sözlüğü; Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Hatırlanan ayrıntıyı özgünleştir."
+    },
+    {
+      "id": "research-exp-yasayan-gunluk-dil-006",
+      "expression": "işine gelmek",
+      "meaning": "Bir durumun kişinin çıkarına veya isteğine uygun düşmesi.",
+      "themes": [
+        "çıkar",
+        "ikiyüzlülük",
+        "çatışma"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "TDK Güncel Türkçe Sözlük ve Atasözleri ve Deyimler Sözlüğü; Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Karakter yargısını olayla destekle."
+    },
+    {
+      "id": "research-exp-yasayan-gunluk-dil-007",
+      "expression": "kendini tutamamak",
+      "meaning": "Duygu veya davranışı kontrol edememek.",
+      "themes": [
+        "öfke",
+        "heyecan",
+        "üzüntü"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "TDK Güncel Türkçe Sözlük ve Atasözleri ve Deyimler Sözlüğü; Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Hangi duygunun taştığını belirt."
+    },
+    {
+      "id": "research-exp-yasayan-gunluk-dil-008",
+      "expression": "içinden geldiği gibi söylemek",
+      "meaning": "Sözü hesaplamadan, samimi biçimde dile getirmek.",
+      "themes": [
+        "samimiyet",
+        "dürüstlük",
+        "özgürlük"
+      ],
+      "traditions": [
+        "shared"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "TDK Güncel Türkçe Sözlük ve Atasözleri ve Deyimler Sözlüğü; Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
+      "usageGuidance": "Doğal diyalogda kullan; her karaktere aynı ses verme."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. These are editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
