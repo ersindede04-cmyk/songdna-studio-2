@@ -74,7 +74,7 @@ jobs:
           node --check music-fit-engine.js
           node --check cultural-dna-fit-engine.js
           node --check score-calibration-engine.js
-          node --test --test-concurrency=4 --test-name-pattern='^(?!.*(?:Stage330.*(?:release identity|runtime mirrors)|Stage335 release identity|Stage331 release identity|Stage333.*release mirrors|Stage341 release identity)).* \
+          node --test --test-concurrency=4 --test-name-pattern='^(?!.*(?:Stage330.*(?:release identity|runtime mirrors)|Stage335 release identity|Stage331 release identity|Stage333.*release mirrors|Stage341 release identity)).*$' \
             tests/test-stage342-release-identity.js \
             tests/test-stage341-quality-repair.js \
             tests/test-stage340-api-config-guard.js \
