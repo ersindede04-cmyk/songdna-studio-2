@@ -17,6 +17,9 @@ const RAW_LIBRARIES = {
   "turk-halk-yoresel-agiz-sozvarligi.json": require("./turk-halk-yoresel-agiz-sozvarligi.json"),
   "turk-halk-hatayi-soz-varligi.json": require("./turk-halk-hatayi-soz-varligi.json"),
   "turk-halk-pir-sultan-abdal-sozvarligi.json": require("./turk-halk-pir-sultan-abdal-sozvarligi.json"),
+  "turk-halk-asik-veysel-soz-varligi.json": require("./turk-halk-asik-veysel-soz-varligi.json"),
+  "turk-halk-abdullah-papur-soz-varligi.json": require("./turk-halk-abdullah-papur-soz-varligi.json"),
+  "turk-halk-ozan-arif-soz-varligi.json": require("./turk-halk-ozan-arif-soz-varligi.json"),
   "turk-arabesk-duygu-ek-kutuphanesi.json": require("./turk-arabesk-duygu-ek-kutuphanesi.json"),
   "turk-sanat-muzigi-gufte-ek-kutuphanesi.json": require("./turk-sanat-muzigi-gufte-ek-kutuphanesi.json"),
   "turk-modern-pop-sozluk.json": require("./turk-modern-pop-sozluk.json"),
@@ -120,6 +123,9 @@ function detectGenre(musicDNA, requestText) {
 }
 function detectFolkProfile(tradition="", requestText="", region="") {
   const text = normalize([tradition, requestText, region].join(" "));
+  if (/asik veysel|aşık veysel/.test(text)) return "asikVeysel";
+  if (/abdullah papur|papur/.test(text)) return "abdullahPapur";
+  if (/ozan arif|arif sirin|arif şirin/.test(text)) return "ozanArif";
   if (/hatayi/.test(text)) return "hatayi";
   if (/pir sultan/.test(text)) return "pirSultan";
   if (/alevi|bektasi|deyis|nefes|semah|cem/.test(text)) return "aleviBektasi";
@@ -135,6 +141,9 @@ const FOLK_PROFILE_TAGS = {
   hatayi:["hatayi"],
   pirSultan:["pir-sultan-abdal"],
   mahzuni:["mahzuni"],
+  asikVeysel:["asik-veysel"],
+  abdullahPapur:["abdullah-papur"],
+  ozanArif:["ozan-arif"],
   modernTurku:["modern-turku","contemporary-folk"],
   regional:["regional-folk"]
 };
@@ -144,6 +153,9 @@ const FOLK_PROFILE_GROUPS = {
   hatayi:["turk-halk-alevi-bektasi-deyis.json","turk-halk-hatayi-soz-varligi.json"],
   pirSultan:["turk-halk-alevi-bektasi-deyis.json","turk-halk-pir-sultan-abdal-sozvarligi.json"],
   mahzuni:["turk-halk-mahzuni-toplumsal-dil.json"],
+  asikVeysel:["turk-halk-asik-veysel-soz-varligi.json"],
+  abdullahPapur:["turk-halk-abdullah-papur-soz-varligi.json"],
+  ozanArif:["turk-halk-ozan-arif-soz-varligi.json"],
   modernTurku:["turk-halk-modern-turku-dili.json"],
   regional:["turk-halk-yoresel-agiz-sozvarligi.json"]
 };
@@ -173,7 +185,7 @@ const GENRE_INSTRUCTIONS = {
   house:"House: nefes alan, kısa ve groove odaklı cümleler kullan. Tekrarı hipnotik etki için ölçülü kur; uzun anlatımı zorla ekleme.",
   afroHouse:"Afro House: kısa, nefesli, ritmik vokal motifleri ve uygun olduğunda çağrı-cevap kullan. Belirli bir Afrika dilini, ritüelini veya kültürel ifadesini uydurma/taklit etme.",
   electronic:"Elektronik: kısa ve atmosfer taşıyan vokal motiflerini tercih et. Soyut ifadeleri hikâyenin yerine koyma; tekrarın müzikal bir işlevi olsun.",
-  folk:"Türk Halk Müziği: seçilmiş kültürel profili ve yöreyi esas al. Karacaoğlan, Alevi-Bektaşi deyiş/nefes, Mahzuni toplumsal halk dili, modern türkü ve yöresel ağız profillerini birbirine karıştırma. Kaynakla doğrulanmamış ağız biçimi veya ozana atfedilmiş söz üretme; sanatçı taklidi ve eser alıntısı yapma. Geleneksel terimleri yalnızca açıkça seçilmiş, anlamca uygun profilde kullan.",
+  folk:"Türk Halk Müziği: seçilmiş kültürel profili ve yöreyi esas al. Karacaoğlan, Alevi-Bektaşi deyiş/nefes, Hatayi, Pir Sultan Abdal, Âşık Mahzuni Şerif, Âşık Veysel, Abdullah Papur, Ozan Arif, modern türkü ve yöresel ağız profillerini birbirine karıştırma. Kaynakla doğrulanmamış ağız biçimi veya ozana atfedilmiş söz üretme; sanatçı taklidi ve eser alıntısı yapma. Geleneksel terimleri yalnızca açıkça seçilmiş, anlamca uygun profilde kullan.",
   tsm:"Klasik veya çağdaş güfte dilini seçilen kayda göre ayarla; Türkçe vurgu ve güfte–beste prozodisini gözet, aruzu her güfteye zorlama.",
   arabesk:"İstenen temayı somut bir insan hikâyesiyle anlat; soyut dert kelimelerini yığma. İsyan, toplumsal mücadele ve direnç gibi yönleri de brief destekliyorsa işle.",
   fantezi:"Popun anlaşılır ve akılda kalıcı nakaratını, ölçülü Arabesk duygusuyla birleştir; eski kelimeleri ve hazır kalıpları zorlamadan kaçın."
