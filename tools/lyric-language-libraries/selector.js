@@ -142,6 +142,40 @@ const GENRE_INSTRUCTIONS = {
   arabesk:"İstenen temayı somut bir insan hikâyesiyle anlat; soyut dert kelimelerini yığma. İsyan, toplumsal mücadele ve direnç gibi yönleri de brief destekliyorsa işle.",
   fantezi:"Popun anlaşılır ve akılda kalıcı nakaratını, ölçülü Arabesk duygusuyla birleştir; eski kelimeleri ve hazır kalıpları zorlamadan kaçın."
 };
+// Match an exact lexical expression with ordinary Turkish inflection, without
+// reintroducing broad one-token overlap. Genre routing is already fixed before
+// this function; only a meaningful expression root (5+ chars) may use suffixes.
+const INFLECTION_STOPWORDS = new Set(["kendi", "birlik", "gece", "ask", "yol", "soz", "daha", "cok", "gibi", "olan", "olmak"]);
+const TURKISH_SUFFIXES = [
+  "larından", "lerinden", "larımız", "lerimiz", "larının", "lerinin",
+  "larından", "lerinden", "larımızı", "lerimizi", "larına", "lerine",
+  "ımızdan", "imizden", "umuzdan", "ümüzden", "larını", "lerini",
+  "ımızı", "imizi", "umuzu", "ümüzü", "ından", "inden", "undan", "ünden",
+  "ımız", "imiz", "umuz", "ümüz", "ları", "leri", "ının", "inin", "unun", "ünün",
+  "ına", "ine", "una", "üne", "ını", "ini", "unu", "ünü",
+  "dan", "den", "tan", "ten", "lar", "ler", "lık", "lik", "luk", "lük",
+  "dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür",
+  "ım", "im", "um", "üm", "ın", "in", "un", "ün", "ı", "i", "u", "ü", "a", "e", "da", "de", "ta", "te", "la", "le"
+].sort((a,b) => b.length-a.length);
+function hasTurkishInflectedPhrase(requestText, expression) {
+  const request = normalize(requestText);
+  const phrase = normalize(expression);
+  if (!request || !phrase) return false;
+  if (containsTerm(request, phrase)) return true;
+  const words = phrase.split(" ");
+  const root = words[words.length - 1];
+  if (root.length < 5 || INFLECTION_STOPWORDS.has(root)) return false;
+  const prefix = words.slice(0, -1).join(" ");
+  const tokens = request.split(" ");
+  return tokens.some((token, index) => {
+    if (!token.startsWith(root)) return false;
+    const suffix = token.slice(root.length);
+    if (!TURKISH_SUFFIXES.includes(suffix)) return false;
+    if (!prefix) return true;
+    const preceding = tokens.slice(Math.max(0, index - words.length + 1), index).join(" ");
+    return preceding === prefix;
+  });
+}
 function scoreRecord(record, themes, requestText) {
   const request = normalize(requestText);
   const labels = (record.themes || []).map(normalize);
@@ -152,7 +186,7 @@ function scoreRecord(record, themes, requestText) {
     if (labels.some(label => label === normalize(theme) || variants.some(term => label === normalize(term)))) score += 5;
     if (variants.some(term => containsTerm(haystack, term))) score += 1;
   }
-  if (containsTerm(request, record.expression)) score += 10;
+  if (hasTurkishInflectedPhrase(requestText, record.expression)) score += 10;
   // Do not award relevance for a single shared word. Generic overlap caused
   // unrelated phrases to enter a packet even when no theme/meaning matched.
   // Direct phrase matches and explicit theme matches remain supported.
