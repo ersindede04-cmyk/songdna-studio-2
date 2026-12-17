@@ -93,7 +93,7 @@ jobs:
           cp tests/test-stage343-release-identity.js "$PROJECT_DIR/tests/"
           cp docs/quality-reports/STAGE343-LEXICAL-LIBRARY-EXPANSION.md "$PROJECT_DIR/docs/quality-reports/"
           python "$PROJECT_DIR/scripts/build-stage293-lexical-runtime.py" "$PROJECT_DIR"
-          for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
             cp "$PROJECT_DIR/stage293-lyric-language-libraries.js" "$PROJECT_DIR/$d/stage293-lyric-language-libraries.js"
           done
           cd "$PROJECT_DIR"
