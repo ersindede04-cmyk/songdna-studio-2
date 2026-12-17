@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           cp scripts/apply-stage348-release.py "$PROJECT_DIR/scripts/"
-          cp tests/test-stage348-commercial-readiness.js "$PROJECT_DIR/tests/"
+          cp tests/test-stage348-commercial-readiness.js tests/test-stage348-genre-aware-form-governance.js "$PROJECT_DIR/tests/"
           python "$PROJECT_DIR/scripts/apply-stage348-release.py" "$PROJECT_DIR"
           python -m py_compile "$PROJECT_DIR/scripts/apply-stage348-release.py"
       - name: Run active lyric-quality and product regression suites
@@ -82,9 +82,10 @@ jobs:
             tests/test-stage345-story-bound-repairs.js \
             tests/test-stage347-cultural-dna-lexicon.js \
             tests/test-stage347-dynamic-genre-rotation.js \
-            tests/test-stage348-commercial-readiness.js
-          for f in app.js dynamic-production-intelligence-engine.js cultural-dna-fit-engine.js lyrics-coherence-engine.js music-fit-engine.js score-calibration-engine.js; do node --check "$f"; done
-          for f in app.js dynamic-production-intelligence-engine.js cultural-dna-fit-engine.js index.html; do
+            tests/test-stage348-commercial-readiness.js \
+            tests/test-stage348-genre-aware-form-governance.js
+          for f in app.js stage288-complete-prompt-synthesis.js dynamic-production-intelligence-engine.js cultural-dna-fit-engine.js lyrics-coherence-engine.js music-fit-engine.js score-calibration-engine.js; do node --check "$f"; done
+          for f in app.js stage288-complete-prompt-synthesis.js dynamic-production-intelligence-engine.js cultural-dna-fit-engine.js index.html; do
             for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do cmp "$f" "$d/$f"; done
           done
       - name: Static secret and credential leak scan
