@@ -254,6 +254,46 @@
       "provenance": "curated-guidance",
       "source": "TEİS, Hatâyî/Şâh İsmail maddesi; Ahmet Keskin, “Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları”; Zeynep Oktay & Ulaş Özdemir, “Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition”, New Perspectives on Turkey 74.",
       "usageGuidance": "Pir Sultan Abdal'ın özgün şiir dizelerini taklit etme veya kopyalama. Halk şiirindeki adalet, direnç ve vicdan eksenini yeni karakter ve olaylarla özgün biçimde işle; inanç terimlerini yalnızca bağlam uygunsa kullan."
+    },
+    {
+      "id": "pir-turna",
+      "expression": "turna",
+      "meaning": "Halk şiiri ve Alevi-Bektaşi geleneğinde saflık, vefa, sabır, özgürlük ve haber taşıma gibi anlamlarla ilişkilendirilen kuş motifi.",
+      "themes": [
+        "haber",
+        "özlem",
+        "özgürlük",
+        "vefa"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "alevi-bektasi",
+        "deyiş"
+      ],
+      "register": "folk-symbolic",
+      "provenance": "source-attested-motif",
+      "source": "Fatma Pınar Kuzu (2018), “Pir Sultan Abdal’ın Şiirlerinde Turna Motifi”, Türk Kültürü ve Hacı Bektaş Veli Araştırma Dergisi 88.",
+      "usageGuidance": "Turnayı her ayrılık türküsüne otomatik ekleme; haber, yol, vefa veya özgürlük işlevi anlatıda gerçekten varsa kullan."
+    },
+    {
+      "id": "pir-taslama",
+      "expression": "taşlama",
+      "meaning": "Toplumsal kusurları, haksızlığı veya kişileri yergi ve ince alay yoluyla eleştiren halk şiiri biçimi.",
+      "themes": [
+        "eleştiri",
+        "adalet",
+        "toplum"
+      ],
+      "traditions": [
+        "folk",
+        "pir-sultan-abdal",
+        "toplumsal-ozan"
+      ],
+      "register": "folk-literary",
+      "provenance": "research-guided",
+      "source": "TDV İslâm Ansiklopedisi, “Pîr Sultan Abdal”; Salahaddin Bekki, “1980 Sonrası Âşık Şiirinde Siyasi Söylemler” (2016).",
+      "usageGuidance": "Eleştiriyi belirli bir davranış veya çelişkiye yönelt; kişisel hakaret veya slogana dönüştürme."
     }
   ]
 }
