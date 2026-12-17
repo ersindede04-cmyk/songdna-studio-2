@@ -13,3 +13,6 @@
 - CI follow-up: corrected the checksum-list newline formatting after the first workflow exposed a shell quoting issue; no application source or runtime behavior changed.
 
 - Regression correction: inherited Stage341 test assertions remain historical and unchanged; Stage342 identity is verified only by the dedicated Stage342 test.
+
+
+Workflow note: Stage342 patch script now declares the release label before mirror replacement; rerun required after this correction.
