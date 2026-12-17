@@ -14,7 +14,7 @@ b="""    const tempo=first(['bpm','tempo','selectedBpm','musicBpm','selectedTemp
 """
 s=once(s,a,b,'tempo-aware flow guidance')
 a="      '5. FORM AND HOOK: Give the chorus one specific, memorable thought that is singable—not a plot summary or explanation. Keep the hook concise enough to remember; avoid question chains and generic life lessons.',\n"
-b="      '5. FORM AND HOOK: Keep one specific, memorable thought that is singable and song-specific; not a plot summary. Keep the hook concise enough to remember.',\n      '5A. FLOW: '+prosodyGuidance,\n"
+b="      '5. FORM AND HOOK: Keep one specific, memorable thought that is singable and song-specific; not a plot summary or explanation. Keep the hook concise enough to remember.',\n      '5A. FLOW: '+prosodyGuidance,\n"
 s=once(s,a,b,'hook and flow criteria')
 p.write_text(s,encoding='utf-8')
 for n in range(320,329):
