@@ -34,6 +34,31 @@ j=replace_once(j,"Energy: ${c.energy}; tempo: ${c.bpm} BPM\nPRIMARY GENRE IDENTI
 j=replace_once(j,"9. AD-LIBS ARE A CORE VOCAL-PRODUCTION LAYER. Unless the user explicitly selects a minimal/no-ad-lib approach, create context-aware ad-libs","9. AD-LIBS ARE A CORE VOCAL-PRODUCTION LAYER ONLY WHEN ENABLED. If AD-LIB MASTER SWITCH is OFF, add no ad-lib words, shouts, echoes, doubles or call-and-response. If ON, unless the user explicitly selects a minimal/no-ad-lib approach, create context-aware ad-libs",'adlib precedence')
 j=replace_once(j,"['dna','energy','emotionType','emotionIntensity','creativeMood','atmosphereType','creativeAtmosphere','adlib','vocalDelivery','adlibPlacement','adlibDiversity','sectionArrangementMode','productionArrangementMode','adlibAdaptationMode']","['dna','energy','emotionType','emotionIntensity','creativeMood','atmosphereType','creativeAtmosphere','adlib','adlibEnabled','songDurationTarget','songStructureMode','musicDnaMode','folkTraditionProfile','vocalDelivery','adlibPlacement','adlibDiversity','sectionArrangementMode','productionArrangementMode','adlibAdaptationMode']",'control listeners')
 j=replace_once(j,"baseContext.vocalProfile=buildVocalProfile(baseContext);","baseContext.vocalProfile=buildVocalProfile(baseContext);if(!baseContext.adlibEnabled&&baseContext.vocalProfile){baseContext.vocalProfile.selectedPhrases=[];baseContext.vocalProfile.automaticPhrases=[];baseContext.vocalProfile.automaticPhraseGuidance='Ad-libs are disabled for this song; use no lexical ad-libs or supporting vocal callouts.';baseContext.vocalProfile.promptText='AD-LIB MASTER SWITCH OFF: do not add ad-lib words, shouts, echoes, doubles or call-and-response. Preserve the selected lead and backing vocal identities. '+baseContext.vocalProfile.promptText;}",'enforce ad-lib master switch in vocal profile')
+# Dynamic genre mode delegates to the existing genre-compatible production rotation engine.
+D=R/'dynamic-production-intelligence-engine.js'; d=D.read_text()
+anchor=" function advance(family,storage=root.localStorage){"
+helper=""" function recommendForMode(input={},mode='manual',selectedId='',opts={}){
+  const dynamic=mode==='dynamicGenre';
+  const safeInput={...input};
+  if(dynamic)delete safeInput.recommendationId;
+  else if(selectedId)safeInput.recommendationId=selectedId;
+  return recommend(safeInput,{...opts,selectedId:dynamic?null:(selectedId||opts.selectedId||null)});
+ }
+ function advance(family,storage=root.localStorage){"""
+if anchor not in d: raise SystemExit('dynamic engine advance anchor missing')
+if 'function recommendForMode' not in d:
+ d=d.replace(anchor,helper,1)
+d=d.replace('recommend,advance,trendMetadata,storageKey:STORAGE_KEY','recommend,recommendForMode,advance,trendMetadata,storageKey:STORAGE_KEY')
+D.write_text(d)
+for rel in ['www/dynamic-production-intelligence-engine.js','android-wrapper/app/src/main/assets/dynamic-production-intelligence-engine.js','android-wrapper/app/src/main/assets/www/dynamic-production-intelligence-engine.js','android-wrapper/app/src/main/assets-runtime/www/dynamic-production-intelligence-engine.js']:
+ p=R/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(d)
+old="baseContext.dynamicProductionRecommendation=globalThis.SongDnaDynamicProductionIntelligence?.recommend({profile:gp||{},dnaName:d[0],style:d[1],emotion:baseContext.emotionProfile,energy:baseContext.energyProfile,atmosphere:baseContext.atmosphereProfile,recommendationId:$('dynamicProductionApproach')?.value||''});"
+new="const dynamicProductionInput={profile:gp||{},dnaName:d[0],style:d[1],emotion:baseContext.emotionProfile,energy:baseContext.energyProfile,atmosphere:baseContext.atmosphereProfile};baseContext.dynamicProductionRecommendation=globalThis.SongDnaDynamicProductionIntelligence?.recommendForMode?globalThis.SongDnaDynamicProductionIntelligence.recommendForMode(dynamicProductionInput,v('musicDnaMode'),$('dynamicProductionApproach')?.value||''):globalThis.SongDnaDynamicProductionIntelligence?.recommend({...dynamicProductionInput,...(v('musicDnaMode')==='dynamicGenre'?{}:{recommendationId:$('dynamicProductionApproach')?.value||''})});"
+if(!j.includes(old))throw new Error('app dynamic recommendation anchor missing')
+j=j.replace(old,new)
+A.write_text(j)
+for rel in ['www/app.js','android-wrapper/app/src/main/assets/app.js','android-wrapper/app/src/main/assets/www/app.js','android-wrapper/app/src/main/assets-runtime/www/app.js']:
+ p=R/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(j)
 # Extend the existing Cultural DNA Fit reviewer with the explicitly selected Stage346 folk profile.
 C=R/'cultural-dna-fit-engine.js'; c=C.read_text()
 old=" function selectedProfile(context){\n  const c=context||{};const parts="
