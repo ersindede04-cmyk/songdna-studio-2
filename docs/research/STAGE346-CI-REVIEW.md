@@ -4,7 +4,7 @@ The first Stage346 validation run exposed one outdated assertion: the existing d
 
 The next validation pass must complete:
 - selector profile-routing tests for Karacaoğlan, general Alevi-Bektaşi, Hatayi, Pir Sultan Abdal, Mahzuni, modern türkü and regional vocabulary;
-- all 492 source-record integrity checks;
+- all 502 source-record integrity checks;
 - browser runtime generation and synchronization across the five web/Android runtime mirrors;
 - existing Stage293/298/299/300 regression suites.
 
