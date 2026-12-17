@@ -14,7 +14,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: melodidna-stage341-build
+  group: melodidna-stage341-build-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
