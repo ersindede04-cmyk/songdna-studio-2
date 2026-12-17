@@ -183,10 +183,11 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   const max = Math.max(1,Math.min(Number(limit)||5,6));
   const selected = [];
   let englishCount = 0;
+  const codeSwitchRequested = /ingilizce|english|code.?switch|iki dilli|karma dil/i.test(requestText);
   for (const item of candidates) {
     const lang = String(item.record.language || "tr").toLowerCase();
     const isEnglish = lang !== "tr" && lang !== "tr-en";
-    if ((isEnglish || lang === "tr-en") && englishCount >= 1) continue;
+    if ((isEnglish || lang === "tr-en") && (!codeSwitchRequested || englishCount >= 1)) continue;
     selected.push(item.record);
     if (isEnglish || lang === "tr-en") englishCount++;
     if (selected.length >= max) break;

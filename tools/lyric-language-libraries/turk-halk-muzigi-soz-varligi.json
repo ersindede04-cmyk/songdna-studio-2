@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-halk-muzigi-soz-varligi",
   "title": "Türk Halk Müziği, Anadolu Ozanlığı ve Deyiş Söz Varlığı",
-  "version": "1.0.0",
-  "status": "curated-starter-expansion",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "description": "Anadolu halk söyleyişi, ozanlık ve Alevi-Bektaşi kavramları için anlam, duygu ve bağlam bilgili başlangıç kütüphanesi. Yöresel ağız biçimleri doğrulanmadan genellenmez.",
   "records": [
     {
@@ -804,6 +804,231 @@
         "TDK-DERLEME"
       ],
       "usageGuidance": "Hikâyenin kişisi, yöresi ve dönemiyle uyumluysa kullan; geleneksel sözcükleri üst üste yığma."
+    },
+    {
+      "id": "stage343-halk-muzigi-soz-va-001",
+      "expression": "yayla yolu",
+      "meaning": "Yaylaya çıkış veya kırsal göç güzergâhı.",
+      "themes": [
+        "yayla",
+        "göç",
+        "doğa"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
+      "usageGuidance": "Yayla yaşamı bağlamında kullan; yöre adı veya ağız özelliği uydurma.",
+      "emotion": [
+        "yayla",
+        "göç",
+        "doğa"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-halk-muzigi-soz-va-002",
+      "expression": "sıla hasreti",
+      "meaning": "Memleketten uzakta olmanın özlemi.",
+      "themes": [
+        "gurbet",
+        "memleket",
+        "aile"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
+      "usageGuidance": "Karakterin memleket bağını somut ayrıntıyla kur.",
+      "emotion": [
+        "gurbet",
+        "memleket",
+        "aile"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-halk-muzigi-soz-va-003",
+      "expression": "kervan izi",
+      "meaning": "Göç, yolculuk veya eski ticaret yolundan kalan iz.",
+      "themes": [
+        "yolculuk",
+        "tarih",
+        "göç"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
+      "usageGuidance": "Tarihî/kırsal bağlam uygunsa kullan.",
+      "emotion": [
+        "yolculuk",
+        "tarih",
+        "göç"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-halk-muzigi-soz-va-004",
+      "expression": "ekin vakti",
+      "meaning": "Ekin ekme veya biçme dönemi.",
+      "themes": [
+        "emek",
+        "mevsim",
+        "köy yaşamı"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
+      "usageGuidance": "Tarım yaşamı sahnesi varsa kullan.",
+      "emotion": [
+        "emek",
+        "mevsim",
+        "köy yaşamı"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-halk-muzigi-soz-va-005",
+      "expression": "pınar başı",
+      "meaning": "Kaynak su çevresindeki buluşma yeri.",
+      "themes": [
+        "doğa",
+        "buluşma",
+        "kırsal yaşam"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
+      "usageGuidance": "Geleneksel sahne için; otomatik aşk klişesi yapma.",
+      "emotion": [
+        "doğa",
+        "buluşma",
+        "kırsal yaşam"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-halk-muzigi-soz-va-006",
+      "expression": "turna katarı",
+      "meaning": "Göç eden turnaların oluşturduğu sıra; halk şiirinde yol ve haber imgesi.",
+      "themes": [
+        "göç",
+        "haber",
+        "özlem"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
+      "usageGuidance": "Kuş imgesinin bağlamını kur.",
+      "emotion": [
+        "göç",
+        "haber",
+        "özlem"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-halk-muzigi-soz-va-007",
+      "expression": "gurbet elde",
+      "meaning": "Memleketten uzakta bulunulan yer.",
+      "themes": [
+        "gurbet",
+        "yalnızlık",
+        "aidiyet"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
+      "usageGuidance": "Gurbet anlatısında doğal kullan.",
+      "emotion": [
+        "gurbet",
+        "yalnızlık",
+        "aidiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-halk-muzigi-soz-va-008",
+      "expression": "harman yeri",
+      "meaning": "Hasat sonrası ürünün ayrıldığı veya işlendiği alan.",
+      "themes": [
+        "emek",
+        "hasat",
+        "topluluk"
+      ],
+      "traditions": [
+        "folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma.",
+      "usageGuidance": "Gerçek tarım bağlamında kullan.",
+      "emotion": [
+        "emek",
+        "hasat",
+        "topluluk"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "REPERTÜKÜL Türküpedia repertuvar sınıflaması; TDK ağız ve sözlük kaynakları; editoryal araştırma."
+      ]
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }

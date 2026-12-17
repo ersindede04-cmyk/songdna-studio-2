@@ -1,0 +1,55 @@
+name: Stage343 Research-Guided Lexical Library Expansion
+
+on:
+  push:
+    branches:
+      - stage343-lexical-library-expansion
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lexical-expansion-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout expanded source
+        uses: actions/checkout@v4
+        with:
+          ref: stage343-lexical-library-expansion
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate selector and lexical regression suites
+        run: |
+          node tools/lyric-language-libraries/selector.test.js
+          node --test tests/test-stage293-lyric-language-libraries.js tests/test-stage298-turkish-language-silos.js tests/test-stage299-modern-genre-lexicons.js tests/test-stage300-unified-lexical-engine.js
+
+      - name: Rebuild browser lexical runtime
+        run: python scripts/build-stage293-lexical-runtime.py .
+
+      - name: Publish reproducible browser bundle to this branch
+        run: |
+          if ! git diff --quiet -- stage293-lyric-language-libraries.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add stage293-lyric-language-libraries.js
+            git commit -m "Stage343: rebuild browser lexical runtime for 402 records"
+            git push origin HEAD:stage343-lexical-library-expansion
+          else
+            echo "Browser lexical runtime already matches source libraries."
+          fi
+
+      - name: Verify generated browser runtime
+        run: |
+          node --check stage293-lyric-language-libraries.js
+          git diff --exit-code -- stage293-lyric-language-libraries.js

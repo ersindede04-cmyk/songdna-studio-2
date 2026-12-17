@@ -1,8 +1,8 @@
 {
   "libraryId": "anadolu-halk-ozanlik",
   "title": "Anadolu Halk Müziği ve Ozanlık Kütüphanesi",
-  "version": "1.0.0",
-  "status": "curated-starter-lexicon",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "records": [
     {
       "id": "hal-hatir-sormak",
@@ -455,6 +455,151 @@
       "provenance": "source-attested",
       "source": "Zeynep Oktay & Ulaş Özdemir (2025, online; journal issue May 2026), Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition, New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045. Makale, miraçlamayı Miraç anlatısını işleyen şiir türü olarak tanımlar.",
       "usageGuidance": "Yalnız açıkça bu gelenek ve konu istendiğinde kullan; sözcüğü süs veya genel yükseliş metaforu olarak ekleme."
+    },
+    {
+      "id": "research-exp-anadolu-halk-ozanl-001",
+      "expression": "yad elde kalmak",
+      "meaning": "Gurbette, yabancı bir yerde tutunmaya çalışmak.",
+      "themes": [
+        "gurbet",
+        "aidiyet",
+        "yalnızlık"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı; TDK Güncel Türkçe Sözlük; editoryal araştırma.",
+      "usageGuidance": "Gurbet anlatısında kullan; yöre adı veya ağız özelliği uydurma."
+    },
+    {
+      "id": "research-exp-anadolu-halk-ozanl-002",
+      "expression": "el kapısına düşmek",
+      "meaning": "Geçim veya zorunluluk nedeniyle başkasına muhtaç duruma gelmek.",
+      "themes": [
+        "geçim",
+        "yoksulluk",
+        "hayat mücadelesi"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı; TDK Güncel Türkçe Sözlük; editoryal araştırma.",
+      "usageGuidance": "Karakterin koşulunu göster; yoksulluğu romantikleştirme."
+    },
+    {
+      "id": "research-exp-anadolu-halk-ozanl-003",
+      "expression": "bağrı yanık",
+      "meaning": "Derin acı veya özlem taşıyan kişi.",
+      "themes": [
+        "yas",
+        "özlem",
+        "keder"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı; TDK Güncel Türkçe Sözlük; editoryal araştırma.",
+      "usageGuidance": "Geleneksel anlatımda ölçülü kullan; her üzgün karaktere yakıştırma."
+    },
+    {
+      "id": "research-exp-anadolu-halk-ozanl-004",
+      "expression": "yazıya boyun eğmek",
+      "meaning": "Kader karşısında çaresizlik veya kabulleniş yaşamak.",
+      "themes": [
+        "kader",
+        "kabulleniş",
+        "çaresizlik"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı; TDK Güncel Türkçe Sözlük; editoryal araştırma.",
+      "usageGuidance": "Kaderci bakış gerçekten karaktere aitse kullan."
+    },
+    {
+      "id": "research-exp-anadolu-halk-ozanl-005",
+      "expression": "dilden dile dolaşmak",
+      "meaning": "Bir sözün veya olayın insanlar arasında yayılması.",
+      "themes": [
+        "topluluk",
+        "itibar",
+        "dedikodu"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı; TDK Güncel Türkçe Sözlük; editoryal araştırma.",
+      "usageGuidance": "Hikâyede toplumsal dolaşım varsa kullan."
+    },
+    {
+      "id": "research-exp-anadolu-halk-ozanl-006",
+      "expression": "yol yorgunu",
+      "meaning": "Uzun yolculuk veya hayat mücadelesi nedeniyle yorulmuş kişi.",
+      "themes": [
+        "yolculuk",
+        "emek",
+        "yorgunluk"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı; TDK Güncel Türkçe Sözlük; editoryal araştırma.",
+      "usageGuidance": "Somut yol veya yaşam mücadelesi bağlamında kullan."
+    },
+    {
+      "id": "research-exp-anadolu-halk-ozanl-007",
+      "expression": "gönül gözüyle bakmak",
+      "meaning": "Bir durumu yalnız görünüşüyle değil sezgi ve duyarlılıkla kavramak.",
+      "themes": [
+        "sezgi",
+        "merhamet",
+        "sevgi"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı; TDK Güncel Türkçe Sözlük; editoryal araştırma.",
+      "usageGuidance": "Aşırı soyutlaştırmadan, karakterin davranışıyla destekle."
+    },
+    {
+      "id": "research-exp-anadolu-halk-ozanl-008",
+      "expression": "bir tas suya muhtaç kalmak",
+      "meaning": "Çok temel bir ihtiyacını bile karşılayamaz durumda olmak.",
+      "themes": [
+        "yoksulluk",
+        "kuraklık",
+        "çaresizlik"
+      ],
+      "traditions": [
+        "folk",
+        "ozan"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Uğur Özgür (2022), Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı; TDK Güncel Türkçe Sözlük; editoryal araştırma.",
+      "usageGuidance": "Gerçek ihtiyaç bağlamında kullan; dekoratif yoksulluk imgesi yapma."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. These are editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }

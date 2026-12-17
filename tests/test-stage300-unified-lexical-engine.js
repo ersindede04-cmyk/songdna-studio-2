@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const lexical = require('../tools/lyric-language-libraries/selector.js');
 const libDir = path.join(root, 'tools', 'lyric-language-libraries');
 const files = ["anadolu-halk-ozanlik.json","turk-sanat-muzigi-gufte.json","turk-arabesk-duygu.json","turk-yasayan-gunluk-dil.json","turk-halk-muzigi-soz-varligi.json","turk-arabesk-duygu-ek-kutuphanesi.json","turk-sanat-muzigi-gufte-ek-kutuphanesi.json","turk-modern-pop-sozluk.json","turk-modern-hiphop-rap-sozluk.json","turk-modern-trap-sozluk.json","turk-duygusal-trap-melodic-rap-sozluk.json","turk-modern-rock-sozluk.json","turk-dance-pop-sozluk.json","turk-house-sozluk.json","turk-afro-house-sozluk.json","turk-elektronik-muzik-sozluk.json"];
-test('Stage300 source collections contain 279 valid records', () => {
+test('Stage343 source collections contain 402 valid records', () => {
   let total = 0;
   for (const file of files) {
     const data = JSON.parse(fs.readFileSync(path.join(libDir, file), 'utf8'));
@@ -22,7 +22,7 @@ test('Stage300 source collections contain 279 valid records', () => {
       ids.add(record.id);
     }
   }
-  assert.equal(total, 279);
+  assert.equal(total, 402);
 });
 test('theme detection uses the full genre vocabulary, not only a small fixed emotion list', () => {
   const detected = lexical.detectThemes('Hayat mücadelesi, özgüven ve kendi değerini bilmek');
@@ -60,12 +60,23 @@ test('modern genre packets do not leak ritual or classical diction', () => {
     for (const record of result.records) assert.doesNotMatch(record.expression, /ikrar|talip|yol erkânı|miraçlama/i);
   }
 });
-test('English and hybrid expressions are optional and capped at one', () => {
-  const result = lexical.retrieveLexicalPacket({musicDNA:'Modern Trap',requestText:'vibe mood flex flow respect tonight',limit:6});
-  const mixed = result.records.filter(x => x.language && x.language !== 'tr');
+test('English and hybrid expressions require an explicit code-switch request and remain capped at one', () => {
+  const defaultTurkish = lexical.retrieveLexicalPacket({
+    musicDNA:'Emotional Trap / Melodic Rap',
+    requestText:'yalnızlık ve özlem',
+    limit:6
+  });
+  assert.equal(defaultTurkish.records.filter(x => x.language && x.language !== 'tr').length,0);
+  const explicitCodeSwitch = lexical.retrieveLexicalPacket({
+    musicDNA:'Modern Trap',
+    requestText:'özgüven, vibe, flex; İngilizce code-switch hook kullan',
+    limit:6
+  });
+  const mixed = explicitCodeSwitch.records.filter(x => x.language && x.language !== 'tr');
   assert.ok(mixed.length <= 1);
-  assert.match(result.instruction,/zorunlu değildir/);
-  assert.match(result.instruction,/en fazla bir/);
+  assert.ok(mixed.length > 0);
+  assert.match(explicitCodeSwitch.instruction,/zorunlu değildir/);
+  assert.match(explicitCodeSwitch.instruction,/en fazla bir/);
 });
 test('traditional collections remain separately routed', () => {
   assert.equal(lexical.detectGenre('Turkish Folk Music',''), 'folk');
@@ -85,4 +96,43 @@ test('Stage288 still calls the unchanged retrieveLexicalPacket contract', () => 
   const source = fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
   assert.ok(source.includes('library.retrieveLexicalPacket'));
   assert.ok(!source.includes('postGemini') && !source.includes('fetch(') && !source.includes('/api/'));
+});
+
+test('Stage343 editorial refinements remove awkward fragments and preserve natural phrasing', () => {
+  const expected = [
+    ['turk-modern-pop-sozluk.json','stage343-modern-pop-sozluk-005','kendime yeniden dönmek'],
+    ['turk-modern-pop-sozluk.json','stage343-modern-pop-sozluk-007','birlikte yeniden başlamak'],
+    ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-004','ritme bırak kendini'],
+    ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-005','kalabalıkta aynı duyguda buluşmak'],
+    ['turk-afro-house-sozluk.json','stage343-turk-afro-house-sozl-007','tempo yavaşça yükseliyor'],
+    ['turk-arabesk-duygu.json','research-exp-arabesk-duygu-006','güvenimin kırıldığı an'],
+    ['turk-modern-hiphop-rap-sozluk.json','stage343-modern-hiphop-rap--002','sonucunu ben üstlendim'],
+    ['turk-elektronik-muzik-sozluk.json','stage343-turk-elektronik-muzi-005','bir an sonsuz gibi'],
+    ['turk-elektronik-muzik-sozluk.json','stage343-turk-elektronik-muzi-008','başka bir hâle gelmek']
+  ];
+  for (const [file,id,expression] of expected) {
+    const data = JSON.parse(fs.readFileSync(path.join(libDir,file),'utf8'));
+    const record = data.records.find(item => item.id === id);
+    assert.ok(record, id);
+    assert.equal(record.expression, expression, id);
+    assert.ok(record.meaning && record.usageGuidance, id);
+  }
+});
+test('Stage343 modern genre packets retrieve relevant vocabulary without traditional-register leakage', () => {
+  const cases = [
+    ['Turkish Pop','kimlik ve özsaygı','pop','kendime yeniden dönmek'],
+    ['Modern Trap','özgürlük ve baskı','trap',null],
+    ['Emotional Trap / Melodic Rap','özlem ve ayrılık','melodicTrap',null],
+    ['Afro House','birlik, dans ve coşku','afroHouse','kalabalıkta aynı duyguda buluşmak'],
+    ['Electronic Music','anı, zaman ve özlem','electronic','yansıyan anılar']
+  ];
+  for (const [dna,brief,genre,expectedExpression] of cases) {
+    const result = lexical.retrieveLexicalPacket({musicDNA:dna,requestText:brief,limit:5});
+    assert.equal(result.genre,genre,dna);
+    assert.ok(result.records.length > 0,dna);
+    if (expectedExpression) assert.ok(result.records.some(record => record.expression === expectedExpression),dna);
+    for (const record of result.records) {
+      assert.doesNotMatch(record.expression,/ikrar vermek|yol erkânı|talip|miraçlama|dil-i nâlân|şeb-i hicrân|bezm-i yârân|sîne-i pür-hûn/i,dna);
+    }
+  }
 });
