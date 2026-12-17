@@ -234,7 +234,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Kısa vokal motif; neyin akışta olduğu anlaşılsın."
+      "usageGuidance": "Kısa vokal motif; neyin akışta olduğu anlaşılsın.",
+      "emotion": [
+        "akış",
+        "huzur",
+        "dans"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-house-sozluk-002",
@@ -253,7 +264,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Ritmik tekrar için uygun; hikâyeye bağla."
+      "usageGuidance": "Ritmik tekrar için uygun; hikâyeye bağla.",
+      "emotion": [
+        "çekim",
+        "sabır",
+        "yakınlık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-house-sozluk-003",
@@ -272,7 +294,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Beden ve duygu arasında doğal ilişki kur."
+      "usageGuidance": "Beden ve duygu arasında doğal ilişki kur.",
+      "emotion": [
+        "groove",
+        "coşku",
+        "aidiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-house-sozluk-004",
@@ -291,7 +324,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Teknik mecazın anlaşılır olduğundan emin ol."
+      "usageGuidance": "Teknik mecazın anlaşılır olduğundan emin ol.",
+      "emotion": [
+        "uyum",
+        "yakınlık",
+        "aidiyet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-house-sozluk-005",
@@ -310,7 +354,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Nefes imgesini sürekli tekrar etme."
+      "usageGuidance": "Nefes imgesini sürekli tekrar etme.",
+      "emotion": [
+        "huzur",
+        "toparlanma",
+        "denge"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-house-sozluk-006",
@@ -329,7 +384,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma.",
-      "usageGuidance": "Döngüyü hikâyedeki tekrar ile ilişkilendir."
+      "usageGuidance": "Döngüyü hikâyedeki tekrar ile ilişkilendir.",
+      "emotion": [
+        "tekrar",
+        "dans",
+        "hatıra"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma."
+      ]
     },
     {
       "id": "stage343-house-sozluk-007",
@@ -348,7 +414,18 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma.",
-      "usageGuidance": "İlişkinin gerilimini somutlaştır."
+      "usageGuidance": "İlişkinin gerilimini somutlaştır.",
+      "emotion": [
+        "özgürlük",
+        "ilişki",
+        "denge"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Elektronik dans müziğinde vokal motifleri ve Türkçe duygu/tema çözümleme araştırmaları; editoryal araştırma."
+      ]
     }
   ],
   "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
