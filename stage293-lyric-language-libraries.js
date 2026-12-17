@@ -137,8 +137,8 @@ function scoreRecord(record, themes, requestText) {
     if (variants.some(term => containsTerm(haystack, term))) score += 1;
   }
   if (containsTerm(request, record.expression)) score += 10;
-  const expressionWords = normalize(record.expression).split(" ").filter(x => x.length > 3);
-  if (expressionWords.length && expressionWords.some(word => containsTerm(request, word))) score += 2;
+  // Avoid incidental single-word overlap: candidates must match a detected
+  // theme/meaning or the complete requested expression.
   return score;
 }
 function retrieveLexicalPacket({ musicDNA="", requestText="", region="", tradition="", limit=5 }={}) {
