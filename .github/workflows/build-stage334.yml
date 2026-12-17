@@ -44,6 +44,7 @@ jobs:
           patch --batch -d "$PROJECT_DIR" -p1 < "$GITHUB_WORKSPACE/stage334.part2.patch"
           sed -i 's/versionCode = 174/versionCode = 175/' "$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
           sed -i 's/versionName = "8.5.74"/versionName = "8.5.75"/' "$PROJECT_DIR/android-wrapper/app/build.gradle.kts"
+          sed -i 's/8.5.74/8.5.75/g; s/Stage333/Stage334/g; s/Build 174/Build 175/g' "$PROJECT_DIR/index.html"
           for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
             for f in app.js stage287-compact-human-songwriting.js stage288-complete-prompt-synthesis.js stage302-human-story-engine.js stage315-editorial-story-engine.js lyrics-coherence-engine.js music-fit-engine.js BUILD_MANIFEST.json BUILD_PACKAGE_MANIFEST_STAGE334.json index.html; do
               cp "$PROJECT_DIR/$f" "$PROJECT_DIR/$d/$f"
