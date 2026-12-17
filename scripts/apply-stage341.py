@@ -47,41 +47,6 @@ replace_once(music,
  'Music Fit line-level groove ledger')
 
 
-# Stage341 context-locked editorial suggestions: proposed words must belong to this exact song.
-context_rule = """CONTEXT-LOCKED EDITORIAL SUGGESTIONS — P1:
-Reconstruct the song-specific context before proposing a replacement: actual topic, story plan, opening event, protagonist, relationships, conflict, point of view, chronology, scene, atmosphere, emotional progression and neighboring lines. A replacement is valid only if it belongs naturally to THIS song and performs the same local semantic role as the quoted words. Preserve the same referent, action, relationship, narrative fact, scene and emotional temperature unless the verified defect itself is that element. Do not insert a merely meaningful synonym, generic poetic phrase, unrelated object, new character, new location, new event, new motive or a different semantic domain. Do not replace a scene-specific word with an attractive but unrelated word. Check the candidate against the preceding and following lines and the whole-song story map. If no context-faithful, idiomatic repair is clearly better, leave suggested_replacement empty; never invent a correction to fill a quota. Context relevance outranks novelty, rhyme and decorative wording."""
-replace_once(lyric,
- "HOOK AND CHORUS EDITORIAL TEST:",
- context_rule+"\\n\\nHOOK AND CHORUS EDITORIAL TEST:",
- "LYRICMIND context-locked suggestion policy")
-replace_once(lyric,
- "For every issue, cite an exact quote and physical line number, concise story-specific reason, severity/confidence and one optional localized repair only when safe.",
- "For every issue, cite an exact quote and physical line number, concise story-specific reason, severity/confidence and one optional localized repair only when safe. STORY-BOUND REPAIR: preserve the same protagonist, relationship, event, conflict, action, point of view, chronology and scene. Do not introduce a new prop, person, location, event, motive or resolution merely to make the replacement sound poetic. Prefer an empty suggestion over a semantically unrelated one.",
- "Independent Story Editor context lock")
-replace_once(music,
- "Report only concrete issues tied to selected context.",
- "Report only concrete issues tied to selected context. CONTEXT-LOCKED MUSIC REPAIRS: a rhythm, flow or hook suggestion may shorten, reorder or reshape phrasing only while preserving the same concrete meaning, subject, action, scene, protagonist, point of view and emotional intent. Do not replace story-specific words with unrelated words just to improve cadence or rhyme. Keep the same semantic role and vocabulary field; if a musically smoother alternative changes the story, leave the suggestion empty.",
- "Music Fit semantic preservation")
-
-replace_once(lyric,
- "STORY / USER INTENT: ${c.userStoryRequest||c.theme||c.songTheme||''}\\n\\nSPECIALIST REPORTS",
- "STORY / USER INTENT: ${c.userStoryRequest||c.theme||c.songTheme||''}\\nTOPIC / SCENE / MOOD / ATMOSPHERE: ${JSON.stringify({topic:c.creativeTopic||c.theme||c.songTheme||'',event:c.creativeStory||'',narrativeForm:c.creativeNarrative||'',mood:c.creativeMood||c.emotion||'',atmosphere:c.creativeAtmosphere||'',storyPlan:c.editorialStory?.storyBlueprint||null})}\\n\\nSPECIALIST REPORTS",
- "Final Gemini authoritative story context")
-
-cultural='cultural-dna-fit-engine.js'
-replace_once(cultural,
- "Do not rewrite the song. Provide optional localized repair suggestions only for verified issues.",
- "Do not rewrite the song. Provide optional localized repair suggestions only for verified issues. CULTURAL SUGGESTION CONTEXT LOCK: any proposed word must be supported by the selected documented tradition AND fit the song's actual topic, scene, narrator, relationships and emotional atmosphere. Never insert a regional term, instrument, ritual, dialect word or traditional image merely to make the lyric appear culturally authentic. Preserve the original story and semantic role; if no source-supported, topic-relevant repair exists, leave the suggestion empty.",
- "Cultural DNA Fit topic grounding")
-replace_once(lyric,
- "The replacement must preserve meaning, story, narrator, tense, point of view, voice and primary genre. Do not rewrite unrelated lines or the full song.",
- "The replacement must preserve meaning, story, narrator, tense, point of view, voice and primary genre. CONTEXT-LOCK: verify it against the supplied topic, story event, protagonist, relationships, conflict, scene, atmosphere, emotional progression and neighboring lines. It must remain inside the same semantic world and perform the same narrative function; reject unrelated nouns, props, settings, characters, events or generic poetic filler even when fluent. Do not rewrite unrelated lines or the full song.",
- "Final Gemini contextual adjudication")
-replace_once(prompt,
- "'Avoid defaulting to familiar plot templates or stock imagery; let the situation grow from this song’s actual brief.',",
- "'Avoid defaulting to familiar plot templates or stock imagery; let the situation grow from this song’s actual brief.',\n    'SCENE-BOUND WORD CHOICE — STAGE341: Build vocabulary from the user’s actual topic and selected story arc. Every image, noun, verb and phrase must belong to the established scene, character, action, relationship, conflict, atmosphere or emotional progression, or have a clear metaphorical function that strengthens them. Do not fill lines with merely meaningful but interchangeable words. Do not invent props, settings or plot events as decorative detail. Preserve artistic metaphor and ambiguity only when they deepen the same subject.',",
- "active writer scene-bound vocabulary")
-
 mirrors=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www']
 for name in [prompt,lyric,music,cultural]:
  for d in mirrors: shutil.copy2(R/name,R/d/name)
