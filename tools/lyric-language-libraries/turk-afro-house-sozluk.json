@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-afro-house",
   "title": "Türkçe Afro House Söz Varlığı ve Vokal Motif Kütüphanesi",
-  "version": "1.0.0",
-  "status": "researched-curated-starter",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "language": "tr",
   "genreProfiles": [
     "afro-house"
@@ -212,6 +212,143 @@
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
       "usageGuidance": "Yanıt kısa, anlaşılır ve ritmik olsun; belirli bir Afrika dilini taklit etme."
+    },
+    {
+      "id": "stage343-turk-afro-house-sozl-001",
+      "expression": "aynı nabızda",
+      "meaning": "Birlikte aynı ritmi ve enerjiyi hissetmek.",
+      "themes": [
+        "birlik",
+        "ritim",
+        "aidiyet"
+      ],
+      "traditions": [
+        "afro-house"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Türkçe ifade; kültürel köken iddiası yükleme."
+    },
+    {
+      "id": "stage343-turk-afro-house-sozl-002",
+      "expression": "toprak gibi sağlam",
+      "meaning": "Güven veren, dengeli ve köklü his.",
+      "themes": [
+        "denge",
+        "güven",
+        "aidiyet"
+      ],
+      "traditions": [
+        "afro-house"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Toprak imgesini otomatik Anadolu klişesine dönüştürme."
+    },
+    {
+      "id": "stage343-turk-afro-house-sozl-003",
+      "expression": "ses sese karışır",
+      "meaning": "Farklı seslerin ortak bir akışta birleşmesi.",
+      "themes": [
+        "birlik",
+        "topluluk",
+        "müzik"
+      ],
+      "traditions": [
+        "afro-house"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Toplu vokal veya karşılıklı sesler bağlamında kullan."
+    },
+    {
+      "id": "stage343-turk-afro-house-sozl-004",
+      "expression": "dönüşe bırak kendini",
+      "meaning": "Ritmik harekete kontrollü biçimde teslim olma çağrısı.",
+      "themes": [
+        "dans",
+        "özgürlük",
+        "coşku"
+      ],
+      "traditions": [
+        "afro-house"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Kısa ve söylenebilir vokal motif olarak düşün."
+    },
+    {
+      "id": "stage343-turk-afro-house-sozl-005",
+      "expression": "kalabalıkta tek his",
+      "meaning": "Topluluk içinde ortak duygu yaşamak.",
+      "themes": [
+        "aidiyet",
+        "birlik",
+        "coşku"
+      ],
+      "traditions": [
+        "afro-house"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Kişisel hikâyeyi kaybetmeden toplu duygu kur."
+    },
+    {
+      "id": "stage343-turk-afro-house-sozl-006",
+      "expression": "ritim bizi buluşturur",
+      "meaning": "Müziğin insanları ortak noktada birleştirmesi.",
+      "themes": [
+        "birlik",
+        "dans",
+        "yakınlık"
+      ],
+      "traditions": [
+        "afro-house"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Slogan yerine sahne veya karşılıkla destekle."
+    },
+    {
+      "id": "stage343-turk-afro-house-sozl-007",
+      "expression": "yavaşça yükselen enerji",
+      "meaning": "Düzenlemenin ve duygunun kademeli artışı.",
+      "themes": [
+        "build-up",
+        "coşku",
+        "beklenti"
+      ],
+      "traditions": [
+        "afro-house"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Sözde müzikal talimat gibi durmamasına dikkat et."
+    },
+    {
+      "id": "stage343-turk-afro-house-sozl-008",
+      "expression": "birlikte nefes al",
+      "meaning": "Ortak anda sakinleşme veya eşzamanlılık çağrısı.",
+      "themes": [
+        "birlik",
+        "huzur",
+        "aidiyet"
+      ],
+      "traditions": [
+        "afro-house"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Afro House tür karakteristikleri ve elektronik dans müziğinde vokal hook araştırmaları; özgün editoryal eklemeler.",
+      "usageGuidance": "Kültürel/ritüel anlam uydurma."
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
