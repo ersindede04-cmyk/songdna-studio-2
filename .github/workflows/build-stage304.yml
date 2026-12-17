@@ -101,7 +101,11 @@ jobs:
           set -euo pipefail
           cd "$PROJECT_DIR"
           for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
-            for f in app.js index.html unified-creative-intelligence.js score-calibration-engine.js music-fit-engine.js; do cmp "$f" "$d/$f"; done
+            cmp app.js "$d/app.js"
+            cmp index.html "$d/index.html"
+          done
+          for d in . www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www; do
+            for f in unified-creative-intelligence.js score-calibration-engine.js music-fit-engine.js; do cmp "$f" "$d/$f"; done
           done
           for f in lyrics-coherence-engine.js www/lyrics-coherence-engine.js android-wrapper/app/src/main/assets/lyrics-coherence-engine.js android-wrapper/app/src/main/assets/www/lyrics-coherence-engine.js; do cmp lyrics-coherence-engine.js "$f"; done
           for f in BUILD_MANIFEST.json www/BUILD_MANIFEST.json android-wrapper/BUILD_MANIFEST.json android-wrapper/app/src/main/assets/BUILD_MANIFEST.json android-wrapper/app/src/main/assets/www/BUILD_MANIFEST.json android-wrapper/app/src/main/assets-runtime/www/BUILD_MANIFEST.json; do
