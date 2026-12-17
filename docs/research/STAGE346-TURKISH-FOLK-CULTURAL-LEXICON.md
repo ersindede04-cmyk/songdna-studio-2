@@ -1,14 +1,21 @@
 # Stage346 — Türk Halk Müziği Kültürel Söz Varlığı Araştırması
 
 ## Amaç
-Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, kullanıcının seçtiği kültürel anlatım profiline göre ilgili söz varlığı adaylarını sunmak. Bu çalışma mevcut 16 kütüphane / 402 kayıtlı Stage343 temelini silmez veya değiştirmez; beş ayrı, bağlama duyarlı Türk Halk Müziği profili ekler.
+Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, kullanıcının seçtiği kültürel anlatım profiline göre ilgili söz varlığı adaylarını sunmak. Bu çalışma mevcut 16 kütüphane / 402 kayıtlı Stage343 temelini silmez veya değiştirmez; yedi ayrı, bağlama duyarlı Türk Halk Müziği profili ekler.
 
 ## Eklenen profiller
 - Karacaoğlan: sade ve samimi halk şiiri, Yörük-Türkmen sözlü kültürü, doğa/sevda/yol/gurbet söz varlığı.
 - Alevi-Bektaşi deyiş/nefes: ikrar, erkân, rızalık, talip, musahip, zakir, cem, meydan, deyiş, nefes, semah, düvazimam, gülbenk, mersiye, miraçlama gibi terimler.
+- Şah Hatayi / Hatayi mahlaslı sözlü gelenek: Hakk, Hakk-Muhammed-Ali, niyaz, erenler, pir, mürşit, dergâh, sır, nur ve devriye gibi kavramlar.
+- Pir Sultan Abdal geleneği: hak, adalet, zulme karşı duruş, vicdan, halkın sesi ve direnç anlatımı.
 - Âşık Mahzuni Şerif geleneği: halkın gündelik dili, emek, geçim, adalet, yoksulluk, köy-kent dönüşümü ve toplumsal eleştiri söz varlığı.
 - Modern türkü: bugünün konuşma diliyle halk anlatımı arasındaki köprü; arkaik kelime zorunluluğu yok.
 - Yöresel ağız: bölgesi doğrulanmamış kelimeyi belirli bir yöreye mal etmeyen, kaynak doğrulamalı başlangıç kümesi.
+
+## Kayıt sayısı
+- Önceki Stage343/345 temelindeki 402 kayıt korunur.
+- Bu aşamada yedi profil dosyasına toplam 90 yeni kayıt eklenir.
+- Yeni toplam: 23 JSON koleksiyonu, 492 kayıt.
 
 ## Veri ilkeleri
 1. Bu kayıtlardaki ifadeler şarkı sözü alıntısı değildir; özgün söz varlığı ve editoryal kullanım adaylarıdır.
@@ -17,7 +24,7 @@ Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, ku
 4. Alevi-Bektaşi ritüel/inanç terimleri yalnızca kullanıcı bu kültürel profili açıkça seçtiğinde veya isteğinde açıkça belirttiğinde kullanılır. Genel Türk Halk Müziği seçimi bu terimleri otomatik olarak etkinleştirmez.
 5. Şah Hatayi, Pir Sultan Abdal, Karacaoğlan veya Âşık Mahzuni Şerif'in ayırt edici üslubunu taklit etmek ya da eserlerinden söz kopyalamak hedeflenmez. Tarihsel/kültürel dil özellikleri tanımlanır; yeni ve özgün söz üretilir.
 6. Profil sözlükleri isteğe bağlı ipuçlarıdır; kelimeler zorunlu olarak şarkıya serpiştirilmez. Hikâye, karakter, dönem, yöre, tema ve melodik akışla uyum aranır.
-7. Beş profil dosyası selector.js üzerinden mevcut retrieveLexicalPacket API'sine bağlanır. Beş kayıtlık varsayılan prompt paketi ve mevcut Stage288 entegrasyonu korunur. Yeni denetim motoru veya Gemini çağrısı eklenmez.
+7. Yedi profil dosyası selector.js üzerinden mevcut retrieveLexicalPacket API'sine bağlanır. Beş kayıtlık varsayılan prompt paketi ve mevcut Stage288 entegrasyonu korunur. Yeni denetim motoru veya Gemini çağrısı eklenmez.
 
 ## Araştırma kaynakları
 - TDV İslâm Ansiklopedisi, "Karacaoğlan": https://islamansiklopedisi.org.tr/karacaoglan
@@ -25,6 +32,7 @@ Türk Halk Müziği ana türü seçildiğinde tek bir genel halk dili yerine, ku
 - Sıtkı Soylu, "Karacaoğlan Sözlüğü ve Metin Bozuklukları Üzerine Düşünceler": https://turkoloji.cu.edu.tr/CUKUROVA/sempozyum/semp_1/muzbeg.pdf
 - Uğur Özgür (2022), "Karacaoğlan’ın Şiirlerinde Deyimlerin Varlığı", ANKARAD 3(6), DOI:10.53838/ankarad.1220475: https://dergipark.org.tr/tr/pub/ankarad/article/1220475
 - TEİS, "Hatâyî, Şâh İsmail": https://teis.yesevi.edu.tr/madde-detay/sah-ismail-hatayi
+- Ahmet Keskin, "Hakk-Muhammed-Ali Dedim: Şah Hatâyî Şiirinde Estetik Bir Dinamik Olarak Niyaz ve Kaynakları": https://abked.de/en/article/download/32/22
 - Zeynep Oktay & Ulaş Özdemir, "Deyiş in Transmission: Alevi Poetry and Music as Religious Tradition", New Perspectives on Turkey 74, DOI:10.1017/npt.2025.10045: https://www.cambridge.org/core/journals/new-perspectives-on-turkey/article/deyis-in-transmission-alevi-poetry-and-music-as-religious-tradition/14730842ED81123720424B283E51421D
 - T.C. Kültür ve Turizm Bakanlığı, "Alevi-Bektaşi Ritüeli Semah": https://yakegm.ktb.gov.tr/TR-345113/alevi-bektasi-ritueli-semah.html
 - TDV İslâm Ansiklopedisi, "Bektaşî Mûsikisi": https://islamansiklopedisi.org.tr/bektasi-musikisi
