@@ -36,7 +36,7 @@ undo = """function renderLyricUndoControl(){
 replace_once('app.js',"function applyLyricMindReplacement(issue,replacement,sourceText){",undo+"function applyLyricMindReplacement(issue,replacement,sourceText){",'undo control insertion')
 replace_once('app.js',"const current=String(field.value??'');const result=engine.replaceAuditedPhrase(current,issue,replacement);if(!result.applied)return false;\n field.value=result.lyrics;window.__lyricMindApplying=true;","const current=String(field.value??'');const result=engine.replaceAuditedPhrase(current,issue,replacement);if(!result.applied)return false;\n lyricsEditUndoStack.push({before:current,after:result.lyrics});if(lyricsEditUndoStack.length>20)lyricsEditUndoStack.shift();\n field.value=result.lyrics;window.__lyricMindApplying=true;",'undo snapshot')
 replace_once('app.js',"let lyricsCoherenceState={source:'',report:null,context:null,request:0,suggestion:null};let lastAuditedLyricsSnapshot='';","let lyricsCoherenceState={source:'',report:null,context:null,request:0,suggestion:null};let lyricsEditUndoStack=[];let lastAuditedLyricsSnapshot='';",'undo state')
-replace_once('app.js',"host?.append(note);return true;\n}","host?.append(note);renderLyricUndoControl();return true;\n}",'undo control refresh')
+replace_once('app.js',"host?.prepend(note);return true;\n}","host?.prepend(note);renderLyricUndoControl();return true;\n}",'undo control refresh')
 replace_once('app.js',"if(window.__lyricMindApplying)return;","if(window.__lyricMindApplying||window.__lyricMindUndoing)return;",'undo input guard')
 replace_once('app.js','input.maxLength=240;','input.maxLength=600;','full line input length')
 
