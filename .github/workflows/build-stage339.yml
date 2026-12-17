@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - stage339-human-first-story-object-neutral-lyricmind
+      - stage339-lyricmind-stable-two-step-editorial-reaudit
   pull_request:
     branches:
-      - stage339-human-first-story-object-neutral-lyricmind
+      - stage338-human-first-story-object-neutral-lyricmind
 
 permissions:
   contents: read
@@ -58,7 +58,7 @@ jobs:
               z.extractall(destination)
           PY
 
-      - name: Apply Stage339 human-first story overlay
+      - name: Apply preserved Stage338 human-first story overlay
         shell: bash
         run: |
           set -euo pipefail
@@ -69,11 +69,11 @@ jobs:
           fi
           PROJECT_DIR="$(dirname "$(dirname "${SETTINGS[0]}")")"
           mkdir -p "$PROJECT_DIR/scripts" "$PROJECT_DIR/tests"
-          base64 -d overlays/apply-stage339.py.gz.b64 | gzip -dc > "$RUNNER_TEMP/apply-stage339.py"
-          python -m py_compile "$RUNNER_TEMP/apply-stage339.py"
-          cp "$RUNNER_TEMP/apply-stage339.py" "$PROJECT_DIR/scripts/apply-stage339.py"
-          cp tests/test-stage339-human-first-story-object-neutrality.js "$PROJECT_DIR/tests/"
-          python "$RUNNER_TEMP/apply-stage339.py" "$PROJECT_DIR"
+          base64 -d overlays/apply-stage338.py.gz.b64 | gzip -dc > "$RUNNER_TEMP/apply-stage338.py"
+          python -m py_compile "$RUNNER_TEMP/apply-stage338.py"
+          cp "$RUNNER_TEMP/apply-stage338.py" "$PROJECT_DIR/scripts/apply-stage338.py"
+          cp tests/test-stage338-human-first-story-object-neutrality.js "$PROJECT_DIR/tests/"
+          python "$RUNNER_TEMP/apply-stage338.py" "$PROJECT_DIR"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Apply Stage339 stable two-touch LyricMind correction overlay
@@ -190,13 +190,13 @@ jobs:
           cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
           cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE339.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE339.json"
           python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_80_STAGE339_SOURCE.zip"
-          unzip -t "$OUT/MELODYDNA_8_5_79_STAGE339_SOURCE.zip"
-          unzip -l "$OUT/MELODYDNA_8_5_79_STAGE339_SOURCE.zip" | grep -Fq 'tests/test-stage339-human-first-story-object-neutrality.js'
+          unzip -t "$OUT/MELODYDNA_8_5_80_STAGE339_SOURCE.zip"
+          unzip -l "$OUT/MELODYDNA_8_5_80_STAGE339_SOURCE.zip" | grep -Fq 'tests/test-stage339-human-first-story-object-neutrality.js'
           unzip -l "$OUT/MELODYDNA_8_5_79_STAGE339_SOURCE.zip" | grep -Fq 'BUILD_PACKAGE_MANIFEST_STAGE339.json'
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_79_STAGE339_DEBUG.apk MELODYDNA_8_5_79_STAGE339_SOURCE.zip > SHA256SUMS.txt)
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_80_STAGE339_DEBUG.apk MELODYDNA_8_5_79_STAGE339_SOURCE.zip > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA"
-            echo "Stage: 338"
+            echo "Stage: 339"
             echo "Version: 8.5.80"
             echo "Version Code: 180"
             echo "Application ID: com.songdna.studio"
