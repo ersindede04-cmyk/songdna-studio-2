@@ -94,6 +94,9 @@ pkg["android_version_code"]=187
 pkg["release_change"]="Stage348 preserves Stage347 production controls and adds genre-aware story-vs-groove songwriting governance and commercial-readiness gates."
 pkg["stage348_quality_patch"]={
  "stage347_features_preserved":True,
+ "story_led_causal_progression_preserved":True,
+ "groove_and_refrain_led_forms_supported":True,
+ "non_narrative_forms_allowed":True,
  "new_audit_engine":False,
  "additional_gemini_request":0,
  "gemini_call_order_changed":False,
