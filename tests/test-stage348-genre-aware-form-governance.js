@@ -23,6 +23,7 @@ test('Stage348 preserves story causality for narrative-led songs',()=>{
 test('Stage348 allows groove-led, refrain-led and non-narrative forms without forcing pop story structure',()=>{
  const prompt=global.buildStage307OrderedPrompt({language:'Turkish',dna:'Organic Afro House',primaryMusicDna:'Organic Afro House',style:'Organic Afro House, 105 BPM',bpm:105},true);
  assert.match(prompt,/GENRE-AWARE FORM GOVERNANCE/);
+ assert.equal((prompt.match(/GENRE-AWARE FORM GOVERNANCE/g)||[]).length,1);
  assert.match(prompt,/Afro House, Organic\/Deep House/);
  assert.match(prompt,/do not force a pop plot/);
  assert.match(prompt,/purposeful musical repetition/);
