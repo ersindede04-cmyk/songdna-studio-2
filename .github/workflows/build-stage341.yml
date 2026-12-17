@@ -2,9 +2,9 @@ name: MelodiDNA Stage341 Natural Language, Hook and Flow Upgrade
 
 on:
   workflow_dispatch:
-  pull_request:
+  push:
     branches:
-      - stage340-active-writer-contract-causal-evidence
+      - stage341-natural-language-hook-prosody
 
 permissions:
   contents: read
