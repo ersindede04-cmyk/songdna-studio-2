@@ -22,10 +22,13 @@ test('Stage348 release identity is synchronized across Gradle, manifests and UI 
 test('Stage347 production features remain represented and no extra audit engine is declared',()=>{
  const m=JSON.parse(read('BUILD_MANIFEST.json'));
  assert.equal(m.stage348_quality_patch.stage347_features_preserved,true);
- assert.equal(m.stage348_commercial_readiness.new_audit_engine,false);
- assert.equal(m.stage348_commercial_readiness.additional_gemini_request,0);
- assert.equal(m.stage348_commercial_readiness.gemini_call_order_changed,false);
- assert.equal(m.stage348_commercial_readiness.backend_changed,false);
+ assert.equal(m.stage348_quality_patch.story_led_causal_progression_preserved,true);
+ assert.equal(m.stage348_quality_patch.groove_and_refrain_led_forms_supported,true);
+ assert.equal(m.stage348_quality_patch.non_narrative_forms_allowed,true);
+ assert.equal(m.stage348_quality_patch.new_audit_engine,false);
+ assert.equal(m.stage348_quality_patch.additional_gemini_request,0);
+ assert.equal(m.stage348_quality_patch.gemini_call_order_changed,false);
+ assert.equal(m.stage348_quality_patch.backend_changed,false);
  const app=read('app.js');
  assert.match(app,/recommendForMode/);
  assert.match(app,/adlibEnabled/);
@@ -44,7 +47,7 @@ test('Android and web runtime application copies are byte-identical',()=>{
 
 test('commercial readiness report does not claim unperformed live acceptance',()=>{
  const m=JSON.parse(read('BUILD_MANIFEST.json'));
- const q=m.stage348_commercial_readiness;
+ const q=m.stage348_quality_patch;
  assert.equal(q.live_gemini_quality_matrix_completed,false);
  assert.equal(q.physical_device_acceptance_completed,false);
  assert.equal(q.production_cost_measured,false);
