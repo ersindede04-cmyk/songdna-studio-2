@@ -21,7 +21,7 @@ test('Stage348 release identity is synchronized across Gradle, manifests and UI 
 
 test('Stage347 production features remain represented and no extra audit engine is declared',()=>{
  const m=JSON.parse(read('BUILD_MANIFEST.json'));
- assert.equal(m.stage348_commercial_readiness.stage347_features_preserved,true);
+ assert.equal(m.stage348_quality_patch.stage347_features_preserved,true);
  assert.equal(m.stage348_commercial_readiness.new_audit_engine,false);
  assert.equal(m.stage348_commercial_readiness.additional_gemini_request,0);
  assert.equal(m.stage348_commercial_readiness.gemini_call_order_changed,false);
@@ -34,7 +34,7 @@ test('Stage347 production features remain represented and no extra audit engine 
 });
 
 test('Android and web runtime application copies are byte-identical',()=>{
- const files=['app.js','dynamic-production-intelligence-engine.js','cultural-dna-fit-engine.js','index.html'];
+ const files=['app.js','stage288-complete-prompt-synthesis.js','dynamic-production-intelligence-engine.js','cultural-dna-fit-engine.js','index.html'];
  const dirs=['www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
  for(const f of files){
   const base=read(f);
