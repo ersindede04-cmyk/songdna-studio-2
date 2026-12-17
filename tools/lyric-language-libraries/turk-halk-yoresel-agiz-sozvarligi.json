@@ -1,0 +1,236 @@
+{
+  "libraryId": "turk-halk-yoresel-agiz-sozvarligi",
+  "title": "Türk Halk Müziği – Yöresel Ağız ve Halk Söyleyişi Başlangıç Kütüphanesi",
+  "version": "1.0.0",
+  "status": "research-guided-profile",
+  "genreProfiles": [
+    "folk",
+    "regional-folk"
+  ],
+  "description": "Yöresel kelime ve söyleyişleri kaynakla doğrulama ilkesiyle tutan başlangıç profili. Bölgesi doğrulanmamış kelimeler belirli bir ile/ilçeye atfedilmez; yerel varyantlar ayrıca belgelenmelidir.",
+  "researchBasis": [
+    "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları."
+  ],
+  "records": [
+    {
+      "id": "reg-gari",
+      "expression": "gari",
+      "meaning": "Bazı Batı Anadolu ağızlarında 'artık/şimdi' anlamında kullanılan söyleyiş; kullanım alanı bölgesel olarak değişebilir.",
+      "themes": [
+        "zaman",
+        "karar",
+        "gündelik hayat"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "regional",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Yalnızca bölge ve karakter bağlamı doğrulanmışsa kullan; bütün Anadolu'ya mal etme.",
+      "region": "Ege; yerel kullanım doğrulanmalı"
+    },
+    {
+      "id": "reg-he mi",
+      "expression": "he mi",
+      "meaning": "Bazı yöresel konuşma biçimlerinde onay/teyit sorusu olarak görülen söyleyiş.",
+      "themes": [
+        "konuşma",
+        "onay",
+        "gündelik hayat"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "regional",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Ağız özelliğini karikatürleştirmeden ve yöre doğrulamasıyla kullan.",
+      "region": "Yöre doğrulaması gerekli"
+    },
+    {
+      "id": "reg-hele",
+      "expression": "hele",
+      "meaning": "Bağlama göre 'önce/bir de/şöyle' anlamları taşıyabilen konuşma sözü.",
+      "themes": [
+        "vurgu",
+        "beklenti",
+        "konuşma"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Tek başına belirli bir yöreye özgü değildir; bağlama göre kullan."
+    },
+    {
+      "id": "reg-bre",
+      "expression": "bre",
+      "meaning": "Ünlem ve seslenme; Balkan/Rumeli ve bazı Anadolu ağızlarında farklı kullanımları bulunur.",
+      "themes": [
+        "seslenme",
+        "şaşkınlık",
+        "öfke"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "regional",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Bölgeye göre işlevi değişir; yöre doğrulanmadan rastgele ekleme.",
+      "region": "Rumeli ve çeşitli yerel kullanımlar; doğrulama gerekli"
+    },
+    {
+      "id": "reg-uşak",
+      "expression": "uşak",
+      "meaning": "Bazı Karadeniz ve çevre ağızlarında çocuk/genç veya hitap anlamında kullanılan kelime; başka bölgelerde farklı anlamları olabilir.",
+      "themes": [
+        "aile",
+        "gençlik",
+        "hitap"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "regional",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Anlam ve yöreyi mutlaka doğrula; tek anlamlı varsayma.",
+      "region": "Karadeniz ve diğer yerel kullanımlar; doğrulama gerekli"
+    },
+    {
+      "id": "reg-yayla",
+      "expression": "yayla",
+      "meaning": "Yazın çıkılan yüksek otlak veya mevsimlik yerleşim.",
+      "themes": [
+        "doğa",
+        "mevsim",
+        "göç"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Yaylacılık bağlamında kullan; yalnız dekoratif manzara sözcüğü yapma."
+    },
+    {
+      "id": "reg-yurt",
+      "expression": "yurt",
+      "meaning": "Yaşanılan yer, memleket veya kişinin kendini bağlı hissettiği toprak.",
+      "themes": [
+        "aidiyet",
+        "memleket",
+        "yuva"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Anlam katmanını anlatıcıya göre belirle."
+    },
+    {
+      "id": "reg-sila",
+      "expression": "sıla",
+      "meaning": "Memleket, doğup büyünülen yer veya geri dönülen yurt.",
+      "themes": [
+        "memleket",
+        "özlem",
+        "gurbet"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Geleneksel/şiirsel kaydı koru; güncel konuşmada gerektiğinde 'memleket' daha doğal olabilir."
+    },
+    {
+      "id": "reg-ocak",
+      "expression": "ocak",
+      "meaning": "Ev, aile ve soyun devamını simgeleyen kültürel imge; bazı geleneklerde özel kurumsal anlamı da vardır.",
+      "themes": [
+        "aile",
+        "aidiyet",
+        "gelenek"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Aile ocağı ve inanç ocağı anlamlarını karıştırma."
+    },
+    {
+      "id": "reg-harman",
+      "expression": "harman yeri",
+      "meaning": "Hasat ürününün ayrıldığı ve işlendiği alan.",
+      "themes": [
+        "emek",
+        "köy yaşamı",
+        "mevsim"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "regional",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Tarım yaşamı sahnesi varsa kullan; pitoresk dolgu olarak ekleme."
+    },
+    {
+      "id": "reg-kervan",
+      "expression": "kervan",
+      "meaning": "Yük ve yolculuk için birlikte hareket eden insan/hayvan topluluğu; tarihî göç ve ticaret çağrışımı.",
+      "themes": [
+        "yolculuk",
+        "göç",
+        "tarih"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "traditional",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Çağdaş hikâyeye tarihî bağlam olmadan yerleştirme."
+    },
+    {
+      "id": "reg-turna",
+      "expression": "turna",
+      "meaning": "Göçmen kuş; halk şiirinde haber, yol, ayrılık ve özlemle ilişkilendirilen kültürel imge.",
+      "themes": [
+        "göç",
+        "haber",
+        "özlem"
+      ],
+      "traditions": [
+        "folk",
+        "regional-folk"
+      ],
+      "register": "folk",
+      "provenance": "curated-guidance",
+      "source": "Türk Dil Kurumu, Türkiye Türkçesi Ağız Araştırmaları Veri Tabanı (353 yayınlık katalog); TDK Ağız Çalıştayı Bildirileri (2024), Yeni Derleme Sözlüğü üzerine; Çukurova Üniversitesi Türkoloji, Karacaoğlan sözlüğü ve Yörük-Türkmen dili araştırmaları.",
+      "usageGuidance": "Kültürel imgeyi her türküde otomatik kullanma."
+    }
+  ]
+}
