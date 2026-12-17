@@ -1,0 +1,1 @@
+Stage336 retry after correcting manifest JSON newline serialization.
