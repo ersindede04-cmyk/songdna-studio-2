@@ -333,8 +333,8 @@
     },
     {
       "id": "stage343-modern-pop-sozluk-005",
-      "expression": "bana kendimi hatırlat",
-      "meaning": "Bir ilişkinin kişinin kimliğini yeniden fark ettirmesi.",
+      "expression": "kendime yeniden dönmek",
+      "meaning": "Kişinin kendi ihtiyaçlarını ve kimliğini yeniden fark etmesi.",
       "themes": [
         "kimlik",
         "aşk",
@@ -347,7 +347,7 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Kişisel dönüşümü somutlaştır.",
+      "usageGuidance": "Öz farkındalık veya kişisel dönüşüm bağlamında; değişimi somut bir seçimle göster.",
       "emotion": [
         "kimlik",
         "aşk",
@@ -391,8 +391,8 @@
     },
     {
       "id": "stage343-modern-pop-sozluk-007",
-      "expression": "birlikte başka türlü",
-      "meaning": "Ortak yaşamın yeni bir biçimde kurulması.",
+      "expression": "birlikte yeniden başlamak",
+      "meaning": "İki kişinin ilişkiyi veya ortak yaşamı yeni bir anlayışla sürdürmeye karar vermesi.",
       "themes": [
         "yenilik",
         "ilişki",
@@ -405,7 +405,7 @@
       "register": "living",
       "provenance": "curated-guidance",
       "source": "Türkçe pop söz varlığı araştırmaları ve Türkçe Ulusal Derlemi yöntem kaynakları; editoryal araştırma.",
-      "usageGuidance": "Slogana dönüştürmeden gerçek değişikliği anlat.",
+      "usageGuidance": "Gerçek bir ortak karar veya değişim varsa kullan; genel slogan yapma.",
       "emotion": [
         "yenilik",
         "ilişki",
