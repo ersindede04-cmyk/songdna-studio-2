@@ -24,7 +24,7 @@ test('generation prompt carries all five causal checks without forcing a fixed p
 });
 
 test('LYRICMIND and its independent second opinion inherit the same five-point story audit',()=>{
- const lyrics='[Verse 1]\\nİlk gün herkes başka bir şey söyledi.\\n[Chorus]\\nBu kez kararımı kendim verdim.\\n[Verse 2]\\nGerçeği öğrendim ve geri dönmedim.';
+ const lyrics=['[Verse 1]','İlk gün herkes başka bir şey söyledi.','[Chorus]','Bu kez kararımı kendim verdim.','[Verse 2]','Gerçeği öğrendim ve geri dönmedim.'].join('\n');
  const context={language:'Turkish',dna:'Melodic Rap',songTheme:'Aşk dışı bir vicdan hikâyesi'};
  const prompt=lyricmind.buildAuditPrompt(context,lyrics);
  const independent=lyricmind.buildIndependentReviewPrompt(context,lyrics);
@@ -42,11 +42,11 @@ test('five-point story integrity adds no Gemini call, endpoint, engine or delive
  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
  const prompt=fs.readFileSync(path.join(root,'stage288-complete-prompt-synthesis.js'),'utf8');
  const audit=fs.readFileSync(path.join(root,'lyrics-coherence-engine.js'),'utf8');
- assert.doesNotMatch(prompt,/fetch\\s*\\(|postGemini\\s*\\(|\\/api\\//);
- assert.doesNotMatch(audit,/fetch\\s*\\(|postGemini\\s*\\(|\\/api\\//);
- assert.match(app,/postGemini\\('\\/api\\/lyrics',prompt\\)/);
- assert.match(app,/postGemini\\('\\/api\\/lyrics-audit'/);
- assert.doesNotMatch(app,/storyCausalityScore\\s*<|storyIntegrityGate|automaticStoryRewrite/);
+ assert.doesNotMatch(prompt,/fetch\s*\(|postGemini\s*\(|\/api\//);
+ assert.doesNotMatch(audit,/fetch\s*\(|postGemini\s*\(|\/api\//);
+ assert.match(app,/postGemini\('\/api\/lyrics',prompt\)/);
+ assert.match(app,/postGemini\('\/api\/lyrics-audit'/);
+ assert.doesNotMatch(app,/storyCausalityScore\s*<|storyIntegrityGate|automaticStoryRewrite/);
 });
 
 test('Stage333 prompt, audit and release mirrors are synchronized',()=>{
@@ -60,5 +60,5 @@ test('Stage333 prompt, audit and release mirrors are synchronized',()=>{
  const pkg=JSON.parse(fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE333.json'),'utf8'));
  assert.equal(pkg.package_stage,333);assert.equal(pkg.application_version,'8.5.74');assert.equal(pkg.android_version_code,174);
  const gradle=fs.readFileSync(path.join(root,'android-wrapper/app/build.gradle.kts'),'utf8');
- assert.match(gradle,/versionCode = 174/);assert.match(gradle,/versionName = "8\\.5\\.74"/);
+ assert.match(gradle,/versionCode = 174/);assert.match(gradle,/versionName = "8\.5\.74"/);
 });
