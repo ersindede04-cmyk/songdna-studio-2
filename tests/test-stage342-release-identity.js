@@ -12,7 +12,7 @@ test('Stage342 release identity is synchronized without changing Stage341 runtim
  assert.match(g,/versionCode = 183/);assert.match(g,/versionName = "8\.5\.83"/);
  const dirs=['.','www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
  for(const d of dirs){
-  assert.match(fs.readFileSync(path.join(root,d,'index.html'),'utf8'),/8\.5\.3 · Stage342 · Build 183/);
+  assert.match(fs.readFileSync(path.join(root,d,'index.html'),'utf8'),/8\.5\.83 · Stage342 · Build 183/);
   assert.deepEqual(fs.readFileSync(path.join(root,d,'BUILD_MANIFEST.json')),fs.readFileSync(path.join(root,'BUILD_MANIFEST.json')));
   assert.deepEqual(fs.readFileSync(path.join(root,d,'BUILD_PACKAGE_MANIFEST_STAGE342.json')),fs.readFileSync(path.join(root,'BUILD_PACKAGE_MANIFEST_STAGE342.json')));
  }
