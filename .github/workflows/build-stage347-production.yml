@@ -81,6 +81,7 @@ jobs:
           python scripts/apply-stage347-ui-production.py "$PROJECT_DIR"
           node --check "$PROJECT_DIR/app.js"
           node --check "$PROJECT_DIR/www/app.js"
+          node --check "$PROJECT_DIR/cultural-dna-fit-engine.js"
           cmp "$PROJECT_DIR/app.js" "$PROJECT_DIR/www/app.js"
           for d in android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do
             cmp "$PROJECT_DIR/app.js" "$PROJECT_DIR/$d/app.js"
@@ -92,6 +93,7 @@ jobs:
           grep -Fq 'dynamicGenre' "$PROJECT_DIR/app.js"
           grep -Fq 'songDurationTarget' "$PROJECT_DIR/app.js"
           grep -Fq 'AD-LIB MASTER SWITCH' "$PROJECT_DIR/app.js"
+          grep -Fq 'SELECTED TRADITION LEXICON' "$PROJECT_DIR/cultural-dna-fit-engine.js"
 
       - name: Apply Stage347 release identity and verify mirrors
         shell: bash
