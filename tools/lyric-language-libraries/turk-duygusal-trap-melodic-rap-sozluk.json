@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-duygusal-trap-melodic-rap",
   "title": "Türkçe Duygusal Trap ve Melodic Rap Söz Varlığı Kütüphanesi",
-  "version": "1.0.0",
-  "status": "researched-curated-starter",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "language": "tr",
   "genreProfiles": [
     "emotional-trap",
@@ -220,6 +220,217 @@
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
       "usageGuidance": "Türkçe şarkıda anlamı tek bağlamda sabitle; yanlış İngilizce kullanımından kaçın."
+    },
+    {
+      "id": "stage343-duygusal-trap-melo-001",
+      "expression": "aklımın bir köşesinde",
+      "meaning": "Unutulmayan ama sürekli dile getirilmeyen kişi veya olay.",
+      "themes": [
+        "özlem",
+        "hatıra",
+        "aşk"
+      ],
+      "traditions": [
+        "emotional-trap",
+        "melodic-rap",
+        "cloud-rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
+      "usageGuidance": "Hatırlanan ayrıntıyı özgünleştir.",
+      "emotion": [
+        "özlem",
+        "hatıra",
+        "aşk"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-duygusal-trap-melo-002",
+      "expression": "sesin içimde kaldı",
+      "meaning": "Bir kişinin sesinin hafızada sürmesi.",
+      "themes": [
+        "özlem",
+        "hatıra",
+        "ayrılık"
+      ],
+      "traditions": [
+        "emotional-trap",
+        "melodic-rap",
+        "cloud-rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
+      "usageGuidance": "Ses imgesini başka duyusal ayrıntılarla dengele.",
+      "emotion": [
+        "özlem",
+        "hatıra",
+        "ayrılık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-duygusal-trap-melo-003",
+      "expression": "bir yanım vazgeçmiyor",
+      "meaning": "Karar ile devam eden duygu arasındaki çatışma.",
+      "themes": [
+        "ikilem",
+        "umut",
+        "ayrılık"
+      ],
+      "traditions": [
+        "emotional-trap",
+        "melodic-rap",
+        "cloud-rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
+      "usageGuidance": "Hikâyeyi ilerlet; aynı duyguda takılı kalma.",
+      "emotion": [
+        "ikilem",
+        "umut",
+        "ayrılık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-duygusal-trap-melo-004",
+      "expression": "geçmişe takılı değilim",
+      "meaning": "Geçmişi inkâr etmeden bugüne yönelme.",
+      "themes": [
+        "iyileşme",
+        "özsaygı",
+        "kabulleniş"
+      ],
+      "traditions": [
+        "emotional-trap",
+        "melodic-rap",
+        "cloud-rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
+      "usageGuidance": "Karakterin değişimini eylemle göster.",
+      "emotion": [
+        "iyileşme",
+        "özsaygı",
+        "kabulleniş"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-duygusal-trap-melo-005",
+      "expression": "içimde kalan cümle",
+      "meaning": "Söylenememiş sözün zihinde sürmesi.",
+      "themes": [
+        "suskunluk",
+        "pişmanlık",
+        "yüzleşme"
+      ],
+      "traditions": [
+        "emotional-trap",
+        "melodic-rap",
+        "cloud-rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
+      "usageGuidance": "Cümlenin ne olduğunu veya neden söylenmediğini sezdir.",
+      "emotion": [
+        "suskunluk",
+        "pişmanlık",
+        "yüzleşme"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-duygusal-trap-melo-006",
+      "expression": "kendimi toparlıyorum",
+      "meaning": "Zor dönemden sonra yeniden denge kurmak.",
+      "themes": [
+        "iyileşme",
+        "umut",
+        "direnç"
+      ],
+      "traditions": [
+        "emotional-trap",
+        "melodic-rap",
+        "cloud-rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
+      "usageGuidance": "Basit ama inandırıcı ilerleme sun.",
+      "emotion": [
+        "iyileşme",
+        "umut",
+        "direnç"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-duygusal-trap-melo-007",
+      "expression": "bu kez geri dönmem",
+      "meaning": "Tekrarlanan döngüyü bitirme kararı.",
+      "themes": [
+        "sınır",
+        "özsaygı",
+        "kararlılık"
+      ],
+      "traditions": [
+        "emotional-trap",
+        "melodic-rap",
+        "cloud-rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma.",
+      "usageGuidance": "Kararın bedeli ve nedeni görünür olmalı.",
+      "emotion": [
+        "sınır",
+        "özsaygı",
+        "kararlılık"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe şarkı sözü duygu/tema çözümleme araştırmaları ve rap söylem çalışmaları; editoryal araştırma."
+      ]
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }

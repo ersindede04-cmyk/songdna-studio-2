@@ -1,8 +1,8 @@
 {
   "libraryId": "turk-modern-hiphop-rap",
   "title": "Türkçe Hip-hop ve Rap Söz Varlığı Kütüphanesi",
-  "version": "1.0.0",
-  "status": "researched-curated-starter",
+  "version": "1.1.0",
+  "status": "research-guided-expansion",
   "language": "tr",
   "genreProfiles": [
     "hip-hop",
@@ -217,6 +217,181 @@
       "provenance": "curated-genre-editorial",
       "confidence": "editorial-contextual",
       "usageGuidance": "Kuşak ve persona uyumu kontrol edilmeli; otomatik kullanma."
+    },
+    {
+      "id": "stage343-modern-hiphop-rap--001",
+      "expression": "lafı dolandırmadan",
+      "meaning": "Doğrudan ve açık konuşmak.",
+      "themes": [
+        "dürüstlük",
+        "özgüven",
+        "çatışma"
+      ],
+      "traditions": [
+        "hip-hop",
+        "rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Punchline öncesi veya anlatıda doğal kullan.",
+      "emotion": [
+        "dürüstlük",
+        "özgüven",
+        "çatışma"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-modern-hiphop-rap--002",
+      "expression": "sonucunu ben üstlendim",
+      "meaning": "Bir kararın veya davranışın sonucunun sorumluluğunu kabul etmek.",
+      "themes": [
+        "sorumluluk",
+        "öz eleştiri",
+        "karar"
+      ],
+      "traditions": [
+        "hip-hop",
+        "rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Gerçek bir bedel veya sonuçla ilişkilendir; yalnızca iddia olarak bırakma.",
+      "emotion": [
+        "sorumluluk",
+        "öz eleştiri",
+        "karar"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-modern-hiphop-rap--003",
+      "expression": "kendime alan açmak",
+      "meaning": "Başkalarının beklentilerinden bağımsız hareket alanı oluşturmak.",
+      "themes": [
+        "özsaygı",
+        "özgürlük",
+        "kimlik"
+      ],
+      "traditions": [
+        "hip-hop",
+        "rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Karakterin somut kararını göster.",
+      "emotion": [
+        "özsaygı",
+        "özgürlük",
+        "kimlik"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-modern-hiphop-rap--004",
+      "expression": "laf değil, sonuç",
+      "meaning": "Söz yerine eylemi önemsemek.",
+      "themes": [
+        "eylem",
+        "güven",
+        "hesaplaşma"
+      ],
+      "traditions": [
+        "hip-hop",
+        "rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Slogan değil, olayın sonucu olarak kur.",
+      "emotion": [
+        "eylem",
+        "güven",
+        "hesaplaşma"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-modern-hiphop-rap--005",
+      "expression": "arka planı görmek",
+      "meaning": "Bir olayın görünmeyen nedenlerini fark etmek.",
+      "themes": [
+        "farkındalık",
+        "strateji",
+        "adalet"
+      ],
+      "traditions": [
+        "hip-hop",
+        "rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Anlatıcıya gerçek bir gözlem kazandır.",
+      "emotion": [
+        "farkındalık",
+        "strateji",
+        "adalet"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
+    },
+    {
+      "id": "stage343-modern-hiphop-rap--006",
+      "expression": "çizgimi geçme",
+      "meaning": "Kişisel sınırı açıkça belirtmek.",
+      "themes": [
+        "sınır",
+        "özsaygı",
+        "çatışma"
+      ],
+      "traditions": [
+        "hip-hop",
+        "rap"
+      ],
+      "register": "living",
+      "provenance": "curated-guidance",
+      "source": "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma.",
+      "usageGuidance": "Tehdit değil, karakter sınırı olarak kullan.",
+      "emotion": [
+        "sınır",
+        "özsaygı",
+        "çatışma"
+      ],
+      "language": "tr",
+      "function": "contextual lyric phrase",
+      "confidence": "editorial-contextual",
+      "sourceRefs": [
+        "Türkçe rap söylem araştırmaları (1990-2025); rapte deyim ve metinlerarasılık araştırmaları; editoryal araştırma."
+      ]
     }
-  ]
+  ],
+  "expansionNote": "Stage343: research-guided original lexical additions. Editorial candidates, not frequency-ranked corpus entries or song-lyric quotations."
 }
