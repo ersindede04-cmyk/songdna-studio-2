@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - stage348-commercial-readiness
+  pull_request:
+    branches:
+      - stage347-ui-production-apk
   workflow_dispatch:
 
 permissions:
@@ -30,7 +33,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/unpacked" "$RUNNER_TEMP/project"
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/project"
           gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT" --dir "$RUNNER_TEMP/base"
           cd "$RUNNER_TEMP/base"
           printf '%s\n' "2f7268cf21b0a2f7b0703ce82b53ec4cdc2db1798beb0e0aec3450ccc2a34183  MELODYDNA_8_5_86_STAGE347_DEBUG.apk" "cb6990093d3723c31819756c3928d76f3ed03ffd361705f6312258368ffd44bc  $BASE_SOURCE" > expected.sha256
