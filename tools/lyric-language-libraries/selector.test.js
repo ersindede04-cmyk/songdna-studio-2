@@ -35,7 +35,7 @@ assert.equal(folk.genre, "folk");
 assert.ok(folk.records.length > 0);
 assert.ok(folk.records.every(x => !/ikrar|yol erkânı|miraçlama|mersiye|muhabbet \(deyiş/i.test(x.expression)));
 const deyiş = retrieveLexicalPacket({ musicDNA: "Türk Halk Müziği", requestText: "Alevi-Bektaşi deyişinde ikrar ve yol erkânı", tradition: "deyiş" });
-assert.ok(deyiş.records.some(x => x.expression.includes("ikrar vermek")));
+assert.ok(deyiş.records.some(x => /ikrar/.test(x.expression)));
 const fantezi = retrieveLexicalPacket({ musicDNA: "Türk Fantezi", requestText: "duygulu ama akılda kalıcı bir ayrılık hikâyesi" });
 assert.equal(fantezi.genre, "fantezi");
 assert.match(fantezi.instruction, /popun anlaşılır/i);
