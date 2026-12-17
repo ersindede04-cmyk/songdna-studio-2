@@ -62,6 +62,12 @@ replace_once(music,
  "Report only concrete issues tied to selected context.",
  "Report only concrete issues tied to selected context. CONTEXT-LOCKED MUSIC REPAIRS: a rhythm, flow or hook suggestion may shorten, reorder or reshape phrasing only while preserving the same concrete meaning, subject, action, scene, protagonist, point of view and emotional intent. Do not replace story-specific words with unrelated words just to improve cadence or rhyme. Keep the same semantic role and vocabulary field; if a musically smoother alternative changes the story, leave the suggestion empty.",
  "Music Fit semantic preservation")
+
+replace_once(lyric,
+ "STORY / USER INTENT: ${c.userStoryRequest||c.theme||c.songTheme||''}\\n\\nSPECIALIST REPORTS",
+ "STORY / USER INTENT: ${c.userStoryRequest||c.theme||c.songTheme||''}\\nTOPIC / SCENE / MOOD / ATMOSPHERE: ${JSON.stringify({topic:c.creativeTopic||c.theme||c.songTheme||'',event:c.creativeStory||'',narrativeForm:c.creativeNarrative||'',mood:c.creativeMood||c.emotion||'',atmosphere:c.creativeAtmosphere||'',storyPlan:c.editorialStory?.storyBlueprint||null})}\\n\\nSPECIALIST REPORTS",
+ "Final Gemini authoritative story context")
+
 cultural='cultural-dna-fit-engine.js'
 replace_once(cultural,
  "Do not rewrite the song. Provide optional localized repair suggestions only for verified issues.",
