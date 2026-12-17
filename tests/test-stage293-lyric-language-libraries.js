@@ -86,7 +86,7 @@ test('modern genres are not contaminated by words in the user story mentioning A
   const prompt = r.buildStage293LexicalGuidance({
     primaryMusicDna: 'Modern Trap / Drill',
     language: 'Turkish',
-    userStoryRequest: 'Arabesk filmler gibi acıklı olmayan, kendi ayakları üzerinde duran bir gencin hikâyesi.'
+    userStoryRequest: 'Arabesk filmler gibi acıklı olmayan, kendi ayakları üzerinde duran, özgür bir gencin hikâyesi.'
   });
   assert.match(prompt, /Modern Trap\/Drill:/);
   assert.doesNotMatch(prompt, /Arabesk:/);
