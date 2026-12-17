@@ -88,7 +88,8 @@ test('modern genres are not contaminated by words in the user story mentioning A
     language: 'Turkish',
     userStoryRequest: 'Arabesk filmler gibi acıklı olmayan, kendi ayakları üzerinde duran bir gencin hikâyesi.'
   }, false);
-  assert.doesNotMatch(prompt, /GENRE-SPECIFIC TURKISH LEXICAL GUIDANCE/);
+  assert.match(prompt, /Modern Trap\/Drill:/);
+  assert.doesNotMatch(prompt, /Arabesk:/);
 });
 
 test('non-Turkish lyrics do not receive Turkish-only lexical packets', () => {
