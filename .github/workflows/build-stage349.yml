@@ -1,9 +1,6 @@
 name: MelodiDNA 8.5.88 Stage349 Targeted Stability APK
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
@@ -30,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: stage349-targeted-stability-clean
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Recover and verify Stage347 APK and source artifact
         shell: bash
         run: |
