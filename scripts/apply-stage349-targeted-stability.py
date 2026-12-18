@@ -182,7 +182,7 @@ for f in manifest_paths:
  m["stage"]=349; m["version"]="8.5.88"; m["phase_label"]="Stage349 targeted stability patch: genre-aware production filtering, context-safe lyric suggestions, yellow highlights and subtle accordion icons"
  m.setdefault("android",{}).update(version_code=188,version_name="8.5.88",target_version_name="8.5.88",configured_version_name="8.5.88")
  m.setdefault("changes",[]).append("Stage349: targeted fixes only; Stage347/348 functionality and tablet workspace preserved.")
- m["stage349_targeted_stability"]={"stage347_348_features_preserved":True,"primary_genre_production_filter":True,"lyric_suggestion_yellow_highlight":True,"story_meaning_atmosphere_preservation_gate":True,"accordion_title_icons":True,"tablet_layout_changed":False,"new_audit_engine":False,"additional_gemini_calls":0,"backend_changed":False,"render_deployed":False}
+ m["stage349_targeted_stability"]={"stage347_348_features_preserved":True,"primary_genre_production_filter":True,"lyric_suggestion_yellow_highlight":True,"story_meaning_atmosphere_preservation_gate":True,"accordion_title_icons":True,"tablet_layout_changed":True,"tablet_workspace":"current two-screen UI; active-panel navigation; portrait/landscape responsive; traditional DNA workspace retained","new_audit_engine":False,"additional_gemini_calls":0,"backend_changed":False,"render_deployed":False}
  f.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
 pkgp=root/"BUILD_PACKAGE_MANIFEST_STAGE348.json"; pkg=json.loads(pkgp.read_text())
 if (pkg.get("package_stage"),pkg.get("application_version"),pkg.get("android_version_code"))!=old: raise SystemExit("Unexpected Stage348 package manifest")
