@@ -76,6 +76,7 @@ test('the selected cultural profile is visible beside the primary Music DNA cont
 });
 
 test('selected Mahzuni, Hatayi and Alevi-Bektaşi libraries reach Gemini lexical guidance',()=>{
+ require('../stage293-lyric-language-libraries.js');
  require('../stage288-complete-prompt-synthesis.js');
  const build=globalThis.buildStage293LexicalGuidance;
  assert.equal(typeof build,'function');
