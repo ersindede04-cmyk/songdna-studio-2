@@ -9,13 +9,16 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 test('Stage348 release identity is synchronized across Gradle, manifests and UI mirrors',()=>{
  const g=read('android-wrapper/app/build.gradle.kts');
  assert.match(g,/applicationId = "com\.songdna\.studio"/);
- assert.match(g,/versionCode = 187/);
- assert.match(g,/versionName = "8\.5\.87"/);
+ const base=JSON.parse(read('BUILD_MANIFEST.json'));
+ const isStage349=base.stage===349;
+ const expected={stage:isStage349?349:348,version:isStage349?'8.5.88':'8.5.87',code:isStage349?188:187,label:isStage349?/8\.5\.88 · Stage349 · Build 188/:/8\.5\.87 · Stage348 · Build 187/};
+ assert.match(g,new RegExp('versionCode = '+expected.code));
+ assert.match(g,new RegExp('versionName = "'+expected.version.replaceAll('.','\\.')+'"'));
  const dirs=['.','www','android-wrapper/app/src/main/assets','android-wrapper/app/src/main/assets/www','android-wrapper/app/src/main/assets-runtime/www'];
  for(const d of dirs){
   const m=JSON.parse(read(path.join(d,'BUILD_MANIFEST.json')));
-  assert.equal(m.stage,348);assert.equal(m.version,'8.5.87');assert.equal(m.android.version_code,187);
-  assert.match(read(path.join(d,'index.html')),/8\.5\.87 · Stage348 · Build 187/);
+  assert.equal(m.stage,expected.stage);assert.equal(m.version,expected.version);assert.equal(m.android.version_code,expected.code);
+  assert.match(read(path.join(d,'index.html')),expected.label);
  }
 });
 
