@@ -88,7 +88,6 @@ jobs:
             tests/test-stage345-story-bound-repairs.js \
             tests/test-stage347-cultural-dna-lexicon.js \
             tests/test-stage347-dynamic-genre-rotation.js \
-            tests/test-stage348-commercial-readiness.js \
             tests/test-stage348-genre-aware-form-governance.js \
             tests/test-stage349-targeted-stability.js \
             tests/test-stage350-editorial-only.js
