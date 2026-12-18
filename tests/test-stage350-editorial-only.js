@@ -20,16 +20,20 @@ test('the explicit LYRICMIND button remains the user-triggered entry point',()=>
  const app=read('app.js');
  assert.match(app,/\$\('runUnifiedCreativeAudit'\)\?\.addEventListener\('click',runUnifiedCreativeAudit\)/);
  assert.match(app,/window\.SongDnaRunUnifiedCreativeAudit=runUnifiedCreativeAudit/);
- assert.match(read('index.html'),/LYRICMIND · Tüm Motorlarla Denetimi Başlat/);
+ const html=read('index.html');
+ assert.match(html,/id="runUnifiedCreativeAudit"[^>]*>[\s\S]*?LYRICMIND · Tüm Motorlarla Denetimi Başlat/);
+ for(const id of ['runLyricsCoherenceAudit','runGeminiIndependentReview','runCulturalDnaFitAudit','runMusicFitAudit']) assert.doesNotMatch(html,new RegExp('id="'+id+'"'));
 });
 
-test('four existing specialist reviews and final Gemini adjudication remain intact',()=>{
+test('one master Lirik Mind button sequentially triggers all four existing specialist reviews before final Gemini',()=>{
  const app=read('app.js');
  const start=app.indexOf('async function runUnifiedCreativeAudit()');
  const end=app.indexOf("window.SongDnaLastUnifiedAudit=summary",start);
  assert.ok(start>=0&&end>start,'unified audit implementation must remain present');
  const audit=app.slice(start,end);
  for(const domain of ['lyricMind','independentReview','culturalFit','musicFit','finalGemini']) assert.ok(audit.includes(domain),domain+' stage missing');
+ const order=["await stage('lyricMind'","await stage('independentReview'","await stage('culturalFit'","await stage('musicFit'",'buildFinalEditorialReviewPrompt'];
+ let cursor=-1; for(const marker of order){const next=audit.indexOf(marker);assert.ok(next>cursor,'expected sequential stage: '+marker);cursor=next;}
  assert.match(audit,/buildFinalEditorialReviewPrompt/);
  assert.match(audit,/parseFinalEditorialReview/);
  assert.match(audit,/lyricsUnchanged:true/);
