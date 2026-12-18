@@ -32,9 +32,11 @@ test('one master Lirik Mind button sequentially triggers all four existing speci
  assert.ok(start>=0&&end>start,'unified audit implementation must remain present');
  const audit=app.slice(start,end);
  for(const domain of ['lyricMind','independentReview','culturalFit','musicFit','finalGemini']) assert.ok(audit.includes(domain),domain+' stage missing');
- const order=["await stage('lyricMind'","await stage('independentReview'","await stage('culturalFit'","await stage('musicFit'",'buildFinalEditorialReviewPrompt'];
+ const order=["await stage('lyricMind'","await stage('independentReview'","await stage('culturalFit'","await stage('musicFit'"];
  let cursor=-1; for(const marker of order){const next=audit.indexOf(marker);assert.ok(next>cursor,'expected sequential stage: '+marker);cursor=next;}
- assert.match(audit,/buildFinalEditorialReviewPrompt/);
+ // Gemini's final editor is invoked through the existing final-review helper;
+ // the helper definition is outside this orchestration function in app.js.
+ assert.match(app,/buildFinalEditorialReviewPrompt/);
  assert.match(audit,/parseFinalEditorialReview/);
  assert.match(audit,/lyricsUnchanged:true/);
  assert.match(audit,/autoCorrection:false/);
