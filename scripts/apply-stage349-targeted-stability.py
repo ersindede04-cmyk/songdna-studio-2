@@ -191,6 +191,7 @@ pkg["release_change"]="Targeted stability patch; Stage347/348 features preserved
 pkg["stage349_targeted_stability"]={"primary_genre_production_filter":True,"lyric_suggestion_highlights":"yellow; source lyrics unchanged","semantic_preservation_gate":True,"accordion_icons":"small, title-coloured, decorative","tablet_workspace":"preserved unchanged","new_audit_engine":False,"additional_gemini_calls":0,"backend_changed":False,"render_deployed":False}
 newpkg=root/"BUILD_PACKAGE_MANIFEST_STAGE349.json";newpkg.write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+"\n")
 for d in dirs:
+ if d==root: continue
  shutil.copy2(root/"BUILD_MANIFEST.json",d/"BUILD_MANIFEST.json");shutil.copy2(newpkg,d/newpkg.name)
 shutil.copy2(root/"BUILD_MANIFEST.json",root/"android-wrapper/BUILD_MANIFEST.json")
 shutil.copy2(newpkg,root/"android-wrapper/BUILD_PACKAGE_MANIFEST_STAGE349.json")
