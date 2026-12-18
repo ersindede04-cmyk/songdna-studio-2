@@ -60,10 +60,110 @@ body.light .lyricmind-suggestion-highlight{background:#fff0b8;color:#493600}
 </script>
 """
 dirs=[root,root/"www",root/"android-wrapper/app/src/main/assets",root/"android-wrapper/app/src/main/assets/www",root/"android-wrapper/app/src/main/assets-runtime/www"]
+
+tablet_css="""
+<style id="stage349-tablet-responsive-workspace">
+/* Stage349: align tablet with the current two-screen production interface.
+   Keep the same navigation and active-panel behaviour as the phone UI;
+   use tablet width for breathing room, not a legacy permanent sidebar. */
+@media (min-width:760px) and (max-width:1179px) {
+  .app {
+    display:flex!important; flex-direction:column!important;
+    width:min(100%,1120px)!important; max-width:1120px!important;
+    margin-inline:auto!important; padding:20px clamp(18px,3vw,34px) 36px!important;
+    gap:0!important; align-items:stretch!important;
+  }
+  .app > .top,.app > .production-mode-tabs,.app > .hero,
+  .app > .mobile-tabs,.app > #dnaPanel,.app > #generatorPanel,
+  .app > #resultsPanel,.app > .footer {
+    width:100%!important; min-width:0!important; max-width:100%!important;
+    grid-area:auto!important; grid-column:auto!important; grid-row:auto!important;
+  }
+  .app > .top { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+  .app > .production-mode-tabs {
+    display:flex!important; flex-wrap:wrap; justify-content:center;
+    gap:10px; margin:12px 0 16px;
+  }
+  .app > .hero { margin:0 0 16px; }
+  .app > .mobile-tabs {
+    display:grid!important; position:sticky!important; top:0!important; z-index:40;
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+    margin:0 0 16px!important; padding:8px 0!important;
+    background:var(--page-bg, #0b1020)!important; backdrop-filter:blur(14px);
+  }
+  .mobile-tab {
+    width:100%!important; min-width:0!important; min-height:52px!important;
+    padding:12px 14px!important; text-align:center!important;
+    white-space:normal!important; overflow-wrap:anywhere; line-height:1.25;
+    font-size:clamp(12px,1.35vw,14px)!important; touch-action:manipulation;
+  }
+  .app > #dnaPanel,.app > #generatorPanel,.app > #resultsPanel {
+    display:none!important; min-width:0!important; overflow:visible!important;
+  }
+  .app > #dnaPanel.active,.app > #generatorPanel.active,.app > #resultsPanel.active {
+    display:block!important; animation:panelIn .18s ease-out;
+  }
+  /* Traditional mode intentionally opens DNA and generator together. */
+  body[data-production-mode="traditional"] .app > #dnaPanel.active,
+  body[data-production-mode="traditional"] .app > #generatorPanel.active {
+    display:block!important;
+  }
+  .tab-panel,.tab-panel.active { min-width:0!important; max-width:100%!important; }
+  .section,.output-card,.field,.grid,.choice-grid,.creative-grid,
+  .split-outputs,.production-profile-card,.compatibility-panel {
+    min-width:0!important; max-width:100%;
+  }
+  .field input,.field select,.field textarea,.result-editor {
+    box-sizing:border-box!important; min-width:0!important; max-width:100%!important;
+    font-size:15px;
+  }
+  .grid,.grid.three,.choice-grid,.creative-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .split-outputs { grid-template-columns:minmax(0,1fr)!important; gap:14px; }
+  .result-editor { min-height:300px!important; }
+  .settings-drawer {
+    width:min(480px,calc(100vw - 36px))!important;
+    max-width:calc(100vw - 36px)!important; max-height:calc(100dvh - 32px);
+    overflow-y:auto; overscroll-behavior:contain;
+  }
+  details,details>summary { min-width:0; }
+  details>summary { white-space:normal; overflow-wrap:anywhere; }
+}
+@media (min-width:980px) and (max-width:1179px) and (orientation:landscape) {
+  .app { width:min(100%,1160px)!important; }
+  .app > #generatorPanel.active {
+    display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start; gap:14px;
+  }
+  .app > #generatorPanel.active > .quick-ai,
+  .app > #generatorPanel.active > #smartProductionModePanel,
+  .app > #generatorPanel.active > .shared-production-settings {
+    grid-column:1/-1;
+  }
+  .app > #resultsPanel.active .split-outputs {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .app > #resultsPanel.active .result-editor { min-height:340px!important; }
+}
+@media (min-width:760px) and (max-width:979px) and (orientation:landscape) {
+  .app { width:min(100%,900px)!important; }
+  .app > #resultsPanel.active .split-outputs { grid-template-columns:1fr!important; }
+}
+@media (min-width:760px) and (max-width:1179px) and (orientation:portrait) {
+  .app { width:min(100%,860px)!important; }
+  .app > #generatorPanel.active { display:block!important; }
+  .app > #resultsPanel.active .split-outputs { grid-template-columns:1fr!important; }
+}
+</style>
+"""
+
 for d in dirs:
  f=d/"index.html"; t=f.read_text()
  if 'id="stage349-accordion-icons"' not in t:
   t=t.replace("</body>",icons+"\n</body>",1) if "</body>" in t else t+icons
+ if 'id="stage349-tablet-responsive-workspace"' not in t:
+  t=t.replace("</body>",tablet_css+"\n</body>",1) if "</body>" in t else t+tablet_css
  if old_label not in t: raise SystemExit(f"Stage348 label missing: {f}")
  f.write_text(t.replace(old_label,new_label,1))
 
