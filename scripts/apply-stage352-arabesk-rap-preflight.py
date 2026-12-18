@@ -25,6 +25,7 @@ s = once(s, """    const anchor = '8. FINAL LINE-BY-LINE EDITORIAL PASS:';
     const anchors = ['8. FINAL CHECK:', '8. FINAL LINE-BY-LINE EDITORIAL PASS:'];
     const anchor = anchors.find(value => base.includes(value));
     return anchor ? base.replace(anchor, guidance + '\\n\\n' + anchor) : base + '\\n\\n' + guidance;""", "safe chorus insertion")
+p.write_text(s)
 
 # Existing Stage293 selector: recognize the hybrid before generic Rap.
 p = root / "tools/lyric-language-libraries/selector.js"
