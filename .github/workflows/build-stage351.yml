@@ -3,7 +3,7 @@ name: MelodiDNA 8.5.90 Stage351 Traditional Folk Form Routing APK
 on:
   pull_request:
     branches:
-      - main
+      - stage350-editorial-only-patch
   workflow_dispatch:
 
 permissions:
@@ -84,6 +84,7 @@ jobs:
             tests/test-stage338-human-first-story-object-neutrality.js \
             tests/test-stage339-api-config-isolation.js \
             tests/test-stage339-lyricmind-stable-two-step-editorial.js \
+            tests/test-stage340-api-config-guard.js \
             tests/test-stage340-natural-turkish-register.js \
             tests/test-stage341-quality-repair.js \
             tests/test-stage345-story-bound-repairs.js \
