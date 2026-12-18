@@ -53,18 +53,27 @@ Improve the existing LYRICMIND / current correction engines in place. Every sugg
 
 A replacement is not acceptable merely because it sounds poetic, rhymes or avoids a repeated word. Prefer a natural, semantically accurate line that preserves the writer's intent. Do not invent a new plot fact or change who did what. If context is insufficient, report uncertainty rather than proposing a confident rewrite.
 
-### 2. Repeated chorus / hook consistency and visual change tracking
-When an issue is found inside a section labelled NAKARAT / CHORUS:
-- identify the section boundaries from the lyric structure, not from nearby words alone;
-- visually label and color-highlight the affected chorus section in the review result;
-- find other chorus repetitions only when their section identity and repeated-line relationship are sufficiently clear;
-- propose semantically equivalent corrections for matching occurrences, adapting grammar/inflection to each line;
-- do not blindly copy a replacement into a different sentence or unrelated chorus;
-- present each affected occurrence separately, with original and proposed wording, and a clear reason;
-- mark proposed edits with a consistent color/highlight and distinguish them from already-applied edits;
-- keep user approval explicit. No silent bulk replacement.
+### 2. Chorus identity: one canonical correction mirrored across every repeated chorus
+**Core rule: the chorus is the song's identity. Repeated choruses are intended to remain the same, not to be independently rewritten.**
 
-When the user accepts a linked chorus correction, apply only the reviewed locations against the exact source snapshot. If any line changed since review or an anchor is ambiguous, reject the stale/unsafe operation and ask for a fresh review. Preserve all non-target text.
+When an issue is found in a NAKARAT / CHORUS:
+- identify the canonical chorus text and all its repeated occurrences using section boundaries and lyric structure;
+- suggest one correction for the faulty word/phrase in the canonical chorus;
+- locate the exact corresponding word/phrase in every repeated chorus (e.g. second/final chorus);
+- show the same replacement in the corresponding position in every repetition, using colored character/text highlighting so the user can immediately see that the second chorus must receive the identical change;
+- preserve the rest of each chorus exactly; do not create separate stylistic variants or independently paraphrase the repetitions;
+- display the original -> proposed replacement once as the canonical edit and visibly mark every linked occurrence as the same synchronized edit;
+- if repetition differs only by punctuation/capitalization or harmless formatting, still link it; if the corresponding text genuinely differs or cannot be aligned with confidence, flag it for review instead of guessing;
+- do not propagate the change into verses, pre-choruses, bridges or unrelated repeated phrases;
+- distinguish proposed edits from accepted/applied edits and require the user's explicit approval before changing the lyric.
+
+Example behavior:
+Original chorus 1: "Yolum sana çıkar, kalbim seni anar"
+Original chorus 2: "Yolum sana çıkar, kalbim seni anar"
+Proposed correction: "anar" -> "çağırır"
+Preview must show "çağırır" highlighted in BOTH chorus 1 and chorus 2 at the corresponding location. The user should not have to manually repeat the same edit.
+
+When the user accepts the linked chorus correction, apply the identical lexical replacement to all linked chorus instances against the exact reviewed source snapshot. If any chorus text changed since review or an anchor is ambiguous, reject the stale/unsafe operation and ask for a fresh review. Preserve all non-target text. No silent bulk replacement.
 
 ### 3. Folk profile visibility and actual library integration
 Stage351 moves the profile selector into the main generator, but the selector must present the approved folk subprofiles as discoverable items under Türk Halk Müziği, not hide them in an unrelated panel. Keep the main genre selected independently from the subprofile.
@@ -82,11 +91,12 @@ Distribute these checks across the existing natural-language, story, cultural-fi
 5. Folk profile routing: test every profile library and verify only relevant records reach Gemini.
 6. Generic THM isolation: no automatic ritual or named-ozan terms.
 7. Region/form separation: Zeybek does not imply a dialect; Bozlak does not imply an unselected named ozan; regional dialects remain geographically bounded.
-8. Chorus labeling: issue in one chorus is visually labelled as chorus and only matching repeated chorus instances are linked.
-9. Chorus replacement safety: equivalent occurrences get individually adapted suggestions; unrelated lines are not changed.
-10. Color/diff behavior: original, proposed, accepted and rejected states remain visually distinguishable.
-11. Snapshot safety: stale text, duplicate ambiguous anchors and partially matched choruses cannot trigger bulk edits.
-12. Regression: preserve Stage348–351 tests, existing score calibration, Stage339 two-step edit approval, Stage341 story/hook flow and Stage350 editorial-only behavior.
+8. Chorus canonical propagation: a correction proposed in chorus 1 appears as the identical replacement at the corresponding position in chorus 2 and every other exact repetition.
+9. Chorus identity preservation: no independent paraphrases, alternate synonyms or stylistic variations are generated for repeated chorus instances.
+10. Chorus alignment safety: genuinely different/ambiguous repetitions are flagged for human review; no guessed propagation.
+11. Color/diff behavior: the canonical correction and every linked chorus occurrence are highlighted consistently; original, proposed, accepted and rejected states remain visually distinguishable.
+12. Snapshot safety: stale text, duplicate ambiguous anchors and partially matched choruses cannot trigger bulk edits.
+13. Regression: preserve Stage348–351 tests, existing score calibration, Stage339 two-step edit approval, Stage341 story/hook flow and Stage350 editorial-only behavior.
 
 ## Acceptance gates
 - Automated tests and reproducible source/build validation pass.
