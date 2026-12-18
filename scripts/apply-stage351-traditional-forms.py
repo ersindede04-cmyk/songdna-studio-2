@@ -87,7 +87,7 @@ runtime_dirs=[root/'www',root/'android-wrapper/app/src/main/assets',root/'androi
 folk_marker='<div class="field stage347-folk-profile">'
 folk_end='</div></div><div class="field"><label>Yerel enstrümanlar'
 primary_anchor='<div class="field" id="easyPrimaryDnaField"><label for="dna">Ana müzik türü / Müzik DNA’sı</label><select id="dna"></select></div>'
-visibility_script='''<script id="stage351-folk-profile-visibility">(function(){const field=document.getElementById('stage351FolkProfileField');const dna=document.getElementById('dna');const select=document.getElementById('folkTraditionProfile');if(!field||!dna||!select)return;const isTurkishFolk=()=>/turkish folk|anatolian folk|türk halk müziği|turk halk muzigi|\\\\bthm\\\\b/i.test([dna.value,dna.selectedOptions?.[0]?.textContent||''].join(' '));const sync=()=>{const visible=isTurkishFolk();field.hidden=!visible;if(!visible)select.value='';};dna.addEventListener('change',sync);sync();})();</script>'''
+visibility_script='''<script id="stage351-folk-profile-visibility">(function(){const field=document.getElementById('stage351FolkProfileField');const dna=document.getElementById('dna');const select=document.getElementById('folkTraditionProfile');if(!field||!dna||!select)return;const isTurkishFolk=()=>/turkish folk|anatolian folk|türk halk müziği|turk halk muzigi|thm/i.test([dna.value,dna.selectedOptions?.[0]?.textContent||''].join(' '));const sync=()=>{const visible=isTurkishFolk();field.hidden=!visible;if(!visible)select.value='';};dna.addEventListener('change',sync);sync();})();</script>'''
 for d in [root,*runtime_dirs]:
     html=d/'index.html';h=html.read_text()
     if folk_marker in h:
