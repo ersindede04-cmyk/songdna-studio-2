@@ -130,10 +130,10 @@ jobs:
           OUT="$RUNNER_TEMP/stage349-output";mkdir -p "$OUT"
           cp "$APK" "$OUT/MELODYDNA_8_5_88_STAGE349_DEBUG.apk"
           cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
-          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE349.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE348.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE349.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE349.json"
           python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_88_STAGE349_SOURCE.zip"
-          unzip -t "$OUT/MELODYDNA_8_5_87_STAGE348_SOURCE.zip"
-          (cd "$OUT" && sha256sum MELODYDNA_8_5_88_STAGE349_DEBUG.apk MELODYDNA_8_5_87_STAGE348_SOURCE.zip > SHA256SUMS.txt)
+          unzip -t "$OUT/MELODYDNA_8_5_88_STAGE349_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_88_STAGE349_DEBUG.apk MELODYDNA_8_5_88_STAGE349_SOURCE.zip > SHA256SUMS.txt)
           {
             echo "Product: MelodiDNA";echo "Stage: 349";echo "Version: 8.5.88";echo "Version Code: 188"
             echo "Application ID: com.songdna.studio";echo "Build: Android Debug APK"
