@@ -81,6 +81,36 @@ new_export='if (typeof module !== "undefined" && module.exports) module.exports 
 bs=once(bs,old_export,new_export,'browser runtime builder export');builder.write_text(bs)
 subprocess.run([sys.executable,str(builder),str(root)],check=True)
 runtime_dirs=[root/'www',root/'android-wrapper/app/src/main/assets',root/'android-wrapper/app/src/main/assets/www',root/'android-wrapper/app/src/main/assets-runtime/www']
+# Stage351 visibility fix: the cultural-profile selector existed only inside
+# dnaPanel, which the phone/tablet workspace hides. Move the existing control
+# beside the primary Music DNA selector in the visible generator.
+folk_marker='<div class="field stage347-folk-profile">'
+folk_end='</div></div><div class="field"><label>Yerel enstrümanlar'
+primary_anchor='<div class="field" id="easyPrimaryDnaField"><label for="dna">Ana müzik türü / Müzik DNA’sı</label><select id="dna"></select></div>'
+visibility_script='''<script id="stage351-folk-profile-visibility">(function(){const field=document.getElementById('stage351FolkProfileField');const dna=document.getElementById('dna');const select=document.getElementById('folkTraditionProfile');if(!field||!dna||!select)return;const isTurkishFolk=()=>/turkish folk|anatolian folk|türk halk müziği|turk halk muzigi|\\\\bthm\\\\b/i.test([dna.value,dna.selectedOptions?.[0]?.textContent||''].join(' '));const sync=()=>{const visible=isTurkishFolk();field.hidden=!visible;if(!visible)select.value='';};dna.addEventListener('change',sync);sync();})();</script>'''
+for d in [root,*runtime_dirs]:
+    html=d/'index.html';h=html.read_text()
+    if folk_marker in h:
+        start=h.index(folk_marker)
+        end=h.index(folk_end,start)+len('</div></div>')
+        field=h[start:end]
+        h=h[:start]+h[end:]
+    elif 'id="stage351FolkProfileField"' in h:
+        start=h.index('<div class="field stage347-folk-profile"')
+        end=h.index('</div>',h.index('<div class="sub">',start))+len('</div></div>')
+        field=h[start:end]
+    else:
+        raise SystemExit(f'Stage346 folk profile control missing: {html}')
+    field=field.replace('<div class="field stage347-folk-profile">','<div class="field stage347-folk-profile" id="stage351FolkProfileField" hidden>',1)
+    field=field.replace('Türk Halk Müziği kültürel profili · İsteğe bağlı','Türk Halk Müziği alt türü / kültürel geleneği')
+    field=field.replace('Yalnızca açıkça seçildiğinde ilgili halk söyleyiş sözlüğü üretim ve Cultural DNA Fit denetimine aktarılır. Genel THM seçimi bu profilleri kendiliğinden eklemez.','Seçtiğin geleneğin söz varlığı Gemini’ye anlamı ve kullanım bağlamıyla aktarılır. Gemini bu ifadeleri yalnızca hikâyeye doğal biçimde uyuyorsa kullanır; genel Türk Halk Müziği seçimi özel profilleri otomatik etkinleştirmez.')
+    if field not in h:
+        if h.count(primary_anchor)!=1: raise SystemExit(f'Primary Music DNA anchor missing/ambiguous: {html}')
+        h=h.replace(primary_anchor,primary_anchor+field,1)
+    if 'id="stage351-folk-profile-visibility"' not in h:
+        if h.count('</body>')!=1: raise SystemExit(f'Body close anchor missing/ambiguous: {html}')
+        h=h.replace('</body>',visibility_script+'</body>',1)
+    html.write_text(h)
 for d in runtime_dirs:
     shutil.copy2(root/'stage288-complete-prompt-synthesis.js',d/'stage288-complete-prompt-synthesis.js')
     shutil.copy2(root/'stage293-lyric-language-libraries.js',d/'stage293-lyric-language-libraries.js')
