@@ -39,7 +39,7 @@ test('one master button runs four specialists sequentially, then invokes Gemini 
   "await stage('musicFit'",
   "const prompt=L.buildFinalEditorialReviewPrompt",
   "const response=await postGemini('/api/lyrics-audit',prompt)",
-  "L.parseFinalEditorialReview"
+  "renderFinalGeminiEditorialReport(finalReport,lyrics)"
  ];
  let cursor=-1;
  for(const marker of ordered){const next=audit.indexOf(marker);assert.ok(next>cursor,'expected ordered editorial stage: '+marker);cursor=next;}
