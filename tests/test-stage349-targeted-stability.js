@@ -10,6 +10,11 @@ test('Afro House high energy does not recommend Speed Garage or DnB',()=>{
  assert.deepEqual(r.items.map(x=>x.id),['DPI-HOUSE-AFRO']);
  assert.equal(r.selected.id,'DPI-HOUSE-AFRO');
  assert.doesNotMatch(r.promptText,/Speed Garage|Breakbeat|Drum & Bass/i);
+ assert.ok(r.experimentalItems.some(x=>x.id==='DPI-DANCE-SPEED'&&x.experimental&&x.compatibilityWarning));
+ const experimental=engine.recommend({dnaName:'Afro House'},{selectedId:'DPI-DANCE-SPEED'});
+ assert.equal(experimental.selected.id,'DPI-DANCE-SPEED');
+ assert.equal(experimental.selected.experimental,true);
+ assert.match(experimental.promptText,/supporting production approach/);
 });
 test('UK Garage keeps its own production profile',()=>{
  const r=engine.recommend({dnaName:'UK Garage'});
@@ -28,6 +33,8 @@ test('LYRICMIND and Final Gemini show phrase-only yellow suggestions and preserv
  assert.match(app,/issue\.suggested_replacement/);
  assert.match(app,/MANDATORY REPLACEMENT SAFETY GATE/);
  assert.match(app,/row\.append\(mark\);if\(issue\.suggested_replacement\)/);
+ assert.match(app,/Deneysel · tür uyumsuzluğu uyarısı/);
+ assert.match(app,/UYARI · Deneysel prodüksiyon/);
 });
 test('LYRICMIND prompt requires story and atmosphere preservation',()=>{
  const source=fs.readFileSync(path.join(root,'lyrics-coherence-engine.js'),'utf8');
