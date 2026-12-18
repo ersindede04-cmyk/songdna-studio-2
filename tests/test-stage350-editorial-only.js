@@ -20,7 +20,7 @@ test('the explicit LYRICMIND button remains the user-triggered entry point',()=>
  const app=read('app.js');
  assert.match(app,/\$\('runUnifiedCreativeAudit'\)\?\.addEventListener\('click',runUnifiedCreativeAudit\)/);
  assert.match(app,/window\.SongDnaRunUnifiedCreativeAudit=runUnifiedCreativeAudit/);
- assert.match(app,/LYRICMIND · Tüm Motorlarla Denetimi Başlat/);
+ assert.match(read('index.html'),/LYRICMIND · Tüm Motorlarla Denetimi Başlat/);
 });
 
 test('four existing specialist reviews and final Gemini adjudication remain intact',()=>{
