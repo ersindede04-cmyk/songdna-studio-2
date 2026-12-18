@@ -1,0 +1,150 @@
+name: MelodiDNA 8.5.88 Stage349 Targeted Stability APK
+
+on:
+  push:
+    branches:
+      - stage349-targeted-stability-clean
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: melodidna-stage349-targeted-stability
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BASE_RUN_ID: "50174541913"
+      BASE_ARTIFACT: "MELODYDNA-8.5.86-STAGE347-QUALITY-ANDROID-DEBUG"
+      BASE_SOURCE: "MELODYDNA_8_5_86_STAGE347_SOURCE.zip"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover and verify Stage347 APK and source artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/project"
+          gh run download "$BASE_RUN_ID" --repo "$REPO" --name "$BASE_ARTIFACT" --dir "$RUNNER_TEMP/base"
+          cd "$RUNNER_TEMP/base"
+          printf '%s\n' "2f7268cf21b0a2f7b0703ce82b53ec4cdc2db1798beb0e0aec3450ccc2a34183  MELODYDNA_8_5_86_STAGE347_DEBUG.apk" "cb6990093d3723c31819756c3928d76f3ed03ffd361705f6312258368ffd44bc  $BASE_SOURCE" > expected.sha256
+          sha256sum -c expected.sha256
+          test -s "MELODYDNA_8_5_86_STAGE347_DEBUG.apk"
+          unzip -t "$BASE_SOURCE"
+          python - "$BASE_SOURCE" "$RUNNER_TEMP/project" <<'PY'
+          import pathlib,stat,sys,zipfile
+          archive,destination=map(pathlib.Path,sys.argv[1:])
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip(): raise SystemExit("Stage347 source ZIP CRC failure")
+              for info in z.infolist():
+                  p=pathlib.PurePosixPath(info.filename);mode=info.external_attr>>16
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(mode):
+                      raise SystemExit("Unsafe source path: "+info.filename)
+              z.extractall(destination)
+          PY
+          SETTINGS="$(find "$RUNNER_TEMP/project" -type f -path '*/android-wrapper/settings.gradle.kts' -print)"
+          test -n "$SETTINGS"
+          PROJECT_DIR="$(dirname "$(dirname "$SETTINGS")")"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - name: Apply Stage348 baseline and Stage349 targeted stability patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp scripts/apply-stage348-release.py "$PROJECT_DIR/scripts/"
+          cp tests/test-stage348-commercial-readiness.js tests/test-stage348-genre-aware-form-governance.js "$PROJECT_DIR/tests/"
+          python "$PROJECT_DIR/scripts/apply-stage348-release.py" "$PROJECT_DIR"
+          cp scripts/apply-stage349-targeted-stability.py "$PROJECT_DIR/scripts/"
+          cp tests/test-stage349-targeted-stability.js "$PROJECT_DIR/tests/"
+          python -m py_compile "$PROJECT_DIR/scripts/apply-stage348-release.py" "$PROJECT_DIR/scripts/apply-stage349-targeted-stability.py"
+          python "$PROJECT_DIR/scripts/apply-stage349-targeted-stability.py" "$PROJECT_DIR"
+      - name: Run active lyric-quality and product regression suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --test \
+            tests/test-stage335-final-audit.js \
+            tests/test-stage335-score-realism.js \
+            tests/test-stage336-independent-editorial.js \
+            tests/test-stage337-music-calibration-and-correction-ui.js \
+            tests/test-stage338-human-first-story-object-neutrality.js \
+            tests/test-stage339-api-config-isolation.js \
+            tests/test-stage339-lyricmind-stable-two-step-editorial.js \
+            tests/test-stage340-api-config-guard.js \
+            tests/test-stage340-natural-turkish-register.js \
+            tests/test-stage341-quality-repair.js \
+            tests/test-stage345-story-bound-repairs.js \
+            tests/test-stage347-cultural-dna-lexicon.js \
+            tests/test-stage347-dynamic-genre-rotation.js \
+            tests/test-stage348-commercial-readiness.js \
+            tests/test-stage348-genre-aware-form-governance.js \
+            tests/test-stage349-targeted-stability.js
+          for f in app.js stage288-complete-prompt-synthesis.js dynamic-production-intelligence-engine.js cultural-dna-fit-engine.js lyrics-coherence-engine.js music-fit-engine.js score-calibration-engine.js; do node --check "$f"; done
+          for f in app.js stage288-complete-prompt-synthesis.js dynamic-production-intelligence-engine.js lyrics-coherence-engine.js cultural-dna-fit-engine.js index.html; do
+            for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do cmp "$f" "$d/$f"; done
+          done
+      - name: Static secret and credential leak scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          if grep -RInE --exclude-dir=.git --exclude-dir=build --exclude='*.md' --exclude='*.json' '(AIza[0-9A-Za-z_-]{30,}|sk-[A-Za-z0-9]{24,}|Bearer[[:space:]]+[A-Za-z0-9._-]{24,})' app.js www android-wrapper/app/src/main/assets; then
+            echo "::error::Possible embedded API credential detected"
+            exit 1
+          fi
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Verify Android SDK 35 and set up Gradle 8.9
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          test -d "$SDK/platforms/android-35"
+          test -x "$SDK/build-tools/35.0.0/aapt"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build and verify Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --no-build-cache --max-workers=2 --stacktrace
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -Fq "package: name='com.songdna.studio' versionCode='188' versionName='8.5.88'" <<< "$BADGING"
+          OUT="$RUNNER_TEMP/stage349-output";mkdir -p "$OUT"
+          cp "$APK" "$OUT/MELODYDNA_8_5_88_STAGE349_DEBUG.apk"
+          cp "$PROJECT_DIR/BUILD_MANIFEST.json" "$OUT/BUILD_MANIFEST.json"
+          cp "$PROJECT_DIR/BUILD_PACKAGE_MANIFEST_STAGE349.json" "$OUT/BUILD_PACKAGE_MANIFEST_STAGE349.json"
+          python "$PROJECT_DIR/scripts/package-stage301-source.py" "$PROJECT_DIR" "$OUT/MELODYDNA_8_5_88_STAGE349_SOURCE.zip"
+          unzip -t "$OUT/MELODYDNA_8_5_88_STAGE349_SOURCE.zip"
+          (cd "$OUT" && sha256sum MELODYDNA_8_5_88_STAGE349_DEBUG.apk MELODYDNA_8_5_88_STAGE349_SOURCE.zip > SHA256SUMS.txt)
+          {
+            echo "Product: MelodiDNA";echo "Stage: 349";echo "Version: 8.5.88";echo "Version Code: 188"
+            echo "Application ID: com.songdna.studio";echo "Build: Android Debug APK"
+            echo "Base: checksum-verified Stage347 / 8.5.86 source artifact"
+            echo "Scope: release integrity, commercial-readiness acceptance gates; Stage347/348 features preserved; targeted production and LYRICMIND fixes"
+            echo "Live Gemini quality matrix: NOT RUN";echo "Physical device acceptance: NOT RUN";echo "Production API cost measurement: NOT RUN"
+            echo "SHA-256:";cat "$OUT/SHA256SUMS.txt"
+          } > "$OUT/BUILD-INFO.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.88-STAGE349-TARGETED-STABILITY-DEBUG
+          path: ${{ runner.temp }}/stage349-output/*
+          if-no-files-found: error
+          retention-days: 30
