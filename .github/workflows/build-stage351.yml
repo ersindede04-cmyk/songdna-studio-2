@@ -144,7 +144,7 @@ jobs:
             echo "Product: MelodiDNA";echo "Stage: 351";echo "Version: 8.5.90";echo "Version Code: 190"
             echo "Application ID: com.songdna.studio";echo "Build: Android Debug APK"
             echo "Base: checksum-verified Stage347 / 8.5.86 source artifact"
-            echo "Scope: traditional folk form routing in existing Stage293 lexical selector; Stage348-350 preserved; no new audit engine, API, backend or UI changes"
+            echo "Scope: traditional folk form routing in existing Stage293 selector; selected cultural-profile control moved into the main generator and its selected lexicon is passed to Gemini; Stage348-350 preserved; no new audit engine, API/backend or tablet redesign"
             echo "Live Gemini quality matrix: NOT RUN";echo "Physical device acceptance: NOT RUN";echo "Production API cost measurement: NOT RUN"
             echo "SHA-256:";cat "$OUT/SHA256SUMS.txt"
           } > "$OUT/BUILD-INFO.txt"
