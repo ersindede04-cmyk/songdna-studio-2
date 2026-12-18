@@ -137,14 +137,14 @@ for f in manifests:
     if ident!=old: raise SystemExit(f'Unexpected manifest identity {ident}: {f}')
     m['stage']=351;m['version']='8.5.90';m['phase_label']='Stage351 Turkish folk form routing: form, region and named tradition remain distinct'
     m.setdefault('android',{}).update(version_code=190,version_name='8.5.90',target_version_name='8.5.90',configured_version_name='8.5.90')
-    m.setdefault('changes',[]).append('Stage351: selected folk form reaches the existing lexical selector; form filtering corrected; Stage350 behavior preserved.')
-    m['stage351_traditional_form_routing']={'folk_forms':['bozlak','turku','zeybek','horon','atmaTurku','maya','hoyrat','barak','halay','karsilama'],'region_is_separate_dimension':True,'existing_lexical_collections_reused':True,'new_audit_engine':False,'additional_gemini_requests':0,'api_or_backend_changed':False,'tablet_layout_changed':False,'api_key_input_changed':False}
+    m.setdefault('changes',[]).append('Stage351: selected folk form reaches the existing lexical selector; selected cultural profile is visible in the main generator and its library guidance reaches Gemini; Stage350 behavior preserved.')
+    m['stage351_traditional_form_routing']={'folk_forms':['bozlak','turku','zeybek','horon','atmaTurku','maya','hoyrat','barak','halay','karsilama'],'region_is_separate_dimension':True,'existing_lexical_collections_reused':True,'profile_selector_visible_in_main_generator':True,'profile_selector_conditional_on_turkish_folk':True,'selected_profile_lexicon_passed_to_gemini':True,'new_audit_engine':False,'additional_gemini_requests':0,'api_or_backend_changed':False,'tablet_layout_redesign':False,'api_key_input_changed':False}
     f.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
 p=root/'BUILD_PACKAGE_MANIFEST_STAGE350.json';pkg=json.loads(p.read_text())
 if (pkg.get('package_stage'),pkg.get('application_version'),pkg.get('android_version_code'))!=old: raise SystemExit('Unexpected Stage350 package manifest')
 pkg['package_stage']=351;pkg['application_version']='8.5.90';pkg['android_version_code']=190
 pkg['release_change']='Stage351: selected folk form/subgenre reaches existing lexical selector; form, region and named tradition remain distinct.'
-pkg['stage351_traditional_form_routing']={'folk_forms':['bozlak','turku','zeybek','horon','atmaTurku','maya','hoyrat','barak','halay','karsilama'],'new_audit_engine':False,'additional_gemini_requests':0,'api_or_backend_changed':False,'tablet_layout_changed':False,'api_key_input_changed':False}
+pkg['stage351_traditional_form_routing']={'folk_forms':['bozlak','turku','zeybek','horon','atmaTurku','maya','hoyrat','barak','halay','karsilama'],'profile_selector_visible_in_main_generator':True,'profile_selector_conditional_on_turkish_folk':True,'selected_profile_lexicon_passed_to_gemini':True,'new_audit_engine':False,'additional_gemini_requests':0,'api_or_backend_changed':False,'tablet_layout_redesign':False,'api_key_input_changed':False}
 newpkg=root/'BUILD_PACKAGE_MANIFEST_STAGE351.json';newpkg.write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+'\n')
 for d in [*runtime_dirs,root/'android-wrapper']:
     shutil.copy2(root/'BUILD_MANIFEST.json',d/'BUILD_MANIFEST.json');shutil.copy2(newpkg,d/newpkg.name)
