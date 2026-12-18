@@ -47,6 +47,10 @@ test('tablet workspace remains and accordion symbols are decorative',()=>{
  assert.match(html,/@media \(min-width: 760px\) and \(max-width: 1179px\)/);
  assert.match(html,/songdna-520-tablet-workspace/);
  assert.match(html,/stage349-accordion-icons/);
+ assert.match(html,/stage349-tablet-responsive-workspace/);
+ assert.match(html,/\.app > #dnaPanel\.active/);
+ assert.match(html,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.match(html,/traditional/);
  assert.match(html,/aria-hidden/);
 });
 test('web and Android runtime mirrors remain synchronized',()=>{
