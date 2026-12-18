@@ -6,7 +6,7 @@ on:
       - stage349-targeted-stability
   pull_request:
     branches:
-      - stage347-ui-production-apk
+      - main
   workflow_dispatch:
 
 permissions:
