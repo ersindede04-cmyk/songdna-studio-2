@@ -8,7 +8,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
 test('lyrics generation does not start LYRICMIND automatically',()=>{
  const app=read('app.js');
- const start=app.indexOf("$('aiGenerate').onclick=async()=>");
+ const start=app.indexOf("$('aiGenerate').onclick=async(event)=>");
  const end=app.indexOf("$('styleGenerate').onclick=async()=>",start);
  assert.ok(start>=0&&end>start,'generation handler must be present');
  const generation=app.slice(start,end);
