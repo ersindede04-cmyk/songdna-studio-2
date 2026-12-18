@@ -18,7 +18,7 @@ test('traditional folk forms are routed independently from regional identity',()
   assert.equal(packet.genre,'folk',label+' must remain within THM');
   assert.equal(packet.formProfile,expected,label+' form routing');
   assert.ok(packet.records.length>0,label+' must retain relevant shared folk vocabulary');
-  assert.match(packet.instruction,/Bölge, müzik formu ve ozan\\/deyiş geleneği ayrı boyutlardır/);
+  assert.match(packet.instruction,/Bölge, müzik formu ve ozan[/]deyiş geleneği ayrı boyutlardır/);
  }
 });
 
