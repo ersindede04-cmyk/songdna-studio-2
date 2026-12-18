@@ -63,3 +63,36 @@ test('no new audit engine, Gemini request or API-key edit is introduced',()=>{
  assert.match(app,/postGemini\('\/api\/lyrics',prompt\)/);
  assert.doesNotMatch(app,/stage351.*api.?key/i);
 });
+
+test('the selected cultural profile is visible beside the primary Music DNA control',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const generator=html.indexOf('<div class="tab-panel active" id="generatorPanel">');
+ const primary=html.indexOf('id="easyPrimaryDnaField"');
+ const profile=html.indexOf('id="stage351FolkProfileField"');
+ assert.ok(generator>=0 && primary>generator && profile>primary,'profile selector must be inside the visible generator, immediately after primary Music DNA');
+ assert.match(html,/stage351-folk-profile-visibility/);
+ assert.match(html,/turkish folk\\|anatolian folk/);
+ assert.match(html,/Seçtiğin geleneğin söz varlığı Gemini’ye/);
+});
+
+test('selected Mahzuni, Hatayi and Alevi-Bektaşi libraries reach Gemini lexical guidance',()=>{
+ require('../stage288-complete-prompt-synthesis.js');
+ const build=globalThis.buildStage293LexicalGuidance;
+ assert.equal(typeof build,'function');
+ const mahzuni=build({dna:'Türk Halk Müziği',language:'Turkish',tradition:'Âşık Mahzuni Şerif',userStoryRequest:'emek, geçim ve adalet'});
+ assert.match(mahzuni,/Bağlama uygun söz varlığı adayları/);
+ assert.match(mahzuni,/alın teri|ekmek kavgası|hak hukuk|gariban/);
+ const hatayi=build({dna:'Türk Halk Müziği',language:'Turkish',tradition:'Şah Hatayi',userStoryRequest:'niyaz, hakikat ve yol'});
+ assert.match(hatayi,/Bağlama uygun söz varlığı adayları/);
+ assert.match(hatayi,/Hakk|Hû|niyaz|erenler|pir/);
+ const alevi=build({dna:'Türk Halk Müziği',language:'Turkish',tradition:'Alevi-Bektaşi deyiş / nefes',userStoryRequest:'ikrar, rızalık ve yol'});
+ assert.match(alevi,/Bağlama uygun söz varlığı adayları/);
+ assert.match(alevi,/ikrar|rızalık|erkân/);
+});
+
+test('generic Turkish Folk Music does not inject selected-tradition ritual vocabulary',()=>{
+ const packet=lexical.retrieveLexicalPacket({musicDNA:'Türk Halk Müziği',requestText:'gurbet ve hasret'});
+ assert.equal(packet.traditionProfile,null);
+ assert.ok(packet.records.every(x=>!/(ikrar|erkân|rızalık|talip|musahip|cem|semah|Hû|miraçlama)/i.test(x.expression)));
+ assert.doesNotMatch(packet.instruction,/ikrar|erkân|rızalık|talip|musahip|miraçlama/i);
+});
