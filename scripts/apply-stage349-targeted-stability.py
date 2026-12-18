@@ -25,8 +25,8 @@ b=a+"""
   return null;
  }"""
 s=once(s,a,b,"primary genre classifier")
-s=once(s,"function candidates(input={},rotationIndex=0){const family=familyOf(input);let pool=CATALOG.filter(x=>x.family===family);if(!pool.length&&family==='general')pool=","function candidates(input={},rotationIndex=0){const family=familyOf(input);const allPool=CATALOG.filter(x=>x.family===family);let pool=allPool.slice();const allowed=compatibleProfileIds(input);const experimentalItems=allowed?allPool.filter(x=>!allowed.includes(x.id)).map(x=>({...x,experimental:true,compatibilityWarning:'This approach belongs to a different production subgenre and may change the primary Music DNA character.'})):[];if(allowed)pool=pool.filter(x=>allowed.includes(x.id));if(!pool.length&&(family==='general'||family==='electronic'))pool=","primary genre candidate filter")
-s=once(s,"return {family,items:ranked};}","return {family,items:ranked,experimentalItems};}","experimental candidates return")
+s=once(s,"function candidates(input={},rotationIndex=0){const family=familyOf(input);let pool=CATALOG.filter(x=>x.family===family);if(!pool.length&&family==='general')pool=","function candidates(input={},rotationIndex=0){const family=familyOf(input);const allPool=CATALOG.filter(x=>x.family===family);let pool=allPool.slice();const allowed=compatibleProfileIds(input);const experimentalPool=family==='house'?CATALOG.filter(x=>/^DPI-DANCE-/.test(x.id)):allPool.filter(x=>!allowed?.includes(x.id));const experimentalItems=allowed?experimentalPool.filter(x=>!allowed.includes(x.id)).map(x=>({...x,experimental:true,compatibilityWarning:'This approach belongs to a different production subgenre and may change the primary Music DNA character.'})):[];if(allowed)pool=pool.filter(x=>allowed.includes(x.id));if(!pool.length&&(family==='general'||family==='electronic'))pool=","primary genre candidate filter")
+s=once(s,"return {family,items:ranked};\n }","return {family,items:ranked,experimentalItems};\n }","experimental candidates return")
 s=once(s,"const {items}=candidates(input,index);","const {items,experimentalItems=[]}=candidates(input,index);","experimental candidates selection")
 s=once(s,"const selected=items.find(x=>x.id===preferredId)||items[0];","const selected=items.find(x=>x.id===preferredId)||experimentalItems.find(x=>x.id===preferredId)||items[0];","experimental manual selection")
 s=once(s,"items,rotationIndex:index,sourceStatus:","items,experimentalItems,rotationIndex:index,sourceStatus:","return experimental candidates")
@@ -66,7 +66,7 @@ tablet_css="""
 /* Stage349: align tablet with the current two-screen production interface.
    Keep the same navigation and active-panel behaviour as the phone UI;
    use tablet width for breathing room, not a legacy permanent sidebar. */
-@media (min-width:760px) and (max-width:1179px) {
+@media (min-width: 760px) and (max-width: 1179px) {
   .app {
     display:flex!important; flex-direction:column!important;
     width:min(100%,1120px)!important; max-width:1120px!important;
@@ -130,7 +130,7 @@ tablet_css="""
   details,details>summary { min-width:0; }
   details>summary { white-space:normal; overflow-wrap:anywhere; }
 }
-@media (min-width:980px) and (max-width:1179px) and (orientation:landscape) {
+@media (min-width: 980px) and (max-width: 1179px) and (orientation:landscape) {
   .app { width:min(100%,1160px)!important; }
   .app > #generatorPanel.active {
     display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr));
@@ -146,11 +146,11 @@ tablet_css="""
   }
   .app > #resultsPanel.active .result-editor { min-height:340px!important; }
 }
-@media (min-width:760px) and (max-width:979px) and (orientation:landscape) {
+@media (min-width: 760px) and (max-width: 979px) and (orientation:landscape) {
   .app { width:min(100%,900px)!important; }
   .app > #resultsPanel.active .split-outputs { grid-template-columns:1fr!important; }
 }
-@media (min-width:760px) and (max-width:1179px) and (orientation:portrait) {
+@media (min-width: 760px) and (max-width: 1179px) and (orientation:portrait) {
   .app { width:min(100%,860px)!important; }
   .app > #generatorPanel.active { display:block!important; }
   .app > #resultsPanel.active .split-outputs { grid-template-columns:1fr!important; }
