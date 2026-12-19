@@ -3,6 +3,9 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const selector = require("./multilingual-selector.v1.js");
+const trLibrary = require("./turkish-emotional-language.v1.json");
+const enLibrary = require("./english-emotional-language.v1.json");
+const esLibrary = require("./spanish-emotional-language.v1.json");
 
 test("resolves language aliases without cross-language fallback", () => {
   assert.equal(selector.resolveLanguage("Türkçe"), "tr");
@@ -80,4 +83,13 @@ test("does not mix languages when language is unsupported", () => {
   assert.equal(result.language, null);
   assert.equal(result.records.length, 0);
   assert.match(result.instruction, /Do not mix language libraries/);
+});
+
+test("all language libraries have consistent counts, language tags and unique expressions", () => {
+  for (const library of [trLibrary, enLibrary, esLibrary]) {
+    assert.equal(library.recordCount, library.records.length);
+    assert.ok(library.records.every(record => record.language === library.language));
+    assert.equal(new Set(library.records.map(record => record.id)).size, library.records.length);
+    assert.equal(new Set(library.records.map(record => record.expression.normalize("NFKC").toLocaleLowerCase("tr-TR"))).size, library.records.length);
+  }
 });
