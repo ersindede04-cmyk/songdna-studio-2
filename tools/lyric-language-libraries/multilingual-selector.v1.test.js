@@ -353,3 +353,16 @@ test("retrieves batch 21 communication and social-support expressions", () => {
   assert.ok(rap.records.some(record => record.expression === "haksızlığa ses çıkarmak"));
   assert.ok(rap.records.some(record => record.expression === "birinin emeğini görmezden gelmek"));
 });
+
+test("retrieves batch 22 source-attested folk expressions", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "başa kakmak, dilinden bal akmak, doğru yoldan şaşmamak", limit: 12
+  });
+  for (const expression of ["başa kakmak", "dilinden bal akmak", "doğru yoldan şaşmamak"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+  const entries = trLibrary.records.filter(record => record.id.startsWith("tr-folk-22-"));
+  assert.equal(entries.length, 25);
+  assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
+});
