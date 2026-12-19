@@ -229,8 +229,11 @@ function retrieveMultilingualLexicalPacket({
 
   const candidates = library.records.filter(record => {
     if (record.language !== lang) return false;
-    if (requestedRegion && record.region && record.region !== "general" &&
-        !normalize(record.region, lang).includes(requestedRegion)) return false;
+    if (record.region && record.region !== "general") {
+      if (!requestedRegion) return false;
+      const recordRegion = normalize(record.region, lang);
+      if (!recordRegion.includes(requestedRegion) && !requestedRegion.includes(recordRegion)) return false;
+    }
     if (genre && record.genreProfiles.length &&
         !record.genreProfiles.some(profile => {
           const p = canonicalGenreProfile(profile);
