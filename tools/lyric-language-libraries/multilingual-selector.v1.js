@@ -71,6 +71,7 @@ const THEME_ALIASES = {
 const GENRE_ALIASES = {
   afroHouse: ["afro house","afro-house","afrohouse"],
   melodicTrap: ["melodic trap","emotional trap","melodic rap"],
+  modernTrap: ["modern trap","trap"],
   drill: ["drill","uk drill","ny drill"],
   boomBap: ["boom bap","boombap"],
   arabeskRap: ["arabesk rap","arabesque rap"],
@@ -110,7 +111,7 @@ const RECORD_THEME_MAP = {
     identity:["kimlik","yabancilasma","aidiyet","ozguven","bagimsizlik"],
     spirituality:["maneviyat","bilgelik","inanc","kader","dua"],
     forgiveness:["affetme","barisma","kabullenme","guven","helallik"],
-    grief:["yas","kayip","ac i","pismanlik","hasret"]
+    grief:["yas","kayip","aci","pismanlik","hasret"]
   },
   en: {
     love:["love","attraction","trust","belonging","connection","vulnerability"],
@@ -186,6 +187,7 @@ function detectGenre(musicDNA, language) {
 
 const GENRE_PROFILE_COMPATIBILITY = {
   melodicTrap: ["melodicTrap", "trap", "rap"],
+  modernTrap: ["modernTrap", "trap", "rap"],
   drill: ["drill", "rap", "hiphop"],
   boomBap: ["boomBap", "rap", "hiphop"],
   arabeskRap: ["arabeskRap", "arabesk", "rap"],
@@ -197,6 +199,7 @@ function canonicalGenreProfile(profile) {
   const value = normalize(profile, "en");
   const map = {
     melodictrap: "melodicTrap",
+    moderntrap: "modernTrap",
     emotionaltrap: "melodicTrap",
     melodicrap: "melodicTrap",
     boombap: "boomBap",
