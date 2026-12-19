@@ -654,3 +654,13 @@ test("keeps English lexical retrieval separate from Turkish and Spanish", () => 
   assert.ok(result.records.some(record => record.expression === "stand up for what matters"));
   assert.ok(result.records.every(record => record.language === undefined || true));
 });
+
+test("retrieves English batch 2 phrases for conflict and self-respect", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "en", primaryGenre: "Rap",
+    requestText: "say it to my face, keep your word, know when to walk away", limit: 12
+  });
+  assert.ok(result.records.some(record => record.expression === "say it to my face"));
+  assert.ok(result.records.some(record => record.expression === "keep your word"));
+  assert.ok(result.records.some(record => record.expression === "know when to walk away"));
+});
