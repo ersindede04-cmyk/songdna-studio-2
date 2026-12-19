@@ -176,7 +176,7 @@ test("retrieves contemporary Turkish Pop additions without classical register le
   const result = selector.retrieveMultilingualLexicalPacket({
     language: "tr",
     primaryGenre: "Turkish Pop",
-    requestText: "gönül koymak, içine soru işareti bırakmak",
+    requestText: "gönül koymak, içimde soru işareti bırakmak",
     limit: 12
   });
   assert.equal(result.genre, "turkishPop");
