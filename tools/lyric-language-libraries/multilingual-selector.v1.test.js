@@ -515,3 +515,18 @@ test("retrieves batch 32 expressions for absence and reconciliation", () => {
   assert.ok(folk.records.some(record => record.expression === "birine güvenip yola çıkmak"));
   assert.ok(folk.records.some(record => record.expression === "birine el uzatmak"));
 });
+
+test("retrieves batch 33 expressions for justice and mutual support", () => {
+  const folk = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "birine el vermek, birinin derdine ortak olmak", limit: 12
+  });
+  assert.ok(folk.records.some(record => record.expression === "birine el vermek"));
+  assert.ok(folk.records.some(record => record.expression === "birinin derdine ortak olmak"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "birinin hakkına girmek, birinin arkasından konuşmak", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "birinin hakkına girmek"));
+  assert.ok(rap.records.some(record => record.expression === "birinin arkasından konuşmak"));
+});
