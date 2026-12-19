@@ -198,7 +198,7 @@ function canonicalGenreProfile(profile) {
     hiphop: "hiphop",
     rnb: "rnb"
   };
-  return map[value.replace(/\\s+/g, "")] || value;
+  return map[value.replace(/\s+/g, "")] || value;
 }
 
 function retrieveMultilingualLexicalPacket({
