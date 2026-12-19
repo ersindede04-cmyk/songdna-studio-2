@@ -98,7 +98,7 @@
         "indie"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -121,7 +121,7 @@
         "rnb"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -143,7 +143,7 @@
         "indie"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "phrasal-verb",
       "provenance": "curated-original-guidance",
@@ -164,7 +164,7 @@
         "soul"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -187,7 +187,7 @@
         "rock"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "phrasal-verb",
       "provenance": "curated-original-guidance",
@@ -208,7 +208,7 @@
         "rock"
       ],
       "register": "neutral",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -231,7 +231,7 @@
         "rnb"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "collocation",
       "provenance": "curated-original-guidance",
@@ -253,7 +253,7 @@
         "country"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "collocation",
       "provenance": "curated-original-guidance",
@@ -275,7 +275,7 @@
         "folk"
       ],
       "register": "neutral",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "fixed-expression",
       "provenance": "curated-original-guidance",
@@ -296,7 +296,7 @@
         "pop"
       ],
       "register": "idiomatic",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -319,7 +319,7 @@
         "rap"
       ],
       "register": "neutral",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "collocation",
       "provenance": "curated-original-guidance",
@@ -340,7 +340,7 @@
         "rock"
       ],
       "register": "original-phrase-pattern",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "metaphorical-concept",
       "provenance": "curated-original-guidance",
@@ -361,7 +361,7 @@
         "pop"
       ],
       "register": "colloquial",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -383,7 +383,7 @@
         "rap"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -404,7 +404,7 @@
         "rock"
       ],
       "register": "plain-poetic",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "metaphorical-concept",
       "provenance": "curated-original-guidance",
@@ -426,7 +426,7 @@
         "rock"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -448,7 +448,7 @@
         "rnb"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "original-phrase-pattern",
       "provenance": "curated-original-guidance",
@@ -470,7 +470,7 @@
         "country"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
@@ -492,7 +492,7 @@
         "indie"
       ],
       "register": "conversational",
-      "language": "tr",
+      "language": "en",
       "region": "general",
       "function": "idiom",
       "provenance": "curated-original-guidance",
