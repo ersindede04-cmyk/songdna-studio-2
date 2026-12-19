@@ -27,7 +27,7 @@
     "bilgelik",
     "birlik",
     "caba",
-    "catışma",
+    "catısma",
     "cekingenlik",
     "cesaret",
     "dayaniklilik",
@@ -94,7 +94,6 @@
     "pismanlik",
     "sabir",
     "sadakat",
-    "sas kinlik",
     "saskinlik",
     "saygi",
     "sevgi",
@@ -2468,7 +2467,7 @@
       "themes": [
         "sorumluluk",
         "guvensizlik",
-        "catışma"
+        "catısma"
       ],
       "genreProfiles": [
         "rap",
@@ -3444,7 +3443,7 @@
       "themes": [
         "ilgisizlik",
         "kararsizlik",
-        "catışma"
+        "catısma"
       ],
       "genreProfiles": [
         "folk",
@@ -5421,7 +5420,7 @@
       "expression": "işin içinden çıkamamak",
       "meaning": "Karmaşık bir durum karşısında çözüm bulmakta zorlanmak.",
       "themes": [
-        "catışma",
+        "catısma",
         "kararsizlik",
         "kaygi"
       ],
@@ -5717,7 +5716,7 @@
       "meaning": "Bir olayı veya sorunu olduğundan daha büyük görmek ya da göstermek.",
       "themes": [
         "kaygi",
-        "catışma",
+        "catısma",
         "anlasilmamak"
       ],
       "genreProfiles": [
@@ -6031,8 +6030,8 @@
       "meaning": "Bir durumun beklenmedik biçimde başka bir hâl alması.",
       "themes": [
         "degisim",
-        "catışma",
-        "sas kinlik"
+        "catısma",
+        "saskinlik"
       ],
       "genreProfiles": [
         "rap",
@@ -6127,7 +6126,7 @@
       "meaning": "Bir düşünceyi veya gerçeği doğrudan muhatabına ifade etmek.",
       "themes": [
         "durustluk",
-        "catışma",
+        "catısma",
         "cesaret"
       ],
       "genreProfiles": [
@@ -6348,7 +6347,7 @@
       "expression": "tadını kaçırmak",
       "meaning": "Güzel giden bir durumu bozmak veya keyfi yok etmek.",
       "themes": [
-        "catışma",
+        "catısma",
         "kirginlik",
         "hayal_kirikligi"
       ],
@@ -6665,7 +6664,7 @@
       "meaning": "Bir kişiyi, olasılığı veya sonucu değerlendirmeye dahil etmemek.",
       "themes": [
         "dislanma",
-        "catışma",
+        "catısma",
         "adalet"
       ],
       "genreProfiles": [
