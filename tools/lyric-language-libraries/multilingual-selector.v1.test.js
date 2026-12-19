@@ -120,3 +120,28 @@ test("all language libraries have consistent counts, language tags and unique ex
     assert.equal(new Set(library.records.map(record => record.expression.normalize("NFKC").toLocaleLowerCase("tr-TR"))).size, library.records.length);
   }
 });
+
+
+test("retrieves batch 10 contemporary Turkish conversation patterns for Turkish Pop", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Turkish Pop",
+    requestText: "aklından çıkmamak, kendini avutmak, birine hak vermek, bir şeyleri yoluna koymak",
+    limit: 12
+  });
+  assert.equal(result.genre, "turkishPop");
+  for (const expression of ["aklından çıkmamak", "kendini avutmak", "birine hak vermek", "bir şeyleri yoluna koymak"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+});
+
+test("all Turkish theme tags are declared and batch 10 evidence is explicit", () => {
+  const declared = new Set(trLibrary.themes);
+  assert.ok(trLibrary.records.every(record => record.themes.every(theme => declared.has(theme))));
+  const batch10 = trLibrary.records.filter(record => record.id.startsWith("tr-contemporary-10-"));
+  assert.equal(batch10.length, 20);
+  assert.ok(batch10.every(record =>
+    record.evidence.phraseEvidence === "editorially-curated-not-individually-attested" &&
+    record.evidence.meaningEvidence === "editorial-gloss"
+  ));
+});
