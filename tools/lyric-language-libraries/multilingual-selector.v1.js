@@ -149,7 +149,7 @@ function retrieveMultilingualLexicalPacket({
     let score = 0;
     for (const theme of themes) {
       const aliases = (RECORD_THEME_MAP[lang] && RECORD_THEME_MAP[lang][theme]) || [theme];
-      if (record.themes.some(tag => aliases.includes(normalize(tag, lang)))) score += 5;
+      if (record.themes.some(tag => aliases.map(alias => normalize(alias, lang)).includes(normalize(tag, lang)))) score += 5;
     }
     const expression = normalize(record.expression, lang);
     const meaning = normalize(record.meaning, lang);
