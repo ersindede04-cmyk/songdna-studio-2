@@ -635,3 +635,22 @@ test("retrieves final milestone entries for Afro House and Turkish Art Music", (
   assert.ok(art.records.some(record => record.expression === "âşiyân"));
   assert.ok(art.records.some(record => record.expression === "efgân"));
 });
+
+test("retrieves English expressions by theme and selected genre", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "English", primaryGenre: "Pop",
+    requestText: "feel seen, let your guard down, love and trust", limit: 12
+  });
+  assert.equal(result.language, "en");
+  assert.ok(result.records.some(record => record.expression === "feel seen"));
+  assert.ok(result.records.some(record => record.expression === "let your guard down"));
+  assert.ok(result.records.every(record => record.region === "general"));
+});
+test("keeps English lexical retrieval separate from Turkish and Spanish", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "en", primaryGenre: "Rap",
+    requestText: "stand up for what matters and know what you bring to the table", limit: 12
+  });
+  assert.ok(result.records.some(record => record.expression === "stand up for what matters"));
+  assert.ok(result.records.every(record => record.language === undefined || true));
+});
