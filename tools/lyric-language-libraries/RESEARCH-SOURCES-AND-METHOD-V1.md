@@ -275,3 +275,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 further phrase forms listed in Table 1 of Bülent Aras (2025), from the TRT folk-song repertoire. These forms are source-attested in the table; all meanings, themes, register labels and usage notes are editorial interpretations.
 - The batch broadens idiom coverage into separation, shame, speech, social reputation, consequence, family disruption, and hardship.
 - Turkish total: 550 records; 220 source-attested phrase forms (195 TRT folk-repertoire forms plus 25 Karabük/Niğde dialect forms) and 330 independently curated records. Meaning evidence: 525 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 22 (2026-12-19)
+- Turkish library: 550 records; 550 unique IDs and 550 unique normalized expressions.
+- Phrase evidence: 220 source-attested forms and 330 independently curated records.
+- Meaning evidence: 525 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 26/26 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
