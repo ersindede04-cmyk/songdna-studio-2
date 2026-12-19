@@ -56,3 +56,55 @@ test('Workspace mode bridge enables the matching Music DNA domain',()=>{
  const source=fs.readFileSync(path.join(root,'stage350-music-dna-mode-bridge.js'),'utf8');
  assert.match(source,/ensureDomainEnabled/);assert.match(source,/mode==='traditional'\?'traditional':'modern'/);
 });
+
+function selectElement(value=''){
+ const events={};
+ return {value,options:[],disabled:false,checked:false,open:false,textContent:'',addEventListener(t,f){(events[t]??=[]).push(f)},dispatchEvent(e){(events[e.type]||[]).forEach(fn=>fn(e))},replaceChildren(...items){this.options=items;if(!items.some(x=>String(x.value)===String(this.value)))this.value=items[0]?.value??''}};
+}
+test('Music DNA domains recover legacy empty settings and restore each domain selection across mode switches',()=>{
+ const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
+ const marker='/* Stage 105 — independent traditional/modern music domains and optional layers. */';
+ const start=source.indexOf(marker),end=source.indexOf('\n})();',start);
+ assert.ok(start>=0&&end>start,'Stage105 music-domain initializer exists');
+ const code=source.slice(start,end+5);
+ const ids=['traditionalMusicEnabled','modernMusicEnabled','dna','fusionSecondary','threeLayerHelper','techniqueDNA','fusion','aiGenerate','aiStatus','sharedProductionSettings','musicDnaMode','musicDnaModeHelp'];
+ const els=Object.fromEntries(ids.map(id=>[id,selectElement()]));
+ els.dna.value='';
+ els.fusion.value='0';
+ els.musicDnaMode.value='manual';
+ els.sharedProductionSettings.open=false;
+ const profiles=[
+  {id:'MDNA-001',music_domain:'modern'},
+  {id:'MDNA-023',music_domain:'traditional'},
+  {id:'MDNA-002',music_domain:'modern'}
+ ];
+ const labels=[['Modern Trap (MDNA-001)'],['Turkish Folk (MDNA-023)'],['Modern Pop (MDNA-002)']];
+ const store=new Map([['songdna_domain_traditional','false'],['songdna_domain_modern','false']]);
+ const document={documentElement:{lang:'tr'},body:{dataset:{productionMode:'modern'}},getElementById:id=>els[id]||null,querySelectorAll:()=>[]};
+ const sandbox={
+  document,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},
+  Event:function(type){this.type=type},Option:function(text,value){this.text=text;this.value=String(value);this.textContent=text},
+  GLOBAL_MUSIC_DNA:{music_dna_profiles:profiles},dna:labels,TECHNIQUE_MODULES:[],
+  songDnaDomainForIndex:i=>profiles[i]?.music_domain||'modern',refreshProductionPreview(){},
+  context:()=>({}),makeLyricsPrompt:c=>'lyrics',buildGeminiStylePrompt:()=> 'styles',
+  readMusicDnaRotation:()=>0,MUSIC_DNA_ROTATION_KEY:'rotation',musicDnaModeRevision:0,
+  setProductionMode(mode){document.body.dataset.productionMode=mode;}
+ };
+ vm.runInNewContext(code,sandbox);
+ assert.equal(els.modernMusicEnabled.checked,true,'legacy both-off state recovers into the current Modern workspace');
+ assert.equal(els.traditionalMusicEnabled.checked,false);
+ assert.ok(els.dna.options.length>1,'the main Music DNA list contains usable profiles, not only Yok');
+ assert.equal(els.dna.value,'','initial empty primary selection remains intentional');
+ els.dna.value='0';els.dna.dispatchEvent(new sandbox.Event('change'));
+ els.traditionalMusicEnabled.checked=true;els.traditionalMusicEnabled.dispatchEvent(new sandbox.Event('change'));
+ assert.equal(els.dna.value,'1','switching to Traditional restores a Traditional primary profile');
+ els.traditionalMusicEnabled.checked=false;els.traditionalMusicEnabled.dispatchEvent(new sandbox.Event('change'));
+ assert.equal(els.dna.value,'0','switching back restores the Modern primary profile');
+ vm.runInNewContext(fs.readFileSync(path.join(root,'stage350-music-dna-mode-bridge.js'),'utf8'),sandbox);
+ sandbox.setProductionMode('traditional');
+ assert.equal(els.traditionalMusicEnabled.checked,true,'Traditional workspace automatically enables its domain');
+ assert.equal(els.dna.value,'1','Traditional workspace restores its own primary profile');
+ els.modernMusicEnabled.checked=false;els.modernMusicEnabled.dispatchEvent(new sandbox.Event('change'));
+ els.traditionalMusicEnabled.checked=false;els.traditionalMusicEnabled.dispatchEvent(new sandbox.Event('change'));
+ assert.equal(els.traditionalMusicEnabled.checked,true,'the last enabled domain cannot be switched off');
+});
