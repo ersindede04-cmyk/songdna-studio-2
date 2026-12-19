@@ -3,7 +3,7 @@
   "libraryId": "melodidna-tr-emotional-language-v1",
   "language": "tr",
   "displayName": "Türkçe Duygusal Müzikal Dil Kütüphanesi",
-  "release": "research-batch-05",
+  "release": "research-batch-06",
   "status": "research-seed",
   "themes": [
     "love",
@@ -13,7 +13,7 @@
     "loneliness",
     "reunion"
   ],
-  "recordCount": 128,
+  "recordCount": 158,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -125,16 +125,7 @@
     }
   ],
   "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
-  "editorialNotes": [
-    "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.",
-    "İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.",
-    "Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.",
-    "Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.",
-    "Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.",
-    "Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.",
-    "Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.",
-    "Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır."
-  ],
+  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored.",
   "records": [
     {
       "id": "tr-love-001",
@@ -3272,6 +3263,727 @@
         "trt-folk-repertoire-idioms-2025"
       ],
       "usageGuidance": "'Bağrına taş bağlamak' kaydıyla yakın anlamlıdır; aynı şarkıda ikisini birlikte kullanma."
+    },
+    {
+      "id": "tr-folk-041",
+      "expression": "dört yanı sarmak",
+      "meaning": "Bir duygu, sorun ya da tehdidin her tarafı kaplaması.",
+      "themes": [
+        "kaygi",
+        "baski",
+        "toplum"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "rock"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Mekânsal kuşatma hissi verir; gerçek çevre tasviriyle duygusal baskı arasında bağ kurabilir."
+    },
+    {
+      "id": "tr-folk-042",
+      "expression": "dünyasına doymak",
+      "meaning": "Bir hayatı, kişiyi veya yaşanmışlığı dolu dolu yaşamış olmak.",
+      "themes": [
+        "yasam",
+        "kabullenme",
+        "sevgi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "traditional-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Ömür ve tamamlanmışlık duygusu taşır; ölüm veya ayrılık temasına mahkûm edilmemeli."
+    },
+    {
+      "id": "tr-folk-043",
+      "expression": "dünyayı başına yıkmak",
+      "meaning": "Birinin hayatını altüst edecek kadar büyük acı veya sorun yaşatmak.",
+      "themes": [
+        "aci",
+        "ihanet",
+        "ofke"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop",
+        "rap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Güçlü ve yaygın bir ifade; yüksek dramatik etki gerektiğinde ölçülü kullanılmalı."
+    },
+    {
+      "id": "tr-folk-044",
+      "expression": "el sözüne bakmak",
+      "meaning": "Başkalarının ne diyeceğini önemseyerek karar vermek.",
+      "themes": [
+        "toplum_baskisi",
+        "kararsizlik",
+        "kimlik"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Toplumsal yargı ile kişinin kendi isteği arasındaki çatışmayı anlatır."
+    },
+    {
+      "id": "tr-folk-045",
+      "expression": "ellere kalmak",
+      "meaning": "Korumasız, desteksiz veya başkalarının insafına kalmış duruma düşmek.",
+      "themes": [
+        "yalnizlik",
+        "guvensizlik",
+        "hayat_mucadelesi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Bağımlılık ve çaresizlik hissi taşır; kime veya neye kalındığı anlaşılmalı."
+    },
+    {
+      "id": "tr-folk-046",
+      "expression": "fikrine düşmek",
+      "meaning": "Birini ya da bir şeyi düşünmeye başlamak; zihninden çıkaramamak.",
+      "themes": [
+        "ozlem",
+        "ask",
+        "takilma"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Sade bir özlem anlatımıdır; doğal geçişlerde kullanılabilir."
+    },
+    {
+      "id": "tr-folk-047",
+      "expression": "gönlü bağlı olmak",
+      "meaning": "Bir kişiye, yere veya değere içten bağlılık duymak.",
+      "themes": [
+        "baglilik",
+        "sevgi",
+        "aidiyet"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Romantik bağın yanı sıra memleket, aile veya inanç bağlılığını da anlatabilir."
+    },
+    {
+      "id": "tr-folk-048",
+      "expression": "gönlü erimek",
+      "meaning": "Sevgi, şefkat veya hayranlık karşısında yumuşamak.",
+      "themes": [
+        "sevgi",
+        "hayranlik",
+        "affetme"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "arabesk"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-expression",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Yumuşama ve yakınlaşma anında işe yarar; her duyguyu ateş imgesiyle anlatmaya gerek bırakmaz."
+    },
+    {
+      "id": "tr-folk-049",
+      "expression": "gönlü gülmek",
+      "meaning": "İçten sevinmek, ferahlamak veya yeniden umutlanmak.",
+      "themes": [
+        "umut",
+        "ferahlik",
+        "kavusma"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-expression",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "İçsel iyileşmeyi sıcak ama yalın biçimde anlatır."
+    },
+    {
+      "id": "tr-folk-050",
+      "expression": "gönlü uslanmak",
+      "meaning": "Yaşananlardan sonra duygusal olarak sakinleşmek veya aynı yanlışa dönmemek.",
+      "themes": [
+        "degisim",
+        "kabullenme",
+        "bilgelik"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Pişmanlık ve olgunlaşma anlatısında kullanılabilir; ahlâk dersi tonuna kaçmamalı."
+    },
+    {
+      "id": "tr-folk-051",
+      "expression": "gönlü viran olmak",
+      "meaning": "Derin bir kayıp veya hayal kırıklığıyla iç dünyası yıkılmak.",
+      "themes": [
+        "yas",
+        "aci",
+        "hayal_kirikligi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk"
+      ],
+      "register": "traditional-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-expression",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Geleneksel şiirsel tondadır; modern türlerde bilinçli üslup tercihiyle kullanılmalı."
+    },
+    {
+      "id": "tr-folk-052",
+      "expression": "gönlünü almak",
+      "meaning": "Kırılan birinin gönlünü onarmak, barışmak için çaba göstermek.",
+      "themes": [
+        "barisma",
+        "affetme",
+        "empati"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Somut bir özür veya davranışla desteklenirse doğal durur."
+    },
+    {
+      "id": "tr-folk-053",
+      "expression": "gönlünü kazanmak",
+      "meaning": "Birinin sevgisini, güvenini veya takdirini davranışlarla elde etmek.",
+      "themes": [
+        "guven",
+        "sevgi",
+        "iliskiler"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Romantik bağ dışında dostluk ve aile ilişkilerine de uygundur."
+    },
+    {
+      "id": "tr-folk-054",
+      "expression": "gözden ırak olmak",
+      "meaning": "Uzakta bulunmak veya fiziksel mesafe nedeniyle görünmez hâle gelmek.",
+      "themes": [
+        "gurbet",
+        "ozlem",
+        "ayrilik"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Mesafe temasını anlatır; gönülden uzaklıkla otomatik olarak eş tutulmamalı."
+    },
+    {
+      "id": "tr-folk-055",
+      "expression": "gözünü yolda koymak",
+      "meaning": "Birinin gelişini uzun süre beklemek ve bekleyiş içinde kalmak.",
+      "themes": [
+        "bekleyis",
+        "hasret",
+        "kavusma"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Bekleyişi somutlaştırır; ek klişe yol/kapı/pencere imgeleriyle çoğaltılmamalı."
+    },
+    {
+      "id": "tr-folk-056",
+      "expression": "gurbet ele vermek",
+      "meaning": "Birini yurdundan veya yakın çevresinden uzaklara göndermek.",
+      "themes": [
+        "gurbet",
+        "ayrilik",
+        "kayip"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk"
+      ],
+      "register": "traditional-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Geleneksel gurbet diline aittir; kimin kimi neden gönderdiği açık olmalı."
+    },
+    {
+      "id": "tr-folk-057",
+      "expression": "hatırını yıkmak",
+      "meaning": "Birini incitmek, aradaki saygı ve gönül bağını zedelemek.",
+      "themes": [
+        "kirginlik",
+        "ihanet",
+        "iliskiler"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Gönül kırmanın daha ilişkisel ve kültürel tonlu ifadesidir."
+    },
+    {
+      "id": "tr-folk-058",
+      "expression": "içine sızı düşmek",
+      "meaning": "Bir haber, kuşku veya hatırayla içten içe huzursuzluk hissetmek.",
+      "themes": [
+        "kaygi",
+        "ozlem",
+        "guvensizlik"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-expression",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "İnce ve bastırılmış bir duyguyu anlatır; hafif ama kalıcı huzursuzlukta seçilmeli."
+    },
+    {
+      "id": "tr-folk-059",
+      "expression": "iki gönül bir olmak",
+      "meaning": "İki kişinin karşılıklı sevgi ve uyumla birleşmesi.",
+      "themes": [
+        "ask",
+        "birlik",
+        "kavusma"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Karşılıklı yakınlık anlatır; tek taraflı tutkuyla karıştırılmamalı."
+    },
+    {
+      "id": "tr-folk-060",
+      "expression": "kadere saymak",
+      "meaning": "Yaşanan bir durumu kaderin sonucu olarak kabul etmek.",
+      "themes": [
+        "kader",
+        "kabullenme",
+        "yasam"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Kaderci bakışı yansıtır; karakterin kabullenişini veya itirazını gösterebilir."
+    },
+    {
+      "id": "tr-folk-061",
+      "expression": "kalp kırmak",
+      "meaning": "Birini söz veya davranışla incitmek.",
+      "themes": [
+        "kirginlik",
+        "empati",
+        "iliskiler"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "folk",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Güncel ve geniş kullanımlıdır; kırıcı davranışın izi hikâyede bulunmalı."
+    },
+    {
+      "id": "tr-folk-062",
+      "expression": "kara haber almak",
+      "meaning": "Ölüm veya ağır bir felaketle ilgili kötü haber öğrenmek.",
+      "themes": [
+        "yas",
+        "kayip",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Ağır ve belirgin anlamlıdır; sıradan kötü haberler için kullanılmamalı."
+    },
+    {
+      "id": "tr-folk-063",
+      "expression": "muradına ermek",
+      "meaning": "Uzun süredir istenen bir dileğe veya hedefe ulaşmak.",
+      "themes": [
+        "umut",
+        "basari",
+        "kavusma"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Kavuşma ve tamamlanma duygusu taşır; hedefin ne olduğu anlatıda belirtilmeli."
+    },
+    {
+      "id": "tr-folk-064",
+      "expression": "selamı kesmek",
+      "meaning": "Bir kişiyle iletişimi ve yakınlığı bitirmek.",
+      "themes": [
+        "kopus",
+        "kirginlik",
+        "ilgisizlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "folk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Modern gündelik dilde de anlaşılır; soğuk uzaklaşmayı kısa ve doğal anlatır."
+    },
+    {
+      "id": "tr-folk-065",
+      "expression": "sevdaya tutulmak",
+      "meaning": "Aşka güçlü biçimde kapılmak.",
+      "themes": [
+        "ask",
+        "tutku",
+        "heyecan"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Geleneksel aşk söyleyişidir; modern popta ölçülü kullanıldığında doğal kalabilir."
+    },
+    {
+      "id": "tr-folk-066",
+      "expression": "takati kesilmek",
+      "meaning": "Gücünü veya dayanma enerjisini kaybetmek.",
+      "themes": [
+        "yorgunluk",
+        "hayat_mucadelesi",
+        "aci"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Bedensel yorgunluk kadar duygusal tükenişi de anlatabilir."
+    },
+    {
+      "id": "tr-folk-067",
+      "expression": "yol kollamak",
+      "meaning": "Birinin gelmesini veya bir fırsatın ortaya çıkmasını beklemek.",
+      "themes": [
+        "bekleyis",
+        "ozlem",
+        "umut"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Bekleyişi hareketli bir fiille anlatır; klişe yol imgesini çoğaltmadan kullanılmalı."
+    },
+    {
+      "id": "tr-folk-068",
+      "expression": "yoldan sapmak",
+      "meaning": "Benimsediği ilkeden, hedeften veya doğru bildiği yönden uzaklaşmak.",
+      "themes": [
+        "kimlik",
+        "degisim",
+        "itiraz"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "folk",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Ahlâkî veya kişisel yön değişimini anlatır; gerçek ve mecaz anlamı karıştırılmamalı."
+    },
+    {
+      "id": "tr-folk-069",
+      "expression": "yuvası tütmek",
+      "meaning": "Bir evin, ailenin veya yurdun özlemini duymak; oraya ait olma hissini yaşatmak.",
+      "themes": [
+        "aile",
+        "aidiyet",
+        "gurbet",
+        "ozlem"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk"
+      ],
+      "register": "traditional-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-expression",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "Aile ve memleket özlemi taşır; eski ev/ocak klişesine yaslanmadan bağlamlandırılmalı."
+    },
+    {
+      "id": "tr-folk-070",
+      "expression": "yüreğine düğüm vurmak",
+      "meaning": "Bir duygunun veya söylenemeyen sözün insanın içinde sıkışıp kalması.",
+      "themes": [
+        "anlasilmamak",
+        "kirginlik",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop"
+      ],
+      "register": "traditional-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-expression",
+      "provenance": "source-attested-phrase-curated-guidance",
+      "sourceRefs": [
+        "trt-folk-repertoire-idioms-2025"
+      ],
+      "usageGuidance": "İfade edilemeyen duygu için güçlü bir imgedir; aynı şarkıda benzer düğüm imgeleri yığılmamalı."
     }
   ]
 }
