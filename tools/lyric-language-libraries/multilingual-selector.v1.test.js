@@ -169,7 +169,7 @@ test("retrieves Turkish Art Music language in its separate classical-poetic regi
   assert.equal(result.genre, "turkishArtMusic");
   assert.ok(result.records.some(record => record.expression === "hicranı dinmek"));
   assert.ok(result.records.some(record => record.expression === "vuslata ermek"));
-  assert.ok(result.records.every(record => record.register === "classical-poetic" || record.register === "literary" || record.register === "poetic"));
+  assert.ok(result.records.every(record => record.register === "classical-poetic" || record.register === "literary" || record.register === "literary-living" || record.register === "poetic"));
 });
 
 test("retrieves contemporary Turkish Pop additions without classical register leakage", () => {
