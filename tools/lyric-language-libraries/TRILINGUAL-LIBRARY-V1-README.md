@@ -18,7 +18,7 @@ The libraries do not store copyrighted lyric lines, choruses, or distinctive lyr
 
 ## Retrieval rules
 1. Select exactly one lyric language unless the user explicitly requests multilingual lyrics.
-2. Filter by selected primary genre, theme, register, and region. The isolated selector recognizes common hybrid labels such as Melodic Trap, Afro House, Drill, Boom Bap, Arabesk Rap, Turkish Pop, and Turkish Art Music.
+2. Filter by selected primary genre, theme, register, and region. The isolated selector recognizes common hybrid labels such as Melodic Trap, Modern Trap, Afro House, Drill, Boom Bap, Arabesk Rap, Turkish Pop, and Turkish Art Music. Genre recognition does not imply that every genre already has a dedicated lexical collection.
 3. Treat every expression as optional; never force lexical insertion.
 4. Prefer native collocations and coherent story language over rhyme or keyword density.
 5. Do not mix regional Spanish forms casually; default to broadly understandable Spanish until a region is selected.
