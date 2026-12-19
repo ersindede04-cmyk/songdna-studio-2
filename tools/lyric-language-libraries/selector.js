@@ -165,7 +165,7 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   const combined = [];
   const seen = new Set();
   for (const key of keys) for (const record of (LIBRARIES[key] || [])) {
-    const unique = record.id + "|" + normalize(record.expression);
+    const unique = normalize(record.expression); // one expression once, even when shared by multiple collections
     if (!seen.has(unique)) { seen.add(unique); combined.push(record); }
   }
   const reqTradition = normalize(tradition);
@@ -180,7 +180,7 @@ function retrieveLexicalPacket({ musicDNA="", requestText="", region="", traditi
   }).map(record => ({record,score:scoreRecord(record,themes,requestText)}))
     .filter(item => item.score > 0)
     .sort((a,b)=>b.score-a.score || a.record.id.localeCompare(b.record.id));
-  const max = Math.max(1,Math.min(Number(limit)||5,6));
+  const max = Math.max(1,Math.min(Number(limit)||15,15));
   const selected = [];
   let englishCount = 0;
   for (const item of candidates) {
