@@ -22,15 +22,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "50327306285"
       BASE_ARTIFACT: "MELODYDNA-8.5.91-STAGE352-ARABESK-RAP-PREFLIGHT-DEBUG"
       BASE_SOURCE: "MELODYDNA_8_5_91_STAGE352_SOURCE.zip"
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Recover checksum-pinned Stage352 source
         shell: bash
         run: |
@@ -150,6 +150,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.92-STAGE353-GENRE-LEXICON-DEBUG
-          path: \${{ runner.temp }}/stage353-output/*
+          path: ${{ runner.temp }}/stage353-output/*
           if-no-files-found: error
           retention-days: 30
