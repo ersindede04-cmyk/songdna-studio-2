@@ -153,3 +153,11 @@ This document records an evolving source survey and curation protocol. It does n
 - The batch broadens coverage into responsibility, day-to-day resilience, mourning, social bonds, waiting, loyalty and resolve; it avoids adding near-duplicate heart/eye metaphors as a substitute for thematic breadth.
 - Phrase forms are source-attested in the table; meanings, themes, register and usage guidance remain editorial interpretations. No lyric lines are copied or stored.
 - Turkish total: 350 records; 145 source-attested phrase forms and 205 independently curated records. All 350 meanings remain editorial glosses.
+
+
+## Current validation after batch 14 (2026-12-19)
+- Turkish library: 350 records; 350 unique IDs and 350 unique normalized expressions.
+- Evidence split: 145 source-attested phrase forms and 205 independently curated records; all 350 meanings are editorial glosses.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 18/18 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
+- Selector improvement: retrieval now reserves a result for each requested theme, preferring an exact theme tag before broader related aliases. This prevents broad related tags (such as “vefa”) from crowding out a direct “dostluk” match.
