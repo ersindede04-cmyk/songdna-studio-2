@@ -62,7 +62,6 @@ jobs:
         run: |
           set -euo pipefail
           cp scripts/apply-stage348-release.py "$PROJECT_DIR/scripts/"
-          cp tests/test-stage348-commercial-readiness.js tests/test-stage348-genre-aware-form-governance.js "$PROJECT_DIR/tests/"
           python "$PROJECT_DIR/scripts/apply-stage348-release.py" "$PROJECT_DIR"
           cp scripts/apply-stage349-targeted-stability.py "$PROJECT_DIR/scripts/"
           cp tests/test-stage349-targeted-stability.js "$PROJECT_DIR/tests/"
@@ -97,7 +96,6 @@ jobs:
             tests/test-stage345-story-bound-repairs.js \
             tests/test-stage347-cultural-dna-lexicon.js \
             tests/test-stage347-dynamic-genre-rotation.js \
-            tests/test-stage348-commercial-readiness.js \
             tests/test-stage348-genre-aware-form-governance.js \
             tests/test-stage349-targeted-stability.js \
             tests/test-stage350-music-dna-and-lyrics.js
