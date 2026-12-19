@@ -138,7 +138,7 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 additional phrase forms listed in Table 1 of Bülent Aras (2025), from the study of idioms in TRT folk-song repertoire. The table reports 368 idioms in total and includes repertory numbers; phrase forms in this batch are source-attested in the table.
 - The batch broadens themes beyond romantic longing: gurbet, memory, hardship, social connection, mourning, contentment, and emotional withdrawal.
 - Meanings, theme tags, register and usage guidance are editorial interpretations, not definitions supplied by the source. Highly figurative/archaic entries are tagged traditional-poetic and must not leak into modern genres by default. No song lyric lines are stored.
-- Turkish total: 350 records; 145 source-attested phrase forms and 205 independently curated records. All 325 meanings remain editorial glosses.
+- Turkish total: 350 records; 145 source-attested phrase forms and 205 independently curated records. All 350 meanings remain editorial glosses.
 
 
 ## Current validation after batch 13 (2026-12-19)
@@ -168,3 +168,13 @@ This document records an evolving source survey and curation protocol. It does n
 - Each record is tagged with its region; meanings are paraphrased from the article and marked source-defined-paraphrased. These forms are not standard Turkish and must not be mixed into default lyrics.
 - Selector policy updated: region-specific entries are excluded when no region is selected; a matching region must be explicitly selected to retrieve them.
 - Turkish total: 375 records; 170 source-attested phrase forms (145 folk-repertoire + 25 regional dialect) and 205 independently curated records. The 350 earlier records retain editorial-gloss meanings; 25 dialect meanings are source-defined paraphrases.
+
+
+## Current validation after batch 15 (2026-12-19)
+- Turkish library: 375 records; 375 unique IDs and 375 unique normalized expressions.
+- Phrase evidence: 170 source-attested forms (145 from TRT folk-repertoire research and 25 from Karabük/Niğde dialect research) plus 205 independently curated records.
+- Meaning evidence: 350 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Regional audit: 18 Niğde records and 7 Karabük records; both regions are excluded from default retrieval and require an explicit matching region selection.
+- Selector regression: 19/19 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
+- Selector now preserves requested theme coverage, prioritizing exact theme tags over broader related tags.
