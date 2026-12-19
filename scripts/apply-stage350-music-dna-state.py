@@ -83,19 +83,33 @@ s=once(s,
 "category state coverage")
 s=once(s,
 "  if(dna&&typeof root.songDnaDomainForIndex==='function')return root.songDnaDomainForIndex(Number(dna.value));",
-"  if(dna&&dna.value!==''&&dna.value!=='none'&&Number.isInteger(Number(dna.value))&&typeof root.songDnaDomainForIndex==='function')return root.songDnaDomainForIndex(Number(dna.value));",
+"""  if(dna&&dna.value!==''&&dna.value!=='none'&&Number.isInteger(Number(dna.value))&&typeof root.songDnaDomainForIndex==='function')return root.songDnaDomainForIndex(Number(dna.value));
+  const mode=String(doc.body?.dataset?.productionMode||'').toLowerCase();
+  if(mode==='traditional'||mode==='modern')return mode;
+  const traditional=$('traditionalMusicEnabled'),modern=$('modernMusicEnabled');
+  if(traditional?.checked&&!modern?.checked)return 'traditional';
+  if(modern?.checked&&!traditional?.checked)return 'modern';
+  return 'unknown';""",
 "empty main Music DNA domain guard")
 s=once(s,
 " function clearValue(id){const el=$(id);if(!el)return false;el.value='';return true;}",
-" function clearValue(id){const el=$(id);if(!el)return false;el.value='';fire(id);return true;}",
+" function clearValue(id){const el=$(id);if(!el)return false;el.value='';if(typeof el.dispatchEvent==='function')el.dispatchEvent(new root.Event('input',{bubbles:true}));fire(id);return true;}",
 "clear input change propagation")
+s=once(s,
+"  if(!p)return {ok:false,reason:'NO_PRIMARY_PROFILE'};",
+"",
+"allow reset without primary profile")
+s=once(s,
+"  const id=p.id||'base';",
+"  const id=p?.id||'base';",
+"reset base profile id")
 s=once(s,
 "productionVariantQuick:'balanced',\n   productionVariantQuick:'balanced',",
 "productionVariantQuick:'balanced',",
 "duplicate default cleanup")
 s=once(s,
 "root.SongDnaProductionDefaults={version:'1.1',activeDomain,reset,onMusicDnaChange,captureSettings,applyDomainState,manualOverridesRemainWithinSmartProduction:true,categoryScopedReset:true,categorySettingsIndependent:true,preservesPrimaryMusicDna:true,preservesStory:true};",
-"root.SongDnaProductionDefaults={version:'1.2',activeDomain,reset,onMusicDnaChange,captureSettings,applyDomainState,manualOverridesRemainWithinSmartProduction:true,categoryScopedReset:true,categorySettingsIndependent:true,preservesPrimaryMusicDna:true,preservesStory:true,emptyPrimaryDomain:'unknown',clearedInputsDispatchChange:true,smartProductionModeCategoryScoped:true};",
+"root.SongDnaProductionDefaults={version:'1.3',activeDomain,reset,onMusicDnaChange,captureSettings,applyDomainState,manualOverridesRemainWithinSmartProduction:true,categoryScopedReset:true,categorySettingsIndependent:true,preservesPrimaryMusicDna:true,preservesStory:true,emptyPrimaryDomain:'unknown',clearedInputsDispatchChange:true,smartProductionModeCategoryScoped:true,resetWorksWithoutPrimaryMusicDna:true,resetInputEvents:'input+change'};",
 "production defaults API version")
 p.write_text(s)
 
