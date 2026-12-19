@@ -185,3 +185,13 @@ This document records an evolving source survey and curation protocol. It does n
 - The batch targets direct speech, accountability, boundaries, social criticism, perspective-taking, communication gaps and emotionally mature relationships. The cited rap/pop studies and collocation work inform the themes and register design; they do not individually attest these exact phrases.
 - All 25 records are editorially curated and have editorial meaning glosses. They are optional hints, not mandatory insertion tokens. No copyrighted lyric lines are stored.
 - Turkish total: 400 records; 170 source-attested phrase forms and 230 independently curated records. Meaning evidence: 375 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 16 (2026-12-19)
+- Turkish library: 400 records; 400 unique IDs and 400 unique normalized expressions.
+- Phrase evidence: 170 source-attested forms and 230 independently curated records.
+- Meaning evidence: 375 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Regional audit: 18 Niğde and 7 Karabük records; both regions remain excluded from default retrieval and require explicit region selection.
+- Selector regression: 20/20 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
+- Genre retrieval smoke tests cover Afro House, Turkish Pop, Turkish Art Music, Modern Trap, Boom Bap, and Turkish Folk. The selector preserves the chosen primary genre and now protects both requested-theme coverage and region boundaries.
