@@ -98,7 +98,7 @@
         "rnb"
       ],
       "register": "cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "verbo-pronominal",
       "provenance": "curated-original-guidance",
@@ -120,7 +120,7 @@
         "bachata"
       ],
       "register": "cotidiano-poetico",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "frase-idiomatica",
       "provenance": "curated-original-guidance",
@@ -142,7 +142,7 @@
         "latin trap"
       ],
       "register": "cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "metafora-idiomatica",
       "provenance": "curated-original-guidance",
@@ -163,7 +163,7 @@
         "bachata"
       ],
       "register": "coloquial",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "expresion",
       "provenance": "curated-original-guidance",
@@ -184,7 +184,7 @@
         "rock"
       ],
       "register": "neutral",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "metafora",
       "provenance": "curated-original-guidance",
@@ -205,7 +205,7 @@
         "pop latino"
       ],
       "register": "poetico-cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "metafora",
       "provenance": "curated-original-guidance",
@@ -227,7 +227,7 @@
         "pop latino"
       ],
       "register": "cotidiano-poetico",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "frase-original",
       "provenance": "curated-original-guidance",
@@ -249,7 +249,7 @@
         "pop latino"
       ],
       "register": "cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "locucion-verbal",
       "provenance": "curated-original-guidance",
@@ -271,7 +271,7 @@
         "pop latino"
       ],
       "register": "cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "collocation",
       "provenance": "curated-original-guidance",
@@ -292,7 +292,7 @@
         "reggaeton"
       ],
       "register": "coloquial",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "locucion",
       "provenance": "curated-original-guidance",
@@ -314,7 +314,7 @@
         "rap"
       ],
       "register": "neutral",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "collocation",
       "provenance": "curated-original-guidance",
@@ -335,7 +335,7 @@
         "rock"
       ],
       "register": "coloquial",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "frase-idiomatica",
       "provenance": "curated-original-guidance",
@@ -356,7 +356,7 @@
         "pop latino"
       ],
       "register": "coloquial",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "locucion",
       "provenance": "curated-original-guidance",
@@ -378,7 +378,7 @@
         "latin trap"
       ],
       "register": "cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "locucion",
       "provenance": "curated-original-guidance",
@@ -399,7 +399,7 @@
         "rnb"
       ],
       "register": "cotidiano-poetico",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "concepto-metaforico",
       "provenance": "curated-original-guidance",
@@ -421,7 +421,7 @@
         "indie"
       ],
       "register": "poetico-cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "metafora",
       "provenance": "curated-original-guidance",
@@ -443,7 +443,7 @@
         "pop latino"
       ],
       "register": "neutral",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "verbo-pronominal",
       "provenance": "curated-original-guidance",
@@ -465,7 +465,7 @@
         "soul"
       ],
       "register": "cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "locucion",
       "provenance": "curated-original-guidance",
@@ -487,7 +487,7 @@
         "balada"
       ],
       "register": "cotidiano",
-      "language": "tr",
+      "language": "es",
       "region": "general",
       "function": "locucion",
       "provenance": "curated-original-guidance",
