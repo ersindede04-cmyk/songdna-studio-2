@@ -253,7 +253,26 @@ function retrieveMultilingualLexicalPacket({
   }).sort((a,b) => b.score - a.score || a.record.id.localeCompare(b.record.id));
 
   const max = Math.max(1, Math.min(Number(limit) || 8, 12));
-  const selected = candidates.slice(0, max).map(({record}) => ({
+  // Reserve one matching record for each requested theme before filling by score.
+  // This prevents a growing folk/idiom library from crowding out a less frequent theme.
+  const selectedCandidates = [];
+  for (const theme of themes) {
+    const aliases = (RECORD_THEME_MAP[lang] && RECORD_THEME_MAP[lang][theme]) || [theme];
+    const match = candidates.find(({record}) =>
+      record.themes.some(tag => aliases.map(alias => normalize(alias, lang)).includes(normalize(tag, lang)))
+    );
+    if (match && !selectedCandidates.some(item => item.record.id === match.record.id)) {
+      selectedCandidates.push(match);
+    }
+  }
+  for (const candidate of candidates) {
+    if (selectedCandidates.length >= max) break;
+    if (!selectedCandidates.some(item => item.record.id === candidate.record.id)) {
+      selectedCandidates.push(candidate);
+    }
+  }
+
+  const selected = selectedCandidates.slice(0, max).map(({record}) => ({
     id: record.id,
     expression: record.expression,
     meaning: record.meaning,
