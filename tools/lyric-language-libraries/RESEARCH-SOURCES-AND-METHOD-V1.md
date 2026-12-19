@@ -66,11 +66,11 @@ Each candidate record should include:
 Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive lyric excerpts. Use lyric materials only where access and terms permit, and analyze broad linguistic patterns. Store independently written definitions, semantic notes, collocation guidance, and original phrase patterns. Prefer public-domain, openly licensed, or explicitly permitted corpora for textual examples. Record source and licence/provenance for every imported dataset.
 
 ## Current progress (2026-12-19)
-- Turkish library has 108 records across four research batches. The first 1,000-record milestone is not yet reached.
+- Turkish library has 128 records across five research batches. The first 1,000-record milestone is not yet reached.
 - The Turkish additions include source-attested folk expressions where a source table was available, plus independently authored modern usage guidance. These provenance classes must not be conflated.
 - The 2025 dialect study supports region-aware curation for Karabük and Niğde, but no region-specific phrase should be added from an abstract alone; individual forms must be checked in the full article or source dictionary.
 - The 2026 Musa Eroğlu study reports 340 idioms across 152 songs, but this project does not copy song lines or claim to have ingested its full table.
-- The isolated selector was expanded for theme coverage and specific/hybrid genre matching; automated tests and production call-site integration are still pending.
+- The isolated selector was expanded for theme coverage, specific/hybrid genre matching, and explicit primary-genre precedence. Eight direct runtime checks passed in this session; the committed Node test file is available for repository-side execution. Production call-site integration is still pending.
 
 ## Status
 This document records an evolving source survey and curation protocol. It does not mean that any external corpus has been downloaded, licensed, ingested, or exhaustively analyzed. The libraries remain research prototypes and are not yet connected to production generation.
