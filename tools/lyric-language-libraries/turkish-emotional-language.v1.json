@@ -3,7 +3,7 @@
   "libraryId": "melodidna-tr-emotional-language-v1",
   "language": "tr",
   "displayName": "Türkçe Duygusal Müzikal Dil Kütüphanesi",
-  "release": "research-batch-06",
+  "release": "research-batch-07",
   "status": "research-seed",
   "themes": [
     "love",
@@ -13,7 +13,7 @@
     "loneliness",
     "reunion"
   ],
-  "recordCount": 158,
+  "recordCount": 178,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -125,7 +125,7 @@
     }
   ],
   "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
-  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored. Every Turkish record now separates phrase evidence from semantic interpretation via `evidence.phraseEvidence` and `evidence.meaningEvidence`; source-attested phrase forms must not be mistaken for source-defined meanings.",
+  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored. Every Turkish record now separates phrase evidence from semantic interpretation via `evidence.phraseEvidence` and `evidence.meaningEvidence`; source-attested phrase forms must not be mistaken for source-defined meanings. Research batch 07 adds 20 contemporary rap/pop discourse entries informed by thematic and content-analysis studies. These are editorial phrase patterns and genre-use notes, not quotations from songs and not individually attested phrases from the studies. No copyrighted lyric lines or artist-specific imitations are stored.",
   "records": [
     {
       "id": "tr-love-001",
@@ -4614,6 +4614,573 @@
       "usageGuidance": "İfade edilemeyen duygu için güçlü bir imgedir; aynı şarkıda benzer düğüm imgeleri yığılmamalı.",
       "evidence": {
         "phraseEvidence": "source-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-001",
+      "expression": "kendini ispat",
+      "meaning": "Kişinin değerini, becerisini veya varlığını başkalarına göstermeye çalışması.",
+      "themes": [
+        "kimlik",
+        "ozguven",
+        "basari"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "melodicTrap"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "discourse-pattern",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Rap anlatısında özne ve mücadele merkezli bir kalıptır; boş övgü yerine kanıtlayan bir eylem veya bedel eşlik etmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-002",
+      "expression": "hedef ve kararlılık",
+      "meaning": "Bir amaca yönelme ve engellere rağmen sürdürme iradesi.",
+      "themes": [
+        "basari",
+        "kararlilik",
+        "umut"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "drill",
+        "pop"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Kişisel ilerleme anlatısına uygundur; motivasyon sloganına dönüşmemesi için somut bir seçimle desteklenmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-003",
+      "expression": "yaşam mücadelesi",
+      "meaning": "Zorluklarla baş etme ve ayakta kalma çabası.",
+      "themes": [
+        "hayat_mucadelesi",
+        "dayaniklilik",
+        "adalet"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "arabeskRap",
+        "melodicTrap"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Toplumsal veya kişisel çatışmayı taşıyabilir; her zaman yoksulluk ya da sokak klişesiyle anlatılmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-004",
+      "expression": "sisteme itiraz",
+      "meaning": "Kurulu düzene, kurallara veya güç ilişkilerine karşı çıkma.",
+      "themes": [
+        "itiraz",
+        "adalet",
+        "toplum"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "drill"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "discourse-pattern",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Protest rapte kullanılabilir; itirazın hedefi ve nedeni belirsiz bırakılmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-005",
+      "expression": "eşitsizlikle yüzleşmek",
+      "meaning": "Toplumsal veya kişisel fırsat eşitsizliğini fark etmek ve dile getirmek.",
+      "themes": [
+        "adalet",
+        "toplum",
+        "kimlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "folk"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "discourse-pattern",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Sosyal eleştiri için uygundur; soyut slogan yerine anlatıcının gördüğü sonuçla ilişkilendirilmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-006",
+      "expression": "mahalle yaşantısı",
+      "meaning": "Yakın çevre, komşuluk, sokak ve yerel topluluk deneyimi.",
+      "themes": [
+        "aidiyet",
+        "toplum",
+        "gecmis"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "drill"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Yerel ayrıntı anlatıya gerçeklik katabilir; her rap karakterini otomatik olarak sokak anlatıcısına dönüştürmemeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-007",
+      "expression": "kişisel hikâye",
+      "meaning": "Anlatıcının kendi geçmişini, kararlarını ve değişimini aktarması.",
+      "themes": [
+        "kimlik",
+        "gecmis",
+        "degisim"
+      ],
+      "genreProfiles": [
+        "rap",
+        "melodicTrap",
+        "pop",
+        "rnb"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "narrative-pattern",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Birinci tekil anlatıda güçlüdür; yalnızca kendini övmek yerine çelişki ve dönüşüm de içerebilir.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-008",
+      "expression": "kendine güven",
+      "meaning": "Kendi kararına ve becerisine inanma.",
+      "themes": [
+        "ozguven",
+        "kimlik",
+        "kararlilik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "drill",
+        "pop"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Özgüven ile başkasını küçümsemeyi ayır; anlatıcı güçlü olabilir ama tek boyutlu olmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-009",
+      "expression": "başarıya ulaşmak",
+      "meaning": "Emek ve çaba sonucunda hedeflenen noktaya varmak.",
+      "themes": [
+        "basari",
+        "emek",
+        "umut"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Sonucu değil süreci de göster; başarıyı yalnızca para veya şöhretle eşitleme.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-010",
+      "expression": "disiplinli kalmak",
+      "meaning": "Zorlayıcı koşullarda çalışma düzenini ve kararlılığı sürdürmek.",
+      "themes": [
+        "disiplin",
+        "emek",
+        "kararlilik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "drill"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Kişisel gelişim anlatısına uygundur; kuru motivasyon dili yerine davranışla gösterilmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-011",
+      "expression": "gerçek yüzünü görmek",
+      "meaning": "Bir kişinin veya durumun görünenden farklı yönünü fark etmek.",
+      "themes": [
+        "guvensizlik",
+        "hayal_kirikligi",
+        "kimlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "melodicTrap",
+        "pop",
+        "arabeskRap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom-pattern",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "İhanet veya farkındalık anlatısında kullanılabilir; kimin neyi sakladığı hikâyede anlaşılmalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-012",
+      "expression": "derdimle baş başa",
+      "meaning": "Kişinin sorunlarıyla tek başına kalması.",
+      "themes": [
+        "yalnizlik",
+        "kaygi",
+        "hayat_mucadelesi"
+      ],
+      "genreProfiles": [
+        "rap",
+        "melodicTrap",
+        "arabeskRap"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "İç konuşma ve melankolik rapte doğal olabilir; her kıtada yalnızlık vurgusuna dönüştürülmemeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-013",
+      "expression": "aşk acısı",
+      "meaning": "Romantik ilişkinin bitmesi veya karşılıksız kalmasıyla yaşanan duygusal acı.",
+      "themes": [
+        "ask",
+        "ayrilik",
+        "aci"
+      ],
+      "genreProfiles": [
+        "rap",
+        "melodicTrap",
+        "pop",
+        "rnb"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Güncel rap ve popta anlaşılır bir tema adıdır; klişe yakınmalar yerine ilişkinin özgün çatışmasını kur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-014",
+      "expression": "sadakatsizlik",
+      "meaning": "İlişkide verilen bağlılık sözünün bozulması.",
+      "themes": [
+        "aldatma",
+        "ihanet",
+        "guvensizlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "melodicTrap",
+        "pop",
+        "rnb"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "İhaneti yalnızca suçlama olarak değil, güvenin nasıl değiştiği üzerinden işle.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-015",
+      "expression": "gece hayatı",
+      "meaning": "Gece saatlerinde süren eğlence, sosyalleşme ve şehir deneyimi.",
+      "themes": [
+        "heyecan",
+        "yalnizlik",
+        "iliskiler"
+      ],
+      "genreProfiles": [
+        "rap",
+        "drill",
+        "pop",
+        "rnb"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Bir sahne veya atmosfer kurmak için kullanılabilir; otomatik olarak lüks ve gösteriş anlamına gelmez.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-016",
+      "expression": "şöhretin bedeli",
+      "meaning": "Tanınmanın getirdiği baskı, mahremiyet kaybı veya ilişkisel zorluklar.",
+      "themes": [
+        "basari",
+        "kaygi",
+        "kimlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "melodicTrap",
+        "pop"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Şöhret temasını tek yönlü övgüden çıkarır; karakterin kaybettiği veya korumaya çalıştığı şeyi göster.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-017",
+      "expression": "yükseliş hikâyesi",
+      "meaning": "Başlangıçtaki güçlüklerden daha iyi bir konuma ilerleme anlatısı.",
+      "themes": [
+        "basari",
+        "hayat_mucadelesi",
+        "umut"
+      ],
+      "genreProfiles": [
+        "rap",
+        "drill",
+        "boomBap"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "narrative-pattern",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Gelişim ve dönüşüm içerir; yalnızca zenginleşme veya başkalarını geride bırakma klişesine sıkışmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-018",
+      "expression": "sosyal medyada görünmek",
+      "meaning": "Dijital platformlarda kendini sunma ve başkalarının bakışına açık olma durumu.",
+      "themes": [
+        "kimlik",
+        "toplum_baskisi",
+        "yabancilasma"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rnb"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-discourse-1990-2025-2025"
+      ],
+      "usageGuidance": "Dijital çağ anlatısında kullanılabilir; platform adları veya geçici trendler gereksiz yere sözlere doldurulmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-019",
+      "expression": "tüketim kültürü",
+      "meaning": "Kimlik ve mutluluğun satın alınan ürünler üzerinden kurulması.",
+      "themes": [
+        "toplum",
+        "kimlik",
+        "yabancilasma"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "pop"
+      ],
+      "register": "contemporary",
+      "language": "tr",
+      "region": "general",
+      "function": "thematic-collocation",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-pop-2022-content-analysis-2024"
+      ],
+      "usageGuidance": "Eleştirel anlatıda işe yarar; markaları ve nesneleri sıralamak yerine karakterin değer çatışmasını anlat.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-020",
+      "expression": "argo ve hitap dili",
+      "meaning": "Yakınlık, meydan okuma, hayranlık veya gerilim kuran gündelik sesleniş biçimleri.",
+      "themes": [
+        "ifade",
+        "iliskiler",
+        "ofke"
+      ],
+      "genreProfiles": [
+        "rap",
+        "drill",
+        "hiphop"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "register-guidance",
+      "provenance": "research-informed-editorial-curation",
+      "sourceRefs": [
+        "turkish-rap-politeness-strategies-2025"
+      ],
+      "usageGuidance": "Hitap sözcükleri karakter ve ilişkiye uygun seçilmeli; argo sırf tür rap diye zorunlu eklenmemeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
         "meaningEvidence": "editorial-gloss"
       }
     }
