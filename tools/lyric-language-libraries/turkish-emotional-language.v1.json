@@ -3,7 +3,7 @@
   "libraryId": "melodidna-tr-emotional-language-v1",
   "language": "tr",
   "displayName": "Türkçe Duygusal Müzikal Dil Kütüphanesi",
-  "release": "research-batch-38",
+  "release": "research-batch-39",
   "status": "research-seed",
   "themes": [
     "aci",
@@ -124,7 +124,7 @@
     "yenilenme",
     "yorgunluk"
   ],
-  "recordCount": 950,
+  "recordCount": 975,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -278,7 +278,7 @@
     }
   ],
   "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
-  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored. Every Turkish record now separates phrase evidence from semantic interpretation via `evidence.phraseEvidence` and `evidence.meaningEvidence`; source-attested phrase forms must not be mistaken for source-defined meanings. Research batch 07 adds 20 contemporary rap/pop discourse entries informed by thematic and content-analysis studies. These are editorial phrase patterns and genre-use notes, not quotations from songs and not individually attested phrases from the studies. No copyrighted lyric lines or artist-specific imitations are stored. Research batch 08 adds 22 independently curated everyday Turkish spoken expressions and collocation patterns (e.g. conversational stance, hesitation, conflict, acceptance and decision). They are not claimed as individually attested by the cited collocation or song-language research. Phrase forms and semantic notes are editorial guidance; no copyrighted lyric lines are stored. Research batch 09 adds 25 independently curated contemporary spoken-language, pop and rap expression patterns. The selected studies inform thematic and pragmatic coverage (including daily-life narratives, stance, address, support, conflict and social identity); they do not individually attest the exact 25 phrase forms. No copyrighted lyric lines or profanity-based examples are included. Research batch 10 adds 20 independently curated Turkish conversational expressions and collocations focused on interpersonal misunderstanding, self-respect, empathy, resilience, decision-making and everyday conflict. The cited TDK, collocation and song-language/rap studies inform curation and register guidance; they do not individually attest these exact phrase forms. All meanings are editorial glosses; no copyrighted lyric lines are stored. Research batch 11 adds 30 independently curated records: 10 Turkish Afro House vocal-language patterns, 10 contemporary Turkish Pop expressions, and 10 Turkish Art Music/classical-poetic expressions. These are editorially curated, not individually attested by the cited studies. Afro House entries focus on natural Turkish vocal phrasing, movement, call-and-response suitability and rhythmic brevity without meaningless filler; Art Music entries are explicitly tagged classical-poetic/literary to prevent register leakage into modern genres. No copyrighted lyrics are stored. Research batch 12 adds 25 phrase forms listed in Table 1 of Bülent Aras (2025), which analyzes idioms found in TRT folk-song repertoire but absent from the TDK online idiom dictionary. Phrase forms are source-attested in that table; all meanings, register labels and usage guidance are editorial interpretations because the paper does not define the listed idioms. No song lyric lines are stored. Research batch 13 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the study's table; meanings, themes, register and usage notes are editorial interpretations. Entries with archaic or highly figurative wording are tagged traditional-poetic and should not leak into modern genres by default. No lyric lines are copied or stored. Research batch 14 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the study's table; meanings, themes, register and usage notes are editorial interpretations. This batch broadens coverage into responsibility, resilience, mourning, social bonds, waiting and resolve. No lyric lines are copied or stored. Research batch 15 adds 25 source-attested dialect expressions from Seyfettin Özdemirel (2025), collected from Karabük/Merkez and Niğde/Dündarlı informants. Each entry carries its region and is excluded from default non-regional retrieval unless the user selects a matching region. Meanings are paraphrased from the article's explicit definitions and are marked source-defined-paraphrased. No copyrighted lyrics are stored. Research batch 16 adds 25 original contemporary Turkish phrase patterns: 10 Modern Trap, 10 Boom Bap and 5 Turkish Pop. The cited studies and collocation work inform thematic and register design, not individual phrase attestation. All entries are optional language guidance; no lyric lines are stored. Research batch 17 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the table; meanings, themes, register and usage notes are editorial interpretations. This batch adds vocabulary for responsibility, family disruption, social judgment, grief, exile, devotion and endurance. No lyric lines are copied or stored. Research batch 18 adds 10 original Turkish Afro House vocal-phrase patterns and 15 classical-poetic lexemes for Turkish Art Music. These are optional editorial language hints, not genre-attested phrase forms; traditional lexemes are explicitly register-gated to avoid leaking into modern genres. No copyrighted lyrics are stored. Research batch 19 adds 25 independently curated contemporary Turkish collocations and phrase patterns for communication, self-respect, accountability, mutual support, relationship distance and decision-making. Research studies inform thematic/register selection, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 20 adds 25 independently curated contemporary Turkish collocations and phrase patterns around personal boundaries, responsibility, belonging, emotional openness, mutual support and resilience. The cited collocation, rap, pop and song-language studies inform thematic/register coverage, not individual phrase attestation. No copyrighted lyrics are stored. Research batch 21 adds 25 independently curated Turkish collocations and phrase patterns for communication, shared responsibility, social justice, mutual trust, memory and support. Cited studies inform thematic/register selection, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 22 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the folk-repertoire table; meanings, themes, register and usage notes are editorial interpretations. No copyrighted lyric lines are stored. Research batch 23 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the folk-repertoire table; meanings, themes, register and usage notes are editorial interpretations. The batch adds rural life, family, social responsibility, justice, memory and separation vocabulary. No copyrighted lyric lines are stored. Research batch 24 adds 25 independently curated contemporary Turkish phrase patterns for self-questioning, perspective-taking, forgiveness, emotional distance, rebuilding and identity. Cited studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 25 adds 10 original Afro House vocal-phrase patterns and 15 classical-poetic lexemes for Turkish Art Music. These are optional editorial hints, not source-attested genre idioms; traditional terms are register-gated and must not leak into modern genres. No copyrighted lyrics are stored. Research batch 26 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the folk-repertoire table; meanings, themes, register and usage notes are editorial interpretations. The batch adds family, social support, conflict, nature, separation and folk love-language expressions. No copyrighted lyric lines are stored. Research batch 27 adds 25 independently curated contemporary Turkish expressions for self-worth, fairness, trust, mutual support, boundaries and agency. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 28 adds 25 independently curated contemporary Turkish phrase patterns for personal boundaries, hidden truths, self-disclosure, role changes, self-trust and agency. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 29 adds 15 classical-poetic lexemes for Turkish Art Music and 10 folk/family collocations. These are editorially curated, not individually attested in the cited sources; classical terms are register-gated and household/family phrases are only selected for relevant themes. No copyrighted lyrics are stored. Research batch 30 adds 25 independently curated Turkish expressions for resistance, accountability, exclusion, self-reliance, conflict and speaking up. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 31 adds 25 independently curated Turkish expressions for rights, voice, accountability, empathy, inner conflict and communication. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 32 adds 25 independently curated Turkish phrase patterns for absence, waiting, separation, self-reflection, emotional uncertainty, mutual support and reconciliation. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 33 adds 25 independently curated Turkish expressions for trust, justice, mutual support, conflict, careful speech and social bonds. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 34 adds 25 independently curated Turkish expressions for trust, dignity, uncertainty, self-restraint, support and letting go. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 35 adds 25 independently curated Turkish expressions for concern, waiting, belonging, encouragement, emotional recovery and mutual support. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 36 adds 25 independently curated Turkish expressions for trust, attraction, memory, emotional distance, reconciliation and support. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 37 adds 25 independently curated Turkish expressions for guidance, care, trust, respect, resistance and relationship change. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 38 adds 25 independently curated Turkish expressions for emotional adjustment, separation, second chances, self-change and consequences. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored.",
+  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored. Every Turkish record now separates phrase evidence from semantic interpretation via `evidence.phraseEvidence` and `evidence.meaningEvidence`; source-attested phrase forms must not be mistaken for source-defined meanings. Research batch 07 adds 20 contemporary rap/pop discourse entries informed by thematic and content-analysis studies. These are editorial phrase patterns and genre-use notes, not quotations from songs and not individually attested phrases from the studies. No copyrighted lyric lines or artist-specific imitations are stored. Research batch 08 adds 22 independently curated everyday Turkish spoken expressions and collocation patterns (e.g. conversational stance, hesitation, conflict, acceptance and decision). They are not claimed as individually attested by the cited collocation or song-language research. Phrase forms and semantic notes are editorial guidance; no copyrighted lyric lines are stored. Research batch 09 adds 25 independently curated contemporary spoken-language, pop and rap expression patterns. The selected studies inform thematic and pragmatic coverage (including daily-life narratives, stance, address, support, conflict and social identity); they do not individually attest the exact 25 phrase forms. No copyrighted lyric lines or profanity-based examples are included. Research batch 10 adds 20 independently curated Turkish conversational expressions and collocations focused on interpersonal misunderstanding, self-respect, empathy, resilience, decision-making and everyday conflict. The cited TDK, collocation and song-language/rap studies inform curation and register guidance; they do not individually attest these exact phrase forms. All meanings are editorial glosses; no copyrighted lyric lines are stored. Research batch 11 adds 30 independently curated records: 10 Turkish Afro House vocal-language patterns, 10 contemporary Turkish Pop expressions, and 10 Turkish Art Music/classical-poetic expressions. These are editorially curated, not individually attested by the cited studies. Afro House entries focus on natural Turkish vocal phrasing, movement, call-and-response suitability and rhythmic brevity without meaningless filler; Art Music entries are explicitly tagged classical-poetic/literary to prevent register leakage into modern genres. No copyrighted lyrics are stored. Research batch 12 adds 25 phrase forms listed in Table 1 of Bülent Aras (2025), which analyzes idioms found in TRT folk-song repertoire but absent from the TDK online idiom dictionary. Phrase forms are source-attested in that table; all meanings, register labels and usage guidance are editorial interpretations because the paper does not define the listed idioms. No song lyric lines are stored. Research batch 13 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the study's table; meanings, themes, register and usage notes are editorial interpretations. Entries with archaic or highly figurative wording are tagged traditional-poetic and should not leak into modern genres by default. No lyric lines are copied or stored. Research batch 14 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the study's table; meanings, themes, register and usage notes are editorial interpretations. This batch broadens coverage into responsibility, resilience, mourning, social bonds, waiting and resolve. No lyric lines are copied or stored. Research batch 15 adds 25 source-attested dialect expressions from Seyfettin Özdemirel (2025), collected from Karabük/Merkez and Niğde/Dündarlı informants. Each entry carries its region and is excluded from default non-regional retrieval unless the user selects a matching region. Meanings are paraphrased from the article's explicit definitions and are marked source-defined-paraphrased. No copyrighted lyrics are stored. Research batch 16 adds 25 original contemporary Turkish phrase patterns: 10 Modern Trap, 10 Boom Bap and 5 Turkish Pop. The cited studies and collocation work inform thematic and register design, not individual phrase attestation. All entries are optional language guidance; no lyric lines are stored. Research batch 17 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the table; meanings, themes, register and usage notes are editorial interpretations. This batch adds vocabulary for responsibility, family disruption, social judgment, grief, exile, devotion and endurance. No lyric lines are copied or stored. Research batch 18 adds 10 original Turkish Afro House vocal-phrase patterns and 15 classical-poetic lexemes for Turkish Art Music. These are optional editorial language hints, not genre-attested phrase forms; traditional lexemes are explicitly register-gated to avoid leaking into modern genres. No copyrighted lyrics are stored. Research batch 19 adds 25 independently curated contemporary Turkish collocations and phrase patterns for communication, self-respect, accountability, mutual support, relationship distance and decision-making. Research studies inform thematic/register selection, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 20 adds 25 independently curated contemporary Turkish collocations and phrase patterns around personal boundaries, responsibility, belonging, emotional openness, mutual support and resilience. The cited collocation, rap, pop and song-language studies inform thematic/register coverage, not individual phrase attestation. No copyrighted lyrics are stored. Research batch 21 adds 25 independently curated Turkish collocations and phrase patterns for communication, shared responsibility, social justice, mutual trust, memory and support. Cited studies inform thematic/register selection, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 22 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the folk-repertoire table; meanings, themes, register and usage notes are editorial interpretations. No copyrighted lyric lines are stored. Research batch 23 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the folk-repertoire table; meanings, themes, register and usage notes are editorial interpretations. The batch adds rural life, family, social responsibility, justice, memory and separation vocabulary. No copyrighted lyric lines are stored. Research batch 24 adds 25 independently curated contemporary Turkish phrase patterns for self-questioning, perspective-taking, forgiveness, emotional distance, rebuilding and identity. Cited studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 25 adds 10 original Afro House vocal-phrase patterns and 15 classical-poetic lexemes for Turkish Art Music. These are optional editorial hints, not source-attested genre idioms; traditional terms are register-gated and must not leak into modern genres. No copyrighted lyrics are stored. Research batch 26 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the folk-repertoire table; meanings, themes, register and usage notes are editorial interpretations. The batch adds family, social support, conflict, nature, separation and folk love-language expressions. No copyrighted lyric lines are stored. Research batch 27 adds 25 independently curated contemporary Turkish expressions for self-worth, fairness, trust, mutual support, boundaries and agency. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 28 adds 25 independently curated contemporary Turkish phrase patterns for personal boundaries, hidden truths, self-disclosure, role changes, self-trust and agency. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 29 adds 15 classical-poetic lexemes for Turkish Art Music and 10 folk/family collocations. These are editorially curated, not individually attested in the cited sources; classical terms are register-gated and household/family phrases are only selected for relevant themes. No copyrighted lyrics are stored. Research batch 30 adds 25 independently curated Turkish expressions for resistance, accountability, exclusion, self-reliance, conflict and speaking up. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 31 adds 25 independently curated Turkish expressions for rights, voice, accountability, empathy, inner conflict and communication. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 32 adds 25 independently curated Turkish phrase patterns for absence, waiting, separation, self-reflection, emotional uncertainty, mutual support and reconciliation. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 33 adds 25 independently curated Turkish expressions for trust, justice, mutual support, conflict, careful speech and social bonds. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 34 adds 25 independently curated Turkish expressions for trust, dignity, uncertainty, self-restraint, support and letting go. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 35 adds 25 independently curated Turkish expressions for concern, waiting, belonging, encouragement, emotional recovery and mutual support. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 36 adds 25 independently curated Turkish expressions for trust, attraction, memory, emotional distance, reconciliation and support. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 37 adds 25 independently curated Turkish expressions for guidance, care, trust, respect, resistance and relationship change. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 38 adds 25 independently curated Turkish expressions for emotional adjustment, separation, second chances, self-change and consequences. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored. Research batch 39 adds 25 independently curated Turkish expressions for trust, emotional boundaries, dreams, support and personal decisions. Cited collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. No copyrighted lyrics are stored.",
   "records": [
     {
       "id": "tr-love-001",
@@ -28471,6 +28471,806 @@
         "turkish-song-language-meb-conference-2026"
       ],
       "usageGuidance": "İlişkideki güç dengesini anlatır; kendini değersizleştirmeyi romantikleştirme.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-001",
+      "expression": "birinin yanında kendini güvende hissetmek",
+      "meaning": "Bir kişinin yanında tehdit veya yargılanma korkusu duymadan rahat olabilmek.",
+      "themes": [
+        "guven",
+        "huzur",
+        "yakinlik"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Güvenli ilişki anlatısına uygundur; duygusal güvenin nedeni davranışlarla gösterilmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-002",
+      "expression": "birinin sözünü ciddiye almak",
+      "meaning": "Bir kişinin söylediklerine önem verip onları dikkate almak.",
+      "themes": [
+        "saygi",
+        "iletisim",
+        "guven"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "boomBap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Dinleme ve karşılıklı saygı anlatısına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-003",
+      "expression": "birinin duygusunu anlamak",
+      "meaning": "Bir kişinin ne hissettiğini onun bakış açısından kavramaya çalışmak.",
+      "themes": [
+        "empati",
+        "bilgelik",
+        "yakinlik"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "folk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Empati anlatır; kişinin duygusunu kesin bildiğini varsayma.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-004",
+      "expression": "birinin niyetinden emin olmak",
+      "meaning": "Bir kişinin ne amaçla davrandığı konusunda kuşku duymamak.",
+      "themes": [
+        "guven",
+        "sezgi",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "rnb"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Güven veya şüphe temasına uygundur; kanıt ile sezgiyi ayır.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-005",
+      "expression": "birine güvenmekte zorlanmak",
+      "meaning": "Geçmiş deneyimler nedeniyle bir kişiye güven duymakta güçlük çekmek.",
+      "themes": [
+        "guvensizlik",
+        "kaygi",
+        "iliskiler"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "arabesk",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Güven yarası ve ilişki gerilimi anlatısına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-006",
+      "expression": "birinin gözünün içine bakmak",
+      "meaning": "Bir kişiyle doğrudan ve kaçınmadan göz teması kurmak.",
+      "themes": [
+        "cesaret",
+        "iletisim",
+        "yakinlik"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "ballad"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Yüzleşme veya yakınlık anlamı taşıyabilir; göz imgesini çoğaltma.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-007",
+      "expression": "birinin hayatını kolaylaştırmak",
+      "meaning": "Bir kişinin günlük yaşamındaki yükü veya zorluğu azaltmak.",
+      "themes": [
+        "dayanisma",
+        "sevgi",
+        "emek"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Pratik destek ve sevgi temasına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-008",
+      "expression": "birine yük olmak",
+      "meaning": "Bir kişinin üzerinde sorumluluk veya maddi/duygusal ağırlık oluşturduğunu düşünmek.",
+      "themes": [
+        "guvensizlik",
+        "sorumluluk",
+        "yalnizlik"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "arabesk",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Yetersizlik veya suçluluk hissi anlatabilir; destek istemeyi utanç gibi göstermemeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-009",
+      "expression": "birinin yükünü hafifletmek",
+      "meaning": "Bir kişinin sorumluluğunu veya sıkıntısını azaltmasına yardımcı olmak.",
+      "themes": [
+        "dayanisma",
+        "fedakarlik",
+        "sevgi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Destek ve ortak sorumluluk anlatısına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-010",
+      "expression": "birini hayalinden vazgeçirmek",
+      "meaning": "Bir kişinin istediği hedefi bırakmasına neden olmak.",
+      "themes": [
+        "hayal_kirikligi",
+        "catisma",
+        "kimlik"
+      ],
+      "genreProfiles": [
+        "boomBap",
+        "rap",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Baskı ve vazgeçiş temasına uygundur; kişinin kendi kararını da sorgulayabilir.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-011",
+      "expression": "birine hayal kurdurmak",
+      "meaning": "Bir kişide yeni umut veya gelecek tasarısı uyandırmak.",
+      "themes": [
+        "umut",
+        "heyecan",
+        "sevgi"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "folk"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Umut ve ilham anlatır; gerçekçi olmayan vaatlerle karıştırılmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-012",
+      "expression": "hayalini gerçekleştirmek",
+      "meaning": "Uzun süredir istediği bir hedefe ulaşmak.",
+      "themes": [
+        "umut",
+        "caba",
+        "karar"
+      ],
+      "genreProfiles": [
+        "modernTrap",
+        "pop",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Hedef ve emek temasına uygundur; sonuca giden süreci göster.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-013",
+      "expression": "hayaline tutunmak",
+      "meaning": "Zorluklara rağmen bir hedef veya umut fikrinden vazgeçmemek.",
+      "themes": [
+        "umut",
+        "dayaniklilik",
+        "arayis"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "rap"
+      ],
+      "register": "living-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Direnç ve umut anlatır; aynı şarkıda hayal metaforunu yığma.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-014",
+      "expression": "bir şeyin gerçekleşmesini beklemek",
+      "meaning": "Bir isteğin veya olayın hayata geçmesini sabırla beklemek.",
+      "themes": [
+        "bekleyis",
+        "umut",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "ballad"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Belirsizlik ve beklenti temasına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-015",
+      "expression": "birinin geri dönmesini beklemek",
+      "meaning": "Uzaklaşmış bir kişinin yeniden gelmesini umut etmek.",
+      "themes": [
+        "bekleyis",
+        "hasret",
+        "ozlem"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "arabesk",
+        "ballad"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Özlem ve bekleyiş anlatısına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-016",
+      "expression": "birine geri dönmek",
+      "meaning": "Daha önce uzaklaştığı bir kişiyle yeniden ilişki kurmaya yönelmek.",
+      "themes": [
+        "affetme",
+        "karar",
+        "iliskiler"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Geri dönüşün nedeni ve değişen koşullar açık olmalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-017",
+      "expression": "kendi kararını savunmak",
+      "meaning": "Verdiği seçimin gerekçelerini açıklayıp arkasında durmak.",
+      "themes": [
+        "ozsaygi",
+        "cesaret",
+        "kararlilik"
+      ],
+      "genreProfiles": [
+        "boomBap",
+        "rap",
+        "modernTrap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Özerklik ve sorumluluk anlatısına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-018",
+      "expression": "birinin kararına saygı duymak",
+      "meaning": "Başka bir kişinin seçimini kabul edip ona müdahale etmemek.",
+      "themes": [
+        "saygi",
+        "empati",
+        "iliskiler"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Sınırlar ve karşılıklı saygı temasına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-019",
+      "expression": "birinin sınırını aşmak",
+      "meaning": "Bir kişinin belirlediği kişisel veya duygusal sınırı ihlal etmek.",
+      "themes": [
+        "sinir_koyma",
+        "guvensizlik",
+        "catisma"
+      ],
+      "genreProfiles": [
+        "boomBap",
+        "rap",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Sınır ihlali ve rıza temasına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-020",
+      "expression": "sınırlarını korumak",
+      "meaning": "Kendi ihtiyaç ve haklarını koruyacak kişisel sınırları sürdürmek.",
+      "themes": [
+        "ozsaygi",
+        "guven",
+        "kararlilik"
+      ],
+      "genreProfiles": [
+        "modernTrap",
+        "pop",
+        "indie"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Özsaygı ve sağlıklı ilişki temasına uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-021",
+      "expression": "birinin güvenini kazanmak",
+      "meaning": "Tutarlı davranışlarla bir kişinin güvenini oluşturmak.",
+      "themes": [
+        "guven",
+        "sadakat",
+        "yakinlik"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Güvenin zaman ve davranışla kazanılmasını anlat.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-022",
+      "expression": "birinin kalbinde yer etmek",
+      "meaning": "Bir kişinin duygusal dünyasında kalıcı ve özel bir yer edinmek.",
+      "themes": [
+        "sevgi",
+        "yakinlik",
+        "aidiyet"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "ballad"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Yakınlık ve hatırlanma anlatır; kalp imgesini tekrarlarla yığma.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-023",
+      "expression": "birine kalbini açmak",
+      "meaning": "Duygularını ve kırılgan yanlarını bir kişiye göstermeye başlamak.",
+      "themes": [
+        "sevgi",
+        "guven",
+        "cekingenlik"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "rnb"
+      ],
+      "register": "living-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Açılma ve güven temasına uygundur; gerçek bir kalp imgesi değildir.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-024",
+      "expression": "birine karşı duvar örmek",
+      "meaning": "Bir kişiyle duygusal yakınlık kurmamak için kendini kapatmak.",
+      "themes": [
+        "guvensizlik",
+        "yabancilasma",
+        "catisma"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "indie",
+        "arabesk"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Savunma ve uzaklaşma anlatır; duvar imgesini başka kalıplarla çoğaltma.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-modern-39-025",
+      "expression": "birinin iç dünyasına dokunmak",
+      "meaning": "Bir kişinin derin duygularını veya düşüncelerini etkileyebilmek.",
+      "themes": [
+        "empati",
+        "yakinlik",
+        "ifade"
+      ],
+      "genreProfiles": [
+        "turkishPop",
+        "pop",
+        "acoustic"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-collocation-dictionary-ozkan",
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis",
+        "turkish-song-language-meb-conference-2026"
+      ],
+      "usageGuidance": "Duygusal etki ve empati anlatır; soyut övgü yerine gerçek davranış göster.",
       "evidence": {
         "phraseEvidence": "editorially-curated-not-individually-attested",
         "meaningEvidence": "editorial-gloss"
