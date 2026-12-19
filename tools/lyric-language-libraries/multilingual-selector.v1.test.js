@@ -366,3 +366,16 @@ test("retrieves batch 22 source-attested folk expressions", () => {
   assert.equal(entries.length, 25);
   assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
 });
+
+test("retrieves batch 23 folk idioms for family, justice and rural-life themes", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "baş kaldırmak, ninni tutmak, harman kaldırmak", limit: 12
+  });
+  for (const expression of ["baş kaldırmak", "ninni tutmak", "harman kaldırmak"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+  const entries = trLibrary.records.filter(record => record.id.startsWith("tr-folk-23-"));
+  assert.equal(entries.length, 25);
+  assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
+});
