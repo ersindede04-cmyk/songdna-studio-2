@@ -379,3 +379,18 @@ test("retrieves batch 23 folk idioms for family, justice and rural-life themes",
   assert.equal(entries.length, 25);
   assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
 });
+
+test("retrieves batch 24 identity and forgiveness expressions", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "kendini affetmek, affetmekle unutmak arasında kalmak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "kendini affetmek"));
+  assert.ok(pop.records.some(record => record.expression === "affetmekle unutmak arasında kalmak"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "geçmişiyle hesaplaşmak, kendi doğrularıyla yüzleşmek", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "geçmişiyle hesaplaşmak"));
+  assert.ok(rap.records.some(record => record.expression === "kendi doğrularıyla yüzleşmek"));
+});
