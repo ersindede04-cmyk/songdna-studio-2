@@ -200,3 +200,19 @@ test("retrieves source-attested folk idioms with editorial meanings clearly labe
   assert.equal(entries.length, 25);
   assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
 });
+
+test("retrieves batch 13 source-attested folk expressions", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Turkish Folk",
+    requestText: "gurbete düşmek, muhabbet kurmak, murada yetmek",
+    limit: 12
+  });
+  assert.equal(result.genre, "folk");
+  for (const expression of ["gurbete düşmek", "muhabbet kurmak", "murada yetmek"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+  const entries = trLibrary.records.filter(record => record.id.startsWith("tr-folk-13-"));
+  assert.equal(entries.length, 25);
+  assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
+});
