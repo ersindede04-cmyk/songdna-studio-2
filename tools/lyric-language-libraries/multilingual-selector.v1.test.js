@@ -500,3 +500,18 @@ test("retrieves batch 31 expressions for voice rights and accountability", () =>
   assert.ok(pop.records.some(record => record.expression === "birinin sessizliğini duymak"));
   assert.ok(pop.records.some(record => record.expression === "kendine söz vermek"));
 });
+
+test("retrieves batch 32 expressions for absence and reconciliation", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birinin yokluğunu hissetmek, birinin yanında kendin olmak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birinin yokluğunu hissetmek"));
+  assert.ok(pop.records.some(record => record.expression === "birinin yanında kendin olmak"));
+  const folk = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "birine güvenip yola çıkmak, birine el uzatmak", limit: 12
+  });
+  assert.ok(folk.records.some(record => record.expression === "birine güvenip yola çıkmak"));
+  assert.ok(folk.records.some(record => record.expression === "birine el uzatmak"));
+});
