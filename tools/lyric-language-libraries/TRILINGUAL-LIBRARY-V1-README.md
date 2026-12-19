@@ -1,7 +1,7 @@
 # MelodiDNA — Trilingual Musical Language Library v1.0 (Research Seed)
 
 ## Scope
-Language-specific research libraries for Turkish (tr), English (en), and Spanish (es). Turkish is being expanded first; its current file contains 525 records spanning love, separation, longing, betrayal, loneliness, reunion, family, friendship, hope, justice, identity, spirituality, life struggle, contemporary spoken language, and pop/rap discourse. English and Spanish remain initial seed libraries.
+Language-specific research libraries for Turkish (tr), English (en), and Spanish (es). Turkish is being expanded first; its current file contains 550 records spanning love, separation, longing, betrayal, loneliness, reunion, family, friendship, hope, justice, identity, spirituality, life struggle, contemporary spoken language, and pop/rap discourse. English and Spanish remain initial seed libraries.
 
 ## Files
 - `turkish-emotional-language.v1.json`
@@ -28,9 +28,9 @@ The libraries do not store copyrighted lyric lines, choruses, or distinctive lyr
 The seed is informed by corpus and academic work on emotion annotation in lyrics, song topic/emotion extraction, metaphor in Spanish/English commercial hits, Spanish reggaeton vocabulary and regional variation, Turkish folk-song metaphor, and corpus-based collocation/idiom guidance. See each JSON file's `researchBasis` array for references.
 
 ## Status
-- Turkish research library: 525 records (research batches 01–21); first milestone: 1,000 validated records.
+- Turkish research library: 550 records (research batches 01–22); first milestone: 1,000 validated records.
 - Research batch 07 adds 20 contemporary rap/pop discourse patterns based on thematic/content-analysis studies. Research batch 08 adds 22 everyday spoken-language expressions and collocation patterns. Research batch 09 adds 25 contemporary spoken-language, pop and rap expression patterns. Research batch 10 adds 20 contemporary conversational expressions and collocations around misunderstanding, self-respect, empathy, resilience and everyday conflict. These additions are editorially curated, not individually attested lyric phrases.
 - English and Spanish: initial seed only; expansion is intentionally deferred until the Turkish phase is mature.
 - Selector adapter: expanded theme and genre matching, explicit primary-genre precedence, and compatibility handling for selected hybrid genres. Twenty-five direct runtime checks have passed; the committed Node test file is available for repository-side execution. Still isolated and not production-wired.
-- Data quality: 195 phrase forms are marked source-attested in folk-repertoire and regional-dialect research; 330 are independently curated. Of the meanings, 350 are editorial glosses and 25 are paraphrased from explicit source definitions. Records include both source-attested phrase entries and independently curated usage guidance. A source cited for general linguistic research does not automatically attest every phrase. Editorial review, per-entry evidence, and automated retrieval tests remain required.
+- Data quality: 220 phrase forms are marked source-attested in folk-repertoire and regional-dialect research; 330 are independently curated. Of the meanings, 350 are editorial glosses and 25 are paraphrased from explicit source definitions. Records include both source-attested phrase entries and independently curated usage guidance. A source cited for general linguistic research does not automatically attest every phrase. Editorial review, per-entry evidence, and automated retrieval tests remain required.
 - Production: no production generation call site has been changed. Existing Turkish libraries and the current selector must be audited and integration tested before enabling these files in generation.
