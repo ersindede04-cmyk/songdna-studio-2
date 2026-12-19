@@ -20,7 +20,41 @@
     "identity",
     "spirituality",
     "forgiveness",
-    "grief"
+    "grief",
+    "acceptance",
+    "alienation",
+    "anxiety",
+    "attachment",
+    "attraction",
+    "belief",
+    "belonging",
+    "boundaries",
+    "change",
+    "confidence",
+    "conflict",
+    "connection",
+    "courage",
+    "deception",
+    "decision",
+    "distance",
+    "effort",
+    "fear",
+    "hardship",
+    "hurt",
+    "integrity",
+    "loyalty",
+    "memory",
+    "regret",
+    "relationship",
+    "renewal",
+    "resilience",
+    "responsibility",
+    "selfRespect",
+    "solidarity",
+    "trust",
+    "uncertainty",
+    "unrequited-love",
+    "vulnerability"
   ],
   "recordCount": 49,
   "researchBasis": [
@@ -120,7 +154,8 @@
     "Native English expressions are curated independently, not translated from Turkish.",
     "Genre tags are provisional retrieval hints; dialect and register must be checked before production use.",
     "Examples and guidance are original editorial descriptions, not song lyric quotations.",
-    "Research batch 01 adds 30 independently curated native-English phrase patterns across relationships, conflict, identity, family, friendship, resilience and forgiveness. Corpus research informs register and story coverage, not phrase-level attestation. All entries are optional hints; no copyrighted lyrics are stored."
+    "Research batch 01 adds 30 independently curated native-English phrase patterns across relationships, conflict, identity, family, friendship, resilience and forgiveness. Corpus research informs register and story coverage, not phrase-level attestation. All entries are optional hints; no copyrighted lyrics are stored.",
+    "Taxonomy normalization: all existing record-level theme tags are declared in the library theme inventory. All 49 records carry explicit phrase and meaning evidence labels."
   ],
   "records": [
     {
@@ -143,7 +178,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Common and natural; avoid using it as a predictable chorus hook without a fresh situation."
+      "usageGuidance": "Common and natural; avoid using it as a predictable chorus hook without a fresh situation.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-love-002",
@@ -166,7 +205,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Useful for secure love; distinguish emotional safety from literal home imagery."
+      "usageGuidance": "Useful for secure love; distinguish emotional safety from literal home imagery.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-love-003",
@@ -188,7 +231,11 @@
       "function": "phrasal-verb",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Natural in intimate first-person writing; give the listener a reason the speaker hesitates."
+      "usageGuidance": "Natural in intimate first-person writing; give the listener a reason the speaker hesitates.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-love-004",
@@ -209,7 +256,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Light and familiar; may sound too casual for tragic ballads."
+      "usageGuidance": "Light and familiar; may sound too casual for tragic ballads.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-separation-001",
@@ -232,7 +283,11 @@
       "function": "phrasal-verb",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Strong for quiet, gradual endings; do not imply a sudden betrayal."
+      "usageGuidance": "Strong for quiet, gradual endings; do not imply a sudden betrayal.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-separation-002",
@@ -253,7 +308,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Plain and widely understood; add a specific consequence to avoid generic phrasing."
+      "usageGuidance": "Plain and widely understood; add a specific consequence to avoid generic phrasing.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-separation-003",
@@ -276,7 +335,11 @@
       "function": "collocation",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Useful for restrained storytelling; do not over-explain the unspoken words."
+      "usageGuidance": "Useful for restrained storytelling; do not over-explain the unspoken words.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-longing-001",
@@ -298,7 +361,11 @@
       "function": "collocation",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "A plain, emotionally legible phrase; personalize with a fresh context."
+      "usageGuidance": "A plain, emotionally legible phrase; personalize with a fresh context.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-longing-002",
@@ -320,7 +387,11 @@
       "function": "fixed-expression",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Very common phrase; avoid using verbatim as a hook unless the simplicity is intentional and transformed by context."
+      "usageGuidance": "Very common phrase; avoid using verbatim as a hook unless the simplicity is intentional and transformed by context.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-longing-003",
@@ -341,7 +412,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Established idiom, somewhat familiar/old-fashioned in some contexts; use only if register fits."
+      "usageGuidance": "Established idiom, somewhat familiar/old-fashioned in some contexts; use only if register fits.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-betrayal-001",
@@ -364,7 +439,11 @@
       "function": "collocation",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Direct and natural; distinguish broken trust from romantic infidelity."
+      "usageGuidance": "Direct and natural; distinguish broken trust from romantic infidelity.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-betrayal-002",
@@ -385,7 +464,11 @@
       "function": "metaphorical-concept",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "An original phrase pattern, not a fixed idiom; build a specific narrative around the contradiction."
+      "usageGuidance": "An original phrase pattern, not a fixed idiom; build a specific narrative around the contradiction.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-betrayal-003",
@@ -406,7 +489,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Can imply manipulation beyond romantic cheating; use only when the plot supports it."
+      "usageGuidance": "Can imply manipulation beyond romantic cheating; use only when the plot supports it.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-loneliness-001",
@@ -428,7 +515,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Useful for social and internal isolation; avoid treating it as identical to being physically alone."
+      "usageGuidance": "Useful for social and internal isolation; avoid treating it as identical to being physically alone.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-loneliness-002",
@@ -449,7 +540,11 @@
       "function": "metaphorical-concept",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Familiar concept; give it an unexpected setting or action."
+      "usageGuidance": "Familiar concept; give it an unexpected setting or action.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-loneliness-003",
@@ -471,7 +566,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Strong for self-alienation; anchor it in a choice or changed habit."
+      "usageGuidance": "Strong for self-alienation; anchor it in a choice or changed habit.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-reunion-001",
@@ -493,7 +592,11 @@
       "function": "original-phrase-pattern",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "A flexible phrase pattern; avoid guaranteeing reconciliation if the story is unresolved."
+      "usageGuidance": "A flexible phrase pattern; avoid guaranteeing reconciliation if the story is unresolved.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-reunion-002",
@@ -515,7 +618,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Simple and widely used; show what accountability requires."
+      "usageGuidance": "Simple and widely used; show what accountability requires.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-reunion-003",
@@ -537,7 +644,11 @@
       "function": "idiom",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Implies mutual effort; do not use when the story involves one-sided harm."
+      "usageGuidance": "Implies mutual effort; do not use when the story involves one-sided harm.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "en-research-01-001",
