@@ -470,3 +470,18 @@ test("retrieves new Art Music lexemes and folk family expressions by genre", () 
   assert.ok(folk.records.some(record => record.expression === "yuvadan uçmak"));
   assert.ok(folk.records.some(record => record.expression === "göç yoluna düşmek"));
 });
+
+test("retrieves batch 30 expressions for resistance and accountability", () => {
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "bir sözün hesabını vermek, kendi sesini yükseltmek", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "bir sözün hesabını vermek"));
+  assert.ok(rap.records.some(record => record.expression === "kendi sesini yükseltmek"));
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "kendine yer bulamamak, birinden uzak durmak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "kendine yer bulamamak"));
+  assert.ok(pop.records.some(record => record.expression === "birinden uzak durmak"));
+});
