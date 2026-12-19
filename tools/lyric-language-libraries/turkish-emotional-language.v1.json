@@ -3,7 +3,7 @@
   "libraryId": "melodidna-tr-emotional-language-v1",
   "language": "tr",
   "displayName": "Türkçe Duygusal Müzikal Dil Kütüphanesi",
-  "release": "research-batch-08",
+  "release": "research-batch-09",
   "status": "research-seed",
   "themes": [
     "aci",
@@ -23,6 +23,7 @@
     "basari",
     "baski",
     "bekleyis",
+    "belirsizlik",
     "bilgelik",
     "birlik",
     "caba",
@@ -34,7 +35,9 @@
     "dedikodu",
     "degisim",
     "disiplin",
+    "dislanma",
     "dostluk",
+    "durustluk",
     "duygu",
     "emek",
     "empati",
@@ -50,6 +53,7 @@
     "hayal_kirikligi",
     "hayat_mucadelesi",
     "hayranlik",
+    "hedef",
     "hesaplasma",
     "heyecan",
     "huzur",
@@ -90,13 +94,17 @@
     "pismanlik",
     "sabir",
     "sadakat",
+    "sas kinlik",
     "saskinlik",
     "saygi",
     "sevgi",
     "sezgi",
+    "sinir_koyma",
     "sorumluluk",
+    "suskunluk",
     "takilma",
     "talih",
+    "tereddut",
     "toplum",
     "toplum_baskisi",
     "tutku",
@@ -109,7 +117,6 @@
     "vicdan",
     "yabancilasma",
     "yakinlik",
-    "yakınlık",
     "yalan",
     "yalnizlik",
     "yarimlik",
@@ -118,7 +125,7 @@
     "yenilenme",
     "yorgunluk"
   ],
-  "recordCount": 200,
+  "recordCount": 225,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -242,7 +249,7 @@
     }
   ],
   "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
-  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored. Every Turkish record now separates phrase evidence from semantic interpretation via `evidence.phraseEvidence` and `evidence.meaningEvidence`; source-attested phrase forms must not be mistaken for source-defined meanings. Research batch 07 adds 20 contemporary rap/pop discourse entries informed by thematic and content-analysis studies. These are editorial phrase patterns and genre-use notes, not quotations from songs and not individually attested phrases from the studies. No copyrighted lyric lines or artist-specific imitations are stored. Research batch 08 adds 22 independently curated everyday Turkish spoken expressions and collocation patterns (e.g. conversational stance, hesitation, conflict, acceptance and decision). They are not claimed as individually attested by the cited collocation or song-language research. Phrase forms and semantic notes are editorial guidance; no copyrighted lyric lines are stored.",
+  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored. Every Turkish record now separates phrase evidence from semantic interpretation via `evidence.phraseEvidence` and `evidence.meaningEvidence`; source-attested phrase forms must not be mistaken for source-defined meanings. Research batch 07 adds 20 contemporary rap/pop discourse entries informed by thematic and content-analysis studies. These are editorial phrase patterns and genre-use notes, not quotations from songs and not individually attested phrases from the studies. No copyrighted lyric lines or artist-specific imitations are stored. Research batch 08 adds 22 independently curated everyday Turkish spoken expressions and collocation patterns (e.g. conversational stance, hesitation, conflict, acceptance and decision). They are not claimed as individually attested by the cited collocation or song-language research. Phrase forms and semantic notes are editorial guidance; no copyrighted lyric lines are stored. Research batch 09 adds 25 independently curated contemporary spoken-language, pop and rap expression patterns. The selected studies inform thematic and pragmatic coverage (including daily-life narratives, stance, address, support, conflict and social identity); they do not individually attest the exact 25 phrase forms. No copyrighted lyric lines or profanity-based examples are included.",
   "records": [
     {
       "id": "tr-love-001",
@@ -5887,6 +5894,797 @@
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
       "usageGuidance": "Teslimiyet veya güven anlamına gelebilir; edilgenlik ve bilinçli tercih birbirinden ayrılmalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-001",
+      "expression": "kafasına koymak",
+      "meaning": "Bir şeyi yapmaya kesin karar vermek.",
+      "themes": [
+        "kararlilik",
+        "hedef",
+        "cesaret"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "pop",
+        "rock"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Kararlılığı anlatır; hedefin bedeli veya kişisel nedeni verilirse daha inandırıcı olur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-002",
+      "expression": "gözünde büyütmek",
+      "meaning": "Bir işi veya sorunu olduğundan daha zor ya da büyük görmek.",
+      "themes": [
+        "kaygi",
+        "tereddut",
+        "ozguven"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rnb"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Kişinin kendi algısıyla mücadelesini anlatabilir; küçümseme anlamına zorlanmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-003",
+      "expression": "gözden düşmek",
+      "meaning": "Birinin saygısını, güvenini veya değerini kaybetmek.",
+      "themes": [
+        "guven",
+        "hayal_kirikligi",
+        "ihanet"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "arabesk",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "İlişkide veya toplumsal çevrede itibar kaybını taşır; kimin gözünde olduğu bağlamda netleşmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-004",
+      "expression": "yolunu bulmak",
+      "meaning": "Kendi çözümünü veya ilerleme biçimini keşfetmek; bazen geçimini sağlamak.",
+      "themes": [
+        "bagimsizlik",
+        "hayat_mucadelesi",
+        "kimlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Başarı, hayatta kalma veya bağımsızlık anlamı taşıyabilir; çift anlamı bağlam belirlemeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-005",
+      "expression": "işin rengi değişmek",
+      "meaning": "Bir durumun beklenmedik biçimde başka bir hâl alması.",
+      "themes": [
+        "degisim",
+        "catışma",
+        "sas kinlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock",
+        "arabesk"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Hikâyedeki dönüm noktasını gündelik bir söyleyişle işaretler.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-006",
+      "expression": "birbirinden uzak düşmek",
+      "meaning": "İki kişinin zamanla veya yaşananlarla birbirine yabancılaşması.",
+      "themes": [
+        "ayrilik",
+        "yabancilasma",
+        "kirginlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Fiziksel uzaklık şart değildir; ilişkinin hangi nedenle değiştiği hikâyede sezdirilmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-007",
+      "expression": "ipleri eline almak",
+      "meaning": "Bir durumun kontrolünü üstlenmek.",
+      "themes": [
+        "bagimsizlik",
+        "ozguven",
+        "karar"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "pop",
+        "rock"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Güçlenme ve inisiyatif alma anlatır; kontrolün kimden alındığı hikâyeye göre belirlenmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-008",
+      "expression": "yüzüne söylemek",
+      "meaning": "Bir düşünceyi veya gerçeği doğrudan muhatabına ifade etmek.",
+      "themes": [
+        "durustluk",
+        "catışma",
+        "cesaret"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Açık sözlülük, hesaplaşma veya kırıcı dürüstlük taşıyabilir; ton bağlamla kurulmalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-009",
+      "expression": "arkasında durmak",
+      "meaning": "Bir kişiyi, kararı veya sözü zor zamanda desteklemeyi sürdürmek.",
+      "themes": [
+        "sadakat",
+        "dayanisma",
+        "guven"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "folk",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Desteği sözden çok eylemle anlatmak için uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-010",
+      "expression": "yarı yolda bırakmak",
+      "meaning": "Birine ihtiyaç duyduğu anda desteği kesmek veya onu ortada bırakmak.",
+      "themes": [
+        "ihanet",
+        "hayal_kirikligi",
+        "sadakat"
+      ],
+      "genreProfiles": [
+        "arabesk",
+        "pop",
+        "rap",
+        "rnb"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Güven kırılmasını anlatır; terk edilme ve anlaşmazlık bağlamları ayrıştırılmalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-011",
+      "expression": "içine atmak",
+      "meaning": "Üzüntüyü, öfkeyi veya düşünceyi dile getirmeden içinde tutmak.",
+      "themes": [
+        "suskunluk",
+        "kirginlik",
+        "yalnizlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "arabesk",
+        "rnb",
+        "acoustic"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Duyguyu bastırmayı anlatır; klişe yerine kişinin neden sustuğu gösterilmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-012",
+      "expression": "kendini ortaya koymak",
+      "meaning": "Yetenek, fikir veya karakterini görünür biçimde göstermek; risk alarak varlığını hissettirmek.",
+      "themes": [
+        "kimlik",
+        "ozguven",
+        "basari"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "pop",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Kendini ispat teması için kullanılabilir; gösterişle karıştırılmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-013",
+      "expression": "adını koymak",
+      "meaning": "Belirsiz bir ilişkiyi veya durumu açıkça tanımlamak.",
+      "themes": [
+        "ask",
+        "karar",
+        "belirsizlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "rap",
+        "arabesk"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "İlişkinin tanımı kadar bir soruna isim verme anlamında da kullanılabilir.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-014",
+      "expression": "kafası karışmak",
+      "meaning": "Birbiriyle çelişen düşünce veya duygular nedeniyle karar verememek.",
+      "themes": [
+        "kararsizlik",
+        "belirsizlik",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rnb"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Basit ve konuşma diline yakın bir ifadedir; karışıklığın nedeni özgünleştirilmeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-015",
+      "expression": "tadını kaçırmak",
+      "meaning": "Güzel giden bir durumu bozmak veya keyfi yok etmek.",
+      "themes": [
+        "catışma",
+        "kirginlik",
+        "hayal_kirikligi"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "arabesk"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Gündelik ve hafif tondan daha sert çatışmaya kadar kullanılabilir.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-016",
+      "expression": "göze almak",
+      "meaning": "Bir amaç uğruna risk veya olası kaybı kabul etmek.",
+      "themes": [
+        "cesaret",
+        "fedakarlik",
+        "karar"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Kararın gerçek bedeli görünürse güçlü olur; soyut kahramanlık cümlesine dönüşmemeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-017",
+      "expression": "lafını ortaya koymak",
+      "meaning": "Bir konuda görüşünü açıkça ve çekinmeden belirtmek.",
+      "themes": [
+        "kimlik",
+        "cesaret",
+        "itiraz"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "rock"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "spoken-phrase",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Kendini ifade etme ve itiraz tonuna uygundur; saldırganlık şart değildir.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-018",
+      "expression": "boş konuşmak",
+      "meaning": "Söylenenlerin içeriksiz, dayanaksız veya eylemle desteklenmeyen sözler olduğunu düşünmek.",
+      "themes": [
+        "guven",
+        "hayal_kirikligi",
+        "itiraz"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "pop"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "spoken-phrase",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Sokak diline yakın ama yaygın bir kalıptır; karakterin ölçütü veya karşı örneği verilirse derinleşir.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-019",
+      "expression": "işine bakmak",
+      "meaning": "Başkasının müdahalesinden uzak durup kendi sorumluluğuna yönelmek.",
+      "themes": [
+        "bagimsizlik",
+        "sinir_koyma",
+        "ozsaygi"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "spoken-phrase",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Hem sakin sınır koyma hem sert çıkış olarak kullanılabilir; bağlam tonu belirlemeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-020",
+      "expression": "kendi hâlinde olmak",
+      "meaning": "Gösterişten ve gereksiz çatışmadan uzak, sakin bir yaşam sürmek.",
+      "themes": [
+        "huzur",
+        "kimlik",
+        "bagimsizlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "acoustic",
+        "rap",
+        "rnb"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "spoken-phrase",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Bir karakteri birkaç kelimeyle tanıtır; içine kapanıklıkla eş anlamlı sayılmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-021",
+      "expression": "kendi çizgisini korumak",
+      "meaning": "Baskı veya değişen koşullara rağmen kendi değerlerinden ve tavrından vazgeçmemek.",
+      "themes": [
+        "kimlik",
+        "bagimsizlik",
+        "kararlilik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Kendine sadakati anlatır; başkalarını küçümseyen bir üstünlük iddiasına dönüşmemeli.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-022",
+      "expression": "lafı ağzında kalmak",
+      "meaning": "Söylemek istediği sözü söyleyememek veya sözünün yarıda kesilmesi.",
+      "themes": [
+        "suskunluk",
+        "cekingenlik",
+        "pismanlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "arabesk",
+        "rnb",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Pişmanlık, çekinme veya yarım kalmış konuşma için uygundur.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-023",
+      "expression": "birini yarı yolda bırakmamak",
+      "meaning": "Zorlukta verilen desteği sürdürmek ve bağlı kalmak.",
+      "themes": [
+        "sadakat",
+        "dayanisma",
+        "guven"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "folk",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Sadakati olumlu eylemle anlatır; yalnızca romantik ilişkilere bağlanmamalı.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-024",
+      "expression": "sözünün arkasında durmak",
+      "meaning": "Verdiği sözün veya savunduğu düşüncenin sorumluluğunu üstlenmek.",
+      "themes": [
+        "durustluk",
+        "guven",
+        "sorumluluk"
+      ],
+      "genreProfiles": [
+        "rap",
+        "boomBap",
+        "pop",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Karakterin tutarlılığını gösterir; söz ve davranış arasındaki uyum önemlidir.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-rap-pop-025",
+      "expression": "hesaba katmamak",
+      "meaning": "Bir kişiyi, olasılığı veya sonucu değerlendirmeye dahil etmemek.",
+      "themes": [
+        "dislanma",
+        "catışma",
+        "adalet"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-discourse-history",
+        "turkish-rap-pragmatics",
+        "turkish-song-language-meb-conference-2026",
+        "turkish-collocation-dictionary-ozkan"
+      ],
+      "usageGuidance": "Görünmez bırakılma veya stratejik hata anlamı taşıyabilir; özne net olmalı.",
       "evidence": {
         "phraseEvidence": "editorially-curated-not-individually-attested",
         "meaningEvidence": "editorial-gloss"
