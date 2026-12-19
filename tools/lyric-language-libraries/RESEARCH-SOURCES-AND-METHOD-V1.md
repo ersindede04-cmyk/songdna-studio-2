@@ -18,6 +18,8 @@ Build an independently curated Turkish, English, and Spanish musical-language re
 - Idiom frequency in 152 folk songs performed by Musa Eroğlu (2026): https://dergipark.org.tr/tr/pub/aeusbed/article/1924609
 - Risk themes in popular Turkish rap lyrics (2025): https://dergipark.org.tr/tr/pub/josc/article/1578636
 
+- Research batch 07 adds 20 contemporary rap/pop discourse patterns informed by Özer & Özer (2025), a thematic analysis of 80 Turkish rap songs from 1990–2025, and Girgin, Küçük & Uca (2024), a content analysis of 50 popular Turkish songs. These records are original editorial guidance, not copied lyric lines or phrase-level quotations. Rap research indicates changing emphases across decades: protest and social critique, individual struggle and self-assertion, and more recent personal, romantic, fame and social-media narratives. See https://dergipark.org.tr/tr/pub/ejmd/article/1660396 and https://dergipark.org.tr/tr/pub/ijsi/article/1344585.
+
 ### English
 - Corpus of Contemporary American English (COCA): approximately one billion words, distributed across multiple genres. https://www.english-corpora.org/coca/
 - British National Corpus 2014: contemporary British English corpus with written and spoken material; access and reuse conditions must be respected. https://cass.lancs.ac.uk/bnc2014/
@@ -67,7 +69,7 @@ Each candidate record should include:
 Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive lyric excerpts. Use lyric materials only where access and terms permit, and analyze broad linguistic patterns. Store independently written definitions, semantic notes, collocation guidance, and original phrase patterns. Prefer public-domain, openly licensed, or explicitly permitted corpora for textual examples. Record source and licence/provenance for every imported dataset.
 
 ## Current progress (2026-12-19)
-- Turkish library has 158 records across six research batches; 70 phrase forms are marked source-attested and 88 are marked as editorially curated without individual phrase-level attestation. All 158 meaning notes are explicitly marked as editorial glosses. The first 1,000-record milestone is not yet reached.
+- Turkish library has 178 records across seven research batches; 70 folk phrase forms are marked source-attested and 108 records are marked as editorially curated without individual phrase-level attestation. All 178 meaning notes are explicitly marked as editorial glosses. All 158 meaning notes are explicitly marked as editorial glosses. The first 1,000-record milestone is not yet reached.
 - The Turkish additions include source-attested folk expressions where a source table was available, plus independently authored modern usage guidance. These provenance classes must not be conflated.
 - Research batch 06 added 30 exact phrase forms selected from Bülent Aras (2025), Table 1, which identifies 368 idioms found in the TRT folk-song anthology but absent from the TDK online idiom dictionary. The article's source universe comprises 5,298 folk songs; the phrase forms are source-attested, while our meanings, genre mappings, register labels and usage notes are editorial interpretations because the article does not define each listed idiom. No song lyric lines are stored.
 - The 2025 dialect study supports region-aware curation for Karabük and Niğde, but no region-specific phrase should be added from an abstract alone; individual forms must be checked in the full article or source dictionary.
