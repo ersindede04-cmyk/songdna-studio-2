@@ -6,6 +6,8 @@ Build an independently curated Turkish, English, and Spanish musical-language re
 ## Research sources identified
 
 ### Turkish
+- TDV İslâm Ansiklopedisi, “Güfte”: defines the lyric text of Turkish musical forms and the poem written to be composed. https://islamansiklopedisi.org.tr/gufte
+- Mehmet Sait Halim Gençoğlu (2020), “Türk Müziği’nde Söz-Müzik İlişkisinde Fonetik ve Gramatik Unsûrların Önemi”: discusses phonetic, grammatical, cultural and genre-specific factors in lyric–melody fit beyond prosody alone. https://dergipark.org.tr/tr/pub/itobiad/article/660747
 - Turkish Idioms Dictionary (Hulûsi Sadullah Tirişoğlu; edited/published record by Istanbul 29 Mayıs University): 18,480 idioms and 1,886 notes, based on collected spoken language. https://yayin.okuokut.org/catalog/book/94
 - LexiTR: corpus-based Turkish collocation tools; reports a 195,603,172-word corpus across four genres, with genre-based collocation evidence. https://lexitr.tscorpus.com/
 - Turkish Studies, “Metaphorical Notions in Turkish Idioms” (2024): https://turkishstudies.net/languageandliterature?makale_id=77724&mod=makale_tr_ozet
@@ -103,3 +105,5 @@ This document records an evolving source survey and curation protocol. It does n
 - Turkish total: 245 records; 70 source-attested phrase forms and 175 editorially curated records. All meanings remain editorial glosses.
 - Structural audit: 245 unique IDs, 245 unique normalized expressions, no undeclared theme tags, no broken source references and no missing required fields.
 - Selector regression harness: 12/12 committed tests passed, including batch 10 Turkish Pop retrieval and evidence-tag integrity. Tests were executed with mocked Node test/assert modules; this is not a native `node --test` run.
+
+- The two sources above were added to the Turkish research basis to guide a future, distinct Turkish Art Music/güfte subcollection. They do not attest any of the current batch 10 conversational expressions.
