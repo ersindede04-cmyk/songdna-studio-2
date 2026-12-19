@@ -139,3 +139,10 @@ This document records an evolving source survey and curation protocol. It does n
 - The batch broadens themes beyond romantic longing: gurbet, memory, hardship, social connection, mourning, contentment, and emotional withdrawal.
 - Meanings, theme tags, register and usage guidance are editorial interpretations, not definitions supplied by the source. Highly figurative/archaic entries are tagged traditional-poetic and must not leak into modern genres by default. No song lyric lines are stored.
 - Turkish total: 325 records; 120 source-attested phrase forms and 205 independently curated records. All 325 meanings remain editorial glosses.
+
+
+## Current validation after batch 13 (2026-12-19)
+- Turkish library: 325 records; 325 unique IDs and 325 unique normalized expressions.
+- Evidence split: 120 source-attested phrase forms and 205 independently curated records; all 325 meanings are editorial glosses.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 17/17 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
