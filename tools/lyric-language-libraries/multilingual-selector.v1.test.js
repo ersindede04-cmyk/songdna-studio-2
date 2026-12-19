@@ -61,6 +61,19 @@ test("retrieves natural spoken-language collocations for the selected primary ge
   assert.match(result.instruction, /optional hints, never mandatory tokens/i);
 });
 
+test("retrieves batch 09 contemporary rap and pop colloquial patterns", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Boom Bap",
+    requestText: "Kafasına koymak, kendi çizgisini korumak ve sözünün arkasında durmak",
+    limit: 12
+  });
+  assert.equal(result.genre, "boomBap");
+  for (const expression of ["kafasına koymak", "kendi çizgisini korumak", "sözünün arkasında durmak"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+});
+
 test("retrieves expanded family, friendship and hope themes", () => {
   const result = selector.retrieveMultilingualLexicalPacket({
     language: "tr",
