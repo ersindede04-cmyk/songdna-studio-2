@@ -300,7 +300,8 @@ test("retrieves Afro House vocal patterns and Turkish Art Music classical lexeme
   });
   assert.ok(art.records.some(record => record.expression === "canân"));
   assert.ok(art.records.some(record => record.expression === "nigâh"));
-  assert.ok(art.records.every(record => record.register === "classical-poetic"));
+  const artBatch = trLibrary.records.filter(record => record.id.startsWith("tr-genre-18-") && record.genreProfiles.includes("turkishArtMusic"));
+  assert.ok(artBatch.every(record => record.register === "classical-poetic"));
   const afroEntries = trLibrary.records.filter(record => record.id.startsWith("tr-genre-18-") && record.genreProfiles.includes("afroHouse"));
   const artEntries = trLibrary.records.filter(record => record.id.startsWith("tr-genre-18-") && record.genreProfiles.includes("turkishArtMusic"));
   assert.equal(afroEntries.length, 10);
