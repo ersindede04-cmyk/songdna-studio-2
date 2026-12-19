@@ -1,0 +1,72 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const selector = require("./multilingual-selector.v1.js");
+
+test("resolves language aliases without cross-language fallback", () => {
+  assert.equal(selector.resolveLanguage("Türkçe"), "tr");
+  assert.equal(selector.resolveLanguage("English"), "en");
+  assert.equal(selector.resolveLanguage("Español"), "es");
+  assert.equal(selector.resolveLanguage("French"), null);
+});
+
+test("detects specific hybrid genres before broad genres", () => {
+  assert.equal(selector.detectGenre("Melodic Trap, Emotional Trap, 130 BPM", "tr"), "melodicTrap");
+  assert.equal(selector.detectGenre("Afro House, organic percussion", "tr"), "afroHouse");
+  assert.equal(selector.detectGenre("Boom Bap, Turkish rap", "tr"), "boomBap");
+  assert.equal(selector.detectGenre("Turkish Art Music", "tr"), "turkishArtMusic");
+});
+
+test("retrieves Turkish melodic-trap records for love and longing", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    musicDNA: "Melodic Trap, Emotional Trap, 130 BPM",
+    requestText: "Aşk, ayrılık ve özlem üzerine bir hikâye",
+    limit: 8
+  });
+  assert.equal(result.language, "tr");
+  assert.equal(result.genre, "melodicTrap");
+  assert.ok(result.records.length > 0);
+  assert.ok(result.records.every(record => record.genreProfiles.some(profile =>
+    ["melodicTrap", "rap"].includes(profile)
+  )));
+  assert.match(result.instruction, /optional hints, never mandatory tokens/i);
+});
+
+test("retrieves expanded family, friendship and hope themes", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    musicDNA: "Turkish Folk",
+    requestText: "Aile, dostluk ve umut üzerine",
+    limit: 12
+  });
+  assert.deepEqual(result.themes.sort(), ["family", "friendship", "hope"]);
+  assert.ok(result.records.some(record => record.themes.includes("aile")));
+  assert.ok(result.records.some(record => record.themes.includes("dostluk")));
+  assert.ok(result.records.some(record => record.themes.includes("umut")));
+});
+
+test("keeps regional entries out unless region matches", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    musicDNA: "Turkish Folk",
+    requestText: "Hasret ve ayrılık",
+    region: "Niğde",
+    limit: 12
+  });
+  assert.ok(result.records.every(record =>
+    record.region === "general" || record.region.toLocaleLowerCase("tr-TR").includes("niğde")
+  ));
+});
+
+test("does not mix languages when language is unsupported", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "French",
+    musicDNA: "Pop",
+    requestText: "amour"
+  });
+  assert.equal(result.language, null);
+  assert.equal(result.records.length, 0);
+  assert.match(result.instruction, /Do not mix language libraries/);
+});
