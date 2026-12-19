@@ -568,3 +568,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 30 independently curated expressions, bringing English to 79 records across two batches.
 - New coverage: emotional restraint, misunderstanding, grief and acceptance, accountability, trust, self-respect, ambition, financial pressure, family conflict and recovery.
 - Phrase-level evidence remains editorially curated; sources inform register, collocation and narrative design, not individual phrase attestation. No copyrighted lyrics are stored.
+
+
+## Current trilingual validation after English batch 02 (2026-12-19)
+- Turkish: 1,000 records; 1,000 unique IDs/expressions; zero undeclared theme tags, broken source references or missing evidence labels.
+- English: 79 records; 79 unique IDs/expressions; zero undeclared theme tags, broken source references or missing evidence labels.
+- Spanish: 19 seed records; all IDs/expressions unique; zero undeclared theme tags, broken source references or missing evidence labels after taxonomy normalization.
+- Selector regression: 47/47 test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
+- Combined library total: 1,098 records. English expansion continues as the second language phase; Spanish remains at seed stage.
