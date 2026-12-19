@@ -78,3 +78,8 @@ Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive ly
 
 ## Status
 This document records an evolving source survey and curation protocol. It does not mean that any external corpus has been downloaded, licensed, ingested, or exhaustively analyzed. The libraries remain research prototypes and are not yet connected to production generation.
+
+## Production integration audit (2026-12-19)
+- The Stage253 parallel backend route accepts a prebuilt `input.prompt` and forwards it to Gemini with task-level system instructions; the backend does not construct the lyric prompt or call a lexical-library selector. Therefore the multilingual lexical packet must be integrated at the client/app prompt-construction call site, not injected blindly into the backend's generic system instruction.
+- The legacy `tools/lyric-language-libraries/selector.js` remains Turkish-centric and includes a limited mixed-language selection policy. It is not a safe substitute for the new trilingual selector because it can include a non-Turkish hint and does not enforce the new one-language-per-request contract.
+- The app's actual prompt-construction source is not present as editable source files in the inspected repository tree; the repository currently contains source archives rather than the full Android/client source tree. No production call site was modified, and no integration or APK build is claimed. Next integration step requires inspecting the exact source archive/client prompt builder and threading the selected language, explicit primary Music DNA, theme and region into `retrieveMultilingualLexicalPacket` before the Gemini prompt is sent.
