@@ -405,3 +405,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 independently curated Turkish expressions for rights, voice, accountability, empathy, inner conflict and communication.
 - The cited Turkish collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. These remain optional editorial hints; no copyrighted lyrics are stored.
 - Turkish total: 775 records; 270 source-attested phrase forms and 505 independently curated records. Meaning evidence: 750 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 31 (2026-12-19)
+- Turkish library: 775 records; 775 unique IDs and 775 unique normalized expressions.
+- Phrase evidence: 270 source-attested forms and 505 independently curated records.
+- Meaning evidence: 750 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 35/35 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
