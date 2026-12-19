@@ -338,3 +338,18 @@ test("retrieves batch 20 expressions for boundaries, belonging and resilience", 
   assert.ok(folk.records.some(record => record.expression === "birbirinin yükünü hafifletmek"));
   assert.ok(folk.records.some(record => record.expression === "bir yere tutunmak"));
 });
+
+test("retrieves batch 21 communication and social-support expressions", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birlikte karar almak, güveni yeniden kurmak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birlikte karar almak"));
+  assert.ok(pop.records.some(record => record.expression === "güveni yeniden kurmak"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "haksızlığa ses çıkarmak, birinin emeğini görmezden gelmek", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "haksızlığa ses çıkarmak"));
+  assert.ok(rap.records.some(record => record.expression === "birinin emeğini görmezden gelmek"));
+});
