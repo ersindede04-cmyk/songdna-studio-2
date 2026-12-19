@@ -376,3 +376,12 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 15 classical-poetic lexemes for Turkish Art Music and 10 folk/family collocations.
 - These are editorially curated language hints, not individually source-attested forms. Classical lexemes remain register-gated; household/family phrases are retrieved only when the selected theme and genre make them relevant. No copyrighted lyrics are stored.
 - Turkish total: 725 records; 270 source-attested phrase forms and 455 independently curated records. Meaning evidence: 700 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 29 (2026-12-19)
+- Turkish library: 725 records; 725 unique IDs and 725 unique normalized expressions.
+- Phrase evidence: 270 source-attested forms and 455 independently curated records.
+- Meaning evidence: 700 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Genre coverage (overlapping): Turkish Art Music 55 records; folk 382 records.
+- Selector regression: 33/33 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
