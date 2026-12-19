@@ -232,3 +232,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 independently curated contemporary Turkish collocations and phrase patterns for communication, self-respect, accountability, mutual support, relationship distance and decision-making.
 - The cited Turkish collocation, rap, pop and song-language research informs thematic/register coverage, not individual phrase attestation. These entries remain optional editorial hints; no copyrighted lyrics are stored.
 - Turkish total: 475 records; 195 source-attested phrase forms and 280 independently curated records. Meaning evidence: 450 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 19 (2026-12-19)
+- Turkish library: 475 records; 475 unique IDs and 475 unique normalized expressions.
+- Phrase evidence: 195 source-attested forms and 280 independently curated records.
+- Meaning evidence: 450 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 23/23 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
