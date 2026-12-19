@@ -549,3 +549,10 @@ This document records an evolving source survey and curation protocol. It does n
 - **An Idiom Benchmark for Turkish (2026):** introduces a Turkish idiom recognition/understanding benchmark with idiomatic, literal and contrastive examples. Useful for future contextual meaning and literal-vs-idiomatic validation. https://aclanthology.org/2026.mwe-1.12.pdf
 - **Mental verbs in Gaziantep folk songs (2026):** examines mental verbs in regional folk-song language. Useful for future character voice and cognition/emotion verb coverage. https://dergipark.org.tr/en/pub/dtcfdergisi/article/1731185
 - These references inform future research and evaluation. They do not change the 1,000-record total or upgrade editorially curated entries to phrase-level source-attested status.
+
+
+## English library — research batch 01 (2026-12-19)
+- Expanded English from 19 to 49 records with 30 independently curated native-English expressions and phrase patterns.
+- Coverage includes emotional safety, relationship distance, betrayal, loneliness, reconciliation, family responsibility, friendship, resilience, justice, identity and forgiveness.
+- Added corpus/register/narrative research references: 770-song English pop corpus, pop-lyrics register study, mental-verb corpus study, narrative-arc study of 12,280 lyrics and figurative-language analysis of English hits.
+- The sources inform register and thematic coverage; the 30 new expressions are editorially curated, not individually source-attested. No copyrighted lyric lines are stored.
