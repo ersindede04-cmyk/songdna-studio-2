@@ -66,8 +66,9 @@ Each candidate record should include:
 Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive lyric excerpts. Use lyric materials only where access and terms permit, and analyze broad linguistic patterns. Store independently written definitions, semantic notes, collocation guidance, and original phrase patterns. Prefer public-domain, openly licensed, or explicitly permitted corpora for textual examples. Record source and licence/provenance for every imported dataset.
 
 ## Current progress (2026-12-19)
-- Turkish library has 128 records across five research batches. The first 1,000-record milestone is not yet reached.
+- Turkish library has 158 records across six research batches. The first 1,000-record milestone is not yet reached.
 - The Turkish additions include source-attested folk expressions where a source table was available, plus independently authored modern usage guidance. These provenance classes must not be conflated.
+- Research batch 06 added 30 exact phrase forms selected from Bülent Aras (2025), Table 1, which identifies 368 idioms found in the TRT folk-song anthology but absent from the TDK online idiom dictionary. The article's source universe comprises 5,298 folk songs; the phrase forms are source-attested, while our meanings, genre mappings, register labels and usage notes are editorial interpretations because the article does not define each listed idiom. No song lyric lines are stored.
 - The 2025 dialect study supports region-aware curation for Karabük and Niğde, but no region-specific phrase should be added from an abstract alone; individual forms must be checked in the full article or source dictionary.
 - The 2026 Musa Eroğlu study reports 340 idioms across 152 songs, but this project does not copy song lines or claim to have ingested its full table.
 - The isolated selector was expanded for theme coverage, specific/hybrid genre matching, and explicit primary-genre precedence. Eight direct runtime checks passed in this session; the committed Node test file is available for repository-side execution. Production call-site integration is still pending.
