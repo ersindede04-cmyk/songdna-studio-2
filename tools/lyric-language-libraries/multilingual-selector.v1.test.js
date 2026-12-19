@@ -254,3 +254,22 @@ test("excludes Karabuk and Nigde dialect records unless a matching region is sel
   assert.equal(entries.length, 25);
   assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "source-defined-paraphrased"));
 });
+
+test("retrieves contemporary language by Modern Trap, Boom Bap and Turkish Pop primary genre", () => {
+  const modernTrap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Modern Trap", requestText: "lafı dolandırmadan söylemek, bir çizgiyi aşmak", limit: 12
+  });
+  assert.equal(modernTrap.genre, "modernTrap");
+  assert.ok(modernTrap.records.some(record => record.expression === "lafı dolandırmadan söylemek"));
+  const boomBap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap", requestText: "işin aslını bilmeden konuşmak, sesini kısmamak", limit: 12
+  });
+  assert.equal(boomBap.genre, "boomBap");
+  assert.ok(boomBap.records.some(record => record.expression === "işin aslını bilmeden konuşmak"));
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop", requestText: "birlikte susabilmek, geç kalmış bir özür", limit: 12
+  });
+  assert.equal(pop.genre, "turkishPop");
+  assert.ok(pop.records.some(record => record.expression === "birlikte susabilmek"));
+  assert.ok(pop.records.some(record => record.expression === "geç kalmış bir özür"));
+});
