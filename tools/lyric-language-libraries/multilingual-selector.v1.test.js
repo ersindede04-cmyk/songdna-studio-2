@@ -18,6 +18,17 @@ test("detects specific hybrid genres before broad genres", () => {
   assert.equal(selector.detectGenre("Turkish Art Music", "tr"), "turkishArtMusic");
 });
 
+test("explicit primary genre takes precedence over secondary layers", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Afro House",
+    musicDNA: "Afro House with melodic trap elements",
+    requestText: "Aşk ve özlem"
+  });
+  assert.equal(result.genre, "afroHouse");
+  assert.match(result.instruction, /Selected primary genre: Afro House/);
+});
+
 test("retrieves Turkish melodic-trap records for love and longing", () => {
   const result = selector.retrieveMultilingualLexicalPacket({
     language: "tr",
