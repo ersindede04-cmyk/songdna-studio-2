@@ -1,7 +1,7 @@
 # MelodiDNA — Trilingual Musical Language Library v1.0 (Research Seed)
 
 ## Scope
-Language-specific research libraries for Turkish (tr), English (en), and Spanish (es). Turkish is being expanded first; its current file contains 158 records spanning love, separation, longing, betrayal, loneliness, reunion, family, friendship, hope, justice, identity, spirituality, and life struggle. English and Spanish remain initial seed libraries.
+Language-specific research libraries for Turkish (tr), English (en), and Spanish (es). Turkish is being expanded first; its current file contains 178 records spanning love, separation, longing, betrayal, loneliness, reunion, family, friendship, hope, justice, identity, spirituality, and life struggle. English and Spanish remain initial seed libraries.
 
 ## Files
 - `turkish-emotional-language.v1.json`
@@ -28,7 +28,8 @@ The libraries do not store copyrighted lyric lines, choruses, or distinctive lyr
 The seed is informed by corpus and academic work on emotion annotation in lyrics, song topic/emotion extraction, metaphor in Spanish/English commercial hits, Spanish reggaeton vocabulary and regional variation, Turkish folk-song metaphor, and corpus-based collocation/idiom guidance. See each JSON file's `researchBasis` array for references.
 
 ## Status
-- Turkish research library: 158 records (research batches 01–06); first milestone: 1,000 validated records.
+- Turkish research library: 178 records (research batches 01–07); first milestone: 1,000 validated records.
+- Research batch 07 adds 20 contemporary rap/pop discourse patterns based on thematic/content-analysis studies. These entries are editorially curated, not individually attested lyric phrases.
 - English and Spanish: initial seed only; expansion is intentionally deferred until the Turkish phase is mature.
 - Selector adapter: expanded theme and genre matching, explicit primary-genre precedence, and compatibility handling for selected hybrid genres. Eight direct runtime checks have passed; the committed Node test file is available for repository-side execution. Still isolated and not production-wired.
 - Data quality: records include both source-attested phrase entries and independently curated usage guidance. A source cited for general linguistic research does not automatically attest every phrase. Editorial review, per-entry evidence, and automated retrieval tests remain required.
