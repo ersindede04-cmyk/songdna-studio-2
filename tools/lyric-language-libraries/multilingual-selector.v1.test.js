@@ -412,3 +412,16 @@ test("retrieves additional Afro House and Turkish Art Music lexical entries", ()
   assert.equal(batch.filter(record => record.genreProfiles.includes("afroHouse")).length, 10);
   assert.equal(batch.filter(record => record.genreProfiles.includes("turkishArtMusic")).length, 15);
 });
+
+test("retrieves batch 26 source-attested folk expressions", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "kapılara dayanmak, yasını çekmek, yolu ayrılmak", limit: 12
+  });
+  for (const expression of ["kapılara dayanmak", "yasını çekmek", "yolu ayrılmak"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+  const entries = trLibrary.records.filter(record => record.id.startsWith("tr-folk-26-"));
+  assert.equal(entries.length, 25);
+  assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
+});
