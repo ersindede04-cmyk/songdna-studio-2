@@ -447,3 +447,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 independently curated Turkish expressions for trust, dignity, uncertainty, self-restraint, support and letting go.
 - The cited Turkish collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. These remain optional editorial hints; no copyrighted lyrics are stored.
 - Turkish total: 850 records; 270 source-attested phrase forms and 580 independently curated records. Meaning evidence: 825 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 34 (2026-12-19)
+- Turkish library: 850 records; 850 unique IDs and 850 unique normalized expressions.
+- Phrase evidence: 270 source-attested forms and 580 independently curated records.
+- Meaning evidence: 825 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 38/38 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
