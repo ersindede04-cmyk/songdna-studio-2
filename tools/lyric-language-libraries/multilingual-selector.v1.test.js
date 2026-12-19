@@ -308,3 +308,18 @@ test("retrieves Afro House vocal patterns and Turkish Art Music classical lexeme
   assert.equal(artEntries.length, 15);
   assert.ok([...afroEntries, ...artEntries].every(record => record.evidence.phraseEvidence === "editorially-curated-not-individually-attested"));
 });
+
+test("retrieves batch 19 contemporary relationship and accountability expressions", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birinin yanında rahat olmak, aynı noktada buluşamamak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birinin yanında rahat olmak"));
+  assert.ok(pop.records.some(record => record.expression === "aynı noktada buluşamamak"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "sözünün nereye vardığını görmek, kendi payına düşeni almak", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "sözünün nereye vardığını görmek"));
+  assert.ok(rap.records.some(record => record.expression === "kendi payına düşeni almak"));
+});
