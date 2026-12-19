@@ -33,7 +33,7 @@ s=once(s,
 " const refresh=({userChange=false,preferredDomain=null}={})=>{\n  const previousMain=main.value;\n  if(previousMain!==''&&previousMain!=='none')rememberMain(previousMain);",
 "main Music DNA refresh signature")
 s=once(s,
-"  if(Array.from(main.options).some(o=>o.value===previousMain))main.value=previousMain;\\n  else main.value='';",
+"  if(Array.from(main.options).some(o=>o.value===previousMain))main.value=previousMain;\n  else main.value='';",
 """  const previousDomain=previousMain!==''&&previousMain!=='none'?songDnaDomainForIndex(Number(previousMain)):'unknown';
   if(Array.from(main.options).some(o=>o.value===previousMain)&&(!preferredDomain||previousDomain===preferredDomain))main.value=previousMain;
   else {
