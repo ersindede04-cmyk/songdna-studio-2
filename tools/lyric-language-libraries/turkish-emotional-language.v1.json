@@ -3,7 +3,7 @@
   "libraryId": "melodidna-tr-emotional-language-v1",
   "language": "tr",
   "displayName": "Türkçe Duygusal Müzikal Dil Kütüphanesi",
-  "release": "research-batch-14",
+  "release": "research-batch-15",
   "status": "research-seed",
   "themes": [
     "aci",
@@ -124,7 +124,7 @@
     "yenilenme",
     "yorgunluk"
   ],
-  "recordCount": 350,
+  "recordCount": 375,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -278,7 +278,7 @@
     }
   ],
   "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
-  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored. Every Turkish record now separates phrase evidence from semantic interpretation via `evidence.phraseEvidence` and `evidence.meaningEvidence`; source-attested phrase forms must not be mistaken for source-defined meanings. Research batch 07 adds 20 contemporary rap/pop discourse entries informed by thematic and content-analysis studies. These are editorial phrase patterns and genre-use notes, not quotations from songs and not individually attested phrases from the studies. No copyrighted lyric lines or artist-specific imitations are stored. Research batch 08 adds 22 independently curated everyday Turkish spoken expressions and collocation patterns (e.g. conversational stance, hesitation, conflict, acceptance and decision). They are not claimed as individually attested by the cited collocation or song-language research. Phrase forms and semantic notes are editorial guidance; no copyrighted lyric lines are stored. Research batch 09 adds 25 independently curated contemporary spoken-language, pop and rap expression patterns. The selected studies inform thematic and pragmatic coverage (including daily-life narratives, stance, address, support, conflict and social identity); they do not individually attest the exact 25 phrase forms. No copyrighted lyric lines or profanity-based examples are included. Research batch 10 adds 20 independently curated Turkish conversational expressions and collocations focused on interpersonal misunderstanding, self-respect, empathy, resilience, decision-making and everyday conflict. The cited TDK, collocation and song-language/rap studies inform curation and register guidance; they do not individually attest these exact phrase forms. All meanings are editorial glosses; no copyrighted lyric lines are stored. Research batch 11 adds 30 independently curated records: 10 Turkish Afro House vocal-language patterns, 10 contemporary Turkish Pop expressions, and 10 Turkish Art Music/classical-poetic expressions. These are editorially curated, not individually attested by the cited studies. Afro House entries focus on natural Turkish vocal phrasing, movement, call-and-response suitability and rhythmic brevity without meaningless filler; Art Music entries are explicitly tagged classical-poetic/literary to prevent register leakage into modern genres. No copyrighted lyrics are stored. Research batch 12 adds 25 phrase forms listed in Table 1 of Bülent Aras (2025), which analyzes idioms found in TRT folk-song repertoire but absent from the TDK online idiom dictionary. Phrase forms are source-attested in that table; all meanings, register labels and usage guidance are editorial interpretations because the paper does not define the listed idioms. No song lyric lines are stored. Research batch 13 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the study's table; meanings, themes, register and usage notes are editorial interpretations. Entries with archaic or highly figurative wording are tagged traditional-poetic and should not leak into modern genres by default. No lyric lines are copied or stored. Research batch 14 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the study's table; meanings, themes, register and usage notes are editorial interpretations. This batch broadens coverage into responsibility, resilience, mourning, social bonds, waiting and resolve. No lyric lines are copied or stored.",
+  "editorialNotes": "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.,İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.,Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.,Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.,Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.,Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.,Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır.,Araştırma partisi 05: Bülent Aras'ın 2025 tarihli TRT repertuvarı incelemesindeki Tablo 1'den 20 ifade daha seçildi. Makale bu kalıpların repertuvarda geçtiğini listeler ancak anlamlarını açıklamaz; bu dosyadaki anlam ve kullanım notları editoryal yorumdur. Eski/seyrek veya bağlama duyarlı biçimler özellikle folklorik register ile etiketlenmiştir ve güncel şarkı diline zorla taşınmamalıdır. Research batch 06 adds source-attested phrase forms from Bülent Aras (2025), Table 1, drawn from TRT folk-song repertoire. Meanings, genre mapping, register and usage guidance are editorial interpretations; the article lists phrase forms and repertoire numbers but does not define each phrase. No song lyric lines are stored. Every Turkish record now separates phrase evidence from semantic interpretation via `evidence.phraseEvidence` and `evidence.meaningEvidence`; source-attested phrase forms must not be mistaken for source-defined meanings. Research batch 07 adds 20 contemporary rap/pop discourse entries informed by thematic and content-analysis studies. These are editorial phrase patterns and genre-use notes, not quotations from songs and not individually attested phrases from the studies. No copyrighted lyric lines or artist-specific imitations are stored. Research batch 08 adds 22 independently curated everyday Turkish spoken expressions and collocation patterns (e.g. conversational stance, hesitation, conflict, acceptance and decision). They are not claimed as individually attested by the cited collocation or song-language research. Phrase forms and semantic notes are editorial guidance; no copyrighted lyric lines are stored. Research batch 09 adds 25 independently curated contemporary spoken-language, pop and rap expression patterns. The selected studies inform thematic and pragmatic coverage (including daily-life narratives, stance, address, support, conflict and social identity); they do not individually attest the exact 25 phrase forms. No copyrighted lyric lines or profanity-based examples are included. Research batch 10 adds 20 independently curated Turkish conversational expressions and collocations focused on interpersonal misunderstanding, self-respect, empathy, resilience, decision-making and everyday conflict. The cited TDK, collocation and song-language/rap studies inform curation and register guidance; they do not individually attest these exact phrase forms. All meanings are editorial glosses; no copyrighted lyric lines are stored. Research batch 11 adds 30 independently curated records: 10 Turkish Afro House vocal-language patterns, 10 contemporary Turkish Pop expressions, and 10 Turkish Art Music/classical-poetic expressions. These are editorially curated, not individually attested by the cited studies. Afro House entries focus on natural Turkish vocal phrasing, movement, call-and-response suitability and rhythmic brevity without meaningless filler; Art Music entries are explicitly tagged classical-poetic/literary to prevent register leakage into modern genres. No copyrighted lyrics are stored. Research batch 12 adds 25 phrase forms listed in Table 1 of Bülent Aras (2025), which analyzes idioms found in TRT folk-song repertoire but absent from the TDK online idiom dictionary. Phrase forms are source-attested in that table; all meanings, register labels and usage guidance are editorial interpretations because the paper does not define the listed idioms. No song lyric lines are stored. Research batch 13 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the study's table; meanings, themes, register and usage notes are editorial interpretations. Entries with archaic or highly figurative wording are tagged traditional-poetic and should not leak into modern genres by default. No lyric lines are copied or stored. Research batch 14 adds 25 further phrase forms listed in Table 1 of Bülent Aras (2025). Phrase forms are source-attested in the study's table; meanings, themes, register and usage notes are editorial interpretations. This batch broadens coverage into responsibility, resilience, mourning, social bonds, waiting and resolve. No lyric lines are copied or stored. Research batch 15 adds 25 source-attested dialect expressions from Seyfettin Özdemirel (2025), collected from Karabük/Merkez and Niğde/Dündarlı informants. Each entry carries its region and is excluded from default non-regional retrieval unless the user selects a matching region. Meanings are paraphrased from the article's explicit definitions and are marked source-defined-paraphrased. No copyrighted lyrics are stored.",
   "records": [
     {
       "id": "tr-love-001",
@@ -10261,6 +10261,656 @@
       "evidence": {
         "phraseEvidence": "source-attested",
         "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "tr-dialect-15-001",
+      "expression": "ağzında bulunmak",
+      "meaning": "Vefat etmiş bir kişiyi anmak; onun iyiliğini veya hatırasını dile getirmek.",
+      "themes": [
+        "yas",
+        "vefa",
+        "ani"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı söyleyişidir; ölüm ve anma bağlamı dışında kullanılmamalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-002",
+      "expression": "ağzıyla sırtını kaşımak",
+      "meaning": "Kişinin kendi sözü veya davranışıyla kendini ele vermesi.",
+      "themes": [
+        "yalan",
+        "guvensizlik",
+        "itiraz"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Karabük",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Karabük/Merkez ağzında kaydedilmiştir; standart deyim olan kendini ele vermekle anlamca yakındır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-003",
+      "expression": "ayrı baş dutmak",
+      "meaning": "Başkalarından ayrı davranmak veya kendi başına hareket etmek.",
+      "themes": [
+        "bagimsizlik",
+        "uyumsuzluk",
+        "catisma"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı biçimidir; ayrı baş çekmekle biçim farkı korunmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-004",
+      "expression": "avara koymak",
+      "meaning": "Birini oyalamak, bekletmek veya işini geciktirmek.",
+      "themes": [
+        "bekleyis",
+        "catisma",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı kullanımıdır; standart avare sözcüğünün çağrışımıyla karıştırılmamalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-005",
+      "expression": "batman olmak",
+      "meaning": "Ağırbaşlı ve olgun davranmak.",
+      "themes": [
+        "bilgelik",
+        "saygi",
+        "sorumluluk"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı ağzında kaydedilmiştir; eski ağırlık ölçüsünden gelen yerel mecazı korunmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-006",
+      "expression": "çırak çıkarmak",
+      "meaning": "Birinden sürekli para isteyerek onu maddi açıdan zayıflatmak.",
+      "themes": [
+        "emek",
+        "guvensizlik",
+        "catisma"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Karabük",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Karabük/Merkez ağzındaki anlamı, sözlüklerdeki diğer anlamlardan farklıdır; yalnızca bu bölgesel anlamla kullanılmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-007",
+      "expression": "dandilinde oynamak",
+      "meaning": "Birinin nazını çekmek, her istediğini yapmak veya onu şımartmak.",
+      "themes": [
+        "aile",
+        "sevgi",
+        "fedakarlik"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı söyleyişidir; çoğunlukla çocuğun isteklerini yerine getirme bağlamında kullanılır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-008",
+      "expression": "dar düşmek",
+      "meaning": "Bir yere veya işe son anda yetişmek.",
+      "themes": [
+        "bekleyis",
+        "heyecan",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı anlamıdır; standart dar düşmek kullanımından ayrıldığı için bölge etiketi korunmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-009",
+      "expression": "dilden dişten yemek",
+      "meaning": "Birini sürekli eleştirmek veya başının etini yemek.",
+      "themes": [
+        "catisma",
+        "iletisim",
+        "kirginlik"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Karabük",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Karabük/Merkez ağzında kaydedilmiştir; eleştiri ve sözlü baskı anlamında kullanılır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-010",
+      "expression": "dillik etmek",
+      "meaning": "İyi geçinmek ve bulunduğu ortama uyum sağlamak.",
+      "themes": [
+        "uyum",
+        "dostluk",
+        "iletisim"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Karabük",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Karabük/Merkez ağzında kaydedilmiştir; uyumlu ilişki ve birlikte yaşama bağlamına uygundur.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-011",
+      "expression": "gamsız gasavetsiz olmak",
+      "meaning": "Hiçbir şeyi dert etmemek, kaygısız davranmak.",
+      "themes": [
+        "huzur",
+        "ferahlik",
+        "kabullenme"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Karabük",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Karabük/Merkez söyleyişidir; geleneksel/yerel tınısı korunmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-012",
+      "expression": "garnı yememek",
+      "meaning": "Kıskançlık duymak veya birini kıskanmak.",
+      "themes": [
+        "guvensizlik",
+        "ask",
+        "catisma"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı ağzında kaydedilmiştir; standart Türkçedeki biçimlerle karıştırılmamalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-013",
+      "expression": "gıldırım olmak",
+      "meaning": "Yerinde duramamak, sürekli hareketli olmak.",
+      "themes": [
+        "heyecan",
+        "istek",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Karabük",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Karabük/Merkez ağzında kaydedilmiştir; fiziksel hareketlilik ve iç huzursuzluğu bağlama göre ayrılmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-014",
+      "expression": "göğe merdiven gurmak",
+      "meaning": "Şımarmak veya yaramazlık yapmak.",
+      "themes": [
+        "gurur",
+        "catisma",
+        "takilma"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı kullanımıdır; kaynakta özellikle çocukların yaramazlığı için verilmiştir.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-015",
+      "expression": "gözü kızmak",
+      "meaning": "Kıskanmak.",
+      "themes": [
+        "guvensizlik",
+        "ask",
+        "catisma"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Karabük",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Karabük/Merkez ağzında kıskanmak anlamıyla kaydedilmiştir; standart sözlüklerdeki öfkelenme anlamından ayrılır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-016",
+      "expression": "iki cininin biri",
+      "meaning": "Hiddetlenmek veya çok sinirlenmek.",
+      "themes": [
+        "ofke",
+        "catisma",
+        "saskinlik"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı ağzında kaydedilmiştir; öfkenin yükseldiği sahnelerde yerel söyleyiş olarak kullanılabilir.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-017",
+      "expression": "kaşığımıza çıkmak",
+      "meaning": "İstenmeyen bir kişi veya kötü bir durumla karşılaşmak.",
+      "themes": [
+        "hayal_kirikligi",
+        "kaygi",
+        "catisma"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı kullanımıdır; karşılaşmanın istenmeyen niteliği bağlamda kurulmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-018",
+      "expression": "özünü doğrultmak",
+      "meaning": "Birine karşı içinin ısınması veya sevgi duymaya başlamak.",
+      "themes": [
+        "sevgi",
+        "guven",
+        "yakinlik"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı ağzında olumlu biçimiyle içinin ısınmasını, olumsuz biçimiyle ısınamamasını anlatır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-019",
+      "expression": "sineği dağılmak",
+      "meaning": "Dert ve sıkıntının dağılıp kişinin rahatlaması.",
+      "themes": [
+        "ferahlik",
+        "huzur",
+        "kabullenme"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı ağzında kaydedilmiştir; sıkıntıdan kurtulma ve dinginleşme anlamındadır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-020",
+      "expression": "tat sökmek",
+      "meaning": "Evlilikte, arkadaşlıkta veya başka ilişkilerde uyumlu geçinmek.",
+      "themes": [
+        "uyum",
+        "dostluk",
+        "iliskiler"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı söyleyişidir; karşılıklı iyi geçinme anlamını taşır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-021",
+      "expression": "udundan yarılmak",
+      "meaning": "Çok utanmak veya büyük mahcubiyet duymak.",
+      "themes": [
+        "mahcubiyet",
+        "cekingenlik",
+        "gurur"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı ağzında kaydedilmiştir; eski ud/utanma bağlantısı korunmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-022",
+      "expression": "yerde gökte durmamak",
+      "meaning": "Çok hareketli olmak, yerinde duramamak.",
+      "themes": [
+        "heyecan",
+        "istek",
+        "aile"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı ağzında özellikle hareketli çocuklar için kullanılır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-023",
+      "expression": "yinge çıktı",
+      "meaning": "Damat tarafının düğün/kına geleneği içinde kalabalık ve çalgıyla gelin evine gitmesi.",
+      "themes": [
+        "aile",
+        "birlik",
+        "kavusma"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-cultural",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı düğün geleneğine ait bir ifadedir; ritüel bağlamı dışında kullanılmamalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-024",
+      "expression": "zehre boyamak",
+      "meaning": "Birini çok üzmek veya derinden incitmek.",
+      "themes": [
+        "aci",
+        "kirginlik",
+        "ofke"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-folk",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı ağzında kaydedilmiştir; yoğun duygusal incitme anlamındadır.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
+      }
+    },
+    {
+      "id": "tr-dialect-15-025",
+      "expression": "gız yanı",
+      "meaning": "Gelin olacak kızın akraba, komşu veya arkadaş ziyaretlerine çıkması.",
+      "themes": [
+        "aile",
+        "birlik",
+        "dostluk"
+      ],
+      "genreProfiles": [
+        "folk"
+      ],
+      "register": "regional-cultural",
+      "language": "tr",
+      "region": "Niğde",
+      "function": "regional-idiom",
+      "provenance": "source-attested-regional-dialect",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025"
+      ],
+      "usageGuidance": "Niğde/Dündarlı evlilik geleneğine ait bir ifadedir; yöresel kültürel bağlamı korunmalı.",
+      "evidence": {
+        "phraseEvidence": "source-attested",
+        "meaningEvidence": "source-defined-paraphrased"
       }
     }
   ]
