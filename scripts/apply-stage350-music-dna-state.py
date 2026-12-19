@@ -33,8 +33,9 @@ s=once(s,
 " const refresh=({userChange=false,preferredDomain=null}={})=>{\n  const previousMain=main.value;\n  if(previousMain!==''&&previousMain!=='none')rememberMain(previousMain);",
 "main Music DNA refresh signature")
 s=once(s,
-"  const previousDomain=previousMain!==''&&previousMain!=='none'?songDnaDomainForIndex(Number(previousMain)):'unknown';\n  if(Array.from(main.options).some(o=>o.value===previousMain)&&(!preferredDomain||previousDomain===preferredDomain))main.value=previousMain;\n  else main.value='';",
-"""  if(Array.from(main.options).some(o=>o.value===previousMain))main.value=previousMain;
+"  if(Array.from(main.options).some(o=>o.value===previousMain))main.value=previousMain;\\n  else main.value='';",
+"""  const previousDomain=previousMain!==''&&previousMain!=='none'?songDnaDomainForIndex(Number(previousMain)):'unknown';
+  if(Array.from(main.options).some(o=>o.value===previousMain)&&(!preferredDomain||previousDomain===preferredDomain))main.value=previousMain;
   else {
    const target=preferredEnabledDomain(preferredDomain);
    const remembered=target!=='unknown'?rememberedIndex(target):-1;
@@ -45,7 +46,7 @@ s=once(s,
   }
   if(main.value!=='')rememberMain(main.value);
   if(previousMain!==main.value)main.dispatchEvent(new Event('change',{bubbles:true}));""",
-"main Music DNA restore selection")
+"main Music DNA restore selection"))
 s=once(s,
 " if(!traditionalToggle.checked&&!modernToggle.checked){const recoveryDomain=document.body?.dataset?.productionMode==='traditional'?'traditional':'modern';if(recoveryDomain==='traditional'){traditionalToggle.checked=true;localStorage.setItem('songdna_domain_traditional','true');}else{modernToggle.checked=true;localStorage.setItem('songdna_domain_modern','true');}}\n main.addEventListener('change',()=>{optionsFor(secondary,true,'Yok · İkincil katman kullanma');optionsFor(helper,true,'Yok · Yardımcı katman kullanma');});",
 " main.addEventListener('change',()=>{explicitNoMain=main.value==='';if(main.value!=='')rememberMain(main.value);optionsFor(secondary,true,'Yok · İkincil katman kullanma');optionsFor(helper,true,'Yok · Yardımcı katman kullanma');});",
