@@ -73,7 +73,7 @@ Each candidate record should include:
 Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive lyric excerpts. Use lyric materials only where access and terms permit, and analyze broad linguistic patterns. Store independently written definitions, semantic notes, collocation guidance, and original phrase patterns. Prefer public-domain, openly licensed, or explicitly permitted corpora for textual examples. Record source and licence/provenance for every imported dataset.
 
 ## Current progress (2026-12-19)
-- Turkish library has 725 records across twenty-nine research batches; 170 phrase forms are marked source-attested (145 folk-repertoire forms plus 25 regional-dialect forms) and 205 records are marked as editorially curated without individual phrase-level attestation. All 350 editorially curated meaning notes are explicitly marked as editorial glosses. The first 1,000-record milestone is not yet reached.
+- Turkish library has 750 records across thirty research batches; 170 phrase forms are marked source-attested (145 folk-repertoire forms plus 25 regional-dialect forms) and 205 records are marked as editorially curated without individual phrase-level attestation. All 350 editorially curated meaning notes are explicitly marked as editorial glosses. The first 1,000-record milestone is not yet reached.
 - The Turkish additions include source-attested folk expressions where a source table was available, plus independently authored modern usage guidance. These provenance classes must not be conflated.
 - Research batch 06 added 30 exact phrase forms selected from Bülent Aras (2025), Table 1, which identifies 368 idioms found in the TRT folk-song anthology but absent from the TDK online idiom dictionary. The article's source universe comprises 5,298 folk songs; the phrase forms are source-attested, while our meanings, genre mappings, register labels and usage notes are editorial interpretations because the article does not define each listed idiom. No song lyric lines are stored.
 - Research batch 08 added 22 everyday spoken-language expressions and collocation patterns as original editorial guidance. The collocation dictionary study and MEB conference findings support the method (natural word combinations; idioms, formulaic expressions and daily language in song texts) but do not attest these exact 22 records. They carry `editorially-curated-not-individually-attested` phrase evidence and `editorial-gloss` meaning evidence.
@@ -385,3 +385,9 @@ This document records an evolving source survey and curation protocol. It does n
 - Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
 - Genre coverage (overlapping): Turkish Art Music 55 records; folk 382 records.
 - Selector regression: 33/33 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
+
+
+## Research batch 30 (2026-12-19)
+- Added 25 independently curated Turkish expressions for resistance, accountability, exclusion, self-reliance, conflict and speaking up.
+- The cited Turkish collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. These remain optional editorial hints; no copyrighted lyrics are stored.
+- Turkish total: 750 records; 270 source-attested phrase forms and 480 independently curated records. Meaning evidence: 725 editorial glosses and 25 source-defined paraphrases.
