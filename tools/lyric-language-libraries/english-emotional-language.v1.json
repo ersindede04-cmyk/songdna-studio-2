@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "1.0.0",
+  "libraryId": "melodidna-en-emotional-language-v1",
+  "language": "en",
+  "displayName": "English Emotional Musical Language Library",
+  "release": "seed-v1",
+  "status": "research-seed",
+  "themes": [
+    "love",
+    "separation",
+    "longing",
+    "betrayal",
+    "loneliness",
+    "reunion"
+  ],
+  "recordCount": 19,
+  "researchBasis": [
+    {
+      "id": "songkorpus-emotion",
+      "title": "A Parallel Corpus of Music and Lyrics Annotated with Emotions",
+      "url": "https://aclanthology.org/L12-1425/",
+      "use": "Song lyrics can be annotated by emotion at line level; supports emotion-aware metadata design."
+    },
+    {
+      "id": "wasabi-song-corpus",
+      "title": "WASABI Song Corpus",
+      "url": "https://aclanthology.org/2020.lrec-1.105/",
+      "use": "Large-scale song corpus work on topics, emotions, salient passages and segmentation."
+    },
+    {
+      "id": "spanish-english-metaphors",
+      "title": "We are what we hear: metaphors in contemporary Spanish and English commercial hits",
+      "url": "https://revistas.usal.es/cuatro/index.php/2172-9077/en/article/download/fjc-v22-24142/25925/94032",
+      "use": "Comparative metaphor analysis; love was the largest metaphor topic in the studied sample."
+    },
+    {
+      "id": "reggaeton-vocabulary",
+      "title": "Studying the vocabulary of reggaeton song lyrics",
+      "url": "https://topling.ukf.sk/index.php/topling/article/view/104",
+      "use": "Genre-specific Spanish vocabulary and regional variation across Puerto Rico, Cuba and Colombia."
+    },
+    {
+      "id": "turkish-folk-metaphor",
+      "title": "Türkü Sözlerinde Metaforik Anlatım",
+      "url": "https://idildergisi.com/tr/article/view/1452",
+      "use": "Turkish folk-song metaphor and themes including love, longing, homesickness and grief."
+    },
+    {
+      "id": "turkish-folk-metaphor-tradition",
+      "title": "Türk Halk Müziği Sözlerinde Metaforik Anlatım Geleneği",
+      "url": "https://turkishstudies.net/turkishstudies?essay_lang=yap_en&makale_id=16329&mod=makale_tr_ozet",
+      "use": "Turkish folk-song metaphor tradition and thematic classification."
+    },
+    {
+      "id": "oxford-collocations",
+      "title": "Oxford Collocations Dictionary – Introduction",
+      "url": "https://www.oxfordlearnersdictionaries.com/about/collocations/introduction.html",
+      "use": "Collocations support natural word combinations and corpus-based validation."
+    },
+    {
+      "id": "cambridge-idioms",
+      "title": "How can we help learners use idioms appropriately?",
+      "url": "https://www.cambridge.org/elt/blog/2018/02/05/investigating-idioms-cambridge-corpus/",
+      "use": "Idioms need contextual fit; overuse and misuse reduce naturalness."
+    },
+    {
+      "id": "asale-americanismos",
+      "title": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/",
+      "use": "Regional Spanish lexical and phraseological variation."
+    },
+    {
+      "id": "lyricfind-corpus",
+      "title": "LyricFind Corpus – NUS Sound & Music Computing Lab",
+      "url": "https://smcnus.org/lyrics/",
+      "use": "Example of a licensed lyrics research dataset; its published resource is bag-of-words rather than a reusable full-lyrics archive."
+    }
+  ],
+  "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
+  "editorialNotes": [
+    "Native English expressions are curated independently, not translated from Turkish.",
+    "Genre tags are provisional retrieval hints; dialect and register must be checked before production use.",
+    "Examples and guidance are original editorial descriptions, not song lyric quotations."
+  ],
+  "records": [
+    {
+      "id": "en-love-001",
+      "expression": "fall for someone",
+      "meaning": "To begin feeling romantic attraction, often unexpectedly.",
+      "themes": [
+        "love",
+        "attraction"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "country",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Common and natural; avoid using it as a predictable chorus hook without a fresh situation."
+    },
+    {
+      "id": "en-love-002",
+      "expression": "feel at home with someone",
+      "meaning": "To feel accepted, safe, and comfortable in a person's presence.",
+      "themes": [
+        "love",
+        "trust",
+        "belonging"
+      ],
+      "genreProfiles": [
+        "pop",
+        "soul",
+        "folk",
+        "rnb"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Useful for secure love; distinguish emotional safety from literal home imagery."
+    },
+    {
+      "id": "en-love-003",
+      "expression": "let someone in",
+      "meaning": "To allow emotional closeness or vulnerability.",
+      "themes": [
+        "love",
+        "trust",
+        "vulnerability"
+      ],
+      "genreProfiles": [
+        "rnb",
+        "pop",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "phrasal-verb",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Natural in intimate first-person writing; give the listener a reason the speaker hesitates."
+    },
+    {
+      "id": "en-love-004",
+      "expression": "be on the same wavelength",
+      "meaning": "To understand and connect with someone easily.",
+      "themes": [
+        "love",
+        "connection"
+      ],
+      "genreProfiles": [
+        "pop",
+        "indie",
+        "soul"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Light and familiar; may sound too casual for tragic ballads."
+    },
+    {
+      "id": "en-separation-001",
+      "expression": "drift apart",
+      "meaning": "To become gradually less close over time.",
+      "themes": [
+        "separation",
+        "distance",
+        "regret"
+      ],
+      "genreProfiles": [
+        "pop",
+        "indie",
+        "country",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "phrasal-verb",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Strong for quiet, gradual endings; do not imply a sudden betrayal."
+    },
+    {
+      "id": "en-separation-002",
+      "expression": "go separate ways",
+      "meaning": "To end a shared relationship or direction.",
+      "themes": [
+        "separation",
+        "acceptance"
+      ],
+      "genreProfiles": [
+        "pop",
+        "country",
+        "rock"
+      ],
+      "register": "neutral",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Plain and widely understood; add a specific consequence to avoid generic phrasing."
+    },
+    {
+      "id": "en-separation-003",
+      "expression": "leave things unsaid",
+      "meaning": "To part without expressing important feelings.",
+      "themes": [
+        "separation",
+        "regret",
+        "longing"
+      ],
+      "genreProfiles": [
+        "indie",
+        "folk",
+        "pop",
+        "rnb"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Useful for restrained storytelling; do not over-explain the unspoken words."
+    },
+    {
+      "id": "en-longing-001",
+      "expression": "miss the sound of someone's voice",
+      "meaning": "To long for a familiar person's voice and presence.",
+      "themes": [
+        "longing",
+        "love",
+        "loneliness"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "country"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "A plain, emotionally legible phrase; personalize with a fresh context."
+    },
+    {
+      "id": "en-longing-002",
+      "expression": "wish you were here",
+      "meaning": "To express a desire for someone's presence.",
+      "themes": [
+        "longing",
+        "separation"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rock",
+        "country",
+        "folk"
+      ],
+      "register": "neutral",
+      "language": "tr",
+      "region": "general",
+      "function": "fixed-expression",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Very common phrase; avoid using verbatim as a hook unless the simplicity is intentional and transformed by context."
+    },
+    {
+      "id": "en-longing-003",
+      "expression": "carry a torch for someone",
+      "meaning": "To continue loving someone who may not return the feeling.",
+      "themes": [
+        "longing",
+        "unrequited-love"
+      ],
+      "genreProfiles": [
+        "folk",
+        "country",
+        "pop"
+      ],
+      "register": "idiomatic",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Established idiom, somewhat familiar/old-fashioned in some contexts; use only if register fits."
+    },
+    {
+      "id": "en-betrayal-001",
+      "expression": "break someone's trust",
+      "meaning": "To damage the confidence someone placed in you.",
+      "themes": [
+        "betrayal",
+        "trust",
+        "hurt"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "rock",
+        "rap"
+      ],
+      "register": "neutral",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Direct and natural; distinguish broken trust from romantic infidelity."
+    },
+    {
+      "id": "en-betrayal-002",
+      "expression": "two different stories",
+      "meaning": "A situation where someone's words and actions do not match.",
+      "themes": [
+        "betrayal",
+        "deception"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "original-phrase-pattern",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-concept",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "An original phrase pattern, not a fixed idiom; build a specific narrative around the contradiction."
+    },
+    {
+      "id": "en-betrayal-003",
+      "expression": "play both sides",
+      "meaning": "To act in support of opposing people or positions for personal gain.",
+      "themes": [
+        "betrayal",
+        "deception"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Can imply manipulation beyond romantic cheating; use only when the plot supports it."
+    },
+    {
+      "id": "en-loneliness-001",
+      "expression": "feel out of place",
+      "meaning": "To feel that one does not belong in a setting or relationship.",
+      "themes": [
+        "loneliness",
+        "alienation"
+      ],
+      "genreProfiles": [
+        "indie",
+        "rock",
+        "pop",
+        "rap"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Useful for social and internal isolation; avoid treating it as identical to being physically alone."
+    },
+    {
+      "id": "en-loneliness-002",
+      "expression": "surrounded but alone",
+      "meaning": "To feel isolated despite being among people.",
+      "themes": [
+        "loneliness",
+        "alienation"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "rock"
+      ],
+      "register": "plain-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-concept",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Familiar concept; give it an unexpected setting or action."
+    },
+    {
+      "id": "en-loneliness-003",
+      "expression": "lose touch with yourself",
+      "meaning": "To become disconnected from one's own needs or identity.",
+      "themes": [
+        "loneliness",
+        "identity",
+        "anxiety"
+      ],
+      "genreProfiles": [
+        "indie",
+        "rap",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Strong for self-alienation; anchor it in a choice or changed habit."
+    },
+    {
+      "id": "en-reunion-001",
+      "expression": "find our way back to each other",
+      "meaning": "To reconnect after distance or conflict.",
+      "themes": [
+        "reunion",
+        "hope",
+        "love"
+      ],
+      "genreProfiles": [
+        "pop",
+        "country",
+        "rnb"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "original-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "A flexible phrase pattern; avoid guaranteeing reconciliation if the story is unresolved."
+    },
+    {
+      "id": "en-reunion-002",
+      "expression": "make things right",
+      "meaning": "To repair harm or resolve a conflict.",
+      "themes": [
+        "reunion",
+        "forgiveness",
+        "trust"
+      ],
+      "genreProfiles": [
+        "pop",
+        "soul",
+        "country"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Simple and widely used; show what accountability requires."
+    },
+    {
+      "id": "en-reunion-003",
+      "expression": "meet halfway",
+      "meaning": "To compromise so both people can reconnect.",
+      "themes": [
+        "reunion",
+        "trust",
+        "relationship"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Implies mutual effort; do not use when the story involves one-sided harm."
+    }
+  ]
+}
