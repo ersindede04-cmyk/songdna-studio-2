@@ -3,7 +3,7 @@
   "libraryId": "melodidna-tr-emotional-language-v1",
   "language": "tr",
   "displayName": "Türkçe Duygusal Müzikal Dil Kütüphanesi",
-  "release": "research-batch-03",
+  "release": "research-batch-04",
   "status": "research-seed",
   "themes": [
     "love",
@@ -13,7 +13,7 @@
     "loneliness",
     "reunion"
   ],
-  "recordCount": 88,
+  "recordCount": 108,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -104,6 +104,24 @@
       "title": "TRT Repertuvarındaki Türkü Metinlerinde Geçip TDK Atasözleri ve Deyimler Sözlüğü’nde Yer Almayan Deyimler (Bülent Aras, 2025)",
       "url": "https://dergipark.org.tr/tr/download/article-file/5762528",
       "use": "TRT Türk Halk Müziği repertuvarındaki 5.298 türkü üzerinden tespit edilen, TDK çevrim içi deyimler sözlüğünde bulunmayan kalıplaşmış sözleri listeler. Bu partideki seçilmiş ifadeler makaledeki tabloya dayalıdır; anlam ve kullanım notları editoryal olarak yazılmıştır."
+    },
+    {
+      "id": "turkish-dialect-idioms-2025",
+      "title": "Türkiye Türkçesi Ağızlarında Görülen Bazı Deyimler Üzerine",
+      "url": "https://dergipark.org.tr/tr/pub/dilarastirmalari/article/1511610",
+      "use": "Karabük ve Niğde ağızlarındaki deyimlerin kaynak kişiler ve sözlükler yoluyla tespiti; yerel söyleyişleri standart dilden ayrı etiketleme yaklaşımı."
+    },
+    {
+      "id": "musa-eroglu-folk-idioms-2026",
+      "title": "Musa Eroğlu’nun Seslendirdiği Türkülerde Deyimlerin Kullanım Sıklığı ve Ortaklıkları",
+      "url": "https://dergipark.org.tr/tr/pub/aeusbed/article/1924609",
+      "use": "12 albümdeki 152 türküde 340 deyim tespit eden çalışma; halk müziğinde deyimlerin ve ağız biçimlerinin korunmasının önemini gösterir. Bu dosyadaki yeni kayıtlar makaleden alıntı değildir."
+    },
+    {
+      "id": "turkish-rap-risk-themes-2025",
+      "title": "Türkiye’de Rap Müziğin Riskli Başlıkları: Madde, Suç, Şiddet, Mafya, Cinsellik",
+      "url": "https://dergipark.org.tr/tr/pub/josc/article/1578636",
+      "use": "Popüler rapte bazı temaların nasıl işlendiğini inceler; kütüphane rap dilini çeşitlendirirken zararlı davranışları varsayılan estetik olarak teşvik etmemek için tematik denge sağlar."
     }
   ],
   "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
@@ -113,7 +131,8 @@
     "Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.",
     "Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.",
     "Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.",
-    "Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır."
+    "Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır.",
+    "Araştırma partisi 04: Aile, dostluk, umut, adalet, kimlik ve maneviyat temalarında 20 özgün kullanım rehberi eklendi. Kaynak çalışmalar deyimlerin halk müziği ve ağız araştırmalarındaki önemini, ayrıca rap söyleminin tematik çeşitliliğini destekler; bu yeni ifadelerin tek tek kaynaklarda geçtiği iddia edilmemektedir. Yakın anlamlı kayıtlar aynı şarkıda birlikte kullanılmamalıdır."
   ],
   "records": [
     {
@@ -2271,6 +2290,523 @@
         "turkish-pop-content-analysis"
       ],
       "usageGuidance": "Abartılı kahramanlık yerine insanın sınırları içinde gösterdiği çabayı anlatır."
+    },
+    {
+      "id": "tr-family-001",
+      "expression": "hakkını helal etmek",
+      "meaning": "Birine karşı duyduğu alacağı, kırgınlığı veya manevi hesabı bağışlamak.",
+      "themes": [
+        "aile",
+        "vefa",
+        "affetme"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Aile ve vedalaşma bağlamında güçlüdür; dini/manevi çağrışımı bulunduğu için anlatıcı sesine uygun olmalı."
+    },
+    {
+      "id": "tr-family-002",
+      "expression": "gönül almak",
+      "meaning": "Kırdığı birinin gönlünü yeniden kazanmak için çaba göstermek.",
+      "themes": [
+        "aile",
+        "barisma",
+        "sevgi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Günlük ve geleneksel kullanım arasında köprü kurar; özür ve telafi davranışıyla desteklenmeli."
+    },
+    {
+      "id": "tr-family-003",
+      "expression": "yüzüne bakamamak",
+      "meaning": "Yaptığı bir şeyden dolayı utanıp birinin karşısına çıkamamak.",
+      "themes": [
+        "aile",
+        "mahcubiyet",
+        "pismanlik"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "rap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Utanç ve vicdan duygusunu taşır; fiziksel bakış imgesini gereksiz yere çoğaltma."
+    },
+    {
+      "id": "tr-family-004",
+      "expression": "bir ömür boyu minnet duymak",
+      "meaning": "Birinin iyiliğini veya desteğini hayatı boyunca unutmamak.",
+      "themes": [
+        "aile",
+        "vefa",
+        "minnet"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Ağır ve içten bir teşekkür duygusu verir; abartılı övgü yerine yapılan iyiliğin niteliğini göster."
+    },
+    {
+      "id": "tr-family-005",
+      "expression": "evlat acısı",
+      "meaning": "Çocuğunu kaybetmenin veya ondan ayrı kalmanın derin üzüntüsü.",
+      "themes": [
+        "aile",
+        "yas",
+        "kayip"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "fixed-expression",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Çok ağır ve hassas bir temadır; yalnızca hikâye gerçekten bu deneyimi taşıyorsa kullanılmalı."
+    },
+    {
+      "id": "tr-friend-001",
+      "expression": "dara düşmek",
+      "meaning": "Maddi veya manevi açıdan zor duruma girmek.",
+      "themes": [
+        "dostluk",
+        "dayanisma",
+        "hayat_mucadelesi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "rap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Zor zaman ve destek anlatısına uygundur; yalnızca maddi sıkıntı anlamına gelmez."
+    },
+    {
+      "id": "tr-friend-002",
+      "expression": "kara gün dostu",
+      "meaning": "İyi zamanda değil, zor zamanda yanında olan gerçek dost.",
+      "themes": [
+        "dostluk",
+        "vefa",
+        "dayanisma"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "arabesk"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Dostluk ve sadakat temasına uygundur; atasözümsü bir tınısı vardır."
+    },
+    {
+      "id": "tr-friend-003",
+      "expression": "sırt sırta vermek",
+      "meaning": "Bir güçlüğe karşı birlikte dayanışma içinde mücadele etmek.",
+      "themes": [
+        "dostluk",
+        "dayanisma",
+        "birlik"
+      ],
+      "genreProfiles": [
+        "folk",
+        "rap",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Kolektif mücadele ve arkadaşlık için uygundur; askeri/çatışmacı bir tona zorlanmamalı."
+    },
+    {
+      "id": "tr-friend-004",
+      "expression": "bir lokmayı bölüşmek",
+      "meaning": "Az olanı bile başkasıyla paylaşmak.",
+      "themes": [
+        "dostluk",
+        "paylasma",
+        "dayanisma"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-phrase",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Paylaşma ve yoksunluk anlatısına uygundur; sofrayı otomatik ana imgeye çevirmemeli."
+    },
+    {
+      "id": "tr-friend-005",
+      "expression": "hatırını saymak",
+      "meaning": "Birine duyulan saygı veya yakınlık nedeniyle onu kırmamaya özen göstermek.",
+      "themes": [
+        "dostluk",
+        "saygi",
+        "vefa"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "İlişki içindeki inceliği anlatır; körü körüne boyun eğmek anlamına gelmez."
+    },
+    {
+      "id": "tr-hope-001",
+      "expression": "içine yeniden umut doğmak",
+      "meaning": "Bir süredir kaybolmuş umudun tekrar belirmesi.",
+      "themes": [
+        "umut",
+        "yenilenme",
+        "dayaniklilik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "folk",
+        "acoustic"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-phrase",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Umut temasını sade biçimde verir; gökyüzü/ışık imgeleriyle otomatik eşleştirilmemeli."
+    },
+    {
+      "id": "tr-hope-002",
+      "expression": "gün yüzü görmek",
+      "meaning": "Uzun sıkıntıdan sonra ferahlık veya iyi günler yaşamak.",
+      "themes": [
+        "umut",
+        "ferahlik",
+        "hayat_mucadelesi"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Halk söyleyişinde yerleşiktir; kelime anlamıyla gerçek güneş ışığına indirgenmemeli."
+    },
+    {
+      "id": "tr-hope-003",
+      "expression": "bahtı açılmak",
+      "meaning": "Talihinin dönmesi, önünde iyi fırsatların belirmesi.",
+      "themes": [
+        "umut",
+        "talih",
+        "yenilenme"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Geleneksel ve folklorik tınısı belirgindir; modern rapte doğal konuşma kalıbı gibi sunulmamalı."
+    },
+    {
+      "id": "tr-hope-004",
+      "expression": "yeniden ayağa kalkmak",
+      "meaning": "Yenilgi, kayıp veya zor dönemden sonra toparlanıp devam etmek.",
+      "themes": [
+        "dayaniklilik",
+        "umut",
+        "yenilenme"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Yaygın bir metafordur; özgünlük için toparlanmanın nasıl gerçekleştiği anlatılmalı."
+    },
+    {
+      "id": "tr-hope-005",
+      "expression": "önüne bakmak",
+      "meaning": "Geçmişte takılı kalmadan geleceğe yönelmek.",
+      "themes": [
+        "kabullenme",
+        "umut",
+        "karar"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "folk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Gündelik ve net bir ifadedir; geçmişi inkâr etmek anlamına gelmez."
+    },
+    {
+      "id": "tr-justice-001",
+      "expression": "haksızlığa boyun eğmemek",
+      "meaning": "Adaletsiz bir durumu kabullenmeyi reddetmek.",
+      "themes": [
+        "adalet",
+        "itiraz",
+        "ozsaygi"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "folk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Toplumsal eleştiri ve kişisel sınır anlatısında kullanılabilir; tehditkâr dil gerektirmez."
+    },
+    {
+      "id": "tr-justice-002",
+      "expression": "ses çıkarmak",
+      "meaning": "Bir haksızlığa veya yanlışlığa karşı tepki göstermek.",
+      "themes": [
+        "adalet",
+        "itiraz",
+        "toplum"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Konuşma dilinde doğaldır; tepkinin biçimi hikâyeye göre belirlenmeli."
+    },
+    {
+      "id": "tr-identity-001",
+      "expression": "kendine yabancı düşmek",
+      "meaning": "Kendi değerlerinden veya alıştığı benliğinden uzaklaşmış hissetmek.",
+      "themes": [
+        "kimlik",
+        "yabancilasma",
+        "yalnizlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "indie",
+        "rock"
+      ],
+      "register": "literary-living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Şiirsel ama anlaşılırdır; kendine yabancılaşmak kaydıyla anlam yakınlığı nedeniyle aynı üretimde ikisini birden kullanma."
+    },
+    {
+      "id": "tr-identity-002",
+      "expression": "içine kapanmak",
+      "meaning": "Duygularını ve düşüncelerini başkalarıyla paylaşmaktan uzaklaşmak.",
+      "themes": [
+        "yalnizlik",
+        "kaygi",
+        "kimlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Yaygın ve doğal bir ifadedir; karakterin kapanmasına neden olan olay belirgin olmalı."
+    },
+    {
+      "id": "tr-spiritual-001",
+      "expression": "gönül gözüyle bakmak",
+      "meaning": "Bir şeyi yalnızca görünüşüyle değil, sezgi ve içtenlikle anlamaya çalışmak.",
+      "themes": [
+        "maneviyat",
+        "empati",
+        "bilgelik"
+      ],
+      "genreProfiles": [
+        "folk",
+        "acoustic"
+      ],
+      "register": "traditional-poetic",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-dialect-idioms-2025",
+        "musa-eroglu-folk-idioms-2026",
+        "turkish-rap-discourse-history"
+      ],
+      "usageGuidance": "Tasavvufi ve manevi çağrışım taşır; yalnızca ilgili kültürel/tematik seçimde kullanılmalı."
     }
   ]
 }
