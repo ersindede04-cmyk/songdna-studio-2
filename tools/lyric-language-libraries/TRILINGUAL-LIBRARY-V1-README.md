@@ -1,7 +1,7 @@
 # MelodiDNA — Trilingual Musical Language Library v1.0 (Research Seed)
 
 ## Scope
-Language-specific research libraries for Turkish (tr), English (en), and Spanish (es). Turkish is being expanded first; its current file contains 108 records spanning love, separation, longing, betrayal, loneliness, reunion, family, friendship, hope, justice, identity, spirituality, and life struggle. English and Spanish remain initial seed libraries.
+Language-specific research libraries for Turkish (tr), English (en), and Spanish (es). Turkish is being expanded first; its current file contains 128 records spanning love, separation, longing, betrayal, loneliness, reunion, family, friendship, hope, justice, identity, spirituality, and life struggle. English and Spanish remain initial seed libraries.
 
 ## Files
 - `turkish-emotional-language.v1.json`
@@ -28,8 +28,8 @@ The libraries do not store copyrighted lyric lines, choruses, or distinctive lyr
 The seed is informed by corpus and academic work on emotion annotation in lyrics, song topic/emotion extraction, metaphor in Spanish/English commercial hits, Spanish reggaeton vocabulary and regional variation, Turkish folk-song metaphor, and corpus-based collocation/idiom guidance. See each JSON file's `researchBasis` array for references.
 
 ## Status
-- Turkish research library: 108 records (research batches 01–04); first milestone: 1,000 validated records.
+- Turkish research library: 128 records (research batches 01–05); first milestone: 1,000 validated records.
 - English and Spanish: initial seed only; expansion is intentionally deferred until the Turkish phase is mature.
-- Selector adapter: expanded theme and genre matching, but still isolated and not production-wired.
+- Selector adapter: expanded theme and genre matching, explicit primary-genre precedence, and compatibility handling for selected hybrid genres. Eight direct runtime checks have passed; the committed Node test file is available for repository-side execution. Still isolated and not production-wired.
 - Data quality: records include both source-attested phrase entries and independently curated usage guidance. A source cited for general linguistic research does not automatically attest every phrase. Editorial review, per-entry evidence, and automated retrieval tests remain required.
 - Production: no production generation call site has been changed. Existing Turkish libraries and the current selector must be audited and integration tested before enabling these files in generation.
