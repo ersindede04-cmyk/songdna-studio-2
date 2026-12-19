@@ -3,7 +3,7 @@
   "libraryId": "melodidna-tr-emotional-language-v1",
   "language": "tr",
   "displayName": "Türkçe Duygusal Müzikal Dil Kütüphanesi",
-  "release": "research-batch-02",
+  "release": "research-batch-03",
   "status": "research-seed",
   "themes": [
     "love",
@@ -13,7 +13,7 @@
     "loneliness",
     "reunion"
   ],
-  "recordCount": 68,
+  "recordCount": 88,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -112,7 +112,8 @@
     "İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.",
     "Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir.",
     "Araştırma partisi 01: 30 yeni bağımsız ifade/kalıp eklendi. Bu kayıtlar kaynak çalışmaların genel tür ve söylem bulgularından yararlanılarak editoryal biçimde derlenmiştir; akademik makaleler tek tek ifadelerin doğrudan kanıtı olarak gösterilmemektedir. Üretimde kullanımdan önce anadil editör kontrolü ve selector testi gerekir.",
-    "Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır."
+    "Araştırma partisi 02: TRT repertuvarı üzerine 2025 tarihli akademik incelemede listelenen 20 halk söyleyişi/kalıplaşmış ifade seçildi. İfade biçimleri kaynağa dayalıdır; anlam ve kullanım açıklamaları editoryal yorumdur. Bölgesel/eskimiş söyleyişler standart modern Türkçe gibi sunulmamalı; her kayıt tür ve register filtresiyle kullanılmalıdır.",
+    "Araştırma partisi 03: Modern pop/rap söyleminde karşılığı bulunan sorumluluk, emek, aidiyet, özsaygı, itiraz ve kişisel karar temalarına yönelik 20 özgün kullanım rehberi eklendi. Bunlar kaynak makalelerden alıntı veya tek tek belgelenmiş deyimler değildir; araştırmaların genel tema ve söylem çerçevesinden yararlanılarak editoryal olarak yazılmıştır."
   ],
   "records": [
     {
@@ -1755,6 +1756,521 @@
         "trt-folk-repertoire-idioms-2025"
       ],
       "usageGuidance": "Düz ve anlaşılır bir kopuş ifadesidir; neden-sonuç ilişkisi hikâyede kurulmalı."
+    },
+    {
+      "id": "tr-life-001",
+      "expression": "kendine bir çıkış yolu aramak",
+      "meaning": "İçinde bulunduğu güçlükten kurtulmak için bir imkân veya yeni bir yön aramak.",
+      "themes": [
+        "hayat_mucadelesi",
+        "umut",
+        "kararlilik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Çaresizliği edilgen bırakmaz; anlatıcının arayışını ve kararını öne çıkarır."
+    },
+    {
+      "id": "tr-life-002",
+      "expression": "üstüne düşeni yapmak",
+      "meaning": "Kendi sorumluluğunu yerine getirmek.",
+      "themes": [
+        "sorumluluk",
+        "aile",
+        "dayanisma"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "folk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Sade ve gündelik bir ifadedir; görev veya sorumluluk bağlamı açık olmalı."
+    },
+    {
+      "id": "tr-life-003",
+      "expression": "lafını esirgememek",
+      "meaning": "Düşündüğünü çekinmeden söylemek.",
+      "themes": [
+        "itiraz",
+        "ozguven",
+        "adalet"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Rap ve rock anlatıcısında doğaldır; hakaret veya saldırganlık gerektirmez."
+    },
+    {
+      "id": "tr-life-004",
+      "expression": "sözünü geri almamak",
+      "meaning": "Verdiği sözün veya savunduğu düşüncenin arkasında durmak.",
+      "themes": [
+        "kararlilik",
+        "guven",
+        "sadakat"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Kararlılık ve tutarlılık anlatır; bağlamına göre söz vermek ya da fikir savunmak anlamına gelebilir."
+    },
+    {
+      "id": "tr-life-005",
+      "expression": "kendinden ödün vermek",
+      "meaning": "Bir ilişki veya beklenti uğruna kendi ihtiyaçlarından ya da değerlerinden vazgeçmek.",
+      "themes": [
+        "kimlik",
+        "iliskiler",
+        "fedakarlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "rap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Fedakârlık ile kendini silme arasındaki farkı göstermek için kullanılabilir."
+    },
+    {
+      "id": "tr-life-006",
+      "expression": "emeğinin karşılığını alamamak",
+      "meaning": "Verdiği çabaya denk bir değer veya sonuç elde edememek.",
+      "themes": [
+        "emek",
+        "adalet",
+        "hayat_mucadelesi"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Toplumsal ve kişisel mücadele anlatısına uygundur; meslek hikâyesine indirgenmemeli."
+    },
+    {
+      "id": "tr-life-007",
+      "expression": "önüne set çekmek",
+      "meaning": "Birinin ilerlemesini veya istediği sonuca ulaşmasını engellemek.",
+      "themes": [
+        "engel",
+        "adalet",
+        "hayat_mucadelesi"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Engelin kişi, kurum veya iç korku olduğu hikâyede netleştirilebilir."
+    },
+    {
+      "id": "tr-life-008",
+      "expression": "kendi kararını vermek",
+      "meaning": "Başkalarının yönlendirmesinden bağımsız biçimde seçim yapmak.",
+      "themes": [
+        "ozgurluk",
+        "kimlik",
+        "kararlilik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Özerklik ve büyüme temasına uygundur; slogan gibi tekrarlanmamalı."
+    },
+    {
+      "id": "tr-life-009",
+      "expression": "kimseye eyvallahı olmamak",
+      "meaning": "Başkalarına boyun eğmeden, kendi ayakları üzerinde durmak.",
+      "themes": [
+        "ozguven",
+        "gurur",
+        "bagimsizlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "arabesk"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Belirgin biçimde konuşma dili ve tavır taşır; her anlatıcıya uygun değildir."
+    },
+    {
+      "id": "tr-life-010",
+      "expression": "herkes kendi derdinde",
+      "meaning": "İnsanların çoğu zaman kendi sorunlarına gömülüp başkasını fark etmemesi.",
+      "themes": [
+        "yalnizlik",
+        "toplum",
+        "anlasilmamak"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Genelleyici bir cümledir; karakterin deneyimi olarak sunulmalı, evrensel hükme dönüştürülmemeli."
+    },
+    {
+      "id": "tr-life-011",
+      "expression": "işin içinden sıyrılmak",
+      "meaning": "Zor veya sorumluluk gerektiren bir durumdan kaçmayı başarmak.",
+      "themes": [
+        "sorumluluk",
+        "guvensizlik",
+        "catışma"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Eleştirel veya alaycı anlatımda kullanılabilir; gerçek anlamı bağlamdan anlaşılmalı."
+    },
+    {
+      "id": "tr-life-012",
+      "expression": "kendini kanıtlamak",
+      "meaning": "Yetenek veya değerini başkalarına göstermek için çaba göstermek.",
+      "themes": [
+        "ozguven",
+        "basari",
+        "hayat_mucadelesi"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Başarı anlatısında kullanılabilir; yalnızca başkalarının onayına bağlanmamalı."
+    },
+    {
+      "id": "tr-life-013",
+      "expression": "sırtını kimseye dayamamak",
+      "meaning": "Başkasının desteğine güvenmeden kendi gücüyle ayakta kalmaya çalışmak.",
+      "themes": [
+        "bagimsizlik",
+        "gurur",
+        "dayaniklilik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Bağımsızlık kadar yalnızlığın bedelini de anlatabilir; sertlik gösterisine çevrilmemeli."
+    },
+    {
+      "id": "tr-life-014",
+      "expression": "bir yere ait hissetmemek",
+      "meaning": "Bulunduğu çevrede kendine yakınlık veya kabul görme duygusu bulamamak.",
+      "themes": [
+        "aidiyet",
+        "kimlik",
+        "yalnizlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "indie",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Göç, çevre değişimi veya kimlik arayışında kullanılabilir; kalabalık klişesine mecbur bırakmaz."
+    },
+    {
+      "id": "tr-life-015",
+      "expression": "adını koyamamak",
+      "meaning": "Yaşanan ilişkinin, duygunun veya durumun ne olduğunu tam olarak tanımlayamamak.",
+      "themes": [
+        "iliskiler",
+        "kararsizlik",
+        "kimlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "indie"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Belirsiz ilişki ve duygular için doğaldır; nesnenin ne olduğu hikâyede sezdirilmeli."
+    },
+    {
+      "id": "tr-life-016",
+      "expression": "sesini duyurmak",
+      "meaning": "Düşüncesini, talebini veya varlığını başkalarına ulaştırabilmek.",
+      "themes": [
+        "adalet",
+        "ifade",
+        "toplum"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Toplumsal itiraz veya kişisel ifade için kullanılabilir; gerçek ses metaforuna sıkışmamalı."
+    },
+    {
+      "id": "tr-life-017",
+      "expression": "sınırını çizmek",
+      "meaning": "Kabul edebileceği ve edemeyeceği davranışları belirlemek.",
+      "themes": [
+        "ozsaygi",
+        "iliskiler",
+        "kararlilik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rnb"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Sağlıklı sınır koyma anlatısıdır; soğuk veya cezalandırıcı tavırla karıştırılmamalı."
+    },
+    {
+      "id": "tr-life-018",
+      "expression": "hakkını aramak",
+      "meaning": "Kendisine ait olanı veya adil davranılmayı talep etmek.",
+      "themes": [
+        "adalet",
+        "ozguven",
+        "itiraz"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Toplumsal ve kişisel adalet temalarına uygundur; şiddet veya tehdit çağrıştırması gerekmez."
+    },
+    {
+      "id": "tr-life-019",
+      "expression": "yanlış anlaşılmaktan yorulmak",
+      "meaning": "Sürekli kendini açıklamak zorunda kalmanın yarattığı bıkkınlığı yaşamak.",
+      "themes": [
+        "anlasilmamak",
+        "iletisim",
+        "yorgunluk"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "indie"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "original-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Duygusal yorgunluğu sade biçimde anlatır; karakterin neden yanlış anlaşıldığı gösterilmeli."
+    },
+    {
+      "id": "tr-life-020",
+      "expression": "gücü yettiğince direnmek",
+      "meaning": "Zor koşullar karşısında elinden gelen ölçüde mücadeleyi sürdürmek.",
+      "themes": [
+        "dayaniklilik",
+        "umut",
+        "hayat_mucadelesi"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "folk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "turkish-rap-pragmatics",
+        "turkish-rap-discourse-history",
+        "turkish-pop-content-analysis"
+      ],
+      "usageGuidance": "Abartılı kahramanlık yerine insanın sınırları içinde gösterdiği çabayı anlatır."
     }
   ]
 }
