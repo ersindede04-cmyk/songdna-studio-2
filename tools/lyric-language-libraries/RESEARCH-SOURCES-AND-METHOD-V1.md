@@ -317,3 +317,12 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 10 original Afro House vocal-phrase patterns and 15 classical-poetic lexemes for Turkish Art Music, including yâr, mahbub, dilruba, firak, visal, hüsran, şevk, cemal, çeşm, leb, zâr, sükûn, nihan, cefa and vefa.
 - These entries are editorially curated language hints, not source-attested genre idioms. Art Music lexemes remain tagged classical-poetic; Afro House entries are vocal phrasing patterns, not claims of a fixed genre dialect.
 - Turkish total: 625 records; 245 source-attested phrase forms and 380 independently curated records. Meaning evidence: 600 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 25 (2026-12-19)
+- Turkish library: 625 records; 625 unique IDs and 625 unique normalized expressions.
+- Phrase evidence: 245 source-attested forms and 380 independently curated records.
+- Meaning evidence: 600 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Genre coverage counts (overlapping): Afro House 31, Turkish Art Music 40, Turkish Pop 56, Modern Trap 24 and Boom Bap 72.
+- Selector regression: 29/29 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
