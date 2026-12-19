@@ -184,6 +184,15 @@ function detectGenre(musicDNA, language) {
   return matches.length ? matches[0].genre : null;
 }
 
+const GENRE_PROFILE_COMPATIBILITY = {
+  melodicTrap: ["melodicTrap", "trap", "rap"],
+  drill: ["drill", "rap", "hiphop"],
+  boomBap: ["boomBap", "rap", "hiphop"],
+  arabeskRap: ["arabeskRap", "arabesk", "rap"],
+  hiphop: ["hiphop", "rap"],
+  turkishPop: ["turkishPop", "pop"]
+};
+
 function canonicalGenreProfile(profile) {
   const value = normalize(profile, "en");
   const map = {
@@ -202,7 +211,7 @@ function canonicalGenreProfile(profile) {
 }
 
 function retrieveMultilingualLexicalPacket({
-  language, musicDNA = "", requestText = "", region = "", limit = 8
+  language, primaryGenre = "", musicDNA = "", requestText = "", region = "", limit = 8
 } = {}) {
   const lang = resolveLanguage(language);
   if (!lang || !LIBRARIES[lang]) {
@@ -210,7 +219,7 @@ function retrieveMultilingualLexicalPacket({
   }
 
   const library = LIBRARIES[lang];
-  const genre = detectGenre(musicDNA, lang);
+  const genre = detectGenre(primaryGenre || musicDNA, lang);
   const themes = detectThemes(requestText, lang);
   const request = normalize(requestText, lang);
   const requestedRegion = normalize(region, lang);
@@ -222,7 +231,8 @@ function retrieveMultilingualLexicalPacket({
     if (genre && record.genreProfiles.length &&
         !record.genreProfiles.some(profile => {
           const p = canonicalGenreProfile(profile);
-          return p === genre || (GENRE_ALIASES[genre] || []).some(alias => p === canonicalGenreProfile(alias));
+          const compatible = GENRE_PROFILE_COMPATIBILITY[genre] || [genre];
+          return compatible.includes(p) || (GENRE_ALIASES[genre] || []).some(alias => p === canonicalGenreProfile(alias));
         })) return false;
     return true;
   }).map(record => {
@@ -255,7 +265,7 @@ function retrieveMultilingualLexicalPacket({
   const languageNames = {tr:"Turkish",en:"English",es:"Spanish"};
   const instruction = [
     "Write the lyrics only in " + languageNames[lang] + " unless the user explicitly requests multilingual lyrics.",
-    genre ? "Selected primary genre: " + musicDNA + ". Preserve it; lexical hints must not change the genre." : "Preserve the user's selected primary Music DNA.",
+    genre ? "Selected primary genre: " + (primaryGenre || musicDNA) + ". Preserve it; lexical hints must not change the genre." : "Preserve the user's selected primary Music DNA.",
     "Use the following expressions only when they fit the narrator, story, emotion, register and melody. They are optional hints, never mandatory tokens.",
     "Prefer natural native phrasing and coherent storytelling over rhyme, keyword insertion or decorative metaphor.",
     "Do not mix regional varieties casually. If no region is selected, prefer broadly understandable language.",
