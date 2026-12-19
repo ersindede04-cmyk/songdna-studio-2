@@ -184,3 +184,19 @@ test("retrieves contemporary Turkish Pop additions without classical register le
   assert.ok(result.records.some(record => record.expression === "içimde soru işareti bırakmak"));
   assert.ok(result.records.every(record => record.register !== "classical-poetic"));
 });
+
+test("retrieves source-attested folk idioms with editorial meanings clearly labeled", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Turkish Folk",
+    requestText: "candan sevmek, can pazarı, derde derman olmak",
+    limit: 12
+  });
+  assert.equal(result.genre, "folk");
+  for (const expression of ["candan sevmek", "can pazarı", "derde derman olmak"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+  const entries = trLibrary.records.filter(record => record.id.startsWith("tr-folk-12-"));
+  assert.equal(entries.length, 25);
+  assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
+});
