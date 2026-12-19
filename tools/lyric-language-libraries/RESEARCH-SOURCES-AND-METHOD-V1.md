@@ -332,3 +332,12 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 further phrase forms listed in Table 1 of Bülent Aras (2025), from the TRT folk-song repertoire. Phrase forms are source-attested in the table; meanings, themes, register labels and usage notes are editorial interpretations.
 - The batch adds family, social support, conflict, nature, separation and folk love-language expressions.
 - Turkish total: 650 records; 270 source-attested phrase forms (245 TRT folk-repertoire forms plus 25 Karabük/Niğde dialect forms) and 380 independently curated records. Meaning evidence: 625 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 26 (2026-12-19)
+- Turkish library: 650 records; 650 unique IDs and 650 unique normalized expressions.
+- Phrase evidence: 270 source-attested forms and 380 independently curated records.
+- Meaning evidence: 625 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Regional audit: 18 Niğde and 7 Karabük records; excluded from default retrieval unless a matching region is explicitly selected.
+- Selector regression: 30/30 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
