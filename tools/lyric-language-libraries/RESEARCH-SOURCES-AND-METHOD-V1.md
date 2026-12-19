@@ -347,3 +347,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 independently curated contemporary Turkish expressions for self-worth, fairness, trust, mutual support, boundaries and agency.
 - The cited Turkish collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. These remain optional editorial hints; no copyrighted lyrics are stored.
 - Turkish total: 675 records; 270 source-attested phrase forms and 405 independently curated records. Meaning evidence: 650 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 27 (2026-12-19)
+- Turkish library: 675 records; 675 unique IDs and 675 unique normalized expressions.
+- Phrase evidence: 270 source-attested forms and 405 independently curated records.
+- Meaning evidence: 650 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 31/31 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
