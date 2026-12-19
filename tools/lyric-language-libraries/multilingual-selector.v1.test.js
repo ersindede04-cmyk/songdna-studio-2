@@ -273,3 +273,16 @@ test("retrieves contemporary language by Modern Trap, Boom Bap and Turkish Pop p
   assert.ok(pop.records.some(record => record.expression === "birlikte susabilmek"));
   assert.ok(pop.records.some(record => record.expression === "geç kalmış bir özür"));
 });
+
+test("retrieves batch 17 source-attested folk idioms", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "başa bela olmak, ettiğini çekmek, gurbete salmak", limit: 12
+  });
+  for (const expression of ["başa bela olmak", "ettiğini çekmek", "gurbete salmak"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+  const entries = trLibrary.records.filter(record => record.id.startsWith("tr-folk-17-"));
+  assert.equal(entries.length, 25);
+  assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
+});
