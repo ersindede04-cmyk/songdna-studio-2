@@ -2931,7 +2931,7 @@
       "themes": [
         "ask",
         "hayranlik",
-        "sas kinlik"
+        "saskinlik"
       ],
       "genreProfiles": [
         "folk",
@@ -2953,7 +2953,7 @@
       "meaning": "Yoğun duygu veya sarsıntı nedeniyle sağlıklı düşünemez hâle gelmek.",
       "themes": [
         "ask",
-        "ac i",
+        "aci",
         "kaygi"
       ],
       "genreProfiles": [
@@ -3071,7 +3071,7 @@
       "meaning": "Aşk nedeniyle sıkıntı ve üzüntü yaşamak.",
       "themes": [
         "ask",
-        "ac i",
+        "aci",
         "kirginlik"
       ],
       "genreProfiles": [
@@ -3141,7 +3141,7 @@
       "themes": [
         "hayat_mucadelesi",
         "sorumluluk",
-        "ac i"
+        "aci"
       ],
       "genreProfiles": [
         "folk",
@@ -3163,7 +3163,7 @@
       "expression": "ay tutulmak",
       "meaning": "Bir olay veya duygu karşısında şaşırıp kalmak; kaynak repertuvarda mecazlı kalıp olarak yer alır.",
       "themes": [
-        "sas kinlik",
+        "saskinlik",
         "ask",
         "duygu"
       ],
@@ -3187,7 +3187,7 @@
       "themes": [
         "ayrilik",
         "ozlem",
-        "ac i"
+        "aci"
       ],
       "genreProfiles": [
         "folk",
@@ -3211,7 +3211,7 @@
       "themes": [
         "ask",
         "ozlem",
-        "ac i"
+        "aci"
       ],
       "genreProfiles": [
         "folk",
