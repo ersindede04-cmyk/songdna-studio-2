@@ -16,6 +16,7 @@ test("resolves language aliases without cross-language fallback", () => {
 
 test("detects specific hybrid genres before broad genres", () => {
   assert.equal(selector.detectGenre("Melodic Trap, Emotional Trap, 130 BPM", "tr"), "melodicTrap");
+  assert.equal(selector.detectGenre("Modern Trap, punchy 808", "tr"), "modernTrap");
   assert.equal(selector.detectGenre("Afro House, organic percussion", "tr"), "afroHouse");
   assert.equal(selector.detectGenre("Boom Bap, Turkish rap", "tr"), "boomBap");
   assert.equal(selector.detectGenre("Turkish Art Music", "tr"), "turkishArtMusic");
