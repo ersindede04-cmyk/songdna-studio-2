@@ -258,7 +258,10 @@ function retrieveMultilingualLexicalPacket({
   const selectedCandidates = [];
   for (const theme of themes) {
     const aliases = (RECORD_THEME_MAP[lang] && RECORD_THEME_MAP[lang][theme]) || [theme];
+    const preferredAlias = normalize(aliases[0] || theme, lang);
     const match = candidates.find(({record}) =>
+      record.themes.some(tag => normalize(tag, lang) === preferredAlias)
+    ) || candidates.find(({record}) =>
       record.themes.some(tag => aliases.map(alias => normalize(alias, lang)).includes(normalize(tag, lang)))
     );
     if (match && !selectedCandidates.some(item => item.record.id === match.record.id)) {
