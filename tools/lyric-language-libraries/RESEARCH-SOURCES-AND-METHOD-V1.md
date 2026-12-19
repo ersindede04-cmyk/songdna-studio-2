@@ -24,6 +24,15 @@ Build an independently curated Turkish, English, and Spanish musical-language re
 - Reggaeton vocabulary study comparing Puerto Rico, Cuba, and Colombia: https://topling.ukf.sk/index.php/topling/article/view/104
 - Academia Puertorriqueña de la Lengua Española database directory, including CREA, CORDE, CORDIAM and CORPES: https://www.academiapr.org/bases-de-datos/
 
+## Development priority and phased targets
+
+The approved development order is sequential:
+1. Turkish first: reach 1,000 validated records as the first milestone, then work toward 3,500.
+2. English second: begin after the Turkish first milestone and quality process are established; target 3,500.
+3. Spanish third: begin after the English phase; target 3,000, with region/dialect tagging.
+
+Do not expand all three libraries in parallel. The total long-term target is 10,000 curated records. These are project targets, not claims about completed data. Each phase must pass editorial, duplicate, provenance, and retrieval tests before moving to the next language.
+
 ## Curation method
 Each candidate record should include:
 - expression (word, idiom, collocation, phrase pattern, or rhetorical device)
