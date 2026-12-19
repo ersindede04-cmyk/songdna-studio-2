@@ -11,7 +11,28 @@
     "longing",
     "betrayal",
     "loneliness",
-    "reunion"
+    "reunion",
+    "amor",
+    "atraccion",
+    "confianza",
+    "pertenencia",
+    "vulnerabilidad",
+    "separacion",
+    "aceptacion",
+    "desamor",
+    "arrepentimiento",
+    "anhelo",
+    "soledad",
+    "traicion",
+    "dolor",
+    "engaño",
+    "alienacion",
+    "identidad",
+    "ansiedad",
+    "reencuentro",
+    "esperanza",
+    "perdon",
+    "relacion"
   ],
   "recordCount": 19,
   "researchBasis": [
@@ -80,7 +101,8 @@
   "editorialNotes": [
     "Las expresiones se han seleccionado y descrito en español; no son traducciones mecánicas del turco o del inglés.",
     "El español varía por región. Se distingue entre usos generales y expresiones cuya frecuencia cambia entre España y América.",
-    "Las etiquetas de género son orientativas y deben ampliarse con revisión nativa por país y escena musical."
+    "Las etiquetas de género son orientativas y deben ampliarse con revisión nativa por país y escena musical.",
+    "Taxonomy normalization: all existing record-level theme tags are declared in the library theme inventory. All 19 records carry explicit phrase and meaning evidence labels."
   ],
   "records": [
     {
@@ -103,7 +125,11 @@
       "function": "verbo-pronominal",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Expresión común; no convertirla automáticamente en estribillo previsible."
+      "usageGuidance": "Expresión común; no convertirla automáticamente en estribillo previsible.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-love-002",
@@ -125,7 +151,11 @@
       "function": "frase-idiomatica",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Imagen comprensible en distintas variedades; cuidar que no se repita la metáfora del hogar."
+      "usageGuidance": "Imagen comprensible en distintas variedades; cuidar que no se repita la metáfora del hogar.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-love-003",
@@ -147,7 +177,11 @@
       "function": "metafora-idiomatica",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Natural en muchos contextos; explicar mediante la historia por qué cuesta confiar."
+      "usageGuidance": "Natural en muchos contextos; explicar mediante la historia por qué cuesta confiar.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-love-004",
@@ -168,7 +202,11 @@
       "function": "expresion",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Registro informal y actual; no usar si la relación descrita es unilateral."
+      "usageGuidance": "Registro informal y actual; no usar si la relación descrita es unilateral.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-separation-001",
@@ -189,7 +227,11 @@
       "function": "metafora",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Expresión ampliamente comprensible; evitar acumular más imágenes de caminos en la misma canción."
+      "usageGuidance": "Expresión ampliamente comprensible; evitar acumular más imágenes de caminos en la misma canción.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-separation-002",
@@ -210,7 +252,11 @@
       "function": "metafora",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Puede describir una relación o un sentimiento; concretar qué cambia."
+      "usageGuidance": "Puede describir una relación o un sentimiento; concretar qué cambia.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-separation-003",
@@ -232,7 +278,11 @@
       "function": "frase-original",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Patrón expresivo original, no cita de una canción; funciona con narración contenida."
+      "usageGuidance": "Patrón expresivo original, no cita de una canción; funciona con narración contenida.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-longing-001",
@@ -254,7 +304,11 @@
       "function": "locucion-verbal",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Muy común en España; en gran parte de América también se usa extrañar. Seleccionar según región."
+      "usageGuidance": "Muy común en España; en gran parte de América también se usa extrañar. Seleccionar según región.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-longing-002",
@@ -276,7 +330,11 @@
       "function": "collocation",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Más habitual en muchas variedades americanas; evitar mezclarlo sin criterio con regionalismos peninsulares."
+      "usageGuidance": "Más habitual en muchas variedades americanas; evitar mezclarlo sin criterio con regionalismos peninsulares.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-longing-003",
@@ -297,7 +355,11 @@
       "function": "locucion",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Flexible y natural; precisar qué deseo quedó pendiente."
+      "usageGuidance": "Flexible y natural; precisar qué deseo quedó pendiente.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-betrayal-001",
@@ -319,7 +381,11 @@
       "function": "collocation",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "No equivale necesariamente a infidelidad; puede referirse a cualquier ruptura de confianza."
+      "usageGuidance": "No equivale necesariamente a infidelidad; puede referirse a cualquier ruptura de confianza.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-betrayal-002",
@@ -340,7 +406,11 @@
       "function": "frase-idiomatica",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Directa y natural; conviene mostrar la contradicción concreta."
+      "usageGuidance": "Directa y natural; conviene mostrar la contradicción concreta.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-betrayal-003",
@@ -361,7 +431,11 @@
       "function": "locucion",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Uso idiomático; verificar adecuación regional antes de asignarlo a una voz local."
+      "usageGuidance": "Uso idiomático; verificar adecuación regional antes de asignarlo a una voz local.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-loneliness-001",
@@ -383,7 +457,11 @@
       "function": "locucion",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Sirve para aislamiento social o emocional; no confundir con estar físicamente solo."
+      "usageGuidance": "Sirve para aislamiento social o emocional; no confundir con estar físicamente solo.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-loneliness-002",
@@ -404,7 +482,11 @@
       "function": "concepto-metaforico",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Idea reconocible; renovar con una escena concreta para evitar generalidad."
+      "usageGuidance": "Idea reconocible; renovar con una escena concreta para evitar generalidad.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-loneliness-003",
@@ -426,7 +508,11 @@
       "function": "metafora",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Anclar en decisiones y cambios de conducta; evitar dramatismo vacío."
+      "usageGuidance": "Anclar en decisiones y cambios de conducta; evitar dramatismo vacío.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-reunion-001",
@@ -448,7 +534,11 @@
       "function": "verbo-pronominal",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Puede ser literal o emocional; el contexto debe aclararlo."
+      "usageGuidance": "Puede ser literal o emocional; el contexto debe aclararlo.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-reunion-002",
@@ -470,7 +560,11 @@
       "function": "locucion",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Implica reconciliación; no debe borrar la responsabilidad por el daño."
+      "usageGuidance": "Implica reconciliación; no debe borrar la responsabilidad por el daño.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     },
     {
       "id": "es-reunion-003",
@@ -492,7 +586,11 @@
       "function": "locucion",
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
-      "usageGuidance": "Expresa esfuerzo mutuo cuando se aplica a ambas personas; no convertirlo en excusa para el daño."
+      "usageGuidance": "Expresa esfuerzo mutuo cuando se aplica a ambas personas; no convertirlo en excusa para el daño.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     }
   ]
 }
