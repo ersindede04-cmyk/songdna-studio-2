@@ -590,3 +590,18 @@ test("retrieves batch 37 expressions for guidance and relationship change", () =
   assert.ok(rap.records.some(record => record.expression === "birine karşı çıkmak"));
   assert.ok(rap.records.some(record => record.expression === "birinin yüzüne karşı söylemek"));
 });
+
+test("retrieves batch 38 expressions for second chances and self-change", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birine ikinci şans tanımak, birinin gidişini kabullenmek", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birine ikinci şans tanımak"));
+  assert.ok(pop.records.some(record => record.expression === "birinin gidişini kabullenmek"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "bir şeyin bedelini ödemek, birinin güvenini boşa çıkarmak", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "bir şeyin bedelini ödemek"));
+  assert.ok(rap.records.some(record => record.expression === "birinin güvenini boşa çıkarmak"));
+});
