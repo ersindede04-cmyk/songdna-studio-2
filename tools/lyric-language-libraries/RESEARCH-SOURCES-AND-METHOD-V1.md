@@ -216,3 +216,13 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 15 classical-poetic lexemes for Turkish Art Music, including nigâh, canân, dilber, nâle, figan, seher, şeb, pervane, bülbül, gülzâr, mest, gamze, zülf, sühan and hicab.
 - These are editorially curated language hints, not source-attested genre idioms. Art Music entries are explicitly tagged classical-poetic; Afro House entries are vocal-phrase patterns, not claims of a fixed Afro House dialect. No copyrighted lyrics are stored.
 - Turkish total: 450 records; 195 source-attested phrase forms and 255 independently curated records. Meaning evidence: 425 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 18 (2026-12-19)
+- Turkish library: 450 records; 450 unique IDs and 450 unique normalized expressions.
+- Phrase evidence: 195 source-attested forms and 255 independently curated records.
+- Meaning evidence: 425 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Regional audit: 18 Niğde and 7 Karabük records; both remain excluded from default retrieval unless the user selects a matching region.
+- Genre coverage: Afro House 21, Turkish Art Music 25, Turkish Pop 15, Modern Trap 11 and Boom Bap 34 overlapping genre-profile counts.
+- Selector regression: 22/22 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
