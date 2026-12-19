@@ -575,3 +575,18 @@ test("retrieves batch 36 expressions for closeness and reconciliation", () => {
   assert.ok(folk.records.some(record => record.expression === "birine sırtını yaslamak"));
   assert.ok(folk.records.some(record => record.expression === "birinin elini bırakmamak"));
 });
+
+test("retrieves batch 37 expressions for guidance and relationship change", () => {
+  const folk = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "birine yol göstermek, birine kol kanat germek", limit: 12
+  });
+  assert.ok(folk.records.some(record => record.expression === "birine yol göstermek"));
+  assert.ok(folk.records.some(record => record.expression === "birine kol kanat germek"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "birine karşı çıkmak, birinin yüzüne karşı söylemek", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "birine karşı çıkmak"));
+  assert.ok(rap.records.some(record => record.expression === "birinin yüzüne karşı söylemek"));
+});
