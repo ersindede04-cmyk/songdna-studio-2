@@ -77,6 +77,8 @@ Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive ly
 - Research batch 08 added 22 everyday spoken-language expressions and collocation patterns as original editorial guidance. The collocation dictionary study and MEB conference findings support the method (natural word combinations; idioms, formulaic expressions and daily language in song texts) but do not attest these exact 22 records. They carry `editorially-curated-not-individually-attested` phrase evidence and `editorial-gloss` meaning evidence.
 - The 2025 dialect study supports region-aware curation for Karabük and Niğde, but no region-specific phrase should be added from an abstract alone; individual forms must be checked in the full article or source dictionary.
 - The 2026 Musa Eroğlu study reports 340 idioms across 152 songs, but this project does not copy song lines or claim to have ingested its full table.
+
+- Batch 08 validation: 200 unique Turkish record IDs and expressions; 70 source-attested phrase forms and 130 editorially curated records; all 200 meanings marked as editorial glosses. All record-level source references resolve to an existing research-basis entry. A theme-tag normalization pass removed the duplicate spelling variant `yakınlık`/`yakinlik`. Nine direct runtime checks passed, including retrieval of the new spoken-language collocations under Turkish Pop. This is not a full `node --test` execution.
 - The isolated selector was expanded for theme coverage, specific/hybrid genre matching, and explicit primary-genre precedence. Nine direct runtime checks passed in this session; the committed Node test file is available for repository-side execution. Production call-site integration is still pending.
 
 ## Status
