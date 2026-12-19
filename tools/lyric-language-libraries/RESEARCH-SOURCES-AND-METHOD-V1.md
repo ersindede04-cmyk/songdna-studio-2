@@ -11,6 +11,12 @@ Build an independently curated Turkish, English, and Spanish musical-language re
 - Turkish Studies, “Metaphorical Notions in Turkish Idioms” (2024): https://turkishstudies.net/languageandliterature?makale_id=77724&mod=makale_tr_ozet
 - Turkish Studies, “The Metaphoric Expression Tradition in the Words of Turkish Folk Music” (2013): https://turkishstudies.net/turkishstudies?essay_lang=yap_en&makale_id=16329&mod=makale_tr_ozet
 - Turkish rap lyrics and politeness strategies study: https://dergipark.org.tr/tr/pub/akaded/article/1575500
+- Turkish rap discourse transformation, 1990–2025 (80-song thematic analysis): https://dergipark.org.tr/tr/pub/ejmd/article/1660396
+- Turkish pop content analysis of 50 most-streamed 2022 songs: https://dergipark.org.tr/tr/pub/ijsi/article/1344585
+- Turkish dialect idioms in Karabük and Niğde, based on regional informants and dictionary sources (2025): https://dergipark.org.tr/tr/pub/dilarastirmalari/article/1511610
+- TRT folk-song repertoire idioms not listed in the TDK idiom dictionary (2025): https://dergipark.org.tr/tr/download/article-file/5762528
+- Idiom frequency in 152 folk songs performed by Musa Eroğlu (2026): https://dergipark.org.tr/tr/pub/aeusbed/article/1924609
+- Risk themes in popular Turkish rap lyrics (2025): https://dergipark.org.tr/tr/pub/josc/article/1578636
 
 ### English
 - Corpus of Contemporary American English (COCA): approximately one billion words, distributed across multiple genres. https://www.english-corpora.org/coca/
@@ -59,5 +65,12 @@ Each candidate record should include:
 ## Copyright and licensing
 Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive lyric excerpts. Use lyric materials only where access and terms permit, and analyze broad linguistic patterns. Store independently written definitions, semantic notes, collocation guidance, and original phrase patterns. Prefer public-domain, openly licensed, or explicitly permitted corpora for textual examples. Record source and licence/provenance for every imported dataset.
 
+## Current progress (2026-12-19)
+- Turkish library has 108 records across four research batches. The first 1,000-record milestone is not yet reached.
+- The Turkish additions include source-attested folk expressions where a source table was available, plus independently authored modern usage guidance. These provenance classes must not be conflated.
+- The 2025 dialect study supports region-aware curation for Karabük and Niğde, but no region-specific phrase should be added from an abstract alone; individual forms must be checked in the full article or source dictionary.
+- The 2026 Musa Eroğlu study reports 340 idioms across 152 songs, but this project does not copy song lines or claim to have ingested its full table.
+- The isolated selector was expanded for theme coverage and specific/hybrid genre matching; automated tests and production call-site integration are still pending.
+
 ## Status
-This document records an initial source survey and curation protocol. It does not mean that any external corpus has been downloaded, licensed, ingested, or exhaustively analyzed. The three seed libraries remain small research prototypes and are not yet connected to production generation.
+This document records an evolving source survey and curation protocol. It does not mean that any external corpus has been downloaded, licensed, ingested, or exhaustively analyzed. The libraries remain research prototypes and are not yet connected to production generation.
