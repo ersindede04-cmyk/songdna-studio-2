@@ -115,7 +115,7 @@ This document records an evolving source survey and curation protocol. It does n
 - The Turkish Art Music set uses a clearly separated classical-poetic register. Words such as hicran, vuslat, yâd, nâz, sitem, felek and mahzun are not to leak into contemporary genres unless deliberately selected by the user.
 - The Turkish Pop set adds contemporary interpersonal, emotional and decision-making patterns. No copyrighted lyrics are stored.
 - Phrase evidence for all 30 new records is editorially-curated-not-individually-attested; meanings are editorial glosses. Sources support register and lyric–melody methodology, not individual phrase attestation.
-- Turkish total: 300 records; 95 source-attested folk phrase forms and 205 independently curated records. All 275 meanings remain editorial glosses.
+- Turkish total: 300 records; 95 source-attested folk phrase forms and 205 independently curated records. All 300 meanings remain editorial glosses.
 - Added references: Alkaç (2019) on poem/meaning in Turkish makam music, a Cambridge chapter on Turkish makam music, and a study distinguishing ayak/makam/scale terminology in Turkish folk music.
 
 
@@ -124,3 +124,11 @@ This document records an evolving source survey and curation protocol. It does n
 - New phrase forms include ağzına bakmak, başı dumanlı, can pazarı, candan sevmek, ciğer deşmek, demir yürekli, derde derman olmak and gönül yıkmak, among others.
 - Phrase evidence is source-attested for the listed forms. Meanings, theme tags, register and usage guidance are editorial interpretations because the article does not define the listed idioms. No lyric lines are copied or stored.
 - Turkish total: 300 records; 95 source-attested phrase forms and 205 independently curated records. All 300 meanings remain editorial glosses.
+
+
+## Current validation after batch 12 (2026-12-19)
+- Turkish library: 300 records; 300 unique IDs and 300 unique normalized expressions.
+- Evidence split: 95 source-attested phrase forms and 205 independently curated records; all 300 meanings are editorial glosses.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 16/16 committed test cases passed in a direct runtime harness that executed the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
+- Genre coverage counts: Folk 149, Afro House 11, Turkish Pop 10, Turkish Art Music 10. Counts are overlapping genre tags, not disjoint partitions.
