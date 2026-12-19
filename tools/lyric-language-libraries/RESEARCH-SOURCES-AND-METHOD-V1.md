@@ -1,0 +1,54 @@
+# MelodiDNA Trilingual Musical Language Library — Research Sources and Method v1
+
+## Purpose
+Build an independently curated Turkish, English, and Spanish musical-language resource. The target is 10,000 high-quality records, not 10,000 arbitrary tokens.
+
+## Research sources identified
+
+### Turkish
+- Turkish Idioms Dictionary (Hulûsi Sadullah Tirişoğlu; edited/published record by Istanbul 29 Mayıs University): 18,480 idioms and 1,886 notes, based on collected spoken language. https://yayin.okuokut.org/catalog/book/94
+- LexiTR: corpus-based Turkish collocation tools; reports a 195,603,172-word corpus across four genres, with genre-based collocation evidence. https://lexitr.tscorpus.com/
+- Turkish Studies, “Metaphorical Notions in Turkish Idioms” (2024): https://turkishstudies.net/languageandliterature?makale_id=77724&mod=makale_tr_ozet
+- Turkish Studies, “The Metaphoric Expression Tradition in the Words of Turkish Folk Music” (2013): https://turkishstudies.net/turkishstudies?essay_lang=yap_en&makale_id=16329&mod=makale_tr_ozet
+- Turkish rap lyrics and politeness strategies study: https://dergipark.org.tr/tr/pub/akaded/article/1575500
+
+### English
+- Corpus of Contemporary American English (COCA): approximately one billion words, distributed across multiple genres. https://www.english-corpora.org/coca/
+- British National Corpus 2014: contemporary British English corpus with written and spoken material; access and reuse conditions must be respected. https://cass.lancs.ac.uk/bnc2014/
+- MAGPIE idiom corpus: more than 50,000 annotated instances of potentially idiomatic expressions. https://aclanthology.org/2020.lrec-1.35/
+- Oxford Collocations Dictionary methodology: corpus-attested word combinations and contextual usage. https://www.oxfordlearnersdictionaries.com/about/collocations/introduction.html
+
+### Spanish
+- ASALE Diccionario de americanismos: 70,000 lexical items and multiword expressions, 120,000 senses, with geographic/social/cultural usage information. https://www.asale.org/obras-academicas/diccionarios/diccionario-de-americanismos
+- ASALE corpus portal / CORPES XXI: https://www.asale.org/corpus
+- Reggaeton vocabulary study comparing Puerto Rico, Cuba, and Colombia: https://topling.ukf.sk/index.php/topling/article/view/104
+- Academia Puertorriqueña de la Lengua Española database directory, including CREA, CORDE, CORDIAM and CORPES: https://www.academiapr.org/bases-de-datos/
+
+## Curation method
+Each candidate record should include:
+- expression (word, idiom, collocation, phrase pattern, or rhetorical device)
+- meaning and emotional nuance
+- language and region/dialect
+- theme tags
+- genre profiles
+- register (spoken, literary, colloquial, street, regional, traditional, etc.)
+- linguistic function
+- natural-use guidance and avoid/misuse notes
+- provenance/source reference and confidence
+- duplicate/near-duplicate key
+
+## Quality rules
+1. Verify that the expression is genuinely used in the target language and region.
+2. Prefer attested collocations and phrase patterns over isolated keyword lists.
+3. Do not translate a Turkish expression and treat the translation as native English or Spanish usage.
+4. Do not mix regional Spanish forms without explicit region tags.
+5. Do not force a genre's traditional vocabulary into modern genres.
+6. Treat lexical entries as optional creative context for Gemini, not mandatory insertion.
+7. Reject clichés, weakly supported expressions, duplicates, and unnatural combinations.
+8. Measure the selector's output and lyric quality in controlled generation tests.
+
+## Copyright and licensing
+Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive lyric excerpts. Use lyric materials only where access and terms permit, and analyze broad linguistic patterns. Store independently written definitions, semantic notes, collocation guidance, and original phrase patterns. Prefer public-domain, openly licensed, or explicitly permitted corpora for textual examples. Record source and licence/provenance for every imported dataset.
+
+## Status
+This document records an initial source survey and curation protocol. It does not mean that any external corpus has been downloaded, licensed, ingested, or exhaustively analyzed. The three seed libraries remain small research prototypes and are not yet connected to production generation.
