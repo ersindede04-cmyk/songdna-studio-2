@@ -36,6 +36,7 @@ s=once(s,
 "  if(Array.from(main.options).some(o=>o.value===previousMain))main.value=previousMain;\n  else main.value='';",
 """  const previousDomain=previousMain!==''&&previousMain!=='none'?songDnaDomainForIndex(Number(previousMain)):'unknown';
   if(Array.from(main.options).some(o=>o.value===previousMain)&&(!preferredDomain||previousDomain===preferredDomain))main.value=previousMain;
+  else if(!preferredDomain&&previousMain==='')main.value='';
   else {
    const target=preferredEnabledDomain(preferredDomain);
    const remembered=target!=='unknown'?rememberedIndex(target):-1;
