@@ -461,3 +461,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 independently curated Turkish expressions for concern, waiting, belonging, encouragement, emotional recovery and mutual support.
 - The cited Turkish collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. These remain optional editorial hints; no copyrighted lyrics are stored.
 - Turkish total: 875 records; 270 source-attested phrase forms and 605 independently curated records. Meaning evidence: 850 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 35 (2026-12-19)
+- Turkish library: 875 records; 875 unique IDs and 875 unique normalized expressions.
+- Phrase evidence: 270 source-attested forms and 605 independently curated records.
+- Meaning evidence: 850 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 39/39 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
