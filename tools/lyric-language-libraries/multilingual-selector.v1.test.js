@@ -216,3 +216,19 @@ test("retrieves batch 13 source-attested folk expressions", () => {
   assert.equal(entries.length, 25);
   assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
 });
+
+test("retrieves batch 14 folk expressions for responsibility, waiting and resilience", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Turkish Folk",
+    requestText: "günahı boynuna olmak, yol boylamak, yolundan dönmemek",
+    limit: 12
+  });
+  assert.equal(result.genre, "folk");
+  for (const expression of ["günahı boynuna olmak", "yol boylamak", "yolundan dönmemek"]) {
+    assert.ok(result.records.some(record => record.expression === expression));
+  }
+  const entries = trLibrary.records.filter(record => record.id.startsWith("tr-folk-14-"));
+  assert.equal(entries.length, 25);
+  assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
+});
