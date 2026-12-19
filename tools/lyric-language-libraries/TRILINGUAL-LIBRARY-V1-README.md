@@ -1,12 +1,14 @@
 # MelodiDNA — Trilingual Musical Language Library v1.0 (Research Seed)
 
 ## Scope
-Initial language-specific seed libraries for Turkish (tr), English (en), and Spanish (es), covering love, separation, longing, betrayal, loneliness, and reunion.
+Language-specific research libraries for Turkish (tr), English (en), and Spanish (es). Turkish is being expanded first; its current file contains 108 records spanning love, separation, longing, betrayal, loneliness, reunion, family, friendship, hope, justice, identity, spirituality, and life struggle. English and Spanish remain initial seed libraries.
 
 ## Files
 - `turkish-emotional-language.v1.json`
 - `english-emotional-language.v1.json`
 - `spanish-emotional-language.v1.json`
+- `multilingual-selector.v1.js` (isolated retrieval adapter; not production-wired)
+- `RESEARCH-SOURCES-AND-METHOD-V1.md`
 
 ## Data model
 Each record stores an expression, meaning, thematic tags, genre profiles, register, language, region, linguistic function, provenance, and usage guidance. Library-level metadata stores research basis and usage policy.
@@ -16,7 +18,7 @@ The libraries do not store copyrighted lyric lines, choruses, or distinctive lyr
 
 ## Retrieval rules
 1. Select exactly one lyric language unless the user explicitly requests multilingual lyrics.
-2. Filter by selected primary genre, theme, register, and region.
+2. Filter by selected primary genre, theme, register, and region. The isolated selector recognizes common hybrid labels such as Melodic Trap, Afro House, Drill, Boom Bap, Arabesk Rap, Turkish Pop, and Turkish Art Music.
 3. Treat every expression as optional; never force lexical insertion.
 4. Prefer native collocations and coherent story language over rhyme or keyword density.
 5. Do not mix regional Spanish forms casually; default to broadly understandable Spanish until a region is selected.
@@ -26,4 +28,8 @@ The libraries do not store copyrighted lyric lines, choruses, or distinctive lyr
 The seed is informed by corpus and academic work on emotion annotation in lyrics, song topic/emotion extraction, metaphor in Spanish/English commercial hits, Spanish reggaeton vocabulary and regional variation, Turkish folk-song metaphor, and corpus-based collocation/idiom guidance. See each JSON file's `researchBasis` array for references.
 
 ## Status
-This is a curated research seed, not a complete dictionary and not yet wired into the production selector. Existing Turkish libraries and the current selector must be audited and integrated before enabling these files in generation.
+- Turkish research library: 108 records (research batches 01–04); first milestone: 1,000 validated records.
+- English and Spanish: initial seed only; expansion is intentionally deferred until the Turkish phase is mature.
+- Selector adapter: expanded theme and genre matching, but still isolated and not production-wired.
+- Data quality: records include both source-attested phrase entries and independently curated usage guidance. A source cited for general linguistic research does not automatically attest every phrase. Editorial review, per-entry evidence, and automated retrieval tests remain required.
+- Production: no production generation call site has been changed. Existing Turkish libraries and the current selector must be audited and integration tested before enabling these files in generation.
