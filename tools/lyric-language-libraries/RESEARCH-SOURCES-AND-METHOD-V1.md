@@ -562,3 +562,9 @@ This document records an evolving source survey and curation protocol. It does n
 - English: 49 records, 49 unique IDs and expressions; all theme tags declared; all source references valid; all records have phrase/meaning evidence labels.
 - Spanish seed: 19 records retained; theme inventory expanded to include all record-level tags and all records now carry explicit editorial phrase/meaning evidence labels. Spanish phrase entries remain editorial seed content, not individually source-attested.
 - Combined selector suite: 46/46 test cases passed in the direct runtime harness; this is not a native `node --test` run.
+
+
+## English research batch 02 (2026-12-19)
+- Added 30 independently curated expressions, bringing English to 79 records across two batches.
+- New coverage: emotional restraint, misunderstanding, grief and acceptance, accountability, trust, self-respect, ambition, financial pressure, family conflict and recovery.
+- Phrase-level evidence remains editorially curated; sources inform register, collocation and narrative design, not individual phrase attestation. No copyrighted lyrics are stored.
