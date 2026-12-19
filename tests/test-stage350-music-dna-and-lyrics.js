@@ -90,7 +90,7 @@ test('Music DNA domains recover legacy empty settings and restore each domain se
   readMusicDnaRotation:()=>0,MUSIC_DNA_ROTATION_KEY:'rotation',musicDnaModeRevision:0,
   setProductionMode(mode){document.body.dataset.productionMode=mode;}
  };
- vm.runInNewContext(code,sandbox);
+ try{new vm.Script(code,{filename:'stage105-domain-state.js'});vm.runInNewContext(code,sandbox);}catch(error){throw new Error('Stage105 extracted code failed: '+error.stack+'\\n'+code.slice(0,600));}
  assert.equal(els.modernMusicEnabled.checked,true,'legacy both-off state recovers into the current Modern workspace');
  assert.equal(els.traditionalMusicEnabled.checked,false);
  assert.ok(els.dna.options.length>1,'the main Music DNA list contains usable profiles, not only Yok');
