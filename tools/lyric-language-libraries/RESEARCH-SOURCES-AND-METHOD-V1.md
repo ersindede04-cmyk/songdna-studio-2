@@ -50,6 +50,7 @@ Each candidate record should include:
 - linguistic function
 - natural-use guidance and avoid/misuse notes
 - provenance/source reference and confidence
+- separate evidence labels for phrase-form attestation and meaning interpretation (`source-attested` vs `editorially-curated-not-individually-attested`; meanings remain editorial glosses unless separately defined by a source)
 - duplicate/near-duplicate key
 
 ## Quality rules
@@ -66,7 +67,7 @@ Each candidate record should include:
 Do not bulk scrape or store copyrighted song lyrics, choruses, or distinctive lyric excerpts. Use lyric materials only where access and terms permit, and analyze broad linguistic patterns. Store independently written definitions, semantic notes, collocation guidance, and original phrase patterns. Prefer public-domain, openly licensed, or explicitly permitted corpora for textual examples. Record source and licence/provenance for every imported dataset.
 
 ## Current progress (2026-12-19)
-- Turkish library has 158 records across six research batches. The first 1,000-record milestone is not yet reached.
+- Turkish library has 158 records across six research batches; 70 phrase forms are marked source-attested and 88 are marked as editorially curated without individual phrase-level attestation. All 158 meaning notes are explicitly marked as editorial glosses. The first 1,000-record milestone is not yet reached.
 - The Turkish additions include source-attested folk expressions where a source table was available, plus independently authored modern usage guidance. These provenance classes must not be conflated.
 - Research batch 06 added 30 exact phrase forms selected from Bülent Aras (2025), Table 1, which identifies 368 idioms found in the TRT folk-song anthology but absent from the TDK online idiom dictionary. The article's source universe comprises 5,298 folk songs; the phrase forms are source-attested, while our meanings, genre mappings, register labels and usage notes are editorial interpretations because the article does not define each listed idiom. No song lyric lines are stored.
 - The 2025 dialect study supports region-aware curation for Karabük and Niğde, but no region-specific phrase should be added from an abstract alone; individual forms must be checked in the full article or source dictionary.
