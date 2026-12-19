@@ -3,7 +3,7 @@
   "libraryId": "melodidna-en-emotional-language-v1",
   "language": "en",
   "displayName": "English Emotional Musical Language Library",
-  "release": "seed-v1",
+  "release": "research-batch-01",
   "status": "research-seed",
   "themes": [
     "love",
@@ -11,9 +11,18 @@
     "longing",
     "betrayal",
     "loneliness",
-    "reunion"
+    "reunion",
+    "family",
+    "friendship",
+    "hope",
+    "lifeStruggle",
+    "justice",
+    "identity",
+    "spirituality",
+    "forgiveness",
+    "grief"
   ],
-  "recordCount": 19,
+  "recordCount": 49,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -74,13 +83,44 @@
       "title": "LyricFind Corpus – NUS Sound & Music Computing Lab",
       "url": "https://smcnus.org/lyrics/",
       "use": "Example of a licensed lyrics research dataset; its published resource is bag-of-words rather than a reusable full-lyrics archive."
+    },
+    {
+      "id": "english-pop-lyrics-770-corpus",
+      "title": "A multidimensional analysis of lyrics of modern English popular songs",
+      "url": "https://hub.hku.hk/handle/10722/252027",
+      "use": "A corpus of 770 Billboard-charting English songs (1940–2016) found high listener involvement and situation-dependent references; informs conversational and context-sensitive phrase curation."
+    },
+    {
+      "id": "pop-lyrics-register-werner-2021",
+      "title": "A register approach toward pop lyrics",
+      "url": "https://www.benjamins.com/catalog/scl.103.08wer",
+      "use": "Corpus-based study describes lyrics as a specialized register with both spoken and written characteristics; prevents treating all song lyrics as ordinary conversation."
+    },
+    {
+      "id": "english-song-mental-verbs-2021",
+      "title": "Conversational Mental Verbs in English Song Lyrics: A Corpus-Driven Analysis",
+      "url": "https://eric.ed.gov/?id=EJ1291258",
+      "use": "Corpus analysis highlights mental verbs such as know, want and love, their first/second-person patterns and conversational register."
+    },
+    {
+      "id": "song-narrative-arc-2024",
+      "title": "Songs tell a story: The Arc of narrative for music",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11098490/",
+      "use": "Analysis of 12,280 lyrics and 2,823 greatest hits identifies narrative progression and genre differences in scene-setting and conflict."
+    },
+    {
+      "id": "english-hit-figurative-language-2024",
+      "title": "Exploring Figurative Language Usage in Contemporary Music",
+      "url": "https://eric.ed.gov/?id=EJ1446768",
+      "use": "Analysis of 8,352 words from selected English hit songs found metaphor and hyperbole among frequent figurative devices; informs controlled figurative-language variety."
     }
   ],
-  "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
+  "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope. Each new record carries explicit evidence labels distinguishing editorially curated expressions from source-attested forms.",
   "editorialNotes": [
     "Native English expressions are curated independently, not translated from Turkish.",
     "Genre tags are provisional retrieval hints; dialect and register must be checked before production use.",
-    "Examples and guidance are original editorial descriptions, not song lyric quotations."
+    "Examples and guidance are original editorial descriptions, not song lyric quotations.",
+    "Research batch 01 adds 30 independently curated native-English phrase patterns across relationships, conflict, identity, family, friendship, resilience and forgiveness. Corpus research informs register and story coverage, not phrase-level attestation. All entries are optional hints; no copyrighted lyrics are stored."
   ],
   "records": [
     {
@@ -498,6 +538,983 @@
       "provenance": "curated-original-guidance",
       "sourceRefs": [],
       "usageGuidance": "Implies mutual effort; do not use when the story involves one-sided harm."
+    },
+    {
+      "id": "en-research-01-001",
+      "expression": "feel seen",
+      "meaning": "To feel that another person notices and understands who you really are.",
+      "themes": [
+        "love",
+        "connection",
+        "belonging"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "soul",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "A natural phrase for recognition and emotional intimacy; show what the other person notices.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-002",
+      "expression": "let your guard down",
+      "meaning": "To stop protecting yourself emotionally and become more open.",
+      "themes": [
+        "love",
+        "trust",
+        "vulnerability"
+      ],
+      "genreProfiles": [
+        "rnb",
+        "pop",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Useful for a gradual shift from defensiveness to trust; do not imply trust is automatic.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-003",
+      "expression": "show up for someone",
+      "meaning": "To be present and supportive when another person needs you.",
+      "themes": [
+        "love",
+        "friendship",
+        "loyalty"
+      ],
+      "genreProfiles": [
+        "folk",
+        "country",
+        "pop",
+        "soul"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "A strong action-led phrase for dependable care; make the support specific.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-004",
+      "expression": "grow apart",
+      "meaning": "To become less close as people change over time.",
+      "themes": [
+        "separation",
+        "distance",
+        "change"
+      ],
+      "genreProfiles": [
+        "pop",
+        "indie",
+        "country",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Suggests gradual distance rather than a single dramatic betrayal.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-005",
+      "expression": "call it quits",
+      "meaning": "To decide to end a relationship or activity.",
+      "themes": [
+        "separation",
+        "decision",
+        "acceptance"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rock",
+        "country",
+        "rap"
+      ],
+      "register": "colloquial",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Direct and idiomatic; fit it to a speaker who would naturally use casual speech.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-006",
+      "expression": "not know where we stand",
+      "meaning": "To feel uncertain about the status or direction of a relationship.",
+      "themes": [
+        "separation",
+        "uncertainty",
+        "relationship"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Useful for unresolved tension; keep the uncertainty grounded in an interaction.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-007",
+      "expression": "keep coming back to someone",
+      "meaning": "To repeatedly return emotionally or physically to a person.",
+      "themes": [
+        "longing",
+        "love",
+        "attachment"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "country"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Can imply a cycle as well as devotion; clarify which meaning the story supports.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-008",
+      "expression": "have someone on your mind",
+      "meaning": "To think about a person repeatedly.",
+      "themes": [
+        "longing",
+        "love",
+        "memory"
+      ],
+      "genreProfiles": [
+        "pop",
+        "country",
+        "rnb"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Plain and natural; avoid pairing it with generic night-and-dream imagery by default.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-009",
+      "expression": "wish things had turned out differently",
+      "meaning": "To regret how a situation developed.",
+      "themes": [
+        "longing",
+        "regret",
+        "grief"
+      ],
+      "genreProfiles": [
+        "folk",
+        "country",
+        "pop",
+        "ballad"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "A reflective phrase; let the verse reveal the specific turning point.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-010",
+      "expression": "cross the line",
+      "meaning": "To go beyond an acceptable limit or boundary.",
+      "themes": [
+        "betrayal",
+        "conflict",
+        "justice"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Can describe disrespect or wrongdoing; establish the boundary that was crossed.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-011",
+      "expression": "make a promise you can't keep",
+      "meaning": "To commit to something beyond your ability or willingness to deliver.",
+      "themes": [
+        "betrayal",
+        "deception",
+        "trust"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rock"
+      ],
+      "register": "plain-conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "A direct narrative pattern; focus on the gap between words and actions.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-012",
+      "expression": "say one thing and do another",
+      "meaning": "To behave inconsistently with what one has claimed.",
+      "themes": [
+        "betrayal",
+        "deception",
+        "conflict"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Natural and clear; useful for exposing contradiction without ornate metaphor.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-013",
+      "expression": "feel like a stranger in your own life",
+      "meaning": "To feel disconnected from a life that once felt familiar.",
+      "themes": [
+        "loneliness",
+        "identity",
+        "alienation"
+      ],
+      "genreProfiles": [
+        "indie",
+        "rock",
+        "pop"
+      ],
+      "register": "plain-poetic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "A flexible original phrase pattern; anchor it in a changed routine or choice.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-014",
+      "expression": "be there but not really present",
+      "meaning": "To be physically present while emotionally or mentally withdrawn.",
+      "themes": [
+        "loneliness",
+        "alienation",
+        "relationship"
+      ],
+      "genreProfiles": [
+        "rnb",
+        "pop",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Useful for emotional distance within a relationship; avoid treating it as a diagnosis.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-015",
+      "expression": "have nowhere to turn",
+      "meaning": "To feel there is no person or option available for help.",
+      "themes": [
+        "loneliness",
+        "hardship",
+        "fear"
+      ],
+      "genreProfiles": [
+        "country",
+        "folk",
+        "rap",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "A familiar phrase for pressure; give the narrator agency or a meaningful next step.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-016",
+      "expression": "find common ground",
+      "meaning": "To discover shared interests or a basis for agreement.",
+      "themes": [
+        "reunion",
+        "friendship",
+        "connection"
+      ],
+      "genreProfiles": [
+        "pop",
+        "folk",
+        "soul",
+        "country"
+      ],
+      "register": "neutral",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Suggests mutual understanding; do not use where one-sided harm remains unaddressed.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-017",
+      "expression": "meet someone halfway",
+      "meaning": "To make a fair compromise with another person.",
+      "themes": [
+        "reunion",
+        "forgiveness",
+        "trust"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Requires effort from both sides; keep accountability visible.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-018",
+      "expression": "start over on different terms",
+      "meaning": "To begin again after changing the expectations or boundaries.",
+      "themes": [
+        "reunion",
+        "hope",
+        "change"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rock",
+        "indie"
+      ],
+      "register": "plain-conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Useful for mature reconciliation; make the new terms concrete.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-019",
+      "expression": "be raised to believe",
+      "meaning": "To grow up with a particular value or expectation.",
+      "themes": [
+        "family",
+        "identity",
+        "belief"
+      ],
+      "genreProfiles": [
+        "country",
+        "folk",
+        "rap",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Opens a family or upbringing story; avoid turning inherited beliefs into stereotypes.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-020",
+      "expression": "carry more than your share",
+      "meaning": "To take on an unfair amount of responsibility.",
+      "themes": [
+        "family",
+        "lifeStruggle",
+        "responsibility"
+      ],
+      "genreProfiles": [
+        "country",
+        "folk",
+        "rap",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Useful for invisible labour and unequal relationships; identify who benefits.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-021",
+      "expression": "pick up where we left off",
+      "meaning": "To resume a relationship or activity after an interruption.",
+      "themes": [
+        "friendship",
+        "reunion",
+        "memory"
+      ],
+      "genreProfiles": [
+        "pop",
+        "country",
+        "folk"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Warm and familiar; the story should show whether the people have changed.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-022",
+      "expression": "have each other's backs",
+      "meaning": "To protect and support one another.",
+      "themes": [
+        "friendship",
+        "loyalty",
+        "solidarity"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock",
+        "soul"
+      ],
+      "register": "colloquial",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Works for friendship and collective resilience; use a voice that fits informal speech.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-023",
+      "expression": "make room for better days",
+      "meaning": "To allow hope for improvement after a difficult period.",
+      "themes": [
+        "hope",
+        "resilience",
+        "renewal"
+      ],
+      "genreProfiles": [
+        "pop",
+        "folk",
+        "country",
+        "soul"
+      ],
+      "register": "plain-poetic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "An original phrase pattern; avoid promising an unrealistically easy recovery.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-024",
+      "expression": "keep your head above water",
+      "meaning": "To manage to survive a difficult situation.",
+      "themes": [
+        "hope",
+        "lifeStruggle",
+        "hardship"
+      ],
+      "genreProfiles": [
+        "rap",
+        "country",
+        "rock",
+        "pop"
+      ],
+      "register": "idiomatic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "A common idiom; use only when the surrounding image system does not overuse water.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-025",
+      "expression": "work your way through it",
+      "meaning": "To deal with a difficult experience gradually and actively.",
+      "themes": [
+        "lifeStruggle",
+        "resilience",
+        "effort"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "country",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Emphasizes process rather than instant victory; suitable for grounded first-person narration.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-026",
+      "expression": "stand up for what matters",
+      "meaning": "To defend a value or principle despite pressure.",
+      "themes": [
+        "justice",
+        "courage",
+        "identity"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop",
+        "folk"
+      ],
+      "register": "plain-conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Useful for conviction and social themes; specify the value at stake.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-027",
+      "expression": "know what you bring to the table",
+      "meaning": "To recognize your own value or contribution.",
+      "themes": [
+        "identity",
+        "selfRespect",
+        "confidence"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rnb",
+        "pop"
+      ],
+      "register": "colloquial",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Common modern phrase; avoid literal table imagery and keep the meaning about self-worth.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-028",
+      "expression": "hold on to what feels true",
+      "meaning": "To stay connected to one's honest beliefs or sense of self.",
+      "themes": [
+        "identity",
+        "hope",
+        "integrity"
+      ],
+      "genreProfiles": [
+        "indie",
+        "pop",
+        "folk",
+        "soul"
+      ],
+      "register": "plain-poetic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "A flexible original phrase pattern; show the choice that tests the narrator's integrity.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-029",
+      "expression": "lose faith in the things you were told",
+      "meaning": "To stop believing claims or teachings once trusted.",
+      "themes": [
+        "spirituality",
+        "betrayal",
+        "identity"
+      ],
+      "genreProfiles": [
+        "folk",
+        "rock",
+        "rap",
+        "indie"
+      ],
+      "register": "plain-conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Can concern religion, family or institutions; do not assume a single spiritual position.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-01-030",
+      "expression": "learn to forgive without forgetting",
+      "meaning": "To release some resentment while retaining memory of harm.",
+      "themes": [
+        "forgiveness",
+        "grief",
+        "boundaries"
+      ],
+      "genreProfiles": [
+        "pop",
+        "soul",
+        "folk",
+        "rnb"
+      ],
+      "register": "plain-conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "songkorpus-emotion",
+        "wasabi-song-corpus",
+        "oxford-collocations",
+        "cambridge-idioms",
+        "lyricfind-corpus"
+      ],
+      "usageGuidance": "Distinguishes forgiveness from restored trust; preserve the harmed person's agency.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
     }
   ]
 }
