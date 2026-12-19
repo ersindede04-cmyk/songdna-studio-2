@@ -50,13 +50,41 @@ const GENRE_ALIASES = {
   folk: ["folk","turkish folk","halk müziği","halk muzigi","folk music"],
   arabesk: ["arabesk","turkish arabesk"],
   bachata: ["bachata"],
-  reggaeton: ["reggaeton","reguetón"],
+  reggaeton: ["reggaeton","regueton","reguetón"],
   salsa: ["salsa"],
   ballad: ["ballad","balada","slow","slow pop"],
   country: ["country"],
   soul: ["soul"],
   indie: ["indie","indie pop"],
   acoustic: ["acoustic","akustik"]
+};
+
+
+const RECORD_THEME_MAP = {
+  tr: {
+    love:["ask","heyecan","guven","yakınlık"],
+    separation:["ayrilik","kabullenme"],
+    longing:["ozlem","hasret","pismanlik"],
+    betrayal:["aldatma","ihanet","kirginlik","guven"],
+    loneliness:["yalnizlik","yabancilasma","kimlik","kaygi"],
+    reunion:["kavusma","barisma","umut","guven"]
+  },
+  en: {
+    love:["love","attraction","trust","belonging","connection","vulnerability"],
+    separation:["separation","distance","regret","acceptance"],
+    longing:["longing","unrequited-love","love","loneliness","regret"],
+    betrayal:["betrayal","trust","hurt","deception"],
+    loneliness:["loneliness","alienation","identity","anxiety"],
+    reunion:["reunion","hope","love","forgiveness","trust","relationship"]
+  },
+  es: {
+    love:["amor","atraccion","confianza","pertenencia","vulnerabilidad"],
+    separation:["separacion","desamor","aceptacion","arrepentimiento"],
+    longing:["anhelo","amor","soledad","arrepentimiento"],
+    betrayal:["traicion","confianza","dolor","engano"],
+    loneliness:["soledad","alienacion","identidad","ansiedad"],
+    reunion:["reencuentro","esperanza","amor","perdon","confianza","relacion"]
+  }
 };
 
 function normalize(value, language) {
@@ -119,7 +147,10 @@ function retrieveMultilingualLexicalPacket({
     return true;
   }).map(record => {
     let score = 0;
-    for (const theme of themes) if (record.themes.includes(theme)) score += 5;
+    for (const theme of themes) {
+      const aliases = (RECORD_THEME_MAP[lang] && RECORD_THEME_MAP[lang][theme]) || [theme];
+      if (record.themes.some(tag => aliases.includes(normalize(tag, lang)))) score += 5;
+    }
     const expression = normalize(record.expression, lang);
     const meaning = normalize(record.meaning, lang);
     if (expression && request.includes(expression)) score += 10;
