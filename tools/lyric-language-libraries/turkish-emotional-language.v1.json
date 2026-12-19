@@ -277,7 +277,7 @@
       "themes": [
         "ask",
         "guven",
-        "yakınlık"
+        "yakinlik"
       ],
       "genreProfiles": [
         "pop",
@@ -354,7 +354,7 @@
       "meaning": "Yakınlık, ilgi veya güvenle birine yönelmek.",
       "themes": [
         "ask",
-        "yakınlık"
+        "yakinlik"
       ],
       "genreProfiles": [
         "folk",
@@ -1522,7 +1522,7 @@
       "meaning": "İki kişi arasındaki soğukluğu ve gerginliği azaltmak.",
       "themes": [
         "barisma",
-        "yakınlık",
+        "yakinlik",
         "uzlasma"
       ],
       "genreProfiles": [
@@ -4754,7 +4754,7 @@
       "function": "discourse-pattern",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Rap anlatısında özne ve mücadele merkezli bir kalıptır; boş övgü yerine kanıtlayan bir eylem veya bedel eşlik etmeli.",
       "evidence": {
@@ -4783,7 +4783,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Kişisel ilerleme anlatısına uygundur; motivasyon sloganına dönüşmemesi için somut bir seçimle desteklenmeli.",
       "evidence": {
@@ -4812,7 +4812,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Toplumsal veya kişisel çatışmayı taşıyabilir; her zaman yoksulluk ya da sokak klişesiyle anlatılmamalı.",
       "evidence": {
@@ -4840,7 +4840,7 @@
       "function": "discourse-pattern",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Protest rapte kullanılabilir; itirazın hedefi ve nedeni belirsiz bırakılmamalı.",
       "evidence": {
@@ -4868,7 +4868,7 @@
       "function": "discourse-pattern",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Sosyal eleştiri için uygundur; soyut slogan yerine anlatıcının gördüğü sonuçla ilişkilendirilmeli.",
       "evidence": {
@@ -4896,7 +4896,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Yerel ayrıntı anlatıya gerçeklik katabilir; her rap karakterini otomatik olarak sokak anlatıcısına dönüştürmemeli.",
       "evidence": {
@@ -4925,7 +4925,7 @@
       "function": "narrative-pattern",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Birinci tekil anlatıda güçlüdür; yalnızca kendini övmek yerine çelişki ve dönüşüm de içerebilir.",
       "evidence": {
@@ -4953,7 +4953,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Özgüven ile başkasını küçümsemeyi ayır; anlatıcı güçlü olabilir ama tek boyutlu olmamalı.",
       "evidence": {
@@ -4981,7 +4981,7 @@
       "function": "collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Sonucu değil süreci de göster; başarıyı yalnızca para veya şöhretle eşitleme.",
       "evidence": {
@@ -5009,7 +5009,7 @@
       "function": "collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Kişisel gelişim anlatısına uygundur; kuru motivasyon dili yerine davranışla gösterilmeli.",
       "evidence": {
@@ -5038,7 +5038,7 @@
       "function": "idiom-pattern",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "İhanet veya farkındalık anlatısında kullanılabilir; kimin neyi sakladığı hikâyede anlaşılmalı.",
       "evidence": {
@@ -5066,7 +5066,7 @@
       "function": "phrase-pattern",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "İç konuşma ve melankolik rapte doğal olabilir; her kıtada yalnızlık vurgusuna dönüştürülmemeli.",
       "evidence": {
@@ -5095,7 +5095,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Güncel rap ve popta anlaşılır bir tema adıdır; klişe yakınmalar yerine ilişkinin özgün çatışmasını kur.",
       "evidence": {
@@ -5124,7 +5124,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "İhaneti yalnızca suçlama olarak değil, güvenin nasıl değiştiği üzerinden işle.",
       "evidence": {
@@ -5153,7 +5153,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Bir sahne veya atmosfer kurmak için kullanılabilir; otomatik olarak lüks ve gösteriş anlamına gelmez.",
       "evidence": {
@@ -5181,7 +5181,7 @@
       "function": "phrase-pattern",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Şöhret temasını tek yönlü övgüden çıkarır; karakterin kaybettiği veya korumaya çalıştığı şeyi göster.",
       "evidence": {
@@ -5209,7 +5209,7 @@
       "function": "narrative-pattern",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Gelişim ve dönüşüm içerir; yalnızca zenginleşme veya başkalarını geride bırakma klişesine sıkışmamalı.",
       "evidence": {
@@ -5237,7 +5237,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-discourse-1990-2025-2025"
+        "turkish-rap-discourse-history"
       ],
       "usageGuidance": "Dijital çağ anlatısında kullanılabilir; platform adları veya geçici trendler gereksiz yere sözlere doldurulmamalı.",
       "evidence": {
@@ -5265,7 +5265,7 @@
       "function": "thematic-collocation",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-pop-2022-content-analysis-2024"
+        "turkish-pop-content-analysis"
       ],
       "usageGuidance": "Eleştirel anlatıda işe yarar; markaları ve nesneleri sıralamak yerine karakterin değer çatışmasını anlat.",
       "evidence": {
@@ -5293,7 +5293,7 @@
       "function": "register-guidance",
       "provenance": "research-informed-editorial-curation",
       "sourceRefs": [
-        "turkish-rap-politeness-strategies-2025"
+        "turkish-rap-pragmatics"
       ],
       "usageGuidance": "Hitap sözcükleri karakter ve ilişkiye uygun seçilmeli; argo sırf tür rap diye zorunlu eklenmemeli.",
       "evidence": {
