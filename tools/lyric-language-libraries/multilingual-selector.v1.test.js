@@ -605,3 +605,18 @@ test("retrieves batch 38 expressions for second chances and self-change", () => 
   assert.ok(rap.records.some(record => record.expression === "bir şeyin bedelini ödemek"));
   assert.ok(rap.records.some(record => record.expression === "birinin güvenini boşa çıkarmak"));
 });
+
+test("retrieves batch 39 expressions for boundaries and dreams", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birinin yanında kendini güvende hissetmek, birine kalbini açmak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birinin yanında kendini güvende hissetmek"));
+  assert.ok(pop.records.some(record => record.expression === "birine kalbini açmak"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "kendi kararını savunmak, birinin sınırını aşmak", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "kendi kararını savunmak"));
+  assert.ok(rap.records.some(record => record.expression === "birinin sınırını aşmak"));
+});
