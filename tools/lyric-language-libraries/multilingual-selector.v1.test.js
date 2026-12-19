@@ -485,3 +485,18 @@ test("retrieves batch 30 expressions for resistance and accountability", () => {
   assert.ok(pop.records.some(record => record.expression === "kendine yer bulamamak"));
   assert.ok(pop.records.some(record => record.expression === "birinden uzak durmak"));
 });
+
+test("retrieves batch 31 expressions for voice rights and accountability", () => {
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "birine söz hakkı tanımak, birinden hesap sormak", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "birine söz hakkı tanımak"));
+  assert.ok(rap.records.some(record => record.expression === "birinden hesap sormak"));
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birinin sessizliğini duymak, kendine söz vermek", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birinin sessizliğini duymak"));
+  assert.ok(pop.records.some(record => record.expression === "kendine söz vermek"));
+});
