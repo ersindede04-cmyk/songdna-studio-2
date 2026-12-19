@@ -425,3 +425,18 @@ test("retrieves batch 26 source-attested folk expressions", () => {
   assert.equal(entries.length, 25);
   assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
 });
+
+test("retrieves batch 27 expressions for self-worth, fairness and support", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "kendine bir şans vermek, birinin yanında eksik hissetmek", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "kendine bir şans vermek"));
+  assert.ok(pop.records.some(record => record.expression === "birinin yanında eksik hissetmek"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "birinin hakkını yemek, hakkını yedirmemek", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "birinin hakkını yemek"));
+  assert.ok(rap.records.some(record => record.expression === "hakkını yedirmemek"));
+});
