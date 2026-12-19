@@ -620,3 +620,18 @@ test("retrieves batch 39 expressions for boundaries and dreams", () => {
   assert.ok(rap.records.some(record => record.expression === "kendi kararını savunmak"));
   assert.ok(rap.records.some(record => record.expression === "birinin sınırını aşmak"));
 });
+
+test("retrieves final milestone entries for Afro House and Turkish Art Music", () => {
+  const afro = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Afro House",
+    requestText: "bir çağrıya ses vermek, kısa cevaplarla eşlik etmek", limit: 12
+  });
+  assert.ok(afro.records.some(record => record.expression === "bir çağrıya ses vermek"));
+  assert.ok(afro.records.some(record => record.expression === "kısa cevaplarla eşlik etmek"));
+  const art = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Art Music",
+    requestText: "âşiyân, efgân, mahzun", limit: 12
+  });
+  assert.ok(art.records.some(record => record.expression === "âşiyân"));
+  assert.ok(art.records.some(record => record.expression === "efgân"));
+});
