@@ -489,3 +489,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 independently curated Turkish expressions for guidance, care, trust, respect, resistance and relationship change.
 - The cited Turkish collocation, rap, pop and song-language studies inform thematic/register coverage, not phrase-level attestation. These remain optional editorial hints; no copyrighted lyrics are stored.
 - Turkish total: 925 records; 270 source-attested phrase forms and 655 independently curated records. Meaning evidence: 900 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 37 (2026-12-19)
+- Turkish library: 925 records; 925 unique IDs and 925 unique normalized expressions.
+- Phrase evidence: 270 source-attested forms and 655 independently curated records.
+- Meaning evidence: 900 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Selector regression: 41/41 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
