@@ -531,3 +531,13 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 15 contemporary Turkish expressions for acceptance, boundaries and identity; 5 Afro House vocal-rhythm/call-response patterns; and 5 classical-poetic lexemes for Turkish Art Music.
 - All 25 entries are editorially curated, not phrase-level source-attested. Genre/register gating remains essential; no copyrighted lyrics are stored.
 - Turkish total: 1,000 records across 40 batches; 270 source-attested phrase forms and 730 independently curated records. Meaning evidence: 975 editorial glosses and 25 source-defined paraphrases.
+
+
+## Final validation — 1,000-record Turkish milestone (2026-12-19)
+- Turkish library: 1,000 records; 1,000 unique IDs and 1,000 unique normalized expressions.
+- Phrase evidence: 270 source-attested forms and 730 independently curated records.
+- Meaning evidence: 975 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Genre coverage (overlapping): Afro House 36; Turkish Art Music 60; Turkish Pop 173; Modern Trap 64; Boom Bap 187; folk 494.
+- Selector regression: 44/44 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
+- English and Spanish remain at 19 seed records each; the agreed next phase begins English only after Turkish validation and integration planning.
