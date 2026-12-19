@@ -48,6 +48,19 @@ test("retrieves Turkish melodic-trap records for love and longing", () => {
   assert.match(result.instruction, /optional hints, never mandatory tokens/i);
 });
 
+test("retrieves natural spoken-language collocations for the selected primary genre", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Turkish Pop",
+    requestText: "Bir türlü denk gelememek, içinden gelmemek ve ilişki çatışması",
+    limit: 12
+  });
+  assert.equal(result.genre, "turkishPop");
+  assert.ok(result.records.some(record => record.expression === "bir türlü denk gelememek"));
+  assert.ok(result.records.some(record => record.expression === "içinden gelmemek"));
+  assert.match(result.instruction, /optional hints, never mandatory tokens/i);
+});
+
 test("retrieves expanded family, friendship and hope themes", () => {
   const result = selector.retrieveMultilingualLexicalPacket({
     language: "tr",
