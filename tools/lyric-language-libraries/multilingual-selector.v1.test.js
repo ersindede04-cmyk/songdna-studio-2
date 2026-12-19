@@ -232,3 +232,25 @@ test("retrieves batch 14 folk expressions for responsibility, waiting and resili
   assert.equal(entries.length, 25);
   assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
 });
+
+test("excludes Karabuk and Nigde dialect records unless a matching region is selected", () => {
+  const general = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk", requestText: "dillik etmek, özünü doğrultmak", limit: 12
+  });
+  assert.ok(general.records.every(record => record.region === "general"));
+  const nigde = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk", region: "Niğde",
+    requestText: "garnı yememek, göğe merdiven gurmak", limit: 12
+  });
+  assert.ok(nigde.records.some(record => record.expression === "garnı yememek"));
+  assert.ok(nigde.records.every(record => record.region === "general" || record.region === "Niğde"));
+  const karabuk = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk", region: "Karabük",
+    requestText: "dillik etmek, gözü kızmak", limit: 12
+  });
+  assert.ok(karabuk.records.some(record => record.expression === "dillik etmek"));
+  assert.ok(karabuk.records.every(record => record.region === "general" || record.region === "Karabük"));
+  const entries = trLibrary.records.filter(record => record.id.startsWith("tr-dialect-15-"));
+  assert.equal(entries.length, 25);
+  assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "source-defined-paraphrased"));
+});
