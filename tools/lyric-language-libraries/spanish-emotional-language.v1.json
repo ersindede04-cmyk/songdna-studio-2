@@ -1,0 +1,498 @@
+{
+  "schemaVersion": "1.0.0",
+  "libraryId": "melodidna-es-emotional-language-v1",
+  "language": "es",
+  "displayName": "Biblioteca de Lenguaje Musical Emocional en Español",
+  "release": "seed-v1",
+  "status": "research-seed",
+  "themes": [
+    "love",
+    "separation",
+    "longing",
+    "betrayal",
+    "loneliness",
+    "reunion"
+  ],
+  "recordCount": 19,
+  "researchBasis": [
+    {
+      "id": "songkorpus-emotion",
+      "title": "A Parallel Corpus of Music and Lyrics Annotated with Emotions",
+      "url": "https://aclanthology.org/L12-1425/",
+      "use": "Song lyrics can be annotated by emotion at line level; supports emotion-aware metadata design."
+    },
+    {
+      "id": "wasabi-song-corpus",
+      "title": "WASABI Song Corpus",
+      "url": "https://aclanthology.org/2020.lrec-1.105/",
+      "use": "Large-scale song corpus work on topics, emotions, salient passages and segmentation."
+    },
+    {
+      "id": "spanish-english-metaphors",
+      "title": "We are what we hear: metaphors in contemporary Spanish and English commercial hits",
+      "url": "https://revistas.usal.es/cuatro/index.php/2172-9077/en/article/download/fjc-v22-24142/25925/94032",
+      "use": "Comparative metaphor analysis; love was the largest metaphor topic in the studied sample."
+    },
+    {
+      "id": "reggaeton-vocabulary",
+      "title": "Studying the vocabulary of reggaeton song lyrics",
+      "url": "https://topling.ukf.sk/index.php/topling/article/view/104",
+      "use": "Genre-specific Spanish vocabulary and regional variation across Puerto Rico, Cuba and Colombia."
+    },
+    {
+      "id": "turkish-folk-metaphor",
+      "title": "Türkü Sözlerinde Metaforik Anlatım",
+      "url": "https://idildergisi.com/tr/article/view/1452",
+      "use": "Turkish folk-song metaphor and themes including love, longing, homesickness and grief."
+    },
+    {
+      "id": "turkish-folk-metaphor-tradition",
+      "title": "Türk Halk Müziği Sözlerinde Metaforik Anlatım Geleneği",
+      "url": "https://turkishstudies.net/turkishstudies?essay_lang=yap_en&makale_id=16329&mod=makale_tr_ozet",
+      "use": "Turkish folk-song metaphor tradition and thematic classification."
+    },
+    {
+      "id": "oxford-collocations",
+      "title": "Oxford Collocations Dictionary – Introduction",
+      "url": "https://www.oxfordlearnersdictionaries.com/about/collocations/introduction.html",
+      "use": "Collocations support natural word combinations and corpus-based validation."
+    },
+    {
+      "id": "cambridge-idioms",
+      "title": "How can we help learners use idioms appropriately?",
+      "url": "https://www.cambridge.org/elt/blog/2018/02/05/investigating-idioms-cambridge-corpus/",
+      "use": "Idioms need contextual fit; overuse and misuse reduce naturalness."
+    },
+    {
+      "id": "asale-americanismos",
+      "title": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/",
+      "use": "Regional Spanish lexical and phraseological variation."
+    },
+    {
+      "id": "lyricfind-corpus",
+      "title": "LyricFind Corpus – NUS Sound & Music Computing Lab",
+      "url": "https://smcnus.org/lyrics/",
+      "use": "Example of a licensed lyrics research dataset; its published resource is bag-of-words rather than a reusable full-lyrics archive."
+    }
+  ],
+  "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
+  "editorialNotes": [
+    "Las expresiones se han seleccionado y descrito en español; no son traducciones mecánicas del turco o del inglés.",
+    "El español varía por región. Se distingue entre usos generales y expresiones cuya frecuencia cambia entre España y América.",
+    "Las etiquetas de género son orientativas y deben ampliarse con revisión nativa por país y escena musical."
+  ],
+  "records": [
+    {
+      "id": "es-love-001",
+      "expression": "enamorarse de alguien",
+      "meaning": "Empezar a sentir amor o atracción romántica por una persona.",
+      "themes": [
+        "amor",
+        "atraccion"
+      ],
+      "genreProfiles": [
+        "pop latino",
+        "bachata",
+        "balada",
+        "rnb"
+      ],
+      "register": "cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "verbo-pronominal",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Expresión común; no convertirla automáticamente en estribillo previsible."
+    },
+    {
+      "id": "es-love-002",
+      "expression": "sentirse en casa con alguien",
+      "meaning": "Sentir confianza, calma y aceptación junto a otra persona.",
+      "themes": [
+        "amor",
+        "confianza",
+        "pertenencia"
+      ],
+      "genreProfiles": [
+        "balada",
+        "pop latino",
+        "bachata"
+      ],
+      "register": "cotidiano-poetico",
+      "language": "tr",
+      "region": "general",
+      "function": "frase-idiomatica",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Imagen comprensible en distintas variedades; cuidar que no se repita la metáfora del hogar."
+    },
+    {
+      "id": "es-love-003",
+      "expression": "bajar la guardia",
+      "meaning": "Dejar de protegerse emocionalmente y permitir la cercanía.",
+      "themes": [
+        "amor",
+        "confianza",
+        "vulnerabilidad"
+      ],
+      "genreProfiles": [
+        "pop latino",
+        "rnb",
+        "latin trap"
+      ],
+      "register": "cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "metafora-idiomatica",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Natural en muchos contextos; explicar mediante la historia por qué cuesta confiar."
+    },
+    {
+      "id": "es-love-004",
+      "expression": "tener química",
+      "meaning": "Sentir una conexión o atracción mutua.",
+      "themes": [
+        "amor",
+        "atraccion"
+      ],
+      "genreProfiles": [
+        "reggaeton",
+        "pop latino",
+        "bachata"
+      ],
+      "register": "coloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "expresion",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Registro informal y actual; no usar si la relación descrita es unilateral."
+    },
+    {
+      "id": "es-separation-001",
+      "expression": "tomar caminos distintos",
+      "meaning": "Separarse y seguir direcciones diferentes.",
+      "themes": [
+        "separacion",
+        "aceptacion"
+      ],
+      "genreProfiles": [
+        "balada",
+        "pop latino",
+        "rock"
+      ],
+      "register": "neutral",
+      "language": "tr",
+      "region": "general",
+      "function": "metafora",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Expresión ampliamente comprensible; evitar acumular más imágenes de caminos en la misma canción."
+    },
+    {
+      "id": "es-separation-002",
+      "expression": "irse apagando",
+      "meaning": "Perder poco a poco intensidad o fuerza emocional.",
+      "themes": [
+        "separacion",
+        "desamor"
+      ],
+      "genreProfiles": [
+        "balada",
+        "indie",
+        "pop latino"
+      ],
+      "register": "poetico-cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "metafora",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Puede describir una relación o un sentimiento; concretar qué cambia."
+    },
+    {
+      "id": "es-separation-003",
+      "expression": "quedarse con palabras por decir",
+      "meaning": "No llegar a expresar lo que se sentía antes de separarse.",
+      "themes": [
+        "separacion",
+        "arrepentimiento",
+        "anhelo"
+      ],
+      "genreProfiles": [
+        "balada",
+        "bachata",
+        "pop latino"
+      ],
+      "register": "cotidiano-poetico",
+      "language": "tr",
+      "region": "general",
+      "function": "frase-original",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Patrón expresivo original, no cita de una canción; funciona con narración contenida."
+    },
+    {
+      "id": "es-longing-001",
+      "expression": "echar de menos a alguien",
+      "meaning": "Sentir la ausencia y desear la presencia de una persona.",
+      "themes": [
+        "anhelo",
+        "amor",
+        "soledad"
+      ],
+      "genreProfiles": [
+        "balada",
+        "bachata",
+        "pop latino"
+      ],
+      "register": "cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "locucion-verbal",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Muy común en España; en gran parte de América también se usa extrañar. Seleccionar según región."
+    },
+    {
+      "id": "es-longing-002",
+      "expression": "extrañar tu voz",
+      "meaning": "Sentir falta de la voz y la presencia de alguien.",
+      "themes": [
+        "anhelo",
+        "amor",
+        "soledad"
+      ],
+      "genreProfiles": [
+        "bachata",
+        "balada",
+        "pop latino"
+      ],
+      "register": "cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Más habitual en muchas variedades americanas; evitar mezclarlo sin criterio con regionalismos peninsulares."
+    },
+    {
+      "id": "es-longing-003",
+      "expression": "quedarse con ganas de algo",
+      "meaning": "Conservar el deseo de algo que no llegó a suceder.",
+      "themes": [
+        "anhelo",
+        "arrepentimiento"
+      ],
+      "genreProfiles": [
+        "pop latino",
+        "bachata",
+        "reggaeton"
+      ],
+      "register": "coloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "locucion",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Flexible y natural; precisar qué deseo quedó pendiente."
+    },
+    {
+      "id": "es-betrayal-001",
+      "expression": "perder la confianza",
+      "meaning": "Dejar de confiar en alguien por sus actos.",
+      "themes": [
+        "traicion",
+        "confianza",
+        "dolor"
+      ],
+      "genreProfiles": [
+        "balada",
+        "pop latino",
+        "rap"
+      ],
+      "register": "neutral",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "No equivale necesariamente a infidelidad; puede referirse a cualquier ruptura de confianza."
+    },
+    {
+      "id": "es-betrayal-002",
+      "expression": "decir una cosa y hacer otra",
+      "meaning": "Mostrar contradicción entre palabras y acciones.",
+      "themes": [
+        "traicion",
+        "engaño"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop latino",
+        "rock"
+      ],
+      "register": "coloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "frase-idiomatica",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Directa y natural; conviene mostrar la contradicción concreta."
+    },
+    {
+      "id": "es-betrayal-003",
+      "expression": "jugar a dos bandas",
+      "meaning": "Actuar con intereses o lealtades enfrentados.",
+      "themes": [
+        "traicion",
+        "engaño"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop latino"
+      ],
+      "register": "coloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "locucion",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Uso idiomático; verificar adecuación regional antes de asignarlo a una voz local."
+    },
+    {
+      "id": "es-loneliness-001",
+      "expression": "sentirse fuera de lugar",
+      "meaning": "Sentir que uno no pertenece o no encaja.",
+      "themes": [
+        "soledad",
+        "alienacion"
+      ],
+      "genreProfiles": [
+        "indie",
+        "pop latino",
+        "rock",
+        "latin trap"
+      ],
+      "register": "cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "locucion",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Sirve para aislamiento social o emocional; no confundir con estar físicamente solo."
+    },
+    {
+      "id": "es-loneliness-002",
+      "expression": "estar rodeado y sentirse solo",
+      "meaning": "Experimentar soledad aun estando con otras personas.",
+      "themes": [
+        "soledad",
+        "alienacion"
+      ],
+      "genreProfiles": [
+        "balada",
+        "pop latino",
+        "rnb"
+      ],
+      "register": "cotidiano-poetico",
+      "language": "tr",
+      "region": "general",
+      "function": "concepto-metaforico",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Idea reconocible; renovar con una escena concreta para evitar generalidad."
+    },
+    {
+      "id": "es-loneliness-003",
+      "expression": "perderse a uno mismo",
+      "meaning": "Alejarse de la propia identidad o de lo que uno necesita.",
+      "themes": [
+        "soledad",
+        "identidad",
+        "ansiedad"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "indie"
+      ],
+      "register": "poetico-cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "metafora",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Anclar en decisiones y cambios de conducta; evitar dramatismo vacío."
+    },
+    {
+      "id": "es-reunion-001",
+      "expression": "volver a encontrarse",
+      "meaning": "Reunirse o reconectar después de una separación.",
+      "themes": [
+        "reencuentro",
+        "esperanza",
+        "amor"
+      ],
+      "genreProfiles": [
+        "bachata",
+        "balada",
+        "pop latino"
+      ],
+      "register": "neutral",
+      "language": "tr",
+      "region": "general",
+      "function": "verbo-pronominal",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Puede ser literal o emocional; el contexto debe aclararlo."
+    },
+    {
+      "id": "es-reunion-002",
+      "expression": "hacer las paces",
+      "meaning": "Reconciliarse después de un conflicto.",
+      "themes": [
+        "reencuentro",
+        "perdon",
+        "confianza"
+      ],
+      "genreProfiles": [
+        "pop latino",
+        "bachata",
+        "soul"
+      ],
+      "register": "cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "locucion",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Implica reconciliación; no debe borrar la responsabilidad por el daño."
+    },
+    {
+      "id": "es-reunion-003",
+      "expression": "poner de su parte",
+      "meaning": "Hacer el esfuerzo propio para mejorar una relación.",
+      "themes": [
+        "reencuentro",
+        "confianza",
+        "relacion"
+      ],
+      "genreProfiles": [
+        "pop latino",
+        "rnb",
+        "balada"
+      ],
+      "register": "cotidiano",
+      "language": "tr",
+      "region": "general",
+      "function": "locucion",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Expresa esfuerzo mutuo cuando se aplica a ambas personas; no convertirlo en excusa para el daño."
+    }
+  ]
+}
