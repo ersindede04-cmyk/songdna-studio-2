@@ -1,0 +1,479 @@
+{
+  "schemaVersion": "1.0.0",
+  "libraryId": "melodidna-tr-emotional-language-v1",
+  "language": "tr",
+  "displayName": "Türkçe Duygusal Müzikal Dil Kütüphanesi",
+  "release": "seed-v1",
+  "status": "research-seed",
+  "themes": [
+    "love",
+    "separation",
+    "longing",
+    "betrayal",
+    "loneliness",
+    "reunion"
+  ],
+  "recordCount": 18,
+  "researchBasis": [
+    {
+      "id": "songkorpus-emotion",
+      "title": "A Parallel Corpus of Music and Lyrics Annotated with Emotions",
+      "url": "https://aclanthology.org/L12-1425/",
+      "use": "Song lyrics can be annotated by emotion at line level; supports emotion-aware metadata design."
+    },
+    {
+      "id": "wasabi-song-corpus",
+      "title": "WASABI Song Corpus",
+      "url": "https://aclanthology.org/2020.lrec-1.105/",
+      "use": "Large-scale song corpus work on topics, emotions, salient passages and segmentation."
+    },
+    {
+      "id": "spanish-english-metaphors",
+      "title": "We are what we hear: metaphors in contemporary Spanish and English commercial hits",
+      "url": "https://revistas.usal.es/cuatro/index.php/2172-9077/en/article/download/fjc-v22-24142/25925/94032",
+      "use": "Comparative metaphor analysis; love was the largest metaphor topic in the studied sample."
+    },
+    {
+      "id": "reggaeton-vocabulary",
+      "title": "Studying the vocabulary of reggaeton song lyrics",
+      "url": "https://topling.ukf.sk/index.php/topling/article/view/104",
+      "use": "Genre-specific Spanish vocabulary and regional variation across Puerto Rico, Cuba and Colombia."
+    },
+    {
+      "id": "turkish-folk-metaphor",
+      "title": "Türkü Sözlerinde Metaforik Anlatım",
+      "url": "https://idildergisi.com/tr/article/view/1452",
+      "use": "Turkish folk-song metaphor and themes including love, longing, homesickness and grief."
+    },
+    {
+      "id": "turkish-folk-metaphor-tradition",
+      "title": "Türk Halk Müziği Sözlerinde Metaforik Anlatım Geleneği",
+      "url": "https://turkishstudies.net/turkishstudies?essay_lang=yap_en&makale_id=16329&mod=makale_tr_ozet",
+      "use": "Turkish folk-song metaphor tradition and thematic classification."
+    },
+    {
+      "id": "oxford-collocations",
+      "title": "Oxford Collocations Dictionary – Introduction",
+      "url": "https://www.oxfordlearnersdictionaries.com/about/collocations/introduction.html",
+      "use": "Collocations support natural word combinations and corpus-based validation."
+    },
+    {
+      "id": "cambridge-idioms",
+      "title": "How can we help learners use idioms appropriately?",
+      "url": "https://www.cambridge.org/elt/blog/2018/02/05/investigating-idioms-cambridge-corpus/",
+      "use": "Idioms need contextual fit; overuse and misuse reduce naturalness."
+    },
+    {
+      "id": "asale-americanismos",
+      "title": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/",
+      "use": "Regional Spanish lexical and phraseological variation."
+    },
+    {
+      "id": "lyricfind-corpus",
+      "title": "LyricFind Corpus – NUS Sound & Music Computing Lab",
+      "url": "https://smcnus.org/lyrics/",
+      "use": "Example of a licensed lyrics research dataset; its published resource is bag-of-words rather than a reusable full-lyrics archive."
+    }
+  ],
+  "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
+  "editorialNotes": [
+    "Bu ilk derleme başlangıç çekirdeğidir; mevcut Türkçe tür kütüphanelerinin yerine geçmez.",
+    "İfadeler özgün kullanım rehberleridir; anonim halk şiiri veya belirli sanatçı sözlerinden alıntı değildir.",
+    "Türkçe tür ayrımları ilerleyen sürümlerde arabesk, pop, rap/trap, halk müziği ve sanat müziği alt koleksiyonlarıyla genişletilecektir."
+  ],
+  "records": [
+    {
+      "id": "tr-love-001",
+      "expression": "gönlü birine kaymak",
+      "meaning": "Birine karşı istemsizce yakınlık ve ilgi hissetmek.",
+      "themes": [
+        "ask",
+        "heyecan"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rnb",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Günlük ve hafif samimi bir tondadır; ciddi arabesk anlatımda fazla hafif kalabilir."
+    },
+    {
+      "id": "tr-love-002",
+      "expression": "içinde bir yer açmak",
+      "meaning": "Birini duygusal dünyasına kabul etmek.",
+      "themes": [
+        "ask",
+        "guven",
+        "yakınlık"
+      ],
+      "genreProfiles": [
+        "pop",
+        "arabesk",
+        "acoustic",
+        "rnb"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-concept",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Yeni ve özgün bir cümle içinde kullanılabilir; tek başına klişe nakarat kalıbına çevrilmemeli."
+    },
+    {
+      "id": "tr-love-003",
+      "expression": "aklı onda kalmak",
+      "meaning": "Birini düşünmeden edememek.",
+      "themes": [
+        "ask",
+        "ozlem"
+      ],
+      "genreProfiles": [
+        "pop",
+        "arabesk",
+        "folk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Konuşma diline yakındır; anlatıcının neden aklında kaldığı hikâyede gösterilmeli."
+    },
+    {
+      "id": "tr-love-004",
+      "expression": "birbirine iyi gelmek",
+      "meaning": "İlişkide karşılıklı huzur ve destek bulmak.",
+      "themes": [
+        "ask",
+        "guven",
+        "huzur"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Sağlıklı ve karşılıklı sevgi anlatımına uygundur; otomatik romantik slogan olarak kullanılmamalı."
+    },
+    {
+      "id": "tr-love-005",
+      "expression": "gözünün içine bakmak",
+      "meaning": "Yakınlık, ilgi veya güvenle birine yönelmek.",
+      "themes": [
+        "ask",
+        "yakınlık"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Somut sahne içinde doğal olabilir; sık kullanılan göz imgesini tekrar ettirmemeli."
+    },
+    {
+      "id": "tr-separation-001",
+      "expression": "yarım kalmak",
+      "meaning": "Bir ilişkinin, sözün veya beklentinin tamamlanamaması.",
+      "themes": [
+        "ayrilik",
+        "ozlem",
+        "pismanlik"
+      ],
+      "genreProfiles": [
+        "arabesk",
+        "pop",
+        "folk",
+        "melodicTrap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-concept",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "İlişki dışında bir hedef veya hayat planı için de kullanılabilir; bağlamı özgünleştir."
+    },
+    {
+      "id": "tr-separation-002",
+      "expression": "yolların ayrılması",
+      "meaning": "İki kişinin farklı yönlere gitmesi, ilişkinin bitmesi.",
+      "themes": [
+        "ayrilik",
+        "kabullenme"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rock",
+        "folk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphor",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Ayrılığı doğrudan söylemeden anlatır; aynı şarkıda sürekli yol metaforuna dönülmemeli."
+    },
+    {
+      "id": "tr-separation-003",
+      "expression": "araya mesafe girmek",
+      "meaning": "İnsanlar arasındaki duygusal veya fiziksel uzaklığın artması.",
+      "themes": [
+        "ayrilik",
+        "yalnizlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "arabesk",
+        "rnb"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Gerçek mesafe mi duygusal kopuş mu olduğu bağlamdan anlaşılmalı."
+    },
+    {
+      "id": "tr-longing-001",
+      "expression": "yolunu gözlemek",
+      "meaning": "Birinin gelmesini umutla beklemek.",
+      "themes": [
+        "ozlem",
+        "hasret",
+        "ask"
+      ],
+      "genreProfiles": [
+        "folk",
+        "arabesk",
+        "acoustic"
+      ],
+      "register": "traditional-living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Türkü ve arabesk dilinde doğaldır; her özlem şarkısına otomatik eklenmemeli."
+    },
+    {
+      "id": "tr-longing-002",
+      "expression": "içinde ukde kalmak",
+      "meaning": "Gerçekleşmemiş bir isteğin veya söylenmemiş sözün içte kalması.",
+      "themes": [
+        "ozlem",
+        "pismanlik"
+      ],
+      "genreProfiles": [
+        "arabesk",
+        "folk",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Pişmanlık ve tamamlanmamışlık için uygundur; anlatıcıya ait somut bir eksiklikle desteklenmeli."
+    },
+    {
+      "id": "tr-longing-003",
+      "expression": "sesini aramak",
+      "meaning": "Birinin sesini duymayı özlemek.",
+      "themes": [
+        "ozlem",
+        "ask",
+        "yalnizlik"
+      ],
+      "genreProfiles": [
+        "pop",
+        "arabesk",
+        "rnb"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "original-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Bu kayıt sabit bir deyim değil, özgün söz üretimine açık bir ifade yönüdür."
+    },
+    {
+      "id": "tr-betrayal-001",
+      "expression": "güvenini boşa çıkarmak",
+      "meaning": "Birinin duyduğu güvene layık davranmamak.",
+      "themes": [
+        "aldatma",
+        "ihanet",
+        "kirginlik"
+      ],
+      "genreProfiles": [
+        "arabesk",
+        "pop",
+        "rap"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "collocation",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Aldatmayı yalnızca fiziksel sadakatsizlikle sınırlama; verilen sözlerin tutulmamasını da kapsayabilir."
+    },
+    {
+      "id": "tr-betrayal-002",
+      "expression": "sözünün arkasında durmamak",
+      "meaning": "Verilen sözü veya bağlılığı yerine getirmemek.",
+      "themes": [
+        "ihanet",
+        "guven",
+        "kirginlik"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Öfke ve hesaplaşma anlatısında kullanılabilir; suçlama yerine olayın etkisini de göster."
+    },
+    {
+      "id": "tr-betrayal-003",
+      "expression": "iki yüzlü davranmak",
+      "meaning": "Birine karşı samimi görünürken başka türlü davranmak.",
+      "themes": [
+        "aldatma",
+        "ihanet",
+        "guven"
+      ],
+      "genreProfiles": [
+        "rap",
+        "arabesk",
+        "rock"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Sert ve doğrudan bir yargıdır; karakterin bakış açısı gerektirir."
+    },
+    {
+      "id": "tr-loneliness-001",
+      "expression": "kalabalığın içinde yalnız kalmak",
+      "meaning": "İnsanlar arasında olsa da duygusal bağ kuramamak.",
+      "themes": [
+        "yalnizlik",
+        "yabancilasma"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rock",
+        "arabesk"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-concept",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Yaygın bir düşünce kalıbıdır; yeni bir sahne veya çelişkiyle tazelenmeli."
+    },
+    {
+      "id": "tr-loneliness-002",
+      "expression": "kendine bile uzak düşmek",
+      "meaning": "Kişinin kendi duygularına veya kimliğine yabancılaşması.",
+      "themes": [
+        "yalnizlik",
+        "kimlik",
+        "kaygi"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "melodicTrap"
+      ],
+      "register": "poetic-living",
+      "language": "tr",
+      "region": "general",
+      "function": "metaphorical-concept",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "İç çatışmayı anlatır; soyut kalmaması için davranış veya seçimle desteklenmeli."
+    },
+    {
+      "id": "tr-reunion-001",
+      "expression": "yeniden aynı yerde buluşmak",
+      "meaning": "Ayrılıktan sonra tekrar karşılaşmak veya ortak noktaya dönmek.",
+      "themes": [
+        "kavusma",
+        "umut",
+        "ask"
+      ],
+      "genreProfiles": [
+        "pop",
+        "folk",
+        "acoustic"
+      ],
+      "register": "living",
+      "language": "tr",
+      "region": "general",
+      "function": "original-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Fiziksel buluşma kadar duygusal uzlaşma için de kullanılabilir."
+    },
+    {
+      "id": "tr-reunion-002",
+      "expression": "arayı düzeltmek",
+      "meaning": "Kırgınlık veya anlaşmazlık sonrası ilişkiyi onarmak.",
+      "themes": [
+        "kavusma",
+        "barisma",
+        "guven"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rnb"
+      ],
+      "register": "colloquial",
+      "language": "tr",
+      "region": "general",
+      "function": "idiom",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [],
+      "usageGuidance": "Günlük ve sade ifadedir; ağır şiirsel türlerde daha özgün bir çevre cümlesiyle kullanılmalı."
+    }
+  ]
+}
