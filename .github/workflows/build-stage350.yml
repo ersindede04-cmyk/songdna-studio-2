@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - stage350-music-dna-state-genre-lyrics
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
