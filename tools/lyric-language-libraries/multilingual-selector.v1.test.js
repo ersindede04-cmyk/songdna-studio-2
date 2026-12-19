@@ -440,3 +440,18 @@ test("retrieves batch 27 expressions for self-worth, fairness and support", () =
   assert.ok(rap.records.some(record => record.expression === "birinin hakkını yemek"));
   assert.ok(rap.records.some(record => record.expression === "hakkını yedirmemek"));
 });
+
+test("retrieves batch 28 self-disclosure and boundary expressions", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birine içini dökmek, birinden uzak durmak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birine içini dökmek"));
+  assert.ok(pop.records.some(record => record.expression === "birinden uzak durmak"));
+  const rap = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Boom Bap",
+    requestText: "bir konuyu açığa çıkarmak, kendi payına düşeni görmek", limit: 12
+  });
+  assert.ok(rap.records.some(record => record.expression === "bir konuyu açığa çıkarmak"));
+  assert.ok(rap.records.some(record => record.expression === "kendi payına düşeni görmek"));
+});
