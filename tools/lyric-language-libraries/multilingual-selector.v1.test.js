@@ -145,3 +145,42 @@ test("all Turkish theme tags are declared and batch 10 evidence is explicit", ()
     record.evidence.meaningEvidence === "editorial-gloss"
   ));
 });
+
+test("retrieves Turkish Afro House vocal-language patterns", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Afro House",
+    requestText: "ritme ayak uydurmak, sesine ses katmak",
+    limit: 12
+  });
+  assert.equal(result.genre, "afroHouse");
+  assert.ok(result.records.some(record => record.expression === "ritme ayak uydurmak"));
+  assert.ok(result.records.some(record => record.expression === "sesine ses katmak"));
+  assert.ok(result.records.every(record => record.genreProfiles.includes("afroHouse") || record.genreProfiles.some(profile => ["pop","rnb","folk"].includes(profile))));
+});
+
+test("retrieves Turkish Art Music language in its separate classical-poetic register", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Turkish Art Music",
+    requestText: "hicranı dinmek, vuslata ermek",
+    limit: 12
+  });
+  assert.equal(result.genre, "turkishArtMusic");
+  assert.ok(result.records.some(record => record.expression === "hicranı dinmek"));
+  assert.ok(result.records.some(record => record.expression === "vuslata ermek"));
+  assert.ok(result.records.every(record => record.register === "classical-poetic" || record.register === "literary" || record.register === "poetic"));
+});
+
+test("retrieves contemporary Turkish Pop additions without classical register leakage", () => {
+  const result = selector.retrieveMultilingualLexicalPacket({
+    language: "tr",
+    primaryGenre: "Turkish Pop",
+    requestText: "gönül koymak, içine soru işareti bırakmak",
+    limit: 12
+  });
+  assert.equal(result.genre, "turkishPop");
+  assert.ok(result.records.some(record => record.expression === "gönül koymak"));
+  assert.ok(result.records.some(record => record.expression === "içimde soru işareti bırakmak"));
+  assert.ok(result.records.every(record => record.register !== "classical-poetic"));
+});
