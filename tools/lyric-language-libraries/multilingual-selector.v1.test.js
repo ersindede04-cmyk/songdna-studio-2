@@ -455,3 +455,18 @@ test("retrieves batch 28 self-disclosure and boundary expressions", () => {
   assert.ok(rap.records.some(record => record.expression === "bir konuyu açığa çıkarmak"));
   assert.ok(rap.records.some(record => record.expression === "kendi payına düşeni görmek"));
 });
+
+test("retrieves new Art Music lexemes and folk family expressions by genre", () => {
+  const art = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Art Music",
+    requestText: "bîkarar, firkat, mehtap", limit: 12
+  });
+  assert.ok(art.records.some(record => record.expression === "bîkarar"));
+  assert.ok(art.records.some(record => record.expression === "firkat"));
+  const folk = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "yuvadan uçmak, göç yoluna düşmek", limit: 12
+  });
+  assert.ok(folk.records.some(record => record.expression === "yuvadan uçmak"));
+  assert.ok(folk.records.some(record => record.expression === "göç yoluna düşmek"));
+});
