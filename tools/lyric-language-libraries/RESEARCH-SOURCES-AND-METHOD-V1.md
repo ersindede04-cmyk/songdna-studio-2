@@ -556,3 +556,9 @@ This document records an evolving source survey and curation protocol. It does n
 - Coverage includes emotional safety, relationship distance, betrayal, loneliness, reconciliation, family responsibility, friendship, resilience, justice, identity and forgiveness.
 - Added corpus/register/narrative research references: 770-song English pop corpus, pop-lyrics register study, mental-verb corpus study, narrative-arc study of 12,280 lyrics and figurative-language analysis of English hits.
 - The sources inform register and thematic coverage; the 30 new expressions are editorially curated, not individually source-attested. No copyrighted lyric lines are stored.
+
+
+## English batch 01 validation and Spanish seed normalization (2026-12-19)
+- English: 49 records, 49 unique IDs and expressions; all theme tags declared; all source references valid; all records have phrase/meaning evidence labels.
+- Spanish seed: 19 records retained; theme inventory expanded to include all record-level tags and all records now carry explicit editorial phrase/meaning evidence labels. Spanish phrase entries remain editorial seed content, not individually source-attested.
+- Combined selector suite: 46/46 test cases passed in the direct runtime harness; this is not a native `node --test` run.
