@@ -50,7 +50,7 @@ test('Smart Production mode is saved and restored independently by category',()=
 });
 test('Music domain recovery remembers a selection per category and blocks disabling both domains',()=>{
  const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
- assert.match(source,/songdna_main_music_dna_by_domain_v1/);assert.match(source,/rememberedIndex/);assert.match(source,/At least one music domain must remain enabled/);assert.match(source,/SongDnaMusicDomainState=/);assert.match(source,/preferredDomain/);
+ assert.match(source,/songdna_main_music_dna_by_domain_v1/);assert.match(source,/rememberedIndex/);assert.match(source,/At least one music domain must remain enabled/);assert.match(source,/SongDnaMusicDomainState=/);assert.match(source,/preferredDomain/);assert.match(source,/recoveryDomain/);assert.match(source,/previousDomain===preferredDomain/);
 });
 test('Workspace mode bridge enables the matching Music DNA domain',()=>{
  const source=fs.readFileSync(path.join(root,'stage350-music-dna-mode-bridge.js'),'utf8');
