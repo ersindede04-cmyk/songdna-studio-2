@@ -1,6 +1,9 @@
 name: MelodiDNA 8.5.89 Stage350 Music DNA State and Genre Lyrics APK
 
 on:
+  push:
+    branches:
+      - stage350-music-dna-state-genre-lyrics
   pull_request:
     branches:
       - main
