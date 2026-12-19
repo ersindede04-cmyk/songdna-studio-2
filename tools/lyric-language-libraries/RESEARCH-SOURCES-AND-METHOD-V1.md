@@ -246,3 +246,12 @@ This document records an evolving source survey and curation protocol. It does n
 - Added 25 independently curated contemporary Turkish collocations and phrase patterns for personal boundaries, responsibility, belonging, emotional openness, mutual support and resilience.
 - The cited Turkish collocation, rap, pop and song-language studies inform thematic/register coverage, not individual phrase attestation. These remain optional editorial hints; no copyrighted lyrics are stored.
 - Turkish total: 500 records; 195 source-attested phrase forms and 305 independently curated records. Meaning evidence: 475 editorial glosses and 25 source-defined paraphrases.
+
+
+## Current validation after batch 20 (2026-12-19)
+- Turkish library: 500 records; 500 unique IDs and 500 unique normalized expressions.
+- Phrase evidence: 195 source-attested forms and 305 independently curated records.
+- Meaning evidence: 475 editorial glosses and 25 paraphrases of explicit source definitions.
+- Structural audit: zero undeclared theme tags, zero broken source references and zero missing evidence labels.
+- Regional audit: 18 Niğde and 7 Karabük records; regional forms remain excluded from default retrieval without explicit matching region selection.
+- Selector regression: 24/24 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
