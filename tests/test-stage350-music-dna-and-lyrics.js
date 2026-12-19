@@ -39,9 +39,9 @@ function harness(){
 }
 test('Empty primary Music DNA is unknown, not incorrectly profile zero',()=>{const h=harness();assert.equal(h.s.SongDnaProductionDefaults.activeDomain(),'unknown');});
 test('Category reset dispatches cleared-input events and preserves the song brief',()=>{
- const h=harness(),e=h.e;let cleared=0;e.dna.value='1';h.profile={id:'MOD-1',music_domain:'modern'};e.fusionNotes.value='custom';e.fusionNotes.addEventListener('change',()=>cleared++);e.naturalCommand.value='keep my story';e.theme.value='keep this theme';
+ const h=harness(),e=h.e;let cleared=0,inputCleared=0;e.dna.value='1';h.profile={id:'MOD-1',music_domain:'modern'};e.fusionNotes.value='custom';e.fusionNotes.addEventListener('change',()=>cleared++);e.fusionNotes.addEventListener('input',()=>inputCleared++);e.naturalCommand.value='keep my story';e.theme.value='keep this theme';
  const r=h.s.SongDnaProductionDefaults.reset('modern');
- assert.equal(r.ok,true);assert.equal(e.fusionNotes.value,'');assert.equal(cleared,1);assert.equal(e.naturalCommand.value,'keep my story');assert.equal(e.theme.value,'keep this theme');assert.equal(e.smartProductionMode.value,'easy');
+ assert.equal(r.ok,true);assert.equal(e.fusionNotes.value,'');assert.equal(cleared,1);assert.equal(inputCleared,1);assert.equal(e.naturalCommand.value,'keep my story');assert.equal(e.theme.value,'keep this theme');assert.equal(e.smartProductionMode.value,'easy');
 });
 test('Smart Production mode is saved and restored independently by category',()=>{
  const h=harness(),e=h.e,api=h.s.SongDnaProductionDefaults;e.dna.value='1';h.profile={id:'MOD-1',music_domain:'modern'};e.smartProductionMode.value='advanced';e.smartProductionMode.dispatchEvent(new h.s.Event('change'));
@@ -107,4 +107,11 @@ test('Music DNA domains recover legacy empty settings and restore each domain se
  els.modernMusicEnabled.checked=false;els.modernMusicEnabled.dispatchEvent(new sandbox.Event('change'));
  els.traditionalMusicEnabled.checked=false;els.traditionalMusicEnabled.dispatchEvent(new sandbox.Event('change'));
  assert.equal(els.traditionalMusicEnabled.checked,true,'the last enabled domain cannot be switched off');
+});
+
+test('Defaults remain available in the active workspace even when no primary Music DNA is selected',()=>{
+ const h=harness();h.profile=null;h.e.dna.value='';h.s.document.body.dataset.productionMode='modern';
+ assert.equal(h.s.SongDnaProductionDefaults.activeDomain(),'modern');
+ const result=h.s.SongDnaProductionDefaults.reset('modern');
+ assert.equal(result.ok,true);assert.equal(result.profileId,'base');assert.equal(result.primaryMusicDnaPreserved,true);
 });
