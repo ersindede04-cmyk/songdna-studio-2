@@ -541,3 +541,11 @@ This document records an evolving source survey and curation protocol. It does n
 - Genre coverage (overlapping): Afro House 36; Turkish Art Music 60; Turkish Pop 173; Modern Trap 64; Boom Bap 187; folk 494.
 - Selector regression: 44/44 committed test cases passed in a direct runtime harness executing the committed test source with mocked Node test/assert modules. This is not a native `node --test` run.
 - English and Spanish remain at 19 seed records each; the agreed next phase begins English only after Turkish validation and integration planning.
+
+
+## Additional research references added after the 1,000-record milestone
+- **Musa Eroğlu folk-song idiom study (2026):** reports 340 idioms across 152 folk songs in 12 albums and preserves dialectal forms. Useful for future folk-language register audits; it does not attest the curated entries in this library. https://dergipark.org.tr/tr/pub/aeusbed/article/1924609
+- **Barış Manço formulaic-language study (2025):** examines 88 songs and reports idioms, reduplications and proverbs as recurring formulaic units. Useful for popular-song language variety; not phrase-level attestation for our curated entries. https://turkishstudies.net/language?makale_id=88829&mod=makale_tr_ozet
+- **An Idiom Benchmark for Turkish (2026):** introduces a Turkish idiom recognition/understanding benchmark with idiomatic, literal and contrastive examples. Useful for future contextual meaning and literal-vs-idiomatic validation. https://aclanthology.org/2026.mwe-1.12.pdf
+- **Mental verbs in Gaziantep folk songs (2026):** examines mental verbs in regional folk-song language. Useful for future character voice and cognition/emotion verb coverage. https://dergipark.org.tr/en/pub/dtcfdergisi/article/1731185
+- These references inform future research and evaluation. They do not change the 1,000-record total or upgrade editorially curated entries to phrase-level source-attested status.
