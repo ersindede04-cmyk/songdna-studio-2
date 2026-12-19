@@ -3,7 +3,7 @@
   "libraryId": "melodidna-en-emotional-language-v1",
   "language": "en",
   "displayName": "English Emotional Musical Language Library",
-  "release": "research-batch-01",
+  "release": "research-batch-02",
   "status": "research-seed",
   "themes": [
     "love",
@@ -54,9 +54,24 @@
     "trust",
     "uncertainty",
     "unrequited-love",
-    "vulnerability"
+    "vulnerability",
+    "restraint",
+    "expression",
+    "relief",
+    "doubt",
+    "intuition",
+    "misunderstanding",
+    "selfProtection",
+    "healing",
+    "accountability",
+    "selfDiscovery",
+    "ambition",
+    "commitment",
+    "communication",
+    "honesty",
+    "secrecy"
   ],
-  "recordCount": 49,
+  "recordCount": 79,
   "researchBasis": [
     {
       "id": "songkorpus-emotion",
@@ -155,7 +170,8 @@
     "Genre tags are provisional retrieval hints; dialect and register must be checked before production use.",
     "Examples and guidance are original editorial descriptions, not song lyric quotations.",
     "Research batch 01 adds 30 independently curated native-English phrase patterns across relationships, conflict, identity, family, friendship, resilience and forgiveness. Corpus research informs register and story coverage, not phrase-level attestation. All entries are optional hints; no copyrighted lyrics are stored.",
-    "Taxonomy normalization: all existing record-level theme tags are declared in the library theme inventory. All 49 records carry explicit phrase and meaning evidence labels."
+    "Taxonomy normalization: all existing record-level theme tags are declared in the library theme inventory. All 49 records carry explicit phrase and meaning evidence labels.",
+    "Research batch 02 adds 30 independently curated conversational expressions and collocations for conflict, emotional restraint, accountability, boundaries, self-respect, family pressure and everyday resilience. Sources guide register and contextual fit, not phrase-level attestation."
   ],
   "records": [
     {
@@ -1622,6 +1638,997 @@
         "lyricfind-corpus"
       ],
       "usageGuidance": "Distinguishes forgiveness from restored trust; preserve the harmed person's agency.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-001",
+      "expression": "bite your tongue",
+      "meaning": "To stop yourself from saying something you strongly want to say.",
+      "themes": [
+        "conflict",
+        "restraint",
+        "relationship"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A restrained reaction; make clear what the speaker chooses not to say.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-002",
+      "expression": "get something off your chest",
+      "meaning": "To talk about a worry or feeling that has been kept inside.",
+      "themes": [
+        "expression",
+        "trust",
+        "relief"
+      ],
+      "genreProfiles": [
+        "pop",
+        "folk",
+        "rnb"
+      ],
+      "register": "idiomatic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Useful for confession or release; avoid making every emotional scene a confession.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-003",
+      "expression": "read between the lines",
+      "meaning": "To understand an indirect or hidden meaning.",
+      "themes": [
+        "doubt",
+        "relationship",
+        "intuition"
+      ],
+      "genreProfiles": [
+        "indie",
+        "rap",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Works for subtext and mixed signals; do not treat suspicion as proof.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-004",
+      "expression": "take it the wrong way",
+      "meaning": "To understand a remark or action as more hostile or personal than intended.",
+      "themes": [
+        "misunderstanding",
+        "conflict",
+        "relationship"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rnb",
+        "rap"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Useful for a believable argument; give both sides understandable motives.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-005",
+      "expression": "run out of things to say",
+      "meaning": "To reach a point where conversation no longer comes easily.",
+      "themes": [
+        "separation",
+        "distance",
+        "loneliness"
+      ],
+      "genreProfiles": [
+        "indie",
+        "pop",
+        "ballad"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A quiet sign of distance; stronger when the silence has a specific cause.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-006",
+      "expression": "keep your distance",
+      "meaning": "To avoid becoming too close to someone.",
+      "themes": [
+        "boundaries",
+        "separation",
+        "selfProtection"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Can signal caution or a boundary; distinguish the two in the story.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-007",
+      "expression": "come to terms with it",
+      "meaning": "To gradually accept a difficult or unwanted reality.",
+      "themes": [
+        "grief",
+        "acceptance",
+        "change"
+      ],
+      "genreProfiles": [
+        "folk",
+        "country",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A gradual process, not an instant resolution.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-008",
+      "expression": "still have a lot to work through",
+      "meaning": "To have unresolved feelings or problems that need attention.",
+      "themes": [
+        "grief",
+        "healing",
+        "relationship"
+      ],
+      "genreProfiles": [
+        "rnb",
+        "indie",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Suggests unfinished emotional work; avoid clinical language unless the narrator uses it.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-009",
+      "expression": "feel the weight of a choice",
+      "meaning": "To experience the emotional consequences of a decision.",
+      "themes": [
+        "decision",
+        "responsibility",
+        "regret"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "plain-poetic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "An original phrase pattern; show the choice and its consequence rather than leaning on weight imagery.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-010",
+      "expression": "take the blame for something",
+      "meaning": "To accept responsibility for a mistake or problem.",
+      "themes": [
+        "responsibility",
+        "conflict",
+        "accountability"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "country"
+      ],
+      "register": "neutral",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Separate genuine accountability from unfairly accepting blame.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-011",
+      "expression": "give someone the benefit of the doubt",
+      "meaning": "To assume a person may have a reasonable explanation despite uncertainty.",
+      "themes": [
+        "trust",
+        "forgiveness",
+        "doubt"
+      ],
+      "genreProfiles": [
+        "pop",
+        "folk",
+        "rnb"
+      ],
+      "register": "idiomatic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Useful for fragile trust; do not erase repeated harmful behaviour.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-012",
+      "expression": "keep your word",
+      "meaning": "To do what you promised to do.",
+      "themes": [
+        "trust",
+        "loyalty",
+        "integrity"
+      ],
+      "genreProfiles": [
+        "rap",
+        "country",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A simple action-based trust phrase; show the promise being honoured.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-013",
+      "expression": "make peace with the past",
+      "meaning": "To accept past events without allowing them to control the present.",
+      "themes": [
+        "acceptance",
+        "grief",
+        "renewal"
+      ],
+      "genreProfiles": [
+        "folk",
+        "pop",
+        "soul"
+      ],
+      "register": "plain-poetic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A familiar phrase pattern; make the past specific and avoid implying it is forgotten.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-014",
+      "expression": "outgrow the person you used to be",
+      "meaning": "To change beyond an earlier identity or way of living.",
+      "themes": [
+        "identity",
+        "change",
+        "selfDiscovery"
+      ],
+      "genreProfiles": [
+        "indie",
+        "rap",
+        "pop"
+      ],
+      "register": "plain-conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Useful for personal growth; avoid framing the former self with contempt.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-015",
+      "expression": "feel like you're falling behind",
+      "meaning": "To believe others are progressing while you are not.",
+      "themes": [
+        "anxiety",
+        "lifeStruggle",
+        "identity"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Captures comparison pressure; identify whose timeline the narrator is measuring against.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-016",
+      "expression": "have a point to prove",
+      "meaning": "To feel driven to demonstrate one's ability or worth.",
+      "themes": [
+        "ambition",
+        "identity",
+        "resilience"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Can motivate or trap the narrator; explore the cost of proving oneself.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-017",
+      "expression": "make ends meet",
+      "meaning": "To have just enough money to cover basic needs.",
+      "themes": [
+        "lifeStruggle",
+        "family",
+        "hardship"
+      ],
+      "genreProfiles": [
+        "rap",
+        "country",
+        "folk"
+      ],
+      "register": "idiomatic",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A widely understood phrase; use respectfully and avoid reducing hardship to a slogan.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-018",
+      "expression": "get by on what you have",
+      "meaning": "To manage with limited resources.",
+      "themes": [
+        "lifeStruggle",
+        "resilience",
+        "hardship"
+      ],
+      "genreProfiles": [
+        "rap",
+        "folk",
+        "country"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Grounded survival language; avoid glamorizing poverty.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-019",
+      "expression": "do right by someone",
+      "meaning": "To treat a person fairly and responsibly.",
+      "themes": [
+        "justice",
+        "loyalty",
+        "responsibility"
+      ],
+      "genreProfiles": [
+        "country",
+        "soul",
+        "rap",
+        "pop"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Useful for accountability and care; show the action that makes it right.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-020",
+      "expression": "know when to walk away",
+      "meaning": "To recognize when leaving is healthier or necessary.",
+      "themes": [
+        "selfRespect",
+        "boundaries",
+        "decision"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Can express self-respect or avoidance; let the context decide.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-021",
+      "expression": "be all in",
+      "meaning": "To be fully committed to a person, plan or goal.",
+      "themes": [
+        "commitment",
+        "love",
+        "ambition"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rnb"
+      ],
+      "register": "colloquial",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Energetic and informal; avoid using it as empty motivational filler.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-022",
+      "expression": "have second thoughts",
+      "meaning": "To begin doubting a decision after making it.",
+      "themes": [
+        "doubt",
+        "decision",
+        "anxiety"
+      ],
+      "genreProfiles": [
+        "pop",
+        "indie",
+        "country"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Useful for inner conflict; reveal what new information changed the speaker's mind.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-023",
+      "expression": "put it into words",
+      "meaning": "To express a feeling or thought clearly.",
+      "themes": [
+        "expression",
+        "vulnerability",
+        "communication"
+      ],
+      "genreProfiles": [
+        "rnb",
+        "pop",
+        "folk"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A natural phrase for difficulty expressing emotion; avoid repeating it as a generic refrain.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-024",
+      "expression": "say it to my face",
+      "meaning": "To demand direct and honest communication.",
+      "themes": [
+        "conflict",
+        "courage",
+        "honesty"
+      ],
+      "genreProfiles": [
+        "rap",
+        "rock",
+        "pop"
+      ],
+      "register": "colloquial",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Has a confrontational tone; only use when the narrator's voice supports it.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-025",
+      "expression": "keep something to yourself",
+      "meaning": "To choose not to share information or feelings.",
+      "themes": [
+        "secrecy",
+        "loneliness",
+        "restraint"
+      ],
+      "genreProfiles": [
+        "indie",
+        "pop",
+        "rap"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Can signal privacy or emotional withdrawal; establish the reason.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-026",
+      "expression": "feel like you're starting from scratch",
+      "meaning": "To feel that you must begin again without relying on previous progress.",
+      "themes": [
+        "renewal",
+        "lifeStruggle",
+        "uncertainty"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A familiar reset phrase; give the new beginning a concrete first action.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-027",
+      "expression": "make the most of what you've got",
+      "meaning": "To use available opportunities or resources as well as possible.",
+      "themes": [
+        "resilience",
+        "hope",
+        "lifeStruggle"
+      ],
+      "genreProfiles": [
+        "country",
+        "pop",
+        "rap"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Can sound like a slogan if unsupported; anchor it in a real choice.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-028",
+      "expression": "be stuck in the middle",
+      "meaning": "To be caught between opposing people, choices or demands.",
+      "themes": [
+        "conflict",
+        "family",
+        "identity"
+      ],
+      "genreProfiles": [
+        "pop",
+        "rap",
+        "rock"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "Useful for divided loyalty; name the competing pressures.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-029",
+      "expression": "not owe anyone an explanation",
+      "meaning": "To feel no obligation to justify a personal choice.",
+      "themes": [
+        "selfRespect",
+        "boundaries",
+        "identity"
+      ],
+      "genreProfiles": [
+        "rap",
+        "pop",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A strong boundary phrase; avoid confusing privacy with refusing accountability for harm.",
+      "evidence": {
+        "phraseEvidence": "editorially-curated-not-individually-attested",
+        "meaningEvidence": "editorial-gloss"
+      }
+    },
+    {
+      "id": "en-research-02-030",
+      "expression": "give yourself some credit",
+      "meaning": "To recognize your own effort or progress.",
+      "themes": [
+        "selfRespect",
+        "hope",
+        "resilience"
+      ],
+      "genreProfiles": [
+        "pop",
+        "soul",
+        "indie"
+      ],
+      "register": "conversational",
+      "language": "en",
+      "region": "general",
+      "function": "collocation-or-phrase-pattern",
+      "provenance": "curated-original-guidance",
+      "sourceRefs": [
+        "oxford-collocations",
+        "cambridge-idioms",
+        "english-pop-lyrics-770-corpus",
+        "pop-lyrics-register-werner-2021",
+        "english-song-mental-verbs-2021",
+        "song-narrative-arc-2024"
+      ],
+      "usageGuidance": "A warm self-recognition phrase; keep it earned by the story's actions.",
       "evidence": {
         "phraseEvidence": "editorially-curated-not-individually-attested",
         "meaningEvidence": "editorial-gloss"
