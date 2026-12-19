@@ -245,6 +245,18 @@
       "title": "Türkçe ve Dil Eğitiminde İyi Uygulamalar Konferansı — şarkı sözlerinde söz varlığı bulguları",
       "url": "https://ttkbyayin.meb.gov.tr/yayin/365",
       "use": "Şarkı sözlerinde mecaz, deyim, kalıp söz ve günlük konuşma unsurlarının birlikte incelenmesini destekler; batch 08 kayıtlarının tek tek kaynaktan alındığı anlamına gelmez."
+    },
+    {
+      "id": "tdv-gufte",
+      "title": "Güfte — TDV İslâm Ansiklopedisi",
+      "url": "https://islamansiklopedisi.org.tr/gufte",
+      "use": "Defines güfte as the text of composed Turkish musical forms and as poetry written to be set to music; supports treating traditional lyric writing as a distinct musical-literary register."
+    },
+    {
+      "id": "turkish-music-phonetic-grammatical",
+      "title": "Türk Müziği’nde Söz-Müzik İlişkisinde Fonetik ve Gramatik Unsûrların Önemi (Mehmet Sait Halim Gençoğlu, 2020)",
+      "url": "https://dergipark.org.tr/tr/pub/itobiad/article/660747",
+      "use": "Shows that Turkish music lyric setting depends not only on prosody but also on phonetic, grammatical, cultural and genre-specific factors; supports a separate lyric-fit review for traditional forms."
     }
   ],
   "usagePolicy": "No copyrighted song verses, choruses, or distinctive multiword lyric excerpts are stored. Entries are independently written language guidance, common idioms/collocations, semantic descriptions, and original illustrative usage notes. Song-lyric sites and recordings may be consulted only where access and terms permit, for analysis rather than bulk copying. Artist-specific style imitation is out of scope.",
