@@ -286,3 +286,24 @@ test("retrieves batch 17 source-attested folk idioms", () => {
   assert.equal(entries.length, 25);
   assert.ok(entries.every(record => record.evidence.phraseEvidence === "source-attested" && record.evidence.meaningEvidence === "editorial-gloss"));
 });
+
+test("retrieves Afro House vocal patterns and Turkish Art Music classical lexemes separately", () => {
+  const afro = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Afro House",
+    requestText: "ritme kapılmak, sesle karşılık vermek", limit: 12
+  });
+  assert.ok(afro.records.some(record => record.expression === "ritme kapılmak"));
+  assert.ok(afro.records.some(record => record.expression === "sesle karşılık vermek"));
+  const art = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Art Music",
+    requestText: "canân, nigâh, nâle", limit: 12
+  });
+  assert.ok(art.records.some(record => record.expression === "canân"));
+  assert.ok(art.records.some(record => record.expression === "nigâh"));
+  assert.ok(art.records.every(record => record.register === "classical-poetic"));
+  const afroEntries = trLibrary.records.filter(record => record.id.startsWith("tr-genre-18-") && record.genreProfiles.includes("afroHouse"));
+  const artEntries = trLibrary.records.filter(record => record.id.startsWith("tr-genre-18-") && record.genreProfiles.includes("turkishArtMusic"));
+  assert.equal(afroEntries.length, 10);
+  assert.equal(artEntries.length, 15);
+  assert.ok([...afroEntries, ...artEntries].every(record => record.evidence.phraseEvidence === "editorially-curated-not-individually-attested"));
+});
