@@ -46,7 +46,7 @@ s=once(s,
   }
   if(main.value!=='')rememberMain(main.value);
   if(previousMain!==main.value)main.dispatchEvent(new Event('change',{bubbles:true}));""",
-"main Music DNA restore selection"))
+"main Music DNA restore selection")
 s=once(s,
 " if(!traditionalToggle.checked&&!modernToggle.checked){const recoveryDomain=document.body?.dataset?.productionMode==='traditional'?'traditional':'modern';if(recoveryDomain==='traditional'){traditionalToggle.checked=true;localStorage.setItem('songdna_domain_traditional','true');}else{modernToggle.checked=true;localStorage.setItem('songdna_domain_modern','true');}}\n main.addEventListener('change',()=>{optionsFor(secondary,true,'Yok · İkincil katman kullanma');optionsFor(helper,true,'Yok · Yardımcı katman kullanma');});",
 " main.addEventListener('change',()=>{explicitNoMain=main.value==='';if(main.value!=='')rememberMain(main.value);optionsFor(secondary,true,'Yok · İkincil katman kullanma');optionsFor(helper,true,'Yok · Yardımcı katman kullanma');});",
