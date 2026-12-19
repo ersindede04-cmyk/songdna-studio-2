@@ -560,3 +560,18 @@ test("retrieves batch 35 expressions for hope and mutual support", () => {
   assert.ok(folk.records.some(record => record.expression === "birini yalnız bırakmamak"));
   assert.ok(folk.records.some(record => record.expression === "birine arka çıkmak"));
 });
+
+test("retrieves batch 36 expressions for closeness and reconciliation", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birine iyi gelmek, birinin gönlünü almak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birine iyi gelmek"));
+  assert.ok(pop.records.some(record => record.expression === "birinin gönlünü almak"));
+  const folk = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "birine sırtını yaslamak, birinin elini bırakmamak", limit: 12
+  });
+  assert.ok(folk.records.some(record => record.expression === "birine sırtını yaslamak"));
+  assert.ok(folk.records.some(record => record.expression === "birinin elini bırakmamak"));
+});
