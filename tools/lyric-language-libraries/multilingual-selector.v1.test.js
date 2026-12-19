@@ -323,3 +323,18 @@ test("retrieves batch 19 contemporary relationship and accountability expression
   assert.ok(rap.records.some(record => record.expression === "sözünün nereye vardığını görmek"));
   assert.ok(rap.records.some(record => record.expression === "kendi payına düşeni almak"));
 });
+
+test("retrieves batch 20 expressions for boundaries, belonging and resilience", () => {
+  const pop = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Pop",
+    requestText: "birine alan bırakmak, birine kendini açmak", limit: 12
+  });
+  assert.ok(pop.records.some(record => record.expression === "birine alan bırakmak"));
+  assert.ok(pop.records.some(record => record.expression === "birine kendini açmak"));
+  const folk = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Folk",
+    requestText: "birbirinin yükünü hafifletmek, bir yere tutunmak", limit: 12
+  });
+  assert.ok(folk.records.some(record => record.expression === "birbirinin yükünü hafifletmek"));
+  assert.ok(folk.records.some(record => record.expression === "bir yere tutunmak"));
+});
