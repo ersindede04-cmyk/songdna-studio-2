@@ -394,3 +394,21 @@ test("retrieves batch 24 identity and forgiveness expressions", () => {
   assert.ok(rap.records.some(record => record.expression === "geçmişiyle hesaplaşmak"));
   assert.ok(rap.records.some(record => record.expression === "kendi doğrularıyla yüzleşmek"));
 });
+
+test("retrieves additional Afro House and Turkish Art Music lexical entries", () => {
+  const afro = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Afro House",
+    requestText: "müziğin çağrısına uymak, ritmi paylaşmak", limit: 12
+  });
+  assert.ok(afro.records.some(record => record.expression === "müziğin çağrısına uymak"));
+  assert.ok(afro.records.some(record => record.expression === "ritmi paylaşmak"));
+  const art = selector.retrieveMultilingualLexicalPacket({
+    language: "tr", primaryGenre: "Turkish Art Music",
+    requestText: "firak, visal, şevk", limit: 12
+  });
+  assert.ok(art.records.some(record => record.expression === "firak"));
+  assert.ok(art.records.some(record => record.expression === "visal"));
+  const batch = trLibrary.records.filter(record => record.id.startsWith("tr-genre-25-"));
+  assert.equal(batch.filter(record => record.genreProfiles.includes("afroHouse")).length, 10);
+  assert.equal(batch.filter(record => record.genreProfiles.includes("turkishArtMusic")).length, 15);
+});
