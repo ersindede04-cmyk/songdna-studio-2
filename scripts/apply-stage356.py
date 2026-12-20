@@ -6,7 +6,10 @@ s=p.read_text()
 profiles=json.loads((r/'data/music_dna_global_v1_1.json').read_text())['music_dna_profiles']
 # Individual lyric guidance, indexed by the catalog's stable profile IDs.
 # Existing genre rules and universal standards remain intact.
-items={x['id']:{'name':x['name'],'guidance':x.get('lyrics_guidance',''),'traits':x.get('musical_traits',[])} for x in profiles}
+import runpy
+lines=runpy.run_path('scripts/stage356-directions.py')['DIRECTIONS']
+assert len(lines)==len(profiles), (len(lines),len(profiles))
+items={x['id']:{'name':x['name'],'guidance':line+' '+x.get('lyrics_guidance','')} for x,line in zip(profiles,lines)}
 assert len(items)==79
 pos=s.index('function resolve(c={})')
 s=s[:pos]+'const STAGE356_PROFILES='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\\n'+s[pos:]
