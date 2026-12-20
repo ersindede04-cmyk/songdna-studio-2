@@ -117,7 +117,7 @@ adlib_names={'MDNA-031':'Rap','MDNA-032':'Drill','MDNA-033':'R&B','MDNA-034':'Af
 for rel in adlib_paths:
  p=root/rel;s=p.read_text(encoding='utf-8')
  for pid,name in adlib_names.items():
-  s=re.sub(r"(\['"+re.escape(pid)+r"','[^']*','')[^']*(')",lambda m:m.group(1)+name+m.group(2),s)
+  s=re.sub(r"(\['"+re.escape(pid)+r"','[^']*',')([^']*)(')",lambda m:m.group(1)+name+m.group(3),s)
  p.write_text(s,encoding='utf-8')
 for source,targets in [
  ('genre-lyric-standard-engine.js',['www/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets/www/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets-runtime/www/genre-lyric-standard-engine.js']),
