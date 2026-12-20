@@ -61,6 +61,27 @@ jobs:
           PROJECT_DIR="$(dirname "$(dirname "$SETTINGS")")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      - name: Preserve Stage350 user-triggered LYRICMIND behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp tests/test-stage350-editorial-only.js "$PROJECT_DIR/tests/"
+          python - "$PROJECT_DIR" <<'PY'
+          from pathlib import Path
+          import shutil,sys
+          root=Path(sys.argv[1])
+          def once(s,a,b,label):
+              n=s.count(a)
+              if n!=1: raise SystemExit(f"{label}: expected one anchor, found {n}")
+              return s.replace(a,b,1)
+          p=root/"app.js";s=p.read_text()
+          s=once(s,"renderLyricsRhythm();show();activateScreen('resultsPanel');const finalEditorialReport=await window.SongDnaRunLyricsCoherenceAudit?.();const qualityTargetMet=!!finalEditorialReport?.qualityTargetMet;if(rotatedMusicDna","renderLyricsRhythm();show();activateScreen('resultsPanel');if(rotatedMusicDna","automatic post-generation editorial audit")
+          s=once(s,"STYLES ve LYRICS hazır. Şarkı puanlandı; puan üretimi ve hikâye sırasını engellemez.","STYLES ve LYRICS hazır.","post-generation status")
+          p.write_text(s)
+          for d in [root/"www",root/"android-wrapper/app/src/main/assets",root/"android-wrapper/app/src/main/assets/www",root/"android-wrapper/app/src/main/assets-runtime/www"]:
+              shutil.copy2(p,d/"app.js")
+          PY
+
       - name: Apply Stage351 traditional form routing
         shell: bash
         run: |
