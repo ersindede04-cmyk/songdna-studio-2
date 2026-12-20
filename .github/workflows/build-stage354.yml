@@ -106,6 +106,8 @@ jobs:
           set -euo pipefail
           cp scripts/apply-stage353-genre-aware-lexical-packet.py "$PROJECT_DIR/scripts/"
           cp tests/test-stage353-genre-aware-lexical-packet.js "$PROJECT_DIR/tests/"
+          cp tests/test-stage348-commercial-readiness.js "$PROJECT_DIR/tests/"
+          cp tests/test-stage348-genre-aware-form-governance.js "$PROJECT_DIR/tests/"
           python -m py_compile "$PROJECT_DIR/scripts/apply-stage353-genre-aware-lexical-packet.py"
           python "$PROJECT_DIR/scripts/apply-stage353-genre-aware-lexical-packet.py" "$PROJECT_DIR"
 
