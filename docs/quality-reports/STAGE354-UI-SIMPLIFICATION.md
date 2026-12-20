@@ -30,6 +30,10 @@
 
 Stage351'in geleneksel form, bölge ve kültürel gelenek yönlendirmesi bu çalışmanın tabanına dahil edilir. Bölge, form ve ozan/ekol birbirinden ayrı veri boyutları olarak kalır; kullanıcıya tek ve anlaşılır seçim akışı sunulur. TSM, Arabesk ve Fantezi profilleri birbirine karıştırılmaz.
 
+## Kullanım ilkesi
+
+Füzyon alanı tek seçim noktasıdır: önce mevcut füzyon preset'leri, ardından tam Music DNA kataloğundaki profiller aranabilir. Bir katalog profili seçildiğinde aynı profil yardımcı katmanda tekrar önerilmez. Böylece ikinci seçici kalkarken hibrit kombinasyon yeteneği kaybolmaz.
+
 ## Test ölçütleri
 
 - Ana DNA, enerji ve füzyon alanları görünür ve birbirinden bağımsız.
