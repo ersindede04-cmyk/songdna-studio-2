@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/project"
           gh run download 50615418863 --repo "$REPO" --name MELODYDNA-8.5.94-STAGE355-GEMINI-EDITORIAL-ONLY-DEBUG --dir "$RUNNER_TEMP/base"
-          echo "e43f5060175fb8871115154fe326f2001897c96fee5046042740dae7c77db83e  $RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" | sha256sum -c -
+          echo "a4f230bef2d547be649ba61b7472c7780e05f77bca0dcf0f3c48b9962962888b  $RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" | sha256sum -c -
           unzip -oq "$RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" -d "$RUNNER_TEMP/project"
           test -f "$RUNNER_TEMP/project/android-wrapper/settings.gradle.kts"
           echo "PROJECT_DIR=$RUNNER_TEMP/project" >> "$GITHUB_ENV"
