@@ -10,7 +10,7 @@
 |---|---|---|
 | Ana Music DNA | Şarkının ana tür/kimliğini belirler; üretim profili ve prompt yönlendirmesinin temelidir. | Görünür ve ana seçim olarak kalır. |
 | Enerji | Enerji profili, prodüksiyon preset'i ve bölüm düzenini etkiler. Füzyondan bağımsızdır. | Ayrı seçim olarak kalır. |
-| Füzyon | Afro House, Tech House, Deep House, Progressive House, Melodic Techno ve diğer seçilebilir müzikal katmanları belirler. | Tek görünür füzyon seçimi olur. |
+| Füzyon | Mevcut Afro House, Tech House, Deep House gibi preset'lere ek olarak tam Music DNA kataloğundaki profilleri de ikinci müzikal katman olarak seçebilir. | Tek, aranabilir füzyon seçimi olur; mevcut preset'ler ve tam DNA kataloğu aynı listede bulunur. |
 | İkincil Music DNA | Tam katalogdan ikinci bir profil seçer ve üç katmanlı orkestratörde ikinci katmana gider. Füzyon seçimiyle kısmen örtüşür. | Kullanıcı arayüzünden kaldırılır; eski kayıtlarla uyumluluk için gizli alan korunur. |
 | Füzyon rolü / yoğunluğu / notları | Füzyonun hangi müzikal alana ve ne kadar etki edeceğini belirler. | İsteğe bağlı gelişmiş ayarlar olarak korunur. |
 | Yardımcı prodüksiyon | İkinci katmandan ayrı, tamamlayıcı üçüncü rol sağlar. | Gelişmiş/isteğe bağlı kontrol olarak korunur. |
@@ -19,9 +19,9 @@
 
 1. Ana Music DNA, enerji ve füzyon alanlarını ayrı ve görünür tut.
 2. “İkincil Music DNA” tam katalog seçicisini görünür ekrandan kaldır.
-3. Mevcut füzyon seçimini mevcut fusion profile ve üç katmanlı prodüksiyon orkestratörünün ikincil rolüne bağla.
+3. Mevcut sabit füzyon preset'lerini tam Music DNA kataloğuyla birleştir; arama alanı ekle ve seçimi mevcut fusion profile ile üç katmanlı prodüksiyon orkestratörünün ikincil rolüne bağla.
 4. Ana Music DNA'yı her durumda yapısal ve türsel dayanak olarak koru; füzyon ana türün yerine geçmesin.
-5. Füzyon rolü, yoğunluğu, özel talimatı ve yardımcı prodüksiyon seçeneklerini kaybetme.
+5. Füzyon rolü, yoğunluğu, özel talimatı ve yardımcı prodüksiyon seçeneklerini kaybetme. Aynı ana Music DNA profilinin kendisiyle ikinci kez seçilmesini engelle.
 6. Eski kayıtlarla uyumluluk için eski ikincil seçici kimliğini gizli tut; kullanıcı yeni bir füzyon seçtiğinde eski ikincil seçimi temizle.
 7. Türkçe arayüzde Türkçe etiketleri, İngilizce arayüzde İngilizce karşılıklarını göster.
 8. Gemini komut sırasını, lyrics/styles üretim akışını, backend/API ve kalite motorlarını değiştirme.
@@ -33,8 +33,8 @@ Stage351'in geleneksel form, bölge ve kültürel gelenek yönlendirmesi bu çal
 ## Test ölçütleri
 
 - Ana DNA, enerji ve füzyon alanları görünür ve birbirinden bağımsız.
-- Görünür ikinci tam Music DNA alanı yok.
-- Füzyon seçimi mevcut fusion profile ve orkestratöre ulaşıyor.
+- Görünür ikinci tam Music DNA alanı yok; tam DNA kataloğu aranabilir tek füzyon listesinde mevcut.
+- Füzyon listesi hem sabit preset'leri hem de tam DNA kataloğunu içeriyor; arama doğru sonuçları filtreliyor ve seçim mevcut fusion profile ile orkestratöre ulaşıyor.
 - Ana tür füzyon tarafından ezilmiyor.
 - Füzyon rolü, yoğunluğu, notları ve yardımcı prodüksiyon çalışıyor.
 - Eski ikincil seçim alanı geriye dönük uyumluluk için korunuyor.
