@@ -101,4 +101,12 @@ pkg["stage354_ui_simplification"]={"primary_music_dna_preserved":True,"energy_se
 newpkg=root/"BUILD_PACKAGE_MANIFEST_STAGE354.json"; newpkg.write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 for d in [*mirrors,root/"android-wrapper"]:
     shutil.copy2(root/"BUILD_MANIFEST.json",d/"BUILD_MANIFEST.json"); shutil.copy2(newpkg,d/newpkg.name)
+commercial_test=root/"tests/test-stage348-commercial-readiness.js"
+ct=commercial_test.read_text(encoding="utf-8")
+ct=once(ct,
+    " const isStage353=base.stage===353;\n const isStage349=base.stage===349;\n const expected={stage:isStage353?353:isStage349?349:348,version:isStage353?'8.5.92':isStage349?'8.5.88':'8.5.87',code:isStage353?192:isStage349?188:187,label:isStage353?/8\\.5\\.92 · Stage353 · Build 192/:isStage349?/8\\.5\\.88 · Stage349 · Build 188/:/8\\.5\\.87 · Stage348 · Build 187/};",
+    " const isStage354=base.stage===354;\n const isStage353=base.stage===353;\n const isStage349=base.stage===349;\n const expected={stage:isStage354?354:isStage353?353:isStage349?349:348,version:isStage354?'8.5.93':isStage353?'8.5.92':isStage349?'8.5.88':'8.5.87',code:isStage354?193:isStage353?192:isStage349?188:187,label:isStage354?/8\\.5\\.93 · Stage354 · Build 193/:isStage353?/8\\.5\\.92 · Stage353 · Build 192/:isStage349?/8\\.5\\.88 · Stage349 · Build 188/:/8\\.5\\.87 · Stage348 · Build 187/};",
+    "Stage354 release identity test")
+commercial_test.write_text(ct,encoding="utf-8")
+
 print("PASS Stage354: one visible fusion selector; primary DNA, energy, legacy compatibility and helper layer preserved; 8.5.93 / 193 synchronized.")
