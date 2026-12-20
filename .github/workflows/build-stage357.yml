@@ -67,15 +67,15 @@ jobs:
           cp "$APK" "$RUNNER_TEMP/out/MELODYDNA_8_5_96_STAGE357_DEBUG.apk"
           cp scripts/apply-stage357.py "$RUNNER_TEMP/out/"
           cat > "$RUNNER_TEMP/out/BUILD_REPORT_STAGE357.txt" <<'EOF'
-Stage357 — genre naming, Turkish localization and LYRICMIND scoring
-Base: verified Stage355 source artifact; Stage356 and Stage357 applied sequentially.
-Catalog: 79 stable profiles; Turkish labels added where an accepted equivalent exists.
-Universal genres: nationality-only Turkish prefixes removed; Turkish lyric language remains a separate choice.
-Prompt routing: canonical English technical profile names; secondary fusion remains a layer.
-LYRICMIND: nine independent dimensions; same single-pass assessment, no extra Gemini call.
-Backend/API contract: unchanged.
-Android: versionName 8.5.96, versionCode 196, debug APK.
-EOF
+          Stage357 — genre naming, Turkish localization and LYRICMIND scoring
+          Base: verified Stage355 source artifact; Stage356 and Stage357 applied sequentially.
+          Catalog: 79 stable profiles; Turkish labels added where an accepted equivalent exists.
+          Universal genres: nationality-only Turkish prefixes removed; Turkish lyric language remains a separate choice.
+          Prompt routing: canonical English technical profile names; secondary fusion remains a layer.
+          LYRICMIND: nine independent dimensions; same single-pass assessment, no extra Gemini call.
+          Backend/API contract: unchanged.
+          Android: versionName 8.5.96, versionCode 196, debug APK.
+          EOF
           cd "$RUNNER_TEMP/out"
           sha256sum *.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
