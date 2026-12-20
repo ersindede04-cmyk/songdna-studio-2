@@ -65,7 +65,7 @@ test('The fusion planner preserves primary identity and applies the selected rol
 
 test('English interface labels are provided while Turkish remains the source language',()=>{
  const i18n=read('interface-localization.js');
- for(const [tr,en] of [['Füzyon türü','Fusion type'],['Füzyonun etkisi','Fusion role'],['Füzyon ve ek katmanlar','Fusion and additional layers'],['Enerji','Energy'],['Füzyon veya Music DNA ara','Search fusion or Music DNA']]){
+ for(const [tr,en] of [['Füzyon türü','Fusion type'],['Füzyonun etkisi','Fusion role'],['Füzyon ve ek katmanlar','Fusion and additional layers'],['Enerji','Energy'],['Füzyon veya Music DNA ara','Search fusion or Music DNA'],['Ana müzik türünü korur; seçtiğin füzyon yalnızca tamamlayıcı müzikal özellikler ekler. Müzik DNA profillerini de arayabilirsin.','Keeps the primary genre intact; the selected fusion adds only complementary musical characteristics. You can also search Music DNA profiles.']]){
   assert.ok(i18n.includes("'"+tr+"':'"+en+"'"),tr+' -> '+en);
  }
 });
