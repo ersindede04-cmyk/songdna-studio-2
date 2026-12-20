@@ -69,6 +69,8 @@ s=once(s,
     """document.getElementById('dna')?.addEventListener('change',refreshHelper);\n document.getElementById('fusion')?.addEventListener('change',()=>{if(secondarySelect)secondarySelect.value='';refreshHelper();});\n helperSelect.addEventListener('change',()=>{const fusionProfile=profileByName(en('fusion'));const helperProfile=profileByName(helperSelect.selectedOptions?.[0]?.textContent);if((fusionProfile&&helperProfile&&fusionProfile.id===helperProfile.id)||(helperSelect.value&&helperSelect.value===secondarySelect?.value)){helperSelect.value='';const status=document.getElementById('aiStatus');if(status)status.textContent='Ana, füzyon ve yardımcı Music DNA katmanlarında aynı profil tekrar kullanılamaz.';}});""",
     "sync helper layer with visible fusion")
 
+p.write_text(s,encoding="utf-8")
+
 p=root/"interface-localization.js"; s=p.read_text(encoding="utf-8")
 insert="""Object.assign(DIRECT_UI_TRANSLATIONS.en, {
  'Füzyon türü':'Fusion type','Füzyon':'Fusion','Füzyonun etkisi':'Fusion role',
