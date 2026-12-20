@@ -60,6 +60,15 @@ new_mount=""" const menu=document.createElement('div');menu.className='sd-select
  trigger.addEventListener('click',()=>{const open=!wrap.classList.contains('open');document.querySelectorAll('.sd-custom-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.sd-select-trigger')?.setAttribute('aria-expanded','false');});if(open){if(searchInput)searchInput.value='';render();wrap.classList.add('open');trigger.setAttribute('aria-expanded','true');}});"""
 s=once(s,old_mount,new_mount,"searchable fusion dropdown")
 
+s=once(s,
+    """const refreshHelper=()=>{const chosen=helperSelect.value;helperSelect.innerHTML='<option value="">Yardımcı katman ekleme</option>';if(secondarySelect)Array.from(secondarySelect.options).forEach(o=>{if(!o.value)return;const opt=document.createElement('option');opt.value=o.value;opt.textContent=o.textContent;helperSelect.append(opt);});if(chosen&&Array.from(helperSelect.options).some(o=>o.value===chosen))helperSelect.value=chosen;};""",
+    """const refreshHelper=()=>{const chosen=helperSelect.value;const fusionProfile=profileByName(en('fusion'));const primaryProfile=selectedGlobalProfile();helperSelect.innerHTML='<option value="">Yardımcı katman ekleme</option>';if(secondarySelect)Array.from(secondarySelect.options).forEach(o=>{if(!o.value)return;const candidate=profileByName(o.textContent);if((fusionProfile&&candidate?.id===fusionProfile.id)||(primaryProfile&&candidate?.id===primaryProfile.id))return;const opt=document.createElement('option');opt.value=o.value;opt.textContent=o.textContent;helperSelect.append(opt);});if(chosen&&Array.from(helperSelect.options).some(o=>o.value===chosen))helperSelect.value=chosen;};""",
+    "avoid duplicate primary/fusion/helper DNA")
+s=once(s,
+    """document.getElementById('fusion')?.addEventListener('change',()=>{if(secondarySelect)secondarySelect.value='';});\n helperSelect.addEventListener('change',()=>{if(helperSelect.value&&helperSelect.value===secondarySelect?.value){helperSelect.value='';const status=document.getElementById('aiStatus');if(status)status.textContent='Aynı Music DNA iki farklı katmanda tekrar seçilemez.';}});""",
+    """document.getElementById('fusion')?.addEventListener('change',()=>{if(secondarySelect)secondarySelect.value='';refreshHelper();});\n helperSelect.addEventListener('change',()=>{const fusionProfile=profileByName(en('fusion'));const helperProfile=profileByName(helperSelect.selectedOptions?.[0]?.textContent);if((fusionProfile&&helperProfile&&fusionProfile.id===helperProfile.id)||(helperSelect.value&&helperSelect.value===secondarySelect?.value)){helperSelect.value='';const status=document.getElementById('aiStatus');if(status)status.textContent='Ana, füzyon ve yardımcı Music DNA katmanlarında aynı profil tekrar kullanılamaz.';}});""",
+    "sync helper layer with visible fusion")
+
 p=root/"interface-localization.js"; s=p.read_text(encoding="utf-8")
 insert="""Object.assign(DIRECT_UI_TRANSLATIONS.en, {
  'Füzyon türü':'Fusion type','Füzyon':'Fusion','Füzyonun etkisi':'Fusion role',
