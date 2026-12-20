@@ -1,0 +1,16 @@
+const assert=require('assert');
+const calibration=require('../score-calibration-engine.js');
+const lyrics=require('../lyrics-coherence-engine.js');
+const app=require('fs').readFileSync(require('path').join(__dirname,'../app.js'),'utf8');
+const weights=calibration.RUBRICS.lyricsEditorial.weights;
+assert.equal(Object.keys(weights).length,9);
+assert.equal(Object.values(weights).reduce((a,b)=>a+b,0),100);
+assert.equal(calibration.RUBRICS.lyricsEditorial.minDimensions,9);
+const scores={language_naturalness:8.8,meaning_story:8.6,rhyme_flow:8.2,singability:8.4,genre_fit:8.5,language_identity:8.7,chorus_hook_strength:8.4,originality_freshness:8.6,music_dna_fit:8.8};
+const result=calibration.calibrate('lyricsEditorial',{status:'assessed',scores,reportedOverall:8.6,issues:[],reviewCoverage:{complete:true,totalLines:4,lexicalLines:3,assessedLines:4,coverage:100}});
+assert.equal(result.status,'calibrated');
+assert.equal(result.dimensionCount,9);
+const prompt=lyrics.buildAuditPrompt({dna:'Organic Afro House',language:'Turkish',globalProfile:{name:'Organic Afro House'}},'[Verse]\nA test line.');
+for(const key of Object.keys(scores))assert(prompt.includes(key),'prompt missing '+key);
+for(const label of ['Nakarat / nakarat kancası','Özgünlük ve tazelik','Music DNA uyumu'])assert(app.includes(label),'UI label missing '+label);
+console.log('Stage357 editorial rubric PASS: 9 dimensions, 100% calibrated coverage, one-pass LYRICMIND prompt and UI labels.');
