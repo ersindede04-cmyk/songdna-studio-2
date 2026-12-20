@@ -18,7 +18,7 @@ for p in html_paths:
     s=once(s,'<summary><span class="advanced-title">✦ Experimental Fusion Lab</span><span class="advanced-hint">İkincil tür ve katmanları tasarla</span></summary>','<summary><span class="advanced-title">✦ Füzyon ve ek katmanlar</span><span class="advanced-hint">İsteğe bağlı ses katmanları</span></summary>',f"fusion lab title: {p}")
     s=once(s,'<div class="field"><label>İkincil tür hangi katmana etki etsin?</label><select id="fusionRole">','<div class="field"><label>Füzyonun etkisi</label><select id="fusionRole">',f"fusion role: {p}")
     s=once(s,'<p class="sub">Ana Music DNA her zaman ana kimlik olarak korunur. İkincil DNA yalnızca seçtiğin katmana eklenir. Bu deneysel kombinasyon üretimi engellemez.</p>','<p class="sub">Ana müzik türü ana kimlik olarak kalır. Füzyon seçimi yalnızca belirlediğin müzikal katmana katkı verir; üretimi engellemez.</p>',f"fusion explanation: {p}")
-    s=once(s,"</head>","<style>.sd-select-search{display:block;position:sticky;top:0;z-index:2;width:calc(100% - 12px);margin:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit}</style>\\n</head>",f"fusion search style: {p}")
+    s=once(s,"</head>","<style>.sd-select-search{display:block;position:sticky;top:0;z-index:2;width:calc(100% - 12px);margin:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit}</style>\n</head>",f"fusion search style: {p}")
     p.write_text(s,encoding="utf-8")
 
 p=root/"app.js"; s=p.read_text(encoding="utf-8")
@@ -89,7 +89,7 @@ for p in sorted(x for x in root.rglob("BUILD_MANIFEST.json") if not any(z in {".
     m["stage"],m["version"]=354,"8.5.93"
     m["phase_label"]="Stage354: simplify fusion selection; preserve primary Music DNA, energy, auxiliary production and existing Gemini flow"
     m.setdefault("android",{}).update(version_code=193,version_name="8.5.93",target_version_name="8.5.93",configured_version_name="8.5.93")
-    m.setdefault("changes",[]).append("Stage354: replace the visible secondary full Music DNA selector with the existing single fusion selector; route fusion through the existing secondary production layer; retain hidden legacy compatibility, energy, fusion role/intensity/notes and auxiliary production.")
+    m.setdefault("changes",[]).append("Stage354: merge the existing fusion presets and full Music DNA catalog into one searchable fusion selector; hide the legacy secondary selector; route fusion through the existing secondary production layer; retain hidden legacy compatibility, energy, fusion role/intensity/notes and auxiliary production.")
     m["stage354_ui_simplification"]={"primary_music_dna_preserved":True,"energy_selector_preserved":True,"single_visible_fusion_selector":True,"secondary_full_music_dna_selector_hidden":True,"legacy_secondary_state_compatibility":True,"fusion_routes_through_existing_three_layer_orchestrator":True,"auxiliary_production_preserved":True,"gemini_command_order_changed":False,"additional_gemini_requests":0,"backend_api_changed":False,"traditional_region_form_routing_preserved":True,"turkish_english_fusion_labels_localized":True}
     p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
@@ -97,7 +97,7 @@ pkg=json.loads((root/"BUILD_PACKAGE_MANIFEST_STAGE353.json").read_text(encoding=
 if (pkg.get("package_stage"),pkg.get("application_version"),pkg.get("android_version_code"))!=(353,"8.5.92",192): raise SystemExit("Unexpected Stage353 package manifest")
 pkg["package_stage"],pkg["application_version"],pkg["android_version_code"]=354,"8.5.93",193
 pkg["release_change"]="Stage354: simplify music identity controls to primary genre + energy + one visible fusion selector while preserving the existing fusion and auxiliary production engines."
-pkg["stage354_ui_simplification"]={"primary_music_dna_preserved":True,"energy_selector_preserved":True,"single_visible_fusion_selector":True,"secondary_full_music_dna_selector_hidden":True,"legacy_secondary_state_compatibility":True,"fusion_routes_through_existing_three_layer_orchestrator":True,"auxiliary_production_preserved":True,"gemini_command_order_changed":False,"additional_gemini_requests":0,"backend_api_changed":False}
+pkg["stage354_ui_simplification"]={"primary_music_dna_preserved":True,"energy_selector_preserved":True,"single_visible_fusion_selector":True,"full_music_dna_catalog_available_in_fusion_selector":True,"fusion_selector_searchable":True,"secondary_full_music_dna_selector_hidden":True,"legacy_secondary_state_compatibility":True,"fusion_routes_through_existing_three_layer_orchestrator":True,"auxiliary_production_preserved":True,"gemini_command_order_changed":False,"additional_gemini_requests":0,"backend_api_changed":False}
 newpkg=root/"BUILD_PACKAGE_MANIFEST_STAGE354.json"; newpkg.write_text(json.dumps(pkg,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 for d in [*mirrors,root/"android-wrapper"]:
     shutil.copy2(root/"BUILD_MANIFEST.json",d/"BUILD_MANIFEST.json"); shutil.copy2(newpkg,d/newpkg.name)
