@@ -7,13 +7,15 @@ const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
-test('The generator exposes one primary DNA, one fusion selector and a separate energy selector',()=>{
+test('The generator exposes one primary DNA, a searchable fusion selector and a separate energy selector',()=>{
  const html=read('index.html');
  assert.equal((html.match(/id="fusion"/g)||[]).length,1);
  assert.equal((html.match(/id="energy"/g)||[]).length,1);
  assert.match(html,/id="dna"/);
  assert.match(html,/label>Füzyon türü<\/label>/);
- assert.match(html,/label>Enerji<\/label>/);\n assert.match(html,/Müzik DNA profillerini de arayabilirsin/);\n assert.match(html,/sd-select-search/);
+ assert.match(html,/label>Enerji<\/label>/);
+ assert.match(html,/Müzik DNA profillerini de arayabilirsin/);
+ assert.match(html,/sd-select-search/);
  assert.match(html,/<div hidden id="stage354LegacyFusionCompatibility">[\s\S]*?id="fusionSecondary"/);
  assert.doesNotMatch(html,/<label>İkincil Music DNA<\/label>/);
 });
@@ -25,13 +27,15 @@ test('Fusion intensity, role, notes and optional auxiliary production remain ava
  assert.match(html,/Yardımcı Prodüksiyon · İsteğe bağlı/);
 });
 
-test('The visible fusion choice feeds the existing fusion profile and three-layer orchestrator',()=>{
+test('The visible fusion choice includes the full Music DNA catalog and feeds the existing planner',()=>{
  const app=read('app.js');
  assert.match(app,/buildFusionProfile\(d\[0\],baseContext\.fusion\|\|''/);
- assert.match(app,/const fusionName=c\.fusionProfile\?\.active\?String\(c\.fusionProfile\.secondary\|\|''\)/);
- assert.match(app,/source:'visible-fusion-selector'/);
- assert.match(app,/document\.getElementById\('fusion'\)\?\.addEventListener\('change'/);
+ assert.match(app,/fusionCatalogNames=new Set\(L\.fusion\.map/);
+ assert.match(app,/L\.fusion\.push\(\[prefix\+localized,profile\.name\]\)/);
+ assert.match(app,/const searchInput=id==='fusion'/);
  assert.match(app,/const helperProfile=profileByName\(helperSelect\.selectedOptions\?\.\[0\]\?\.textContent\)/);
+ assert.match(app,/source:'visible-fusion-selector'/);
+ assert.match(app,/fusionValue=en\('fusion'\)/);
 });
 
 test('The fusion planner preserves primary identity and applies the selected role and intensity',()=>{
@@ -50,6 +54,8 @@ test('The fusion planner preserves primary identity and applies the selected rol
  assert.match(result.promptText,/strong hybrid identity/);
  const none=sandbox.build('Organic Afro','','balanced','balanced','');
  assert.equal(none.active,false);
+ const same=sandbox.build('01 · Organic Afro','Organic Afro','balanced','balanced','');
+ assert.equal(same.active,false);
 });
 
 test('English interface labels are provided while Turkish remains the source language',()=>{
@@ -77,6 +83,8 @@ test('Stage354 does not add a Gemini request or change the backend/API contract'
  assert.doesNotMatch(app,/stage354[^\n]*(fetch\(|\/api\/|postGemini\()/i);
  assert.match(app,/buildFusionProfile\(d\[0\],baseContext\.fusion\|\|''/);
  const manifest=JSON.parse(read('BUILD_MANIFEST.json'));
- assert.equal(manifest.stage354_ui_simplification.additional_gemini_requests,0);\n assert.equal(manifest.stage354_ui_simplification.full_music_dna_catalog_available_in_fusion_selector,true);\n assert.equal(manifest.stage354_ui_simplification.fusion_selector_searchable,true);
+ assert.equal(manifest.stage354_ui_simplification.additional_gemini_requests,0);
+ assert.equal(manifest.stage354_ui_simplification.full_music_dna_catalog_available_in_fusion_selector,true);
+ assert.equal(manifest.stage354_ui_simplification.fusion_selector_searchable,true);
  assert.equal(manifest.stage354_ui_simplification.backend_api_changed,false);
 });
