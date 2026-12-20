@@ -42,7 +42,7 @@ def update_catalog(obj):
     assert 'Turkish' not in str(p.get(key,'')),(p['id'],key,p.get(key))
  for pid in FIX:
   p=next(x for x in profiles if x['id']==pid)
-  assert p['slug'] in ids and 'turkish-music' not in p.get('tags',[])
+  assert p['id'] in ids and 'turkish-music' not in p.get('tags',[])
  for p in profiles:
   if p['id'] not in FIX: continue
   assert 'Turkish' not in json.dumps(p,ensure_ascii=False)
