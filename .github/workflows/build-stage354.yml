@@ -22,15 +22,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      GH_TOKEN: \${{ github.token }}
-      REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
       BASE_RUN_ID: "50545027613"
       BASE_ARTIFACT: "MELODYDNA-8.5.89-STAGE350-MUSIC-DNA-GENRE-LYRICS-DEBUG"
       BASE_SOURCE: "MELODYDNA_8_5_89_STAGE350_SOURCE.zip"
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Recover and verify checksum-pinned Stage350 source
         shell: bash
@@ -153,7 +153,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SDK="\${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           test -d "$SDK/platforms/android-35"
           test -x "$SDK/build-tools/35.0.0/aapt"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
@@ -192,6 +192,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MELODYDNA-8.5.93-STAGE354-UI-SIMPLIFICATION-DEBUG
-          path: \${{ runner.temp }}/stage354-output/*
+          path: ${{ runner.temp }}/stage354-output/*
           if-no-files-found: error
           retention-days: 30
