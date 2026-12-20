@@ -79,6 +79,34 @@ for source,targets in [
 ]:
  base=(root/source).read_bytes()
  for rel in targets:(root/rel).write_bytes(base)
+# Stage356 snapshots the catalog names into its 79-profile resolver. Refresh only the seven
+# corrected identities after Stage356 has been applied, without touching its lyric directions.
+genre_paths=['genre-lyric-standard-engine.js','www/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets/www/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets-runtime/www/genre-lyric-standard-engine.js']
+for rel in genre_paths:
+ p=root/rel;s=p.read_text(encoding='utf-8')
+ marker='const STAGE356_PROFILES='
+ if marker in s:
+  a=s.index(marker)+len(marker);b=s.index(';\nfunction resolve(c={})',a)
+  snapshot=json.loads(s[a:b])
+  for pid,fix in FIX.items():
+   if pid in snapshot:snapshot[pid]['name']=fix['name']
+  s=s[:a]+json.dumps(snapshot,ensure_ascii=False,separators=(',',':'))+s[b:]
+ p.write_text(s,encoding='utf-8')
+# Keep the ad-lib profile lookup's technical names aligned with the canonical catalog.
+adlib_paths=['genre-adlib-engine.js','www/genre-adlib-engine.js','android-wrapper/app/src/main/assets/genre-adlib-engine.js','android-wrapper/app/src/main/assets/www/genre-adlib-engine.js']
+adlib_names={'MDNA-031':'Rap','MDNA-032':'Drill','MDNA-033':'R&B','MDNA-034':'Afro House – Vocal Layer','MDNA-035':'Electronic Pop','MDNA-036':'Alternative / Indie','MDNA-039':'Dance Pop'}
+for rel in adlib_paths:
+ p=root/rel;s=p.read_text(encoding='utf-8')
+ for pid,name in adlib_names.items():
+  s=re.sub(r"(\['"+re.escape(pid)+r"','[^']*','')[^']*(')",lambda m:m.group(1)+name+m.group(2),s)
+ p.write_text(s,encoding='utf-8')
+for source,targets in [
+ ('genre-lyric-standard-engine.js',['www/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets/www/genre-lyric-standard-engine.js','android-wrapper/app/src/main/assets-runtime/www/genre-lyric-standard-engine.js']),
+ ('genre-adlib-engine.js',['www/genre-adlib-engine.js','android-wrapper/app/src/main/assets/genre-adlib-engine.js','android-wrapper/app/src/main/assets/www/genre-adlib-engine.js'])
+]:
+ base=(root/source).read_bytes()
+ for rel in targets:(root/rel).write_bytes(base)
+
 oldkeys="['language_naturalness','meaning_story','rhyme_flow','singability','genre_fit','language_identity']"
 newkeys="['language_naturalness','meaning_story','rhyme_flow','singability','genre_fit','language_identity','chorus_hook_strength','originality_freshness','music_dna_fit']"
 old_schema='"scores":{"language_naturalness":9,"meaning_story":9,"rhyme_flow":8,"singability":8,"genre_fit":9,"language_identity":10}'
