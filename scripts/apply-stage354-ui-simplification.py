@@ -39,7 +39,7 @@ for(let i=0;i<dna.length;i++){
  const profile=id?fusionProfiles.find(item=>item.id===id):fusionProfiles[i];
  if(!profile?.name||fusionCatalogNames.has(profile.name))continue;
  const localized=localizedDnaLabel(dna[i][0]).replace(/^MDNA-\d{3}\s*[·-]\s*/,'').replace(/^\d+\s*[·-]\s*/,'');
- const prefix=currentInterfaceLocale()==='tr'?"Müzik DNA'sı · ":'Music DNA · ';
+ const prefix=currentInterfaceLocale().toLowerCase().startsWith('tr')?"Müzik DNA'sı · ":'Music DNA · ';
  L.fusion.push([prefix+localized,profile.name]);fusionCatalogNames.add(profile.name);
 }
 for(const k in L){if($(k))L[k].forEach((o,i)=>$(k).append(new Option(o[0],i)))}""",
