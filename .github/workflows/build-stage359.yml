@@ -41,6 +41,7 @@ jobs:
           node --test tests/test-stage359-stability-and-localization.js tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage352-arabesk-rap-preflight.js tests/test-stage355-gemini-editorial-only.js
           for f in app.js www/app.js android-wrapper/app/src/main/assets/app.js android-wrapper/app/src/main/assets/www/app.js android-wrapper/app/src/main/assets-runtime/www/app.js stage288-complete-prompt-synthesis.js; do node --check "$f"; done
           python -m py_compile scripts/apply-stage320-editorial-reliability.py "$GITHUB_WORKSPACE/scripts/apply-stage356.py" "$GITHUB_WORKSPACE/scripts/apply-stage357.py" "$GITHUB_WORKSPACE/scripts/apply-stage359.py"
+          python -m pip install --disable-pip-version-check playwright==1.57.0
           python scripts/ci-preflight.py
           for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do cmp app.js "$d/app.js"; done
           for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www; do cmp data/music_dna_global_v1_1.json "$d/data/music_dna_global_v1_1.json"; done
