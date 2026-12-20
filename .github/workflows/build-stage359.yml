@@ -1,0 +1,86 @@
+name: MelodiDNA Stage359 APK
+on:
+  push:
+    branches: [stage359-stability-fixes]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: \${{ github.token }}
+      REPO: \${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover checksum-pinned Stage355 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/project"
+          gh run download 50615418863 --repo "$REPO" --name MELODYDNA-8.5.94-STAGE355-GEMINI-EDITORIAL-ONLY-DEBUG --dir "$RUNNER_TEMP/base"
+          echo "e43f5060175fb8871115154fe326f2001897c96fee5046042740dae7c77db83e  $RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" -d "$RUNNER_TEMP/project"
+          test -f "$RUNNER_TEMP/project/android-wrapper/settings.gradle.kts"
+          echo "PROJECT_DIR=$RUNNER_TEMP/project" >> "$GITHUB_ENV"
+      - name: Apply Stage356, Stage357 and Stage359 in order
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/apply-stage356.py "$PROJECT_DIR"
+          python scripts/apply-stage357.py "$PROJECT_DIR"
+          python scripts/apply-stage359.py "$PROJECT_DIR"
+          cp tests/test-stage359-stability-and-localization.js "$PROJECT_DIR/tests/"
+      - name: Run focused regression and source checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          node --test tests/test-stage359-stability-and-localization.js tests/test-stage320-editorial-reliability.js tests/test-stage321-prompt-ownership.js tests/test-stage352-arabesk-rap-preflight.js tests/test-stage355-gemini-editorial-only.js
+          for f in app.js www/app.js android-wrapper/app/src/main/assets/app.js android-wrapper/app/src/main/assets/www/app.js android-wrapper/app/src/main/assets-runtime/www/app.js stage288-complete-prompt-synthesis.js; do node --check "$f"; done
+          python -m py_compile scripts/apply-stage320-editorial-reliability.py scripts/apply-stage356.py scripts/apply-stage357.py scripts/apply-stage359.py
+          python scripts/ci-preflight.py
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www android-wrapper/app/src/main/assets-runtime/www; do cmp app.js "$d/app.js"; done
+          for d in www android-wrapper/app/src/main/assets android-wrapper/app/src/main/assets/www; do cmp data/music_dna_global_v1_1.json "$d/data/music_dna_global_v1_1.json"; done
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --licenses >/dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build and verify Stage359 APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" clean :app:assembleDebug --no-daemon --max-workers=2
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | head -1 > "$RUNNER_TEMP/badging"
+          grep -F "versionCode='198' versionName='8.5.98'" "$RUNNER_TEMP/badging"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$APK" "$RUNNER_TEMP/out/MELODYDNA_8_5_98_STAGE359_DEBUG.apk"
+          sha256sum "$RUNNER_TEMP/out/MELODYDNA_8_5_98_STAGE359_DEBUG.apk" > "$RUNNER_TEMP/out/SHA256SUMS.txt"
+          {
+            echo 'Stage: 359'
+            echo 'Version: 8.5.98'
+            echo 'Version Code: 198'
+            echo 'Application ID: com.songdna.studio'
+            echo 'Build type: Android Debug APK'
+            echo 'Live Gemini generation test: not performed by CI'
+          } > "$RUNNER_TEMP/out/BUILD_INFO.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.98-STAGE359-DEBUG
+          path: \${{ runner.temp }}/out/
+          if-no-files-found: error
+          retention-days: 30
