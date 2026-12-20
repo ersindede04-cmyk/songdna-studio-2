@@ -31,6 +31,7 @@ jobs:
           set -euo pipefail
           python scripts/apply-stage356.py "$PROJECT_DIR"
           python scripts/apply-stage357.py "$PROJECT_DIR"
+          python scripts/apply-stage357-refinements.py "$PROJECT_DIR"
       - name: Verify source, catalog and editorial safeguards
         shell: bash
         run: |
