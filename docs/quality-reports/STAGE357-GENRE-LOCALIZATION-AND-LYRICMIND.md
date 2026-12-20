@@ -40,3 +40,14 @@ No extra Gemini call or multi-reviewer scoring chain is introduced by this chang
 - Android version: 8.5.96 / versionCode 196.
 
 The APK is a debug build. Device-level installation and generation tests remain necessary after the CI artifact is produced.
+
+## Build result — 2026-12-20
+
+- GitHub Actions run: 50649721457 — completed successfully.
+- All nine workflow steps passed, including Stage356/Stage357 application, catalog and LYRICMIND regression checks, Android debug build, package/version verification and artifact upload.
+- Android package: `com.songdna.studio`.
+- Version: `8.5.96`; versionCode: `196`.
+- Artifact: `MELODYDNA-8.5.96-STAGE357-DEBUG` (artifact ID `17374904899`).
+- APK SHA-256: `52217990a12cc43279eac918e23fcf3426f5c39476386ccddf5d222b527a54a8`.
+- Build type: debug. Physical-device installation, runtime generation tests and live Gemini quality matrix are not represented by CI and remain device acceptance tasks.
+- Merged into `main` by commit `879e05e87f83cf13b3e494ad09ebf1e393546224`.
