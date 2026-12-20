@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - stage354-ui-simplification
+      - stage354-ui-simplification-main
   pull_request:
     branches:
       - main
