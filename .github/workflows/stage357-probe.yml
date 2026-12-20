@@ -1,0 +1,12 @@
+name: Stage357 workflow trigger probe
+on:
+  push:
+    branches: [stage357-genre-localization]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm Actions runner
+        run: echo "Stage357 GitHub Actions runner is available."
