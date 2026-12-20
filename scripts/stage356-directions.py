@@ -29,15 +29,15 @@ Ornamented lines; natural Turkish prosody.
 Measured regional phrasing; no invented dialect.
 Rhythmic accents around percussion.
 Lead and group responses.
-Conversational Turkish rap observations.
-Syncopated Turkish drill bars.
-Intimate Turkish R&B melody.
-Short Turkish dance hooks.
+Conversational rap observations in the selected lyric language.
+Syncopated drill bars in the selected lyric language.
+Intimate R&B melody in the selected lyric language.
+Short Afro House vocal hooks; leave groove and percussion space.
 Electronic pop phrasing.
-Understated Turkish indie narrative.
+Understated indie narrative in the selected lyric language.
 Direct emotional Turkish melody.
 Grounded narrative with rock energy.
-Rhythmic Turkish dance repetition.
+Rhythmic dance-pop repetition in the selected lyric language.
 Natural Turkish pop chorus.
 Respect supplied text; ensemble cycles.
 Personal call and response; no invented sacred text.
