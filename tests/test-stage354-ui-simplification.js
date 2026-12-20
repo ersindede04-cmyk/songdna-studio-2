@@ -13,7 +13,7 @@ test('The generator exposes one primary DNA, one fusion selector and a separate 
  assert.equal((html.match(/id="energy"/g)||[]).length,1);
  assert.match(html,/id="dna"/);
  assert.match(html,/label>Füzyon türü<\/label>/);
- assert.match(html,/label>Enerji<\/label>/);
+ assert.match(html,/label>Enerji<\/label>/);\n assert.match(html,/Müzik DNA profillerini de arayabilirsin/);\n assert.match(html,/sd-select-search/);
  assert.match(html,/<div hidden id="stage354LegacyFusionCompatibility">[\s\S]*?id="fusionSecondary"/);
  assert.doesNotMatch(html,/<label>İkincil Music DNA<\/label>/);
 });
@@ -54,7 +54,7 @@ test('The fusion planner preserves primary identity and applies the selected rol
 
 test('English interface labels are provided while Turkish remains the source language',()=>{
  const i18n=read('interface-localization.js');
- for(const [tr,en] of [['Füzyon türü','Fusion type'],['Füzyonun etkisi','Fusion role'],['Füzyon ve ek katmanlar','Fusion and additional layers'],['Enerji','Energy']]){
+ for(const [tr,en] of [['Füzyon türü','Fusion type'],['Füzyonun etkisi','Fusion role'],['Füzyon ve ek katmanlar','Fusion and additional layers'],['Enerji','Energy'],['Füzyon veya Music DNA ara','Search fusion or Music DNA']]){
   assert.ok(i18n.includes("'"+tr+"':'"+en+"'"),tr+' -> '+en);
  }
 });
@@ -77,6 +77,6 @@ test('Stage354 does not add a Gemini request or change the backend/API contract'
  assert.doesNotMatch(app,/stage354[^\n]*(fetch\(|\/api\/|postGemini\()/i);
  assert.match(app,/buildFusionProfile\(d\[0\],baseContext\.fusion\|\|''/);
  const manifest=JSON.parse(read('BUILD_MANIFEST.json'));
- assert.equal(manifest.stage354_ui_simplification.additional_gemini_requests,0);
+ assert.equal(manifest.stage354_ui_simplification.additional_gemini_requests,0);\n assert.equal(manifest.stage354_ui_simplification.full_music_dna_catalog_available_in_fusion_selector,true);\n assert.equal(manifest.stage354_ui_simplification.fusion_selector_searchable,true);
  assert.equal(manifest.stage354_ui_simplification.backend_api_changed,false);
 });
