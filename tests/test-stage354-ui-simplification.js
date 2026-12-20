@@ -32,7 +32,7 @@ test('The visible fusion choice includes the full Music DNA catalog and feeds th
  assert.match(app,/buildFusionProfile\(d\[0\],baseContext\.fusion\|\|''/);
  assert.match(app,/fusionCatalogNames=new Set\(L\.fusion\.map/);
  assert.match(app,/L\.fusion\.push\(\[prefix\+localized,profile\.name\]\)/);
- assert.match(app,/const searchInput=id==='fusion'/);
+ assert.match(app,/const searchInput=id==='fusion'/);\n assert.match(app,/menu.querySelectorAll\\('.sd-select-option'\\)\\.forEach/);\n assert.match(app,/const refreshHelper=\\(\\)=>\\{const chosen=helperSelect\\.value;const fusionProfile=profileByName/);\n assert.match(app,/candidate\\?\\.id===fusionProfile\\.id/);\n assert.match(app,/candidate\\?\\.id===primaryProfile\\.id/);\n assert.match(app,/document\\.getElementById\\('dna'\\)\\?\\.addEventListener\\('change',refreshHelper\\)/);
  assert.match(app,/const helperProfile=profileByName\(helperSelect\.selectedOptions\?\.\[0\]\?\.textContent\)/);
  assert.match(app,/source:'visible-fusion-selector'/);
  assert.match(app,/fusionValue=en\('fusion'\)/);
