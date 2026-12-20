@@ -13,19 +13,52 @@ def once(s,a,b,label):
 html_paths=[root/"index.html",*[d/"index.html" for d in mirrors]]
 for p in html_paths:
     s=p.read_text(encoding="utf-8")
-    s=once(s,'<div class="grid"><div class="field"><label>Füzyon</label><select id="fusion"></select></div><div class="field"><label>Enerji</label><select id="energy"></select></div></div>','<div class="grid"><div class="field"><label>Füzyon türü</label><select id="fusion"></select><div class="sub">Ana müzik türünü korur; seçtiğin füzyon yalnızca tamamlayıcı müzikal özellikler ekler.</div></div><div class="field"><label>Enerji</label><select id="energy"></select></div></div>',f"fusion and energy controls: {p}")
+    s=once(s,'<div class="grid"><div class="field"><label>Füzyon</label><select id="fusion"></select></div><div class="field"><label>Enerji</label><select id="energy"></select></div></div>','<div class="grid"><div class="field"><label>Füzyon türü</label><select id="fusion"></select><div class="sub">Ana müzik türünü korur; seçtiğin füzyon yalnızca tamamlayıcı müzikal özellikler ekler. Müzik DNA profillerini de arayabilirsin.</div></div><div class="field"><label>Enerji</label><select id="energy"></select></div></div>',f"fusion and energy controls: {p}")
     s=once(s,'<div class="grid"><div class="field"><label>İkincil Music DNA</label><select id="fusionSecondary"><option value="">İkincil DNA seçme</option></select></div><div class="field"><label>Füzyon yoğunluğu</label><select id="fusionIntensity">','<div hidden id="stage354LegacyFusionCompatibility"><select id="fusionSecondary"><option value="">İkincil DNA seçme</option></select></div><div class="field"><label>Füzyon yoğunluğu</label><select id="fusionIntensity">',f"legacy selector: {p}")
     s=once(s,'<summary><span class="advanced-title">✦ Experimental Fusion Lab</span><span class="advanced-hint">İkincil tür ve katmanları tasarla</span></summary>','<summary><span class="advanced-title">✦ Füzyon ve ek katmanlar</span><span class="advanced-hint">İsteğe bağlı ses katmanları</span></summary>',f"fusion lab title: {p}")
     s=once(s,'<div class="field"><label>İkincil tür hangi katmana etki etsin?</label><select id="fusionRole">','<div class="field"><label>Füzyonun etkisi</label><select id="fusionRole">',f"fusion role: {p}")
     s=once(s,'<p class="sub">Ana Music DNA her zaman ana kimlik olarak korunur. İkincil DNA yalnızca seçtiğin katmana eklenir. Bu deneysel kombinasyon üretimi engellemez.</p>','<p class="sub">Ana müzik türü ana kimlik olarak kalır. Füzyon seçimi yalnızca belirlediğin müzikal katmana katkı verir; üretimi engellemez.</p>',f"fusion explanation: {p}")
+    s=once(s,"</head>","<style>.sd-select-search{display:block;position:sticky;top:0;z-index:2;width:calc(100% - 12px);margin:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit}</style>\\n</head>",f"fusion search style: {p}")
     p.write_text(s,encoding="utf-8")
 
 p=root/"app.js"; s=p.read_text(encoding="utf-8")
+s=once(s,"fusionValue=tr('fusion')==='Yok'?'':tr('fusion')","fusionValue=en('fusion')","canonical fusion value")
 s=once(s,"baseContext.fusionProfile=buildFusionProfile(d[0],$('fusionSecondary')?.selectedOptions?.[0]?.textContent||'', $('fusionRole')?.value||'balanced', $('fusionIntensity')?.value||'balanced', $('fusionNotes')?.value||'');","baseContext.fusionProfile=buildFusionProfile(d[0],baseContext.fusion||'', $('fusionRole')?.value||'balanced', $('fusionIntensity')?.value||'balanced', $('fusionNotes')?.value||'');","visible fusion source")
 s=once(s,"  const secondaryProfile=profileByName(secondarySelect?.selectedOptions?.[0]?.textContent);\n  const helperProfile=profileByName(helperSelect.selectedOptions?.[0]?.textContent);","  const fusionName=c.fusionProfile?.active?String(c.fusionProfile.secondary||'').trim():'';\n  const legacySecondaryProfile=profileByName(secondarySelect?.selectedOptions?.[0]?.textContent);\n  const secondaryProfile=fusionName?profileByName(fusionName):legacySecondaryProfile;\n  const helperProfile=profileByName(helperSelect.selectedOptions?.[0]?.textContent);","fusion layer resolution")
 s=once(s,"  const secondaryLayer=layerFromProfile(secondaryProfile,{promptText:[secondaryProfile?.prompt_guidance,secondaryProfile?.arrangement_guidance,c.fusionProfile?.promptText].filter(Boolean).join(' ')});","  const secondaryLayer=secondaryProfile\n   ?layerFromProfile(secondaryProfile,{promptText:[secondaryProfile?.prompt_guidance,secondaryProfile?.arrangement_guidance,c.fusionProfile?.promptText].filter(Boolean).join(' ')})\n   :fusionName?({id:'FUSION-'+fusionName.toUpperCase().replace(/[^A-Z0-9]+/g,'-'),name:fusionName,family:fusionName,promptText:[c.fusionProfile?.promptText,'Selected fusion identity: '+fusionName+'. Add only compatible musical characteristics; retain the primary Music DNA as the structural and stylistic anchor.'].filter(Boolean).join(' '),elements:[fusionName,'optional genre fusion'],musicalTraits:[],genreTags:[fusionName.toLowerCase()],arrangementGuidance:c.fusionProfile?.promptText||'',source:'visible-fusion-selector'}):layerFromProfile(legacySecondaryProfile);","fusion planner")
 s=once(s," secondarySelect?.addEventListener('change',()=>{const old=helperSelect.value;refreshHelper();if(old&&old===secondarySelect.value)helperSelect.value='';});\n helperSelect.addEventListener('change',()=>{if(helperSelect.value&&helperSelect.value===secondarySelect?.value){helperSelect.value='';const status=document.getElementById('aiStatus');if(status)status.textContent='Aynı Music DNA iki farklı katmanda tekrar seçilemez.';}});"," secondarySelect?.addEventListener('change',()=>{const old=helperSelect.value;refreshHelper();if(old&&old===secondarySelect.value)helperSelect.value='';});\n document.getElementById('fusion')?.addEventListener('change',()=>{if(secondarySelect)secondarySelect.value='';});\n helperSelect.addEventListener('change',()=>{if(helperSelect.value&&helperSelect.value===secondarySelect?.value){helperSelect.value='';const status=document.getElementById('aiStatus');if(status)status.textContent='Aynı Music DNA iki farklı katmanda tekrar seçilemez.';}});","clear legacy selection on fusion change")
 p.write_text(s,encoding="utf-8")
+
+# Extend the one visible fusion selector with the full Music DNA catalog.
+s=once(s,
+    """for(const k in L){if($(k))L[k].forEach((o,i)=>$(k).append(new Option(o[0],i)))}""",
+    """const fusionCatalogNames=new Set(L.fusion.map(item=>item[1]));
+const fusionProfiles=GLOBAL_MUSIC_DNA?.music_dna_profiles||[];
+for(let i=0;i<dna.length;i++){
+ const id=(dna[i][0].match(/MDNA-\d{3}/)||[])[0];
+ const profile=id?fusionProfiles.find(item=>item.id===id):fusionProfiles[i];
+ if(!profile?.name||fusionCatalogNames.has(profile.name))continue;
+ const localized=localizedDnaLabel(dna[i][0]).replace(/^MDNA-\d{3}\s*[·-]\s*/,'').replace(/^\d+\s*[·-]\s*/,'');
+ const prefix=currentInterfaceLocale()==='tr'?"Müzik DNA'sı · ":'Music DNA · ';
+ L.fusion.push([prefix+localized,profile.name]);fusionCatalogNames.add(profile.name);
+}
+for(const k in L){if($(k))L[k].forEach((o,i)=>$(k).append(new Option(o[0],i)))}""",
+    "unified searchable fusion catalog")
+s=once(s,
+    " const active=!!secondaryName && secondaryName!==primaryName;",
+    " const normalizeIdentity=value=>String(value||'').toLocaleLowerCase('tr-TR').replace(/[^a-z0-9]+/g,'');\n const primaryKey=normalizeIdentity(primaryName),secondaryKey=normalizeIdentity(secondaryName);\n const sameIdentity=!!primaryKey&&!!secondaryKey&&(primaryKey===secondaryKey||primaryKey.includes(secondaryKey)||secondaryKey.includes(primaryKey));\n const active=!!secondaryName&&!sameIdentity;",
+    "avoid duplicate primary and fusion DNA")
+old_mount=""" const menu=document.createElement('div');menu.className='sd-select-menu';menu.setAttribute('role','listbox');wrap.appendChild(menu);
+ function render(){menu.replaceChildren();Array.from(select.options).forEach(option=>{const item=document.createElement('button');item.type='button';item.className='sd-select-option';item.textContent=option.textContent;item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.value===select.value));item.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));close();});menu.appendChild(item);});caption.textContent=select.selectedOptions[0]?.textContent||'Seçim yap';}
+ function close(){wrap.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+ trigger.addEventListener('click',()=>{const open=!wrap.classList.contains('open');document.querySelectorAll('.sd-custom-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.sd-select-trigger')?.setAttribute('aria-expanded','false');});if(open){render();wrap.classList.add('open');trigger.setAttribute('aria-expanded','true');}});"""
+new_mount=""" const menu=document.createElement('div');menu.className='sd-select-menu';menu.setAttribute('role','listbox');wrap.appendChild(menu);
+ const searchInput=id==='fusion'?document.createElement('input'):null;
+ if(searchInput){searchInput.type='search';searchInput.className='sd-select-search';searchInput.placeholder=interfaceText('Füzyon veya Music DNA ara');searchInput.setAttribute('aria-label',searchInput.placeholder);searchInput.addEventListener('input',render);searchInput.addEventListener('click',event=>event.stopPropagation());}
+ function render(){menu.querySelectorAll('.sd-select-option').forEach(item=>item.remove());if(searchInput&&!searchInput.parentNode)menu.prepend(searchInput);const query=searchInput?.value.trim().toLocaleLowerCase(currentInterfaceLocale())||'';Array.from(select.options).filter(option=>!query||option.textContent.toLocaleLowerCase(currentInterfaceLocale()).includes(query)||option.value.toLocaleLowerCase(currentInterfaceLocale()).includes(query)).forEach(option=>{const item=document.createElement('button');item.type='button';item.className='sd-select-option';item.textContent=option.textContent;item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.value===select.value));item.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));close();});menu.appendChild(item);});caption.textContent=select.selectedOptions[0]?.textContent||'Seçim yap';}
+ function close(){wrap.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+ trigger.addEventListener('click',()=>{const open=!wrap.classList.contains('open');document.querySelectorAll('.sd-custom-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.sd-select-trigger')?.setAttribute('aria-expanded','false');});if(open){if(searchInput)searchInput.value='';render();wrap.classList.add('open');trigger.setAttribute('aria-expanded','true');}});"""
+s=once(s,old_mount,new_mount,"searchable fusion dropdown")
 
 p=root/"interface-localization.js"; s=p.read_text(encoding="utf-8")
 insert="""Object.assign(DIRECT_UI_TRANSLATIONS.en, {
@@ -33,7 +66,7 @@ insert="""Object.assign(DIRECT_UI_TRANSLATIONS.en, {
  'Füzyon ve ek katmanlar':'Fusion and additional layers','İsteğe bağlı ses katmanları':'Optional sound layers',
  'Ana müzik türünü korur; seçtiğin füzyon yalnızca tamamlayıcı müzikal özellikler ekler.':'Keeps the primary genre intact; the selected fusion adds only complementary musical characteristics.',
  'Ana müzik türü ana kimlik olarak kalır. Füzyon seçimi yalnızca belirlediğin müzikal katmana katkı verir; üretimi engellemez.':'The primary genre remains the core identity. Fusion contributes only to the selected musical layer and does not block generation.',
- 'Füzyon yoğunluğu':'Fusion intensity','Enerji':'Energy'
+ 'Füzyon yoğunluğu':'Fusion intensity','Enerji':'Energy','Füzyon veya Music DNA ara':'Search fusion or Music DNA'
 });
 
 """
