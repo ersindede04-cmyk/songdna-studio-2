@@ -8,6 +8,8 @@ assert len(by_id)==79 and all('display_name_tr' in p for p in profiles)
 expected={'MDNA-013':('Turkish Pop','Türkçe Pop'),'MDNA-015':('Turkish Arabesk Rap','Türkçe Arabesk Rap'),'MDNA-027':('Turkish Makam – Vocal Ornamentation','Türk Makamı – Vokal Süslemeleri'),'MDNA-034':('Afro House – Vocal Layer','Afro House – Vokal Katmanı'),'MDNA-067':('Turkish Folk Music','Türk Halk Müziği'),'MDNA-068':('Turkish Classical Art Music','Türk Sanat Müziği'),'MDNA-070':('Global Pop','Evrensel Pop'),'MDNA-077':('Turkish Arabesk','Türk Arabesk'),'MDNA-078':('Turkish Fantasy Music','Türk Fantazi Müziği')}
 for pid,(en,tr) in expected.items(): assert (by_id[pid]['name'],by_id[pid]['display_name_tr'])==(en,tr),pid
 assert 'Turkish Afro House' not in {p['name'] for p in profiles}
+assert by_id['MDNA-034']['primary_genre']=='Afro House'
+assert by_id['MDNA-034']['region_or_scene']=='Global contemporary music scene'
 for pid in ['MDNA-031','MDNA-032','MDNA-033','MDNA-034','MDNA-035','MDNA-036','MDNA-039']:
  p=by_id[pid]
  assert 'Turkish' not in p['name'] and 'Turkish' not in p.get('primary_genre','') and 'turkish-music' not in p.get('tags',[])
