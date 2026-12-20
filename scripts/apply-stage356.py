@@ -12,9 +12,9 @@ assert len(lines)==len(profiles), (len(lines),len(profiles))
 items={x['id']:{'name':x['name'],'guidance':line+' '+x.get('lyrics_guidance','')} for x,line in zip(profiles,lines)}
 assert len(items)==79
 pos=s.index('function resolve(c={})')
-s=s[:pos]+'const STAGE356_PROFILES='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\\n'+s[pos:]
+s=s[:pos]+'const STAGE356_PROFILES='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';'+chr(10)+s[pos:]
 old='return RULES.find(x=>x.re.test(value))||null;'
-new="""const id=p.id||(String(c.dna||'').match(/MDNA-\\\\d{3}/)||[])[0];const exact=STAGE356_PROFILES[id];const existing=RULES.find(x=>x.re.test(exact?exact.name:value))||null;if(!exact)return existing;return {name:exact.name,status:existing?existing.status:'untested-starting-profile',g:[existing?.g,exact.guidance].filter(Boolean).join(' ')};"""
+new="""const id=p.id||(String(c.dna||'').match(/MDNA-[0-9]{3}/)||[])[0];const exact=STAGE356_PROFILES[id];const existing=RULES.find(x=>x.re.test(exact?exact.name:value))||null;if(!exact)return existing;return {name:exact.name,status:existing?existing.status:'untested-starting-profile',g:[existing?.g,exact.guidance].filter(Boolean).join(' ')};"""
 assert old in s
 s=s.replace(old,new)
 p.write_text(s)
