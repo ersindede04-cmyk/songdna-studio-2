@@ -76,6 +76,7 @@ insert="""Object.assign(DIRECT_UI_TRANSLATIONS.en, {
  'Füzyon türü':'Fusion type','Füzyon':'Fusion','Füzyonun etkisi':'Fusion role',
  'Füzyon ve ek katmanlar':'Fusion and additional layers','İsteğe bağlı ses katmanları':'Optional sound layers',
  'Ana müzik türünü korur; seçtiğin füzyon yalnızca tamamlayıcı müzikal özellikler ekler.':'Keeps the primary genre intact; the selected fusion adds only complementary musical characteristics.',
+ 'Ana müzik türünü korur; seçtiğin füzyon yalnızca tamamlayıcı müzikal özellikler ekler. Müzik DNA profillerini de arayabilirsin.':'Keeps the primary genre intact; the selected fusion adds only complementary musical characteristics. You can also search Music DNA profiles.',
  'Ana müzik türü ana kimlik olarak kalır. Füzyon seçimi yalnızca belirlediğin müzikal katmana katkı verir; üretimi engellemez.':'The primary genre remains the core identity. Fusion contributes only to the selected musical layer and does not block generation.',
  'Füzyon yoğunluğu':'Fusion intensity','Enerji':'Energy','Füzyon veya Music DNA ara':'Search fusion or Music DNA'
 });
