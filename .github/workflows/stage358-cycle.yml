@@ -1,0 +1,62 @@
+name: MelodiDNA Stage358 APK
+on:
+  push:
+    branches: [stage358-cycle-turkish]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover Stage355 source and patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/project"
+          gh run download 50615418863 --repo "$REPO" --name MELODYDNA-8.5.94-STAGE355-GEMINI-EDITORIAL-ONLY-DEBUG --dir "$RUNNER_TEMP/base"
+          echo "e43f5060175fb8871115154fe326f2001897c96fee5046042740dae7c77db83e  $RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" -d "$RUNNER_TEMP/project"
+          python scripts/apply-stage358.py "$RUNNER_TEMP/project"
+      - name: Test cycle and JavaScript syntax
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/project"
+          node --check stage315-editorial-story-engine.js
+          node --check app.js
+          node - <<'JS'
+          const assert=require('assert');
+          const mem={};global.localStorage={getItem:k=>mem[k]||null,setItem:(k,v)=>mem[k]=v,removeItem:k=>delete mem[k]};
+          const e=require('./stage315-editorial-story-engine.js');
+          const a=e.prepare({});assert.equal(a.category,'love');e.commit({selection:a,lyrics:'Bir söz'});
+          assert.equal(e.prepare({}).category,'nonLove');
+          const custom=e.prepare({userRequest:'Bir aşk şarkısı'});e.commit({selection:custom,lyrics:'Bir söz',userRequest:'Bir aşk şarkısı'});
+          assert.equal(e.prepare({}).category,'nonLove');
+          const b=e.prepare({});e.commit({selection:b,lyrics:'Bir söz'});assert.equal(e.prepare({}).category,'love');
+          JS
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build APK
+        run: |
+          set -euo pipefail
+          gradle -p "$RUNNER_TEMP/project/android-wrapper" :app:assembleDebug --no-daemon --max-workers=2
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$RUNNER_TEMP/project/android-wrapper/app/build/outputs/apk/debug/app-debug.apk" "$RUNNER_TEMP/out/MELODYDNA_8_5_97_STAGE358_DEBUG.apk"
+          cd "$RUNNER_TEMP/out"
+          sha256sum *.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.97-STAGE358-DEBUG
+          path: ${{ runner.temp }}/out/
