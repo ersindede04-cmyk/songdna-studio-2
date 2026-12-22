@@ -15,6 +15,8 @@ for base in [r,r/'www',r/'android-wrapper/app/src/main/assets',r/'android-wrappe
   t=p.read_text()
   for a,b in [('Füzyon türü','Harman türü'),('Füzyon ve ek katmanlar','Harman ve ek katmanlar'),('Füzyon yoğunluğu','Harman yoğunluğu'),('Füzyonun etkisi','Harmanın etkisi'),('Özel füzyon talimatı','Özel harman talimatı'),('Yardımcı Prodüksiyon','Yardımcı düzenleme')]:
    t=t.replace(a,b)
+  for a,b in [('ana Music DNA','ana Müzik DNA’sı'),('Ana Music DNA','Ana Müzik DNA’sı'),('ana Music DNA’nın','ana Müzik DNA’sının'),("ana Music DNA'nın","ana Müzik DNA’sının"),('füzyon katmanları','harman katmanları'),('füzyon mümkündür','harman mümkündür'),('Füzyon türü','Harman türü'),('Füzyon ve ek katmanlar','Harman ve ek katmanlar'),('Füzyon yoğunluğu','Harman yoğunluğu'),('Füzyonun etkisi','Harmanın etkisi'),('Özel füzyon talimatı','Özel harman talimatı'),('Bölüm bazlı aranjman','Bölümlere göre düzenleme'),('Aranjman karakteri','Düzenleme karakteri'),('Klasik aranjman','Klasik düzenleme'),('Modern aranjman','Modern düzenleme'),('Hibrit aranjman','Karma düzenleme'),('Yardımcı Prodüksiyon','Yardımcı düzenleme'),('Prodüksiyon tekniği seçimi','Düzenleme tekniği seçimi')]:
+   t=t.replace(a,b)
   p.write_text(t)
  p=base/'app.js'
  if p.exists():
