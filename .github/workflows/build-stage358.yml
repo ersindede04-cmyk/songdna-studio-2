@@ -31,7 +31,6 @@ jobs:
           set -euo pipefail
           python scripts/apply-stage356.py "$PROJECT_DIR"
           python scripts/apply-stage357.py "$PROJECT_DIR"
-          python scripts/apply-stage358.py "$PROJECT_DIR"
       - name: Verify source, catalog and editorial safeguards
         shell: bash
         run: |
@@ -48,6 +47,7 @@ jobs:
           node scripts/test-stage357-editorial-rubric.js
           for f in app.js www/app.js android-wrapper/app/src/main/assets/app.js android-wrapper/app/src/main/assets/www/app.js android-wrapper/app/src/main/assets-runtime/www/app.js; do cmp app.js "$f"; done
           for f in data/music_dna_global_v1_1.json www/data/music_dna_global_v1_1.json android-wrapper/app/src/main/assets/data/music_dna_global_v1_1.json android-wrapper/app/src/main/assets/www/data/music_dna_global_v1_1.json; do cmp data/music_dna_global_v1_1.json "$f"; done
+          python "$GITHUB_WORKSPACE/scripts/apply-stage358.py" "$PROJECT_DIR"
           node -e "const e=require('./genre-lyric-standard-engine.js');const p=require('./data/music_dna_global_v1_1.json').music_dna_profiles;if(p.length!==100)throw Error('count');for(const x of p){if(!e.resolve({globalProfile:x})?.g)throw Error(x.id)}"
       - uses: actions/setup-java@v4
         with:
@@ -66,7 +66,7 @@ jobs:
           grep -F "versionCode='197' versionName='8.5.97'" "$RUNNER_TEMP/badging"
           mkdir -p "$RUNNER_TEMP/out"
           cp "$APK" "$RUNNER_TEMP/out/MELODYDNA_8_5_97_STAGE358_DEBUG.apk"
-          cp scripts/apply-stage358.py "$RUNNER_TEMP/out/"
+          cp "$GITHUB_WORKSPACE/scripts/apply-stage358.py" "$RUNNER_TEMP/out/"
           cat > "$RUNNER_TEMP/out/BUILD_REPORT_STAGE358.txt" <<'EOF'
           Stage358 — genre naming, Turkish localization and LYRICMIND scoring
           Base: verified Stage355 source artifact; Stage356 and Stage357 applied sequentially.
