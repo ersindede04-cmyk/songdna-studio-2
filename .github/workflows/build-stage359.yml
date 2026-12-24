@@ -1,0 +1,94 @@
+name: MelodiDNA Stage359 APK
+on:
+  push:
+    branches: [stage359-100-profiles]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover verified Stage355 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/project"
+          gh run download 50615418863 --repo "$REPO" --name MELODYDNA-8.5.94-STAGE355-GEMINI-EDITORIAL-ONLY-DEBUG --dir "$RUNNER_TEMP/base"
+          echo "e43f5060175fb8871115154fe326f2001897c96fee5046042740dae7c77db83e  $RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/base/MELODYDNA_8_5_94_STAGE355_SOURCE.zip" -d "$RUNNER_TEMP/project"
+          test -f "$RUNNER_TEMP/project/android-wrapper/settings.gradle.kts"
+          echo "PROJECT_DIR=$RUNNER_TEMP/project" >> "$GITHUB_ENV"
+      - name: Apply Stage356, Stage357 and Stage359 in order
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/apply-stage356.py "$PROJECT_DIR"
+          python scripts/apply-stage357.py "$PROJECT_DIR"
+      - name: Verify source, catalog and editorial safeguards
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$GITHUB_WORKSPACE/scripts/test-stage357-catalog.py" "$PROJECT_DIR/scripts/"
+          cp "$GITHUB_WORKSPACE/scripts/test-stage357-editorial-rubric.js" "$PROJECT_DIR/scripts/"
+          cd "$PROJECT_DIR"
+          for f in app.js www/app.js android-wrapper/app/src/main/assets/app.js android-wrapper/app/src/main/assets/www/app.js android-wrapper/app/src/main/assets-runtime/www/app.js genre-lyric-standard-engine.js genre-adlib-engine.js lyrics-coherence-engine.js score-calibration-engine.js; do node --check "$f"; done
+          node scripts/test-stage72-profile-classification.js
+          node scripts/test-stage105-music-domains.js
+          node scripts/test-stage212-all-music-dna.js
+          node scripts/test-genre-adlib-engine.js
+          python scripts/test-stage357-catalog.py
+          node scripts/test-stage357-editorial-rubric.js
+          for f in app.js www/app.js android-wrapper/app/src/main/assets/app.js android-wrapper/app/src/main/assets/www/app.js android-wrapper/app/src/main/assets-runtime/www/app.js; do cmp app.js "$f"; done
+          for f in data/music_dna_global_v1_1.json www/data/music_dna_global_v1_1.json android-wrapper/app/src/main/assets/data/music_dna_global_v1_1.json android-wrapper/app/src/main/assets/www/data/music_dna_global_v1_1.json; do cmp data/music_dna_global_v1_1.json "$f"; done
+          python "$GITHUB_WORKSPACE/scripts/apply-stage359.py" "$PROJECT_DIR"
+          python - <<'PY'
+          from pathlib import Path
+          for f in ['index.html','www/index.html','android-wrapper/app/src/main/assets/index.html','android-wrapper/app/src/main/assets/www/index.html','android-wrapper/app/src/main/assets-runtime/www/index.html']:
+              p=Path(f)
+              if p.exists():
+                  s=p.read_text()
+                  s=s.replace('8.5.94 · Stage355 · Build 194','8.5.98 · Stage359 · Build 198')
+                  p.write_text(s)
+          PY
+          node -e "const e=require('./genre-lyric-standard-engine.js');const p=require('./data/music_dna_global_v1_1.json').music_dna_profiles;if(p.length!==113)throw Error('count');for(const x of p){if(!e.resolve({globalProfile:x})?.g)throw Error(x.id)}"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build and verify APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR/android-wrapper" :app:assembleDebug --no-daemon --max-workers=2
+          APK="$PROJECT_DIR/android-wrapper/app/build/outputs/apk/debug/app-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | head -1 > "$RUNNER_TEMP/badging" || true
+          grep -F "versionCode='198' versionName='8.5.98'" "$RUNNER_TEMP/badging"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$APK" "$RUNNER_TEMP/out/MELODYDNA_8_5_98_STAGE359_DEBUG.apk"
+          cp "$GITHUB_WORKSPACE/scripts/apply-stage359.py" "$RUNNER_TEMP/out/"
+          cat > "$RUNNER_TEMP/out/BUILD_REPORT_STAGE359.txt" <<'EOF'
+          Stage359 — genre naming, Turkish localization and LYRICMIND scoring
+          Base: verified Stage355 source artifact; Stage356 and Stage357 applied sequentially.
+          Catalog: 113 catalog profiles; Turkish labels added where an accepted equivalent exists.
+          Universal genres: nationality-only Turkish prefixes removed; Turkish lyric language remains a separate choice.
+          Prompt routing: canonical English technical profile names; secondary fusion remains a layer.
+          LYRICMIND: nine independent dimensions; same single-pass assessment, no extra Gemini call.
+          Backend/API contract: unchanged.
+          Android: versionName 8.5.98, versionCode 198, debug APK.
+          EOF
+          cd "$RUNNER_TEMP/out"
+          sha256sum *.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MELODYDNA-8.5.98-STAGE359-DEBUG
+          path: ${{ runner.temp }}/out/
