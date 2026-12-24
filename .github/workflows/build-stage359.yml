@@ -92,3 +92,5 @@ jobs:
         with:
           name: MELODYDNA-8.5.98-STAGE359-DEBUG
           path: ${{ runner.temp }}/out/
+
+# Rebuild with corrected unique-profile count assertion.
