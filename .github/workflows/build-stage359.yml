@@ -1,7 +1,7 @@
 name: MelodiDNA Stage359 APK
 on:
   push:
-    branches: [stage359-100-profiles]
+    branches: [stage358-100-profiles]
   workflow_dispatch:
 permissions:
   contents: read
